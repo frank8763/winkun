@@ -1,5 +1,7 @@
 # MK-mini Stage 工作仓库
 
+- **2026-10-31用户要求后续每轮Stage实验都主动检索相关论文、作者实现和反证，再结合项目证据锁定有界协议。** 按`stage/docs/research_20261031_navigation/experiment_workflow.md`执行；不得把摘要当全文、单次通过当泛化或模块堆叠当创新。
+
 - 本仓库是以后 Stage 代码开发、执行与实验输出的主目录，远端为 https://github.com/frank8763/winkun.git。
 - 只处理 Stage，与 Phase 研究线完全隔离。不得读取或使用 Phase 聊天、研究模型或结果，不加入外部规划器、人工路点或运行时教师切换。
 - `stage/runtime/` 的部分历史文件名含 phase10，是已经核验的 Stage 模拟器依赖，不代表 Phase 研究线。
@@ -83,3 +85,5 @@
 - T207已完成并停止：GENERATION_BUDGET_COMPLETE，稳定5m门槛=False，参数更新尝试8；不重启、不续训、不自动晋升。读results_20261031_parameter_pg/findings.md。后处理只汇总与备份，零新增交互。
 
 - T207完成：frozen/learned探索LEFT各0/64，最终old8各7/8；learned LEFT为46.668s无接触超时剩1.55034m。不能把回报提高当到达。T205/T206/T207已Release核验备份并删除临时包。T208终止空间距离学习信号只草案，未注册/未启动，见results_20261031_parameter_pg/next_protocol.md；不自动追加。
+
+- 本轮检索筛选19项一手研究/基准并查看指定作者源码片段，路线说明research_20261031_navigation/review.md。T209仅架构预检通过：658052个Actor参数可训练，零物理/优化器/导航回合；不是线上训练或5m通过。T208旧六维PG仍只历史草案，不自动执行。后续先全参数基线/空间进度，再同容量记忆对照，预测/探索/新Critic均须独立验证。
