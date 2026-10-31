@@ -1,5 +1,7 @@
 # MK-mini Stage 工作仓库
 
+- T218启动FAILED，零物理/更新，禁止重启；已定位旧Stage临时g5b模块缺失，按历史SHA恢复到仓库内。T219另注册同种子/同科学RND对照，四个spawn原生加载预检PASS，准备唯一启动；最多4轮32训练/120总命令2.2M步/900秒/末180秒验收/6MiB/global1GiB。查t219_rnd_runtime实时launch/status，勿重复。T218仅移除逐张量核验等于保留输入的4份零更新初始化副本，失败证据/原始模型保留，收据initialization_copy_receipt.json。T159/T194不覆盖，Stage/Phase隔离；远端未核验。
+
 - T217已RND_PREFLIGHT_PASS，500预测器更新、零导航/物理；远观测/已见误差中位比33.43，噪声95分位/接触屏蔽/奖励上限通过，仅同图离线sanity。另注册T218真正配对RL，准备唯一启动；先查stage/runs/t218_compact_rnd/launch/status，不重复。最多4轮/32新训练回合、全部120命令2.2M物理步/900秒、最后180秒验收、最终峰值6MiB/global1GiB。新数据轻量格式逐条精确重放后才学习；从初始状态独立shadow重算每批Actor/V/RND参数及Adam哈希必须一致，shadow不算线上交互。只留最终压缩模型，不删旧证据；方法见t218_notes。T159/T194保留，Phase隔离，无自动晋升/续训。GitHub已安装启用但接口Unknown tool/网络超时，远端未核验。
 
 - T212–T216全部完成/退出，禁止重启或续训。曲率候选T215旧7/7、LEFT接触剩1.47933m；T216去掉旧保持的匹配对照实际8训练回合/129007训练物理步、12Actor+18V更新，0/8GOAL，最终旧7/7、LEFT接触剩1.47920m。前4新回合数组与T211控制完全一致；第三轮因自身STORAGE_RESERVE未执行，不称12回合完成或场景不可达。读results_20261031_left_resolution/findings.md。T159/T194不覆盖；下一观测新颖度探索仅草案未注册。全部newruns约1017.56MiB/global1GiB，远端新增备份未核验，不默增容量或删唯一证据。Stage/Phase隔离，无规划器/路点/教师接管。
