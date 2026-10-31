@@ -128,3 +128,5 @@ T169–T171使用新稀疏目标、终止一致势函数塑形、60s物理折扣
 T165–T172阶段的327个原始输出已在[前一阶段Release](https://github.com/frank8763/winkun/releases/tag/stage-progress-2026-10-30)备份，逐文件本地哈希与远端附件SHA256/大小核验通过；该阶段结束时本地输出约474.23MiB。见results_20261030/release_receipt.json及stage/manifests/progress_20261030_files.json，最新增量与总占用见最新场景与探索报告。
 
 T203/T204原始数据/失败/模型已Release核验备份：https://github.com/frank8763/winkun/releases/tag/stage-native-course-2026-10-31；本地逐成员哈希与远端附件SHA256/字节数相符，未完整读回远端二进制。临时包核验后删除；剩余全部runs 1000635409字节。
+
+T207已Release核验备份：https://github.com/frank8763/winkun/releases/tag/stage-parameter-pg-2026-10-31；本地逐成员哈希/远端SHA256及大小一致，未完整读回远端二进制；临时包已删除。
