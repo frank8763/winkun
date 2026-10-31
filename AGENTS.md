@@ -1,5 +1,7 @@
 # MK-mini Stage 工作仓库
 
+- T220已结束且零优化器：white0/2、rho.9为0/2、rho.98为1/2原始LEFT安全探索GOAL39.126s，按首GOAL协议停止；121999所有步/9命令，3精确重放通过。不是确定性学习/稳定5m。T221独立成功精确复现+均衡全MLP监督整合已注册，准备唯一启动：最多10命令/233340所有物理步/360秒/末90秒验收/320KiB/global1GiB；3000live+3000shadow监督步骤，RL更新0，最终独立重建网络old8，模型按哈希输入/数据/配方无损重建、无二进制导出。先查t221_left_success实时launch/status，不重复。T159/T194不变，Phase隔离。
+
 - T219已COMPLETE并全部退出：4轮32训练、各0/16GOAL，最终control old8为4/8、RND为7/8（旧七项7/7），LEFT接触剩1.496581/1.487962m；1362694所有物理步，32精确重放与8批shadow参数/Adam重算通过。禁止重启/续训。T220独立冻结时间相关性诊断已注册/零步预检通过，准备唯一启动：rho0/.9/.98最多各6回合+首条3重放，21命令/490014物理步/240秒/640KiB/global1GiB，零优化器/模型导出，查实时launch/status不重复。logp=0占位，禁止当PPO数据；不是导航学习成功。T159/T194保留，Stage/Phase隔离，远端未核验。
 
 - T218启动FAILED，零物理/更新，禁止重启；已定位旧Stage临时g5b模块缺失，按历史SHA恢复到仓库内。T219另注册同种子/同科学RND对照，四个spawn原生加载预检PASS，准备唯一启动；最多4轮32训练/120总命令2.2M步/900秒/末180秒验收/6MiB/global1GiB。查t219_rnd_runtime实时launch/status，勿重复。T218仅移除逐张量核验等于保留输入的4份零更新初始化副本，失败证据/原始模型保留，收据initialization_copy_receipt.json。T159/T194不覆盖，Stage/Phase隔离；远端未核验。
