@@ -1,5 +1,7 @@
 # MK-mini Stage 工作仓库
 
+- T210全参数/终止空间进度配对pilot已独立注册、离线contracts通过；最多4轮/32训练回合/全部200命令及4.7M物理步/900秒/最终36MiB峰值40MiB。先查stage/runs/t210_full_parameter_progress/launch.json、status.json和train.log，禁止重复启动。两组原MLP全574210参数学习、新独立V；仅终止距离系数0/.3不同。T209记忆架构不在本轮启用。T159/T194保留，无自动晋升/续训。GitHub连接器本次返回Unknown tool，Git HTTPS推送超时；本地提交保留，远端同步不能未核验就声称成功。
+
 - **2026-10-31用户要求后续每轮Stage实验都主动检索相关论文、作者实现和反证，再结合项目证据锁定有界协议。** 按`stage/docs/research_20261031_navigation/experiment_workflow.md`执行；不得把摘要当全文、单次通过当泛化或模块堆叠当创新。
 
 - 本仓库是以后 Stage 代码开发、执行与实验输出的主目录，远端为 https://github.com/frank8763/winkun.git。
