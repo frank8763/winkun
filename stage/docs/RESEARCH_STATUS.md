@@ -1,6 +1,6 @@
 # Stage当前状态（2026-10-31）
 
-**T210已独立注册、零步contracts通过，准备唯一启动。** 原MLP全部574210个有效Actor参数学习，新独立状态V；原奖励/所有终止加0.3剩余距离惩罚配对，CNN/GRU/新舵角/辅助均不启用。最多4轮/32训练回合、全部200命令/4.7M物理步/900秒、最后180秒留验收、最终36MiB峰值40MiB/global1GiB。查stage/runs/t210_full_parameter_progress实时状态，不重复。方法、文献与失败解释见research_20261031_navigation/t210_protocol_notes.md。原LEFT尚未通过，T159/T194保留。当前GitHub连接器Unknown tool、Git HTTPS超时，远端尚未核验。
+**最新T210提前FAILED，全部工作进程停止，不重复/续训。** 实际16训练回合、248472训练物理步；含基线/评估/重放625702物理步/42命令/136.868秒。每组首轮1次全参数Actor更新后old8仅2/8和3/8，LEFT更早碰撞，最后独立验收缺测。第二轮密度断言触发；冻结逐条复算误差0，批量浮点误差最高1.86e-5，非已证实的数据错配。首步解析KL约.131，说明步后KL停止没约束首次过大更新。新增接受前解析KL/缩步/Actor与Adam回退原型，离线实际网络和状态回退检查通过；未在线集成/训练，不是完整TRPO/稳定5m。读results_20261031_full_parameter/findings.md。T159/T194保留，原LEFT未通过。newruns约984.30MiB/global1GiB。GitHub连接器Unknown tool、HTTPS/API超时，远端同步未核验。
 
 **最新：已完成跨来源文献/作者代码对照，后续每轮先检索再注册实验。** 见research_20261031_navigation/review.md和experiment_workflow.md。修订主线为全参数策略基线+进度信号独立对照，再验证时序记忆/预测辅助；静态导航文献不支持盲目堆GRU。T209只零步架构预检（658052可训练Actor参数、初始旧七项动作误差0、因果/reset/梯度检查通过），线上训练未启动，LEFT5m仍未通过；T159/T194保留。T208原六维草案不自动执行，正式训练须另锁协议/预算。Stage/Phase隔离，全局newruns1GiB。
 

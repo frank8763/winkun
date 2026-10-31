@@ -1,6 +1,6 @@
 # MK-mini Stage 工作仓库
 
-- T210全参数/终止空间进度配对pilot已独立注册、离线contracts通过；最多4轮/32训练回合/全部200命令及4.7M物理步/900秒/最终36MiB峰值40MiB。先查stage/runs/t210_full_parameter_progress/launch.json、status.json和train.log，禁止重复启动。两组原MLP全574210参数学习、新独立V；仅终止距离系数0/.3不同。T209记忆架构不在本轮启用。T159/T194保留，无自动晋升/续训。GitHub连接器本次返回Unknown tool，Git HTTPS推送超时；本地提交保留，远端同步不能未核验就声称成功。
+- T210已提前FAILED并全部退出，禁止重启/续训：16训练回合/248472训练物理步、全部625702物理步/42命令/136.868秒；每组1次全参数Actor更新后旧8项仅2/8和3/8，原LEFT均碰撞，最终独立验收缺测。第二轮密度断言因更新后批量浮点差异触发；冻结逐条复算误差0。首步解析KL约.131，旧任务退化，步后KL停止未限制首步。读results_20261031_full_parameter/findings.md。已实现接受前KL/缩步/Adam回退原型及离线检查，不是新在线训练、完整TRPO或5m通过；T159/T194保留，无自动晋升/下一试验。GitHub连接器Unknown tool、Git/API网络超时，远端未核验，不能声称新提交上传完成。
 
 - **2026-10-31用户要求后续每轮Stage实验都主动检索相关论文、作者实现和反证，再结合项目证据锁定有界协议。** 按`stage/docs/research_20261031_navigation/experiment_workflow.md`执行；不得把摘要当全文、单次通过当泛化或模块堆叠当创新。
 
