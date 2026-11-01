@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'stage/experiments/t259_closed_loop_recovery'))
-from support import *
+from t267_learning import *
 sys.path.insert(0,str(ROOT/'stage/experiments/t263_adaptive_goal_course'))
 from course import contracts as course_contracts
 import json,math,io
