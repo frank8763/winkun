@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'stage/experiments/t259_closed_loop_recovery'))
 from closed_loop_learning import *
 from course import LEVELS,course_job,advance_level
-from distance_worker import worker
+from course_worker import worker
 import multiprocessing as mp,fcntl,shutil,io,gzip,json,math,subprocess,os,time,traceback,copy
 HERE=Path(__file__).resolve().parent;OUT=ROOT/'stage/runs/t263_adaptive_goal_course'
 class Stop(Exception):pass
@@ -79,6 +79,13 @@ def main():
         gg=geometry(plan['development_jobs']+plan['heldout_jobs']);valid={r['id'] for r in gg if r['valid']};invalid=[r for r in gg if not r['valid']];valid_dev=[j for j in plan['development_jobs'] if j['id'] in valid];assert all(j['id'] in valid for j in plan['heldout_jobs']) and all(sum(j['case']['side']==side for j in valid_dev)>=20 for side in ['LEFT','RIGHT'])
         centers=[j for j in valid_dev if j['delta_x_m']==j['delta_y_m']==j['delta_yaw_deg']==0];assert len(centers)==2;outer={side:[j for j in valid_dev if j['case']['side']==side and j['delta_yaw_deg']==0 and (j['delta_x_m']!=0 or j['delta_y_m']!=0)] for side in ['LEFT','RIGHT']};assert all(len(v)>=6 for v in outer.values())
         base_geometry=geometry(plan['course_bases']);assert len(base_geometry)==8 and all(r['valid'] for r in base_geometry)
+        for side in ['LEFT','RIGHT']:
+            reference=next(r for j,r in zip(plan['course_bases'],base_geometry) if j['case']['side']==side and j['course_level']==3)
+            for j,r in zip(plan['course_bases'],base_geometry):
+                if j['case']['side']!=side:continue
+                assert r['scene_sha256']==reference['scene_sha256'] and r['integration_sha256']==reference['integration_sha256'] and r['pose']==reference['pose'],'Course changes physical initial state or scene'
+                a=np.asarray(r['input_state']);b=np.asarray(reference['input_state']);mask=np.ones(120,dtype=bool);mask[[48,51,52]]=False;assert a.shape==b.shape==(120,) and float(np.max(np.abs(a[mask]-b[mask])))<=2e-6,'Non-goal input changes'
+                assert abs(np.linalg.norm(np.asarray(r['goal_xy'])-np.asarray(r['pose'][:2]))-j['case']['distance_m'])<1e-10
         course_bases={(j['case']['side'],j['course_level']):dict(j,exact_snapshot=r['snapshot']) for j,r in zip(plan['course_bases'],base_geometry)}
         course_preflight=geometry([course_job(j,course_bases,level) for level in range(4) for j in valid_dev if j['delta_yaw_deg']==0]);assert len(course_preflight)==72 and all(r['valid'] for r in course_preflight)
         levels=dict(plan['initial_course_levels'])
