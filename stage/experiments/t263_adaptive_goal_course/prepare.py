@@ -17,6 +17,11 @@ def main():
     prior = ROOT/'stage/runs/t259_closed_loop_recovery'
     summary = json.loads((prior/'summary.json').read_text())
     assert summary['state'] == 'COMPLETE' and summary['all_workers_stopped']
+    doc = ROOT/'stage/docs/long_distance_20261101'
+    audit = json.loads((doc/'T259_AUDIT.json').read_text())
+    backup = json.loads((doc/'release_receipt_T259.json').read_text())
+    assert audit['all_processes_absent'] and audit['original_summary_sha256'] == hashlib.sha256((prior/'summary.json').read_bytes()).hexdigest()
+    assert backup['state'] == 'FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED'
     assert summary['old_regression_n'] == 275 and summary['old_regression_safe'] == 274
     oldrows = list(map(json.loads, (prior/'old_regression.jsonl').read_text().splitlines()))
     failed = [r for r in oldrows if not (r['complete'] and r['success'] and not r['collision'])]
@@ -79,7 +84,7 @@ def main():
         'No new Critic/BC/feature/memory/reward/noise/Phase. Global1GiB/free40GiB, no deleting evidence or oldrunrestart.',
         references=plan['references']+['https://proceedings.mlr.press/v80/florensa18a.html',
                                       'https://arxiv.org/abs/1910.07224'])
-    paths = list(HERE.glob('*.py')) + [prior/'summary.json', prior/'training.jsonl', prior/'old_regression.jsonl', ROOT/'stage/runs/t255_overnight/heldout.jsonl', ROOT/'stage/docs/long_distance_20261101/T259_COVERAGE_GAP.json']
+    paths = list(HERE.glob('*.py')) + [prior/'summary.json', prior/'training.jsonl', prior/'old_regression.jsonl', ROOT/'stage/runs/t255_overnight/heldout.jsonl', doc/'T259_COVERAGE_GAP.json', doc/'T259_AUDIT.json', doc/'release_receipt_T259.json']
     plan['input_hashes'].update({str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
     for path, expected in plan['input_hashes'].items():
         assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected, path
