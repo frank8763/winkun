@@ -34,7 +34,7 @@ T284同状态动作差约0.00048可伴随闭环偏离约0.374米，只是一个�
 
 ## 早间复核、源/模型和磁盘
 
-所有注册父/worker/inhibitor/timeout仍已退出；11月1日已提前停止。所有注册input SHA、465已存payload SHA、492备份成员SHA重新核对通过。独立T287_AUDIT确认32 full120/nextstates与32原生重生、全部物理命令及4丢弃克隆重构两轮Actor/Adam精确，safeT255文件未变。
+所有注册父/worker/inhibitor/timeout仍已退出；11月1日已提前停止。所有注册input SHA、465已存payload SHA、492本地归档成员与昨晚已远端完整核验清单的SHA重新核对通过。独立T287_AUDIT确认32 full120/nextstates与32原生重生、全部物理命令及4丢弃克隆重构两轮Actor/Adam精确，safeT255文件未变。
 
 - safeT255文件SHA：63e63e2b444867b26622a2ab0f0c4227bc38d48a7cd2b5a3b378d9b0266006df
 - 最终模型文件SHA：dfc4f2f6ef108a2c16b687886c8d5b76a0d9f2665181ed2ef998b6b69b823c41
@@ -42,10 +42,12 @@ T284同状态动作差约0.00048可伴随闭环偏离约0.374米，只是一个�
 - Adam SHA：881489e608a38e54726d0751cd52ed648891a06e8603b81357fc9935f73c3d76
 - 原始summary SHA：f6e374ef164bc43206fe9aa4fba9637882675299106abe7496ee7b9ddace66fe
 - [492文件原始归档](https://github.com/frank8763/winkun/releases/download/stage-distance-2026-11-01/stage-distance-t287-855dec4de32f.tar.gz)：8,909,735B，完整远端二进制读回逐成员SHA已过；archive SHA：855dec4de32faf645d4254aedd3f95c5629fc807a9cf867652af1dcaf2a7efa1。见release_receipt_T287/source_manifest_T287。
-- 本早间复核前的源远端e91fa415e21ad2797e0c06404ed1581652bb6ce7，root-tree dc27579d41f85620db6b5b4f4304bb781dd4e3dd 与本地已提交根树一致；本报告另提交后执行完整源同步。
+- 本早间复核前的源远端e91fa415e21ad2797e0c06404ed1581652bb6ce7，root-tree dc27579d41f85620db6b5b4f4304bb781dd4e3dd 与本地已提交根树一致；本报告已另行本地提交，但今晨重新查询GitHub远端即HTTP 401，尚未上传；GitHub连接器fallback返回Unknown tool，亦不可用。昨晚e91提交与原始附件已完成的核验不受影响，但本晨不能声称重新读回了远端HEAD。
 
 原summary.limitations误写T280控制，正式注册historical_control为T283；旧原件保留不改，纠错遵循正式协议/原始数组，不改结果数字。
 
 T286的43旧模型/Adam检查点原字节已在本地无损.gz和核验远端保留；早间再解码全部原SHA通过，释放35,735,501B。当前global newruns 1029105548B=981.43MiB<1GiB，free 211.7GiB>40GiB。
 
 含T284/T285诊断在内，本夜新导航合计505命令、8685555物理步、1675.456秒，均低于3500/90M/24000秒。未条件扩距。本次一次汇总完成后删除08:30自动任务；巡检已于昨晚关闭。
+
+今晨新增报告/复核记录已本地保留。精确源码同步在首个GET远端HEAD因401退出，未执行任何远端写入；详见MORNING_SOURCE_SYNC_BLOCKED.json。后续恢复GitHub认证后再同步这些新增文档，不重用过期设备码、不重复上传已核验原始归档。本一次汇总仍按约定结束并删除自动任务。
