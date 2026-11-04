@@ -4,6 +4,7 @@ import sys,json,time,os,signal,hashlib,base64
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'stage/experiments/t338_remaining_recovery'))
 from t338r_core import *
+HERE=Path(__file__).resolve().parent
 PRODUCER=OUT;OUT=ROOT/'stage/runs/t338r_failure_review'
 
 def prepare():
