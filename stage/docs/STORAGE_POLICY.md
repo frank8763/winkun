@@ -6,7 +6,7 @@
 
 本机只保留当前实验的完整依赖、必要基线/当前候选、有效人工/专家示范、高清视频和小型研究索引。结束实验先独立审计并完整远端读回逐成员SHA，再依据当前工作集清单将不再需要的历史载荷转为远端冷存储。未验证远端原件的唯一有效资料不得删除。T145/T146仍只读；Phase聊天、模型、研究、结果及自动化完全隔离。
 
-冷存储索引为stage/manifests/remote_only_20261107.json，记录原路径、大小、SHA、Release资产和成员名。未缓存的历史模型不是丢失或当前训练失败；按需单文件恢复，不自动下载整个历史包：
+旧模型冷存储索引为stage/manifests/remote_only_20261107.json；已完整备份的历史训练载荷使用stage/manifests/run_payloads_remote_20261107.json及其分片。两类文件都通过同一单文件恢复入口。索引记录原路径、大小、SHA、Release资产和成员名。未缓存的历史模型不是丢失或当前训练失败；按需单文件恢复，不自动下载整个历史包：
 
 ```bash
 python stage/tools/restore_cold.py stage/legacy/具体目录/具体模型.pt
