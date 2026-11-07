@@ -1,3 +1,7 @@
+2026-11-07 T415/T416冻结特征解释补充：实际附加16维为每行zero-init length1 GRU，不是episodecarry隐藏belief；原120仍含已记录因果history、无未来泄漏。两轮表示一致、无Markov充分性证明；不能把这两头直接当循环部署价值。原始源/metrics/收据不变，见day_20261107/T415_T416_FEATURE_CLARIFICATION。后续T417真实sequence/step必须另通过carry时序预检。
+
+2026-11-07 T416已COMPLETE_AUDITED_REMOTE_VERIFIED：21.792210秒主/44.348987秒all，0native/0Actor，Q/V各3000live和各3000历史丢弃重构，8pref另计；12原件1611055B全RAM远端逐成员SHA。20hold行为续行target验证MC MSE=.0560041 vs单步.389925、train权重std=.0840014/val=.169124，有更多差异但无同状态真实动作排序；有离策略偏差，非标准IQL/无偏最优Q，继承metrics原IQL文字在FINDINGS明确限义原件不覆盖。new275/54/16/78均null、不接Actor/不7或8，不续head预算。下一可训练表示整合试验仅准备草案，须独立注册/预算/零步/源后启动；窄暂停，Phase隔离，安全父模型保留。详day_20261107/T416_FINDINGS。
+
 2026-11-07 T416固定20hold行为续行价值诊断已注册/0native0Actor预检PASS（8丢弃headAdam），尚无launch。相同22轨迹14train8val/3231与1963决策/冻结T255因果136特征/真实已执行动作/3000Q+3000V；唯一新20hold实际物理时间折扣目标，无IS所以有行为续行偏差，非标准IQL或无偏最优Q。复用metrics原IQL文案按本协议限制解释；行为MC/Bellman低误差和权重不是同状态排序/六米成功。own6MiB/global1GiB/free40GiB，main900/audit900/backup300/all2400及今日19:30学20:00all更严。独立同数历史Adam重构和全RAM远端逐成员SHA后收尾，不自动接Actor/扫窗口seed步数、不执行新275/54/16/78、不7/8。注册time显式导入工程错误0native0Adam原源保留；独立只读多步索引/终止/预算复核无阻断。窄暂停，Stage/Phase隔离，见day_20261107/T416_PLAN与BUDGET。先干净源码精确远端后唯一启动。
 
 2026-11-07 T415已COMPLETE_AUDITED_REMOTE_VERIFIED，20.257512秒主、48.162761秒全部；Q/V各3000live与独立各3000历史丢弃重构、预检8另计，0Actor0native。12原件1608506B全远端逐成员SHA。heldout Bellman MSE.0456976→.000505699但MC误差.389925、train权重std.0194013/ESS.999619近同权，跨不同家族Q0成功近0/失败近.018无可靠动作排序证据；不自动接Actor、不称六米/7/8全图通过。固定新20hold物理时间多步目标值头只是下一独立草案，不续T415/扫nseed步数，须预注册operator偏差和预算。详T415_FINDINGS及IQL原文综述，Phase隔离/窄暂停/存储上限保持。
