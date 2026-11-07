@@ -8,7 +8,7 @@
 
 ## GitHub归档与本机缓存
 
-按2026-11-07用户要求，已核验归档的旧模型转为远端冷存储，不重复上传；本机保留当前工作集。详见[存储规则](stage/docs/STORAGE_POLICY.md)与[本次清理记录](stage/docs/storage_20261107/PLAN.json)。历史模型按恢复索引单文件取回，禁止例行下载全部历史。下方早期能力段为迁移时快照，最新结果以 RESEARCH_STATUS 为准。
+按2026-11-07用户要求，已核验归档的旧模型转为远端冷存储，不重复上传；本机保留当前工作集。详见[存储规则](stage/docs/STORAGE_POLICY.md)与[本次清理记录](stage/docs/storage_20261107/CLEANUP_REPORT.md)。历史模型按恢复索引单文件取回，禁止例行下载全部历史。下方早期能力段为迁移时快照，最新结果以 RESEARCH_STATUS 为准。
 
 ## 入口
 
