@@ -366,5 +366,5 @@
   "limitation": "Fixed20hold actualbehavior continuation without IS; biased offpolicy operator, not originalIQL or unbiasedoptimalQ. Raw metrics inherited IQL label applies only to prior single-step pilot; leave original evidence unchanged.",
   "archive_sha256": "6b665285506743143313c352a16fdae4e25986bc6e0594c63da74153bdfa74a4",
   "free_bytes": 246024073216,
-  "feature_clarification": "The auxiliary16 GRU features are independently zero-initialized length1 per observation; they are not episode-carried recurrent hidden. The original120 retains recorded causal history fields. This is a fixed feature pilot, not verified Markov belief or deployed recurrent value."
+  "feature_clarification": "Verified GRU batch_first=False; N x1 x32 is Ntimesteps batch1 and reconstructs episodecarry features. Earlier shape-only zero-init explanation is retracted. Nonzero-readout sequence/step error3.33e-16. No original source or training changed; no Markov sufficiency/actionranking guarantee."
 }

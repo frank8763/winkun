@@ -1,4 +1,8 @@
-2026-11-07 T415/T416冻结特征解释补充：实际附加16维为每行zero-init length1 GRU，不是episodecarry隐藏belief；原120仍含已记录因果history、无未来泄漏。两轮表示一致、无Markov充分性证明；不能把这两头直接当循环部署价值。原始源/metrics/收据不变，见day_20261107/T415_T416_FEATURE_CLARIFICATION。后续T417真实sequence/step必须另通过carry时序预检。
+2026-11-07 T417正式预检PASS：10722可训参数（encoder/core/extra），safe函数SHA8182a084…保持，8合成Adam/8零物理命令。非零更新后真实history位置误差1.11e-16/hidden5.55e-16，成熟Adam拒绝中断回退/4worker零步取消全退/真实输入SHA/实际入口globals通过。尚无launch，先提交必要源码与T416更正报告并精确GitHub根树同步，再唯一后台启动；T417固定单轮400BC+shadow，旧8/RIGHT保持和LEFT新增才新纯学生RL，完整六米门不改。
+
+2026-11-07 T417可训练表示pilot已注册，尚待预检/干净源码精确远端后launch：safeT255函数＋现extra之外只额外解冻encoder/core，base/head/adapter冻结。同T414 round0两成功query/保持数据/400BC，历史A400不重跑。旧8与RIGHT全过且LEFT≥1才4纯学生+4exact/8PPO，final14全过才54+275，再16fresh/78namedartifact精确。own18MiB、16M/600cmd，main2400/learn1200/audit900/backup300/all4200；今日18:45learn/19:30native/20all更严，worst物理12546745/cmd495/bytes14769152，累计day最坏27.122M/1416cmd/6420.823主管秒均原上限内。首次预检合成dtype在0Adam0native前拒绝，原源协议错误保留，仅改合成输入float32；正式8合成Adam和零步4worker预算不变，补非零readout真实carry核对。Stage/Phase隔离、窄暂停、不自动7或8/全图。
+
+2026-11-07表示解释核验更正：实际GRU(32,16) batch_first=False，T415/T416 N×1输入是完整N步carry，不是每行zero-init。此前仅凭形状的说明有误已撤回，原源/数据/训练无改。非零输出克隆实际oldhistory sequence/step误差3.33e-16，0native0Adam。T417正式预检补更新后非零readout逐hidden对齐、不增8合成Adam；本轮研究可训练表示，不误称修复记忆bug。见day_20261107/T415_T416_FEATURE_CLARIFICATION及T417_PRETRAIN_SEQUENCE_DIAGNOSTIC。
 
 2026-11-07 T416已COMPLETE_AUDITED_REMOTE_VERIFIED：21.792210秒主/44.348987秒all，0native/0Actor，Q/V各3000live和各3000历史丢弃重构，8pref另计；12原件1611055B全RAM远端逐成员SHA。20hold行为续行target验证MC MSE=.0560041 vs单步.389925、train权重std=.0840014/val=.169124，有更多差异但无同状态真实动作排序；有离策略偏差，非标准IQL/无偏最优Q，继承metrics原IQL文字在FINDINGS明确限义原件不覆盖。new275/54/16/78均null、不接Actor/不7或8，不续head预算。下一可训练表示整合试验仅准备草案，须独立注册/预算/零步/源后启动；窄暂停，Phase隔离，安全父模型保留。详day_20261107/T416_FINDINGS。
 

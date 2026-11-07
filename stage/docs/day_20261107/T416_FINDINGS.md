@@ -12,4 +12,4 @@
 
 [原始证据备份](https://github.com/frank8763/winkun/releases/tag/stage-distance-2026-11-01)。具体归档SHA、逐文件证明见release_receipt_T416.json；代码和协议以launch.source_remote_commit为准。
 
-表示核对补充：复用data函数把每行归一化观测作为独立length1输入，因此附加16维GRU特征每行从零hidden计算，不是沿整条轨迹carry的belief；原120维保留已记录的因果历史字段。两轮表示一致、没有未来信息，但不能据此宣称完整记忆状态或Markov充分性。详T415_T416_FEATURE_CLARIFICATION.md。
+表示核对更正：实际GRU batch_first=False，N×1输入确实代表整条N步序列并carry hidden；此前“每行zero-init”解释已撤回。实际非零输出克隆逐step核验最大误差3.33e-16。原源和训练没有变化，见T415_T416_FEATURE_CLARIFICATION.md。
