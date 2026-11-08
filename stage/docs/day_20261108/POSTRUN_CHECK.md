@@ -21,4 +21,6 @@ A修复了原六米4例和旧任务11例，同时损失7例原成功左五米；
 
 原后台因TLS curl35未备份，原REMOTE_PENDING/SOURCE_PENDING错误不覆盖。联网后的补归档以release_receipt_T425完整远端逐成员SHA和latest_source_sync_receipt为准；没有收据前不称上传完成。
 
-补归档完成：1129原件、34RAM分段已完整远端二进制读回并逐成员SHA核验；archive dd6242f72d7141a2a1f45cbcfa587d8f83d4e31faaeb32a6fe2d371f7d667728。原12:30网络错误保留，不覆盖原final。补归档0物理/0Adam、0磁盘临时归档，不重启T425。源码同步以最新receipt为准。
+补归档完成：1129原件、34RAM分段已完整远端二进制读回并逐成员SHA核验；archive dd6242f72d7141a2a1f45cbcfa587d8f83d4e31faaeb32a6fe2d371f7d667728。原12:30网络错误及报告原始元信息保留。补归档0物理/0Adam、0磁盘临时归档，不重启T425。源码同步以最新receipt为准。
+
+报告格式：DAY_LEDGER/FINAL_REPORT重复内嵌的summary已转为SHA校验无损引用，工作树逻辑减少12,498,060字节。原始summary/模型/轨迹不改，原报告字节可经codec.py verify逐字节重建，旧Git版本亦保留；见REPORT_ENCODING_RECEIPT.json。这不是新科学实验或追加训练。
