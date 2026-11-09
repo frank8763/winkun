@@ -195,7 +195,7 @@ def try_gate(rt,p,current,baseline):
 
 def main():
     p=read(OUT/'protocol.json');verify(p,True);assert read(OUT/'preflight.json')['state']=='PASS' and not (OUT/'summary.json').exists();setup_runtime();E.N.offline();E.L.install_stop_handlers();rt=Runtime(p)
-    results=[];rl=[];state='FAILED';error=None;gate=None;current=copy.deepcopy(p['night_initial_result']);baseline=p['night_initial_cases'];correction_rows=[]
+    results=[];rl=[];state='FAILED';error=None;gate=None;current=copy.deepcopy(p['night_initial_result']);baseline=[r for r in map(json.loads,Path(p['night_initial_cases_path']).read_text().splitlines()) if r['role']==p['night_initial_role']];correction_rows=[]
     try:
         data=dataset(p);groups=P.packs(data,'cuda');order=P.schedule(data,max(p['recovery_steps'],p['rounds']*p['epochs']));rt.pool=Pool(dict(p,native_stop_epoch=rt.deadline),rt.counts,rt.guard)
         for phase in ['tail','recovery']:
@@ -267,7 +267,7 @@ def prepare():
     assert not Path('/proc',str(read(prior/'driver_started.json')['pid'])).exists();base=read(prior/'protocol.json');s=read(prior/'summary.json')
     chosen=max(base['arms'],key=lambda name:(s['results'][name]['wide54']['success']+s['results'][name]['old275']['success'],s['results'][name]['old275']['success'],-base['arms'].index(name)))
     p=copy.deepcopy(base);p.update(id='T449_OFFLINE_TAIL_RECOVERY_ANCHORED_PPO',out=str(OUT),night_initial=s['results'][chosen]['model'],night_initial_result=s['results'][chosen],
-        night_initial_cases=[r for r in map(json.loads,(prior/'cases.jsonl').read_text().splitlines()) if r['role']=='FINAL_'+chosen],
+        night_initial_cases_path=str(prior/'cases.jsonl'),night_initial_role='FINAL_'+chosen,
         tail_steps=1024,recovery_steps=1500,rounds=8,epochs=4,teacher_first=5,seed=202611094490,
         max_bytes=48*2**20,full_bytes=448*1024,compact_bytes=4*1024,model_bytes=int(1.5*2**20),max_physics=40000000,max_commands=2000,
         main_seconds=18000,learning_seconds=14400,audit_seconds=5400,backup_seconds=600,all_seconds=40000,
@@ -310,6 +310,9 @@ def encode():
     p=read(OUT/'protocol.json');Z.OUT=OUT;Z.encode(p)
 def storage_audit():
     p=read(OUT/'protocol.json');Z.OUT=OUT;Z.audit(p);verify(p,True)
+def load_original(relative):
+    """Decode an explicitly cold-stored text to its original bytes without disk restore."""
+    Z.OUT=OUT;return Z.load_original(relative)
 
 def preflight():
     p=read(OUT/'protocol.json');verify(p,True);assert read(OUT/'storage_audit.json')['state']=='PASS' and not (OUT/'preflight.json').exists();setup_runtime();data=dataset(p);groups=P.packs(data,'cuda');order=P.schedule(data,1500)
@@ -339,6 +342,23 @@ def preflight():
     save(OUT/'preflight.json',dict(state='PASS',native=0,commands=24,BC_discarded_Adam=8,PPO_discarded_Actor_Adam=a['Actor_Adam']+b['Actor_Adam'],PPO_discarded_V_Adam=a['V_Adam']+b['V_Adam'],mature_restore_and_shadow_exact=True,teacher_first10_original_actions_exact=True,CPU_history_error=err,estimated_BC_live_shadow_seconds=estimate,mature_two_Adam_serialized_model_bytes=mature_model_bytes,synthetic_correction_NOT_navigation_data=True,all_workers_stopped=True))
     print('T449_PREFLIGHT_PASS',estimate,flush=True)
 
+def audit_full_history(p,r,a):
+    q=P.frozen(p,r['request']['model']);q.rng=None if r['seed'] is None else np.random.default_rng(np.random.SeedSequence(r['seed']));q.reset_noise();h=None
+    with torch.no_grad():
+        for i,x in enumerate(a['states']):
+            q.sample=bool(a['stochastic'][i]);hb=np.zeros(64) if h is None else h[0,0].numpy().copy();command,loc,h,_=q.step(torch.tensor(x[None]),h)
+            assert np.array_equal(hb,a['hidden_before'][i])
+            for k,v in q.tape[-1].items():assert np.array_equal(v,a[k][i]),(i,k)
+            if not a['ownership'][i]:assert np.array_equal(command[0].numpy(),a['actions'][i])
+            else:assert r['teacher'] and np.array_equal(a['teacher_actions'][i],a['actions'][i])
+            assert np.abs(E.N.K.H.rebuild(x,a['poses'][i],a['history_poses'][i],a['task_goal_xy'],a['history_goals'][i])-x).max()<=2e-6
+            n=int(a['native_counts'][i]);z=E.N.K.R.GAMMA**n;f=a['end_flags'][i];d0=np.linalg.norm(a['poses'][i,:2]-a['task_goal_xy']);d1=np.linalg.norm(a['next_poses'][i,:2]-a['task_goal_xy'])
+            reward=-.000002*(1-z)/(1-E.N.K.R.GAMMA)+.03*d0-z*.03*d1*(not f.any())
+            if f.any():reward+=E.N.K.R.GAMMA**(n-1)*(float(f[1])-float(f[0])-.5*float(f[2]))
+            assert abs(reward-a['rewards'][i])<1e-12
+    assert np.array_equal(h[0,0].numpy(),a['last_hidden_after'])
+    if r['teacher']:assert not a['ownership'][:p['teacher_first']].any() and a['ownership'][p['teacher_first']:].all() and not a['stochastic'].any()
+
 def audit():
     p=read(OUT/'protocol.json');verify(p,True);s=read(OUT/'summary.json');assert s['state']=='COMPLETE' and not (OUT/'audit.json').exists();ids=[s['pid']]+[pid for g in read(OUT/'worker_generations.json') for pid in g['workers']];assert all(not Path('/proc',str(pid)).exists() for pid in ids)
     data=dataset(p);groups=P.packs(data,'cuda');order=P.schedule(data,max(p['recovery_steps'],p['rounds']*p['epochs']));adam=0
@@ -356,23 +376,27 @@ def audit():
             if not r['accepted']:P.load(obj,before)
             assert digest(P.state(*obj))==r['retained_joint_hash']
     rows=[json.loads(x) for x in (OUT/'cases.jsonl').read_text().splitlines()];replays=[json.loads(x) for x in (OUT/'replays.jsonl').read_text().splitlines()] if (OUT/'replays.jsonl').exists() else []
-    assert sum(r['physics'] for r in rows+replays)==s['physics'] and s['physics']<=p['max_physics'] and s['commands']<=p['max_commands']
+    generations=read(OUT/'worker_generations.json');assert sum(r['physics'] for r in rows+replays)==s['physics'] and s['physics']<=p['max_physics'] and s['commands']==p['preflight_commands']+16*len(generations)+len(rows)+len(replays)<=p['max_commands']
     expert=E.safe_initial(E.N.science(p),p).eval().requires_grad_(False)
     for r in rows:
         assert sha(r['path'])==r['sha256'];a=E.N.S.arrays(r['path']);assert int(a['native_counts'].sum())==r['physics'];assert not a['end_flags'][:-1].any() and a['end_flags'][-1].sum()==1
         if r['full']:
             assert digest(a)==r['array_digest'] and all(digest(a[k])==v for k,v in r['array_hashes'].items())
+            audit_full_history(p,r,a)
             if r['teacher']:
                 with torch.no_grad():lab=expert.base_actions(torch.tensor(a['states'])).float().numpy()
                 assert np.array_equal(lab,a['teacher_actions'])
-            else:
-                q=P.frozen(p,r['request']['model'])
-                with torch.no_grad():loc=q.sequence(torch.tensor(a['states'])).numpy()
-                assert np.max(np.abs(loc-a['locations']))<1e-10
     bypath={r['path']:r for r in rows}
     for r in replays:assert r['array_digest']==bypath[r['reference_path']]['array_digest'] and r['integration_sha256']==bypath[r['reference_path']]['integration_sha256']
     for e in s['phases']:
         if e.get('candidate'):assert sha(e['candidate']['model']['path'])==e['candidate']['model']['sha256']
+    ev=[json.loads(x) for x in (OUT/'optimizer_calls.jsonl').read_text().splitlines()]
+    for e in s['phases']:
+        if e['phase'] in ['tail','recovery'] and e['state']=='COMPLETE':
+            count=p['tail_steps'] if e['phase']=='tail' else p['recovery_steps']
+            for which in ['live','shadow']:assert [v[2:] for v in ev if v[:2]==[e['phase'],which]]==[[where,k] for k in range(count) for where in ['BEFORE','AFTER']]
+    for r in s['rounds']:
+        for which in ['live','shadow']:assert [v[2:] for v in ev if v[:2]==[f"ppo{r['round']}",which]]==[[where,k] for k in range(r['fit']['Actor_Adam']) for where in ['BEFORE','AFTER']]
     save(OUT/'audit.json',dict(state='PASS',pid=os.getpid(),new_native=0,discarded_historical_Adam=adam,physics=s['physics'],commands=s['commands'],all_full_arrays_and_actual_teacher_labels_and_density_rebuilt=True,all_live_Actor_V_Adam_reconstructed=True,compact329_full120_not_reconstructed=True,gate=s['gate']))
     print('T449_AUDIT_PASS',adam,flush=True)
 
