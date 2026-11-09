@@ -1,3 +1,5 @@
+2026-11-10 T449离线有限三机制接力已收尾，state=STOPPED_EVIDENCE_PRESERVED_NOT_AUDIT_PASS，remote=PENDING，physics=11011790 commands=722；详overnight_20261109/FINAL_REPORT。six_gate=False，8未进入，safeT255冻结/Phase隔离，不重启或追加旧预算。
+
 2026-11-09 T449离线三机制接力已注册/无损存储audit和零物理预检PASS，尚未launch：T448全量plain研究副本宽51/54旧259/275起步，不晋升；tail1024BC+success-verified实际1秒学生前缀恢复8+8exact/BC1500+最多8轮4新探索4exact/anchoredPPO，阶段全329成功ID集合非退才传递。40M全部物理/2000cmd/18000主管线、own48MiB/global1GiB/free40；159旧完整远端核验文本无损释放48637745B，原字节本地gzip/原远端保留，裸路径须本轮load_original。16fresh/78full仅完整329全过且全部最坏容量/2400秒余时可准入后才消费，未执行null/8未起。北京时间11月10日07:00停学07:45停原生08:30全部停，更早相对deadline从严；科学接力断网不依赖LLM/API，driver唯一audit/本地manifest/最后remote可能PENDING。safeT255/Phase隔离，不重启结束目录或扫网格。详overnight_20261109/PLAN/BUDGET/READINESS。
 
 2026-11-09 T448固定全数据梯度vs循环小批量对照已结束/独立128历史Adam重构PASS，live128+shadow128，0PPO/V，10399413物理/698全部命令；两末模型各完整329，结果见research_rescue_20261109/T448_FINAL_REPORT。remote=FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED；每步数据/计算量不同，不作效率/纯噪声因果或创新声称，fresh16/reload78未执行/six_gateFalse/8未进，safeT255不改/Phase隔离，不重启或追加预算。
