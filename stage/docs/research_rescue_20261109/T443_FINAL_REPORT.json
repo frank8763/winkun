@@ -1,5 +1,5 @@
 {
-  "state": "COMPLETE_AUDITED_LOCAL",
+  "state": "COMPLETE_AUDITED_REMOTE_VERIFIED",
   "physics": 13990576,
   "commands": 858,
   "main_seconds": 1621.336823940277,
@@ -748,7 +748,7 @@
   "audit_discarded_historical_Actor_plus_V_Adam": 32,
   "cross_arm_identical_training_count": 8,
   "all_native_and_audit_processes_stopped": true,
-  "remote": "PENDING",
+  "remote": "FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED",
   "fresh16": null,
   "reload78": null,
   "six_gate": false,
@@ -767,5 +767,16 @@
     "optimizer": 0
   },
   "storage_audit": "PASS",
-  "finished_epoch": 1794224678.0757968
+  "finished_epoch": 1794224678.0757968,
+  "remote_receipt": "stage/docs/long_distance_20261101/release_receipt_T443.json",
+  "postcheck": "stage/docs/research_rescue_20261109/T443_POSTCHECK.json",
+  "findings": "stage/docs/research_rescue_20261109/T443_FINDINGS_AND_NEXT.md",
+  "transport_recovery": {
+    "prior_errors_preserved": [
+      "T443_BACKUP_ERROR.json",
+      "T443_DRIVER_ERROR.json"
+    ],
+    "science_restarted": false,
+    "verified_epoch": 1794225284.7085001
+  }
 }

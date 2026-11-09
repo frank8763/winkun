@@ -1,3 +1,5 @@
+2026-11-09 T443收尾补传已完整核验：833原文件/29RAM分段远端读回逐成员SHA全部通过，原上传/source TLS错误保留。只读复核困难采样臂宽54/54、旧267/275（8碰撞全旧左5m），标准臂宽53/54旧264/275；困难臂相对T441修5丢5，总321/329未净增，不能称联合稳定。fresh16/reload78本轮未执行、8米未进入；所有科学进程停止，原始模型/失败保留，safeT255不改/Phase隔离，不重启或扩预算。见research_rescue_20261109/T443_FINDINGS_AND_NEXT及POSTCHECK，原REMOTE_PENDING段为补传前历史。
+
 2026-11-09 T443困难起态分配对照已结束/独立历史Actor+V Adam重构PASS，physics=13990576 commands=858，两固定最终模型完整329见research_rescue_20261109/T443_FINAL_REPORT.json；跨臂相同轨迹8明确物理重复非独立。fresh16/reload78未准入/six_gate=False/8未起，研究副本不晋升，remote=PENDING。无损冷存原字节本地gzip/旧完整远端保留，用t443_sampling_control/reserve.py load_original解码，不能读取已编码旧裸路径。Phase隔离/safeT255不改，不重启或扩大旧预算。
 
 2026-11-09 T443启动准备完成：39旧文本无损gzip释放13721012B/独立原字节auditPASS，原本地可恢复+旧完整远端保留，模型NPZ错误原件未删；后续旧裸文本用t443_sampling_control/reserve.py load_original。成熟T441 Actor/V/双Adam及GPUshadow精确、8worker首物理前取消退出PASS，4Actor+4V合成丢弃/16零物理命令，0新导航；尚无launch。两个固定2轮同算法仅采样分配差，末模型各329；预留36MiB/global完整约1072638329B<1GiB/free40，最坏18.568166M/21M全部物理、858/900命令；共享main5400学3600/audit1200/all8100秒，launch落独立截止不延旧作业。不接T442头，无fresh16/reload78/8，safeT255冻结/Phase隔离。先精确source远端再唯一启动，详research_rescue_20261109/T443_READINESS。
