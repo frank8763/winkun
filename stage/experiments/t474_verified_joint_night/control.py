@@ -39,6 +39,8 @@ def prepare():
         offline='Scientificchain requiresnoLLM/network/dependencyinstall; eachstageaudit andlocalmanifest beforehandover. RemotePENDING maywaituntilnetworkreturns; networkusedonlyafterallscienceends.',
         stop='Any source/array/model/rollback/density/audit failure stopschain; verificationfail stopsalltraining. Finitequeueendswhencomplete, neverartificiallykeeprunningtillmorning.',
         user_authorization='Nov10 user: do not repeat mistakes; starttonightofflineunattended. Continue sameconfirmedNov11 08:30hardstop andexisting40M/2000/14400nightbudget. Userreviews6mbefore8.',eight_started=False,eight_implemented=False)
+    # Root already locks all raw inputs; do not duplicate that map in child science.
+    for key in ['inputs','constructor_reads']:p['raw_science'].pop(key,None)
     p['worst_physics']=46668+2*sum(j['case']['step_cap'] for j in science['main_jobs']+science['old275_jobs'])+4000000
     p['worst_commands']=26+3+2*345+126
     assert p['worst_physics']<=p['max_physics'] and p['worst_commands']<=p['max_commands']
