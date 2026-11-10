@@ -146,7 +146,7 @@ def prepare():
     own_ids=['dev_task6_00','dev_task6_03','dev_task6_09','dev_task6_14','dev_task6_21','dev_task6_24']
     p.update(id='T462_CURRENT_STUDENT_RECURRENT_PARENT_CORRECTION',out=str(OUT),
         learning_initial=s['proposal'],current_success_ids=s['candidate']['success_ids'],
-        current_cases=rows,recovery_jobs=[jobs[k] for k in failure_ids],preservation_jobs=[jobs[k] for k in own_ids],
+        current_cases=[r for r in rows if r['job_id'] in set(failure_ids+own_ids)],recovery_jobs=[jobs[k] for k in failure_ids],preservation_jobs=[jobs[k] for k in own_ids],
         teacher_first=20,warmup_steps=128,maximum_teacher_trajectories=4,maximum_teacher_exact_replays=4,
         maximum_parent_preservation_trajectories=0,maximum_parent_exact_replays=0,
         maximum_current_success_trajectories=6,maximum_current_success_replays=6,
