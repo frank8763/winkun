@@ -1,3 +1,5 @@
+2026-11-10/11 T477宽八米有限离线接力结束，completed=['baseline', 'direct', 'curriculum', 'longcredit']/reason=FINITE_THREE_MECHANISMS_COMPLETE/physics=31986681/commands=1485/remote=PENDING；旧唯一失败继承不冒称修复，fresh16/reload78未执行，六米完整门与八米稳定门未声明通过。详overnight_20261110/T477_FINAL_REPORT，Phase完全隔离。
+
 2026-11-10 T476八米首批冻结评估因紧凑文件4401B>4096B在0导航更新后停止：106668物理/74全部命令，原失败和远端逐SHA保留；两响应未落原始数组/结果为缺测，不能冒称完整原始已保全或以重复数据充独立。新T477仅工程恢复同3科学支线，compact8KiB/full1MiB/49MiBroot，逐臂逐轮预留完整383与元数据，原3臂各4轮不保证全执行；T476+T477合计仍50M/1800，不借新编号追加旧预算，Nov11 09:00全部硬停。当前已注册待实际预检/源码同步/唯一launch，Phase隔离。详overnight_20261110/T477_PLAN/BUDGET。
 
 2026-11-10/11 T476宽八米有限离线接力结束，completed=[]/reason=EVIDENCE_OR_ENGINEERING_FAILURE_STOP/physics=106668/commands=74/remote=FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED；旧唯一失败继承不冒称修复，fresh16/reload78未执行，六米完整门与八米稳定门未声明通过。详overnight_20261110/T476_FINAL_REPORT，Phase完全隔离。
