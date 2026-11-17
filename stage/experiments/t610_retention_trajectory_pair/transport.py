@@ -22,8 +22,8 @@ def main():
     import urllib.request
     T.B.OPENER=urllib.request.build_opener()
     if sys.argv[1]=='source_sync':
-        import sync_source
-        sync_source.main();return
+        import t610_sync_source
+        t610_sync_source.main();return
     assert sys.argv[1]=='T610';stopped();A.stopped=stopped
     original=T.B.write
     def write(path,value):
