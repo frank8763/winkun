@@ -1,3 +1,5 @@
+2026-11-17 T616两臂完整结束/独立auditPASS/科学PID全退。A4live3应用新恢复碰撞拒绝；B16live16应用，新接管和八米LEFT13原起点均safeGOAL+exact，但sector4offset2最近0.220581m后驶离超时余1.425097m，拒绝整ActorAdam回退；其余47/49/原3恢复/407/fresh/reload未执行null，仍T60834/49、field13/24。合计287658物理16cmd468.075546main；日36live36shadow36audit+4pref≤新48上限，剩12不自动授权新机制。原curl35远端pending错误保留，一次归档补重试全原始远端逐成员SHA成功，补收尾见FINALIZATION_RECOVERY，不重复audit。下一唯一末段0.5m首入实际B状态decision370/74s，T608/T550训练teacher恢复各一次+exact草案256448步8cmd6MiB0学习，未注册未启动；合格后才提末段纠正学习，不缩GOAL/取消34保持。14:00学14:30native15:00all/CPU14,15GPUoff/Phase隔离。
+
 2026-11-17 T616合格恢复后缀监督学习已结束：COMPLETE；物理287658、命令16，新增原起点成功且旧能力保持=False；remote=PENDING。各臂与冻结扰动分列，fresh16/reload78未执行，不称全局/泛化通过。
 
 2026-11-17 用户已明确允许T616新增32live/32shadow/32历史audit及当前函数重锚恢复参照、14:00停学14:30停原生15:00全停；正式注册root，仍原日22M660cmd9000秒50MiB/global1GiB/free40GiB，CPU14/15总200/GPUoff/Phase隔离。两臂各最多16真实更新＋匹配影子/独立重构，0额外optimizer预检，原34全保且原起点新增≥1才保留。source精确远端后唯一后台启动，是否实际运行查launch/status，不重复。
