@@ -85,7 +85,9 @@ def features(q,a,row):
 
 def load(p,guard):
     q=L.frozen(p,p['initial']['path']);data=[]
-    for a,r in arrays(p['keep_rows'],guard):
+    rows=selected()
+    assert {r['job_id'] for r in rows}==set(p['before_success_ids'])
+    for a,r in arrays(rows,guard):
         guard();data.append(features(q,a,r))
     assert len(data)==384 and {g['id'] for g in data}==set(p['before_success_ids'])
     return data

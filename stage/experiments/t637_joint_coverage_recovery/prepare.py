@@ -25,7 +25,7 @@ def main():
     evaluation=[r['request']['job'] for r in old+field]
     keys=[r['job_id'] for r in sentinel]+[target['job_id']]
     physics=sum(j['case']['step_cap'] for j in evaluation)+4*target['request']['job']['case']['step_cap']+2*sum(r['request']['job']['case']['step_cap'] for r in sentinel)+2*target['request']['job']['case']['step_cap']
-    p.update(id='T637_FULL384_JOINT_RETENTION_AND_VERIFIED_RECOVERY',out=str(OUT),keep_rows=refs,
+    p.update(id='T637_FULL384_JOINT_RETENTION_AND_VERIFIED_RECOVERY',out=str(OUT),
         before_success_ids=sorted(r['job_id'] for r in refs),target_job=target['request']['job'],target_reference=target,
         teacher_first=first,teacher_kind='GAP',sentinel_jobs=[r['request']['job'] for r in sentinel],key_replay_ids=keys,evaluation_jobs=evaluation,
         field_limit_m=7.,fit_steps=128,fit_lr=.001,keep_weight=10.,model_bytes=2*2**20,compact_bytes=12288,
@@ -73,7 +73,8 @@ def main():
     resource=subprocess.check_output([str(ROOT/'run_stage.sh'),str(ROOT/'stage/experiments/t636_joint_best_reproduction/control.py'),'resources'],text=True)
     save(DOC/'RESOURCE_PREFLIGHT.json',json.loads(resource))
     for f in HERE.glob('*.py'):ast.parse(f.read_text())
-    files={Path(p['initial']['path']),Path(target['path']),ROOT/'stage/docs/day_20261118/t636/FINAL_REPORT.json',DOC/'PLAN.md',N.TEACHER_SOURCE}
+    files={Path(p['initial']['path']),Path(target['path']),ROOT/'stage/docs/day_20261118/t636/FINAL_REPORT.json',DOC/'PLAN.md',N.TEACHER_SOURCE,
+           ROOT/'stage/runs/t501_joint_command_repair/joint/cases.jsonl.t595.xz',next((ROOT/'stage/runs/t502_fullfield_probe/probe').glob('cases.jsonl*'))}
     files|={Path(j['exact_snapshot']) for j in evaluation}
     files|={Path(g) for g in grouped if g!='LOCAL'}
     files|={Path(r['path']) for r in refs if Path(r['path']).exists()}
