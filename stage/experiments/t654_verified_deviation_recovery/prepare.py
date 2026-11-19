@@ -33,7 +33,8 @@ def main():
     ff=[]
     for row in full:
         a=R.E.N.S.arrays(row['path']);T.Native.inspect(p,a,row);ff.append(M.features(q,a,row,target=torch.tensor(a['locations'])))
-    by={g['id']:g for g in old};nominal=[dict(by[key],first=0) for key in p['protected_tasks']]
+    by={g['id']:g for g in old}
+    nominal=[dict(by[key],first=0,target=by[key]['target'].clamp(-1,1).float().double()) for key in p['protected_tasks']]
     # Existing complete nominal histories are numeric fixtures, not qualified
     # recovery labels. No teacher continuation exists until approved launch.
     first=dep['fixed_3_first_departures'][0]['departure']['decision']

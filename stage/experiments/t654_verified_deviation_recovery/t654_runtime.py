@@ -60,7 +60,8 @@ def data(p,guard):
         assert float((M.location(q,g)-g['target']).abs().max())<1e-10
         fields.append(g)
     assert len(fields)==8 and {g['id'] for g in fields}==set(p['required_field_ids'])
-    by={g['id']:g for g in old};nominal=[dict(by[key],first=0) for key in p['protected_tasks']]
+    by={g['id']:g for g in old}
+    nominal=[dict(by[key],first=0,target=by[key]['target'].clamp(-1,1).float().double()) for key in p['protected_tasks']]
     recovery=[]
     for key in p['protected_tasks']:
         row=next(r for r in rows if r['role']=='teacher_recovery' and r['job_id']==key)
