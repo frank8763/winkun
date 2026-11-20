@@ -25,7 +25,7 @@ def register():
     assert l['audit_seconds']+p['audit_total_seconds']<=auth['max_audit_seconds']
     l['jobs'].append(dict(id='T672',state='RESERVED',max_physics=p['night_max_physics'],max_commands=p['night_max_commands'],main_seconds=p['night_main_seconds'],audit_seconds=p['audit_total_seconds'],out=str(OUT),actual_physics=0,actual_commands=0,science_seconds=0,completed_children=[]))
     save(DOC.parent/'LEDGER.json',l);p.update(authorization_approved=True,registration_epoch=time.time())
-    OUT.mkdir();save(HERE/'protocol.json',p);save(OUT/'protocol.json',p)
+    OUT.mkdir();blob=json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n';(HERE/'protocol.json').write_text(blob);(OUT/'protocol.json').write_text(blob)
     save(DOC/'REGISTERED.json',dict(state='REGISTERED_NOT_LAUNCHED',epoch=time.time(),new_optimizer=0));print('T672_REGISTERED_NOT_LAUNCHED')
 
 

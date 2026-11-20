@@ -34,6 +34,7 @@ def main():
         all_ids.extend(j['id'] for j in c['task_jobs'])
         for seed in c['frozen_seeds']:assert tuple(seed) not in seeds;seeds.add(tuple(seed))
     assert len(all_ids)==len(set(all_ids))==407 and len(seeds)==1724
+    for c in configs:c.pop('task_jobs')
     p.update(id='T672_SYSTEMATIC_FULL407_ONPOLICY_COLLECTION',authorization_approved=False,out=str(OUT),
         batch_configurations=configs,learner_device='cpu',raw_sigma=[.05,.05],initial=old['initial'],
         max_bytes=7*2**30,global_bytes=10*2**30,final_storage_reserve=16*2**20,
@@ -68,7 +69,7 @@ def main():
     for mod in list(sys.modules.values()):
         f=getattr(mod,'__file__',None)
         if f and str(f).startswith(str(ROOT)) and str(f).endswith('.py'):deps.add(Path(f).resolve())
-    p['inputs']={str(f):sha(f) for f in sorted(deps)};save(HERE/'protocol.json',p)
+    p['inputs']={str(f):sha(f) for f in sorted(deps)};(HERE/'protocol.json').write_text(json.dumps(p,ensure_ascii=False,separators=(',',':'))+'\n')
     save(DOC/'BUDGET.json',{k:p[k] for k in ['night_max_physics','night_max_commands','night_main_seconds','audit_total_seconds','max_bytes','global_bytes','absolute_native_stop','absolute_all_stop']}|dict(batch_budgets=[{k:c[k] for k in ['name','max_physics','max_commands','child_bytes','main_seconds','audit_seconds']} for c in configs]))
     print(json.dumps(pre))
 
