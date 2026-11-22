@@ -1,5 +1,5 @@
 {
-  "epoch": 1795329139.9894638,
+  "epoch": 1795330114.6083345,
   "state": "T698_COMPLETE_RETAINED398_CORE412_TOTAL",
   "active_run": null,
   "unit": null,
@@ -14,7 +14,7 @@
   "new_campaign_optimizer": 18,
   "new_campaign_registration_pending": false,
   "current_job_must_exit_before_next": true,
-  "next_action": "T698 fully retained398core+14supp=412. No new science admitted; fixed two sources consumed. Continue one bounded raw batch per heartbeat under all-science-exit guard and original stop times; do not rerun fits/native or generic review queues.",
+  "next_action": "No science admitted. Next heartbeat at most one <=8MiB/180s T698 remaining full-history batch by path order with RESTORE_INDEX dedupe, all-Stage-exit guard and transport+future300 admission; no second batch or per-batch source sync.",
   "authorization": "AUTHORIZATION.json",
   "prior_group_current_ledger": {
     "physics": 64463885,
@@ -1320,12 +1320,12 @@
   "T691R_state": "COMPLETE_BOTH_KL_REJECTED",
   "nominal_recovered_independent_audit": "PASS64_NOT_REEXECUTED_LIVE_SHADOW",
   "T692_state": "COMPLETE_HELDOUT_ACTION_GATE_FAILED_NO_NATIVE",
-  "last_raw_backup": "WEEKEND_T696_FULL_EPISODES_0",
+  "last_raw_backup": "WEEKEND_T698_SUPPLEMENTARY_SUCCESS_0",
   "T693_state": "NOT_LAUNCHED_TIME_ADMISSION_FAILED",
   "raw_deleted": 0,
   "T693_time_capacity": "DRAFT_SINGLE_2H_ROOT_NOT_ADMITTED;3_SEQUENTIAL_BOUNDED_CHILD_LAYOUT_UNREGISTERED",
   "new_campaign_science_seconds": 31592.1190867424,
-  "new_campaign_transport_seconds": 15046.736860752106,
+  "new_campaign_transport_seconds": 15058.789431095123,
   "T693_original_absolute_all_stop_local": "2026-11-21T22:13:50.483903+08:00",
   "T693_registered_original_deadline_not_extended": true,
   "next_research_agent": null,
@@ -1334,7 +1334,9 @@
   "post_T693_review_decision": "NONE_PRESENTLY_JUSTIFIED_NOT_IMPOSSIBILITY",
   "post_T693_review_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261120_23/POST_T693_BOUNDED_METHOD_REVIEW.md",
   "raw_members_newly_verified": 33,
-  "local_raw_backup_metadata_pending_source_sync": [],
+  "local_raw_backup_metadata_pending_source_sync": [
+    "WEEKEND_T698_SUPPLEMENTARY_SUCCESS_0"
+  ],
   "source_sync_batch_policy": "Accumulate up to4 verified smallraw batches then one source300 sync, or sooner on materialstatechange/finalhandoff; never duplicate or exceed transport budget",
   "last_grouped_source_sync": {
     "remote_commit": "7635a892fe1e3b5805981df7c319a8aff6a75ce3",
@@ -1358,29 +1360,38 @@
   "immutable_retained_parent": "T501",
   "last_completed_run": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t695_frozen_neighborhood",
   "last_health_check": {
-    "state": "T698_COMPLETE_RETAINED",
-    "epoch": 1795329073.3823922,
-    "all_scientific_driver_helper_unit_exited": true,
-    "unit_MainPID": 0,
+    "state": "T698_RETAINED_ALL_SCIENCE_EXITED_SUPPLEMENTARY14_REMOTE_VERIFIED",
+    "epoch": 1795330114.608336,
+    "retained_model_sha256": "dbb7a6d9ae73f5054f93f02961e2eb72cb9fcf5078c74536afbce83a24e8b4b0",
+    "model_unchanged": true,
     "core_success": 398,
-    "core_total": 407,
-    "previous410_kept": true,
     "supplementary_success": 14,
-    "supplementary_total": 24,
     "total_distinct_success": 412,
-    "independent_fit_audit": "PASS",
-    "independent_native_audit": "PASS",
+    "all_science_driver_helper_units_source_stopped": true,
+    "new_native": 0,
+    "new_optimizer": 0,
     "backup": {
       "state": "FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED",
-      "group": "WEEKEND_T698_RETAINED_PRIMARY_0",
-      "members": 19,
-      "source_bytes": 7061230,
-      "compressed_bytes": 6559261,
-      "elapsed_seconds": 21.660845041275024,
+      "group": "WEEKEND_T698_SUPPLEMENTARY_SUCCESS_0",
+      "members": 14,
+      "source_bytes": 2942528,
+      "compressed_bytes": 2843342,
+      "elapsed_seconds": 12.05010437965393,
       "deleted": 0,
       "all_weekend_science_driver_helper_units_checked": true,
       "no_new_optimizer_or_native": true
-    }
+    },
+    "coverage": {
+      "scope": "stage/runs/t698_cross_representation_success/evaluation/episodes/*.npz",
+      "total": 69,
+      "remote_verified": 14,
+      "remaining": 55,
+      "remaining_bytes": 15019574,
+      "other_compact_pending": true,
+      "all_local_raw_retained": true
+    },
+    "run_bytes": 2905570819,
+    "free_bytes": 220979961856
   },
   "next_planned_run": null,
   "source_charge_pending_until_all_science_exit": {
@@ -2328,5 +2339,14 @@
     "all_local_raw_retained": true
   },
   "T697_state": "PREPARATION_SHARED_BACKBONE_GATE_FAILED_NO_FORMAL_RUN",
-  "T698_state": "COMPLETE_RETAINED398_CORE412_TOTAL_AUDIT_PASS_ALL_EXITED"
+  "T698_state": "COMPLETE_RETAINED398_CORE412_TOTAL_AUDIT_PASS_ALL_EXITED",
+  "T698_full_episode_archive_coverage": {
+    "scope": "stage/runs/t698_cross_representation_success/evaluation/episodes/*.npz",
+    "total": 69,
+    "remote_verified": 14,
+    "remaining": 55,
+    "remaining_bytes": 15019574,
+    "other_compact_pending": true,
+    "all_local_raw_retained": true
+  }
 }
