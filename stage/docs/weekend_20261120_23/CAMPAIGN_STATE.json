@@ -12,7 +12,7 @@
   "new_campaign_optimizer": 18,
   "new_campaign_registration_pending": false,
   "current_job_must_exit_before_next": true,
-  "next_action": "No second archive/source sync this heartbeat. T696 supplemental14full fully remote verified; metadata1of4 awaits grouped sync. Next heartbeat at most one<=8MiB/180s batch of remaining T696 evaluation/episodes full NPZ, deterministic path ordering and RESTORE_INDEX dedup, all-stop/storage/transport+future source300 guard, no outcome selection/deletion; other raw pending. No new scientific proposal/launch or generic method queue.",
+  "next_action": "No second archive/source sync this heartbeat. Pending metadata2of4. Next heartbeat at most one<=8MiB/180s archive_t696_episodes.py batch; remaining22 fullNPZ6491206B fit one batch, all-stop/storage/transport+future source300 guard and RESTORE_INDEX dedup; no outcome selection/deletion. Once target exhausted do not rerun main; compact NPZ still pending. No new science or method queue.",
   "authorization": "AUTHORIZATION.json",
   "prior_group_current_ledger": {
     "physics": 64463885,
@@ -994,7 +994,7 @@
   "active_status": {
     "state": "NO_SCIENCE_RUNNING"
   },
-  "last_checked_epoch": 1795323901.29613,
+  "last_checked_epoch": 1795324020.2849412,
   "working_hypotheses_note": "WORKING_HYPOTHESES_AFTER_T671.md",
   "posthoc_KL_scale_note": "t671/POSTHOC_KL_SCALE_CORRECTION.md",
   "T671_KL_sigma_mismatch": {
@@ -1318,12 +1318,12 @@
   "T691R_state": "COMPLETE_BOTH_KL_REJECTED",
   "nominal_recovered_independent_audit": "PASS64_NOT_REEXECUTED_LIVE_SHADOW",
   "T692_state": "COMPLETE_HELDOUT_ACTION_GATE_FAILED_NO_NATIVE",
-  "last_raw_backup": "WEEKEND_T696_SUPPLEMENTARY_SUCCESS_0",
+  "last_raw_backup": "WEEKEND_T696_FULL_EPISODES_0",
   "T693_state": "NOT_LAUNCHED_TIME_ADMISSION_FAILED",
   "raw_deleted": 0,
   "T693_time_capacity": "DRAFT_SINGLE_2H_ROOT_NOT_ADMITTED;3_SEQUENTIAL_BOUNDED_CHILD_LAYOUT_UNREGISTERED",
   "new_campaign_science_seconds": 31592.1190867424,
-  "new_campaign_transport_seconds": 14401.901974439621,
+  "new_campaign_transport_seconds": 14417.592487573624,
   "T693_original_absolute_all_stop_local": "2026-11-21T22:13:50.483903+08:00",
   "T693_registered_original_deadline_not_extended": true,
   "next_research_agent": null,
@@ -1331,9 +1331,10 @@
   "next_research_state": "T695_FINITE_REVIEW_COMPLETE_NO_NEXT_SCIENCE_ADMITTED",
   "post_T693_review_decision": "NONE_PRESENTLY_JUSTIFIED_NOT_IMPOSSIBILITY",
   "post_T693_review_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261120_23/POST_T693_BOUNDED_METHOD_REVIEW.md",
-  "raw_members_newly_verified": 14,
+  "raw_members_newly_verified": 33,
   "local_raw_backup_metadata_pending_source_sync": [
-    "WEEKEND_T696_SUPPLEMENTARY_SUCCESS_0"
+    "WEEKEND_T696_SUPPLEMENTARY_SUCCESS_0",
+    "WEEKEND_T696_FULL_EPISODES_0"
   ],
   "source_sync_batch_policy": "Accumulate up to4 verified smallraw batches then one source300 sync, or sooner on materialstatechange/finalhandoff; never duplicate or exceed transport budget",
   "last_grouped_source_sync": {
@@ -1358,8 +1359,8 @@
   "immutable_retained_parent": "T501",
   "last_completed_run": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t695_frozen_neighborhood",
   "last_health_check": {
-    "state": "ALL_STAGE_STOPPED_T696_SUPPLEMENT14_REMOTE_VERIFIED",
-    "group": "WEEKEND_T696_SUPPLEMENTARY_SUCCESS_0",
+    "state": "ALL_STAGE_STOPPED_BOUNDED_T696_FULL_BATCH_VERIFIED",
+    "group": "WEEKEND_T696_FULL_EPISODES_0",
     "new_native": 0,
     "new_optimizer": 0,
     "retained_model": "T696",
@@ -2290,5 +2291,14 @@
   },
   "latest_direct_user_continuation": "User asked whether progress occurred; informed finite390core vs384 and neighborhood13vs8 with two0of4 and reverse loss. User said continue encouragement; continue bounded authorized work, no deadline extension or automatic new science.",
   "T696_state": "COMPLETE_RETAINED396_CORE410_TOTAL_AUDIT_PASS_ALL_EXITED",
-  "T696_original_preparation_stop": 1795314522.3577907
+  "T696_original_preparation_stop": 1795314522.3577907,
+  "T696_full_episode_archive_coverage": {
+    "scope": "stage/runs/t696_existing_success_compatibility/evaluation/episodes/*.npz",
+    "total": 69,
+    "remote_verified": 47,
+    "remaining": 22,
+    "remaining_bytes": 6491206,
+    "other_compact_pending": true,
+    "all_local_raw_retained": true
+  }
 }
