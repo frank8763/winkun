@@ -1,5 +1,5 @@
 {
-  "epoch": 1795337145.146058,
+  "epoch": 1795341490.8170958,
   "state": "T698_COMPLETE_RETAINED398_CORE412_TOTAL",
   "active_run": null,
   "unit": null,
@@ -14,7 +14,7 @@
   "new_campaign_optimizer": 18,
   "new_campaign_registration_pending": false,
   "current_job_must_exit_before_next": true,
-  "next_action": "T695 all48 full NPZ verified. Next heartbeat one <=8MiB/180s fixed remaining-output batch in RETAINED_REMAINING_OUTPUT_BACKUP_SET.json under Stage stopped guard; then four pending groups may share source300 after exit. No new science.",
+  "next_action": "Fixed five completed retained/recovery/neighborhood output roots fully covered. Four pending raw metadata groups ready for one bounded source300 after archive exit and committed tracked changes; no additional raw batch this heartbeat. No next science admitted; prepare finite handoff after source verification.",
   "authorization": "AUTHORIZATION.json",
   "prior_group_current_ledger": {
     "physics": 64463885,
@@ -1320,12 +1320,12 @@
   "T691R_state": "COMPLETE_BOTH_KL_REJECTED",
   "nominal_recovered_independent_audit": "PASS64_NOT_REEXECUTED_LIVE_SHADOW",
   "T692_state": "COMPLETE_HELDOUT_ACTION_GATE_FAILED_NO_NATIVE",
-  "last_raw_backup": "WEEKEND_T695_FULL_EPISODES_1",
+  "last_raw_backup": "WEEKEND_RETAINED_REMAINING_OUTPUTS_0",
   "T693_state": "NOT_LAUNCHED_TIME_ADMISSION_FAILED",
   "raw_deleted": 0,
   "T693_time_capacity": "DRAFT_SINGLE_2H_ROOT_NOT_ADMITTED;3_SEQUENTIAL_BOUNDED_CHILD_LAYOUT_UNREGISTERED",
   "new_campaign_science_seconds": 31592.1190867424,
-  "new_campaign_transport_seconds": 15450.057470560074,
+  "new_campaign_transport_seconds": 15461.381383180618,
   "T693_original_absolute_all_stop_local": "2026-11-21T22:13:50.483903+08:00",
   "T693_registered_original_deadline_not_extended": true,
   "next_research_agent": null,
@@ -1337,7 +1337,8 @@
   "local_raw_backup_metadata_pending_source_sync": [
     "WEEKEND_T694_T696_T698_COMPACT_0",
     "WEEKEND_T695_FULL_EPISODES_0",
-    "WEEKEND_T695_FULL_EPISODES_1"
+    "WEEKEND_T695_FULL_EPISODES_1",
+    "WEEKEND_RETAINED_REMAINING_OUTPUTS_0"
   ],
   "source_sync_batch_policy": "Accumulate up to4 verified smallraw batches then one source300 sync, or sooner on materialstatechange/finalhandoff; never duplicate or exceed transport budget",
   "last_grouped_source_sync": {
@@ -1364,8 +1365,8 @@
   "immutable_retained_parent": "T501",
   "last_completed_run": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t695_frozen_neighborhood",
   "last_health_check": {
-    "state": "T698_RETAINED_T695_ALL48_FULL_REMOTE_VERIFIED",
-    "epoch": 1795337145.1460602,
+    "state": "T698_RETAINED_FIXED_FIVE_OUTPUT_ROOTS_REMOTE_COVERED",
+    "epoch": 1795341490.8171003,
     "model_unchanged": true,
     "retained_model_sha256": "dbb7a6d9ae73f5054f93f02961e2eb72cb9fcf5078c74536afbce83a24e8b4b0",
     "core_success": 398,
@@ -1376,25 +1377,49 @@
     "new_optimizer": 0,
     "backup": {
       "state": "FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED",
-      "group": "WEEKEND_T695_FULL_EPISODES_1",
-      "members": 9,
-      "source_bytes": 3164648,
-      "compressed_bytes": 3087410,
-      "elapsed_seconds": 9.895543336868286,
+      "group": "WEEKEND_RETAINED_REMAINING_OUTPUTS_0",
+      "members": 1686,
+      "source_bytes": 6146312,
+      "compressed_bytes": 3532235,
+      "elapsed_seconds": 11.320798397064209,
       "deleted": 0,
       "all_weekend_science_driver_helper_units_checked": true,
       "no_new_optimizer_or_native": true
     },
     "coverage": {
-      "scope": "stage/runs/t695_frozen_neighborhood/episodes/*.npz",
-      "total": 48,
-      "remote_verified": 48,
-      "remaining": 0,
-      "remaining_bytes": 0,
-      "all_local_raw_retained": true
+      "t694_full_history_compatibility": {
+        "total_regular_files": 957,
+        "remote_member_verified": 957,
+        "excluded_byte_identical_source_protocols": 0,
+        "unresolved": 0
+      },
+      "t694r_audit_recovery": {
+        "total_regular_files": 11,
+        "remote_member_verified": 11,
+        "excluded_byte_identical_source_protocols": 0,
+        "unresolved": 0
+      },
+      "t695_frozen_neighborhood": {
+        "total_regular_files": 213,
+        "remote_member_verified": 213,
+        "excluded_byte_identical_source_protocols": 0,
+        "unresolved": 0
+      },
+      "t696_existing_success_compatibility": {
+        "total_regular_files": 1033,
+        "remote_member_verified": 1032,
+        "excluded_byte_identical_source_protocols": 1,
+        "unresolved": 0
+      },
+      "t698_cross_representation_success": {
+        "total_regular_files": 1037,
+        "remote_member_verified": 1036,
+        "excluded_byte_identical_source_protocols": 1,
+        "unresolved": 0
+      }
     },
     "run_bytes": 2905570819,
-    "free_bytes": 220758675456
+    "free_bytes": 220748771328
   },
   "next_planned_run": null,
   "source_charge_pending_until_all_science_exit": {
@@ -2376,5 +2401,6 @@
     "remaining": 0,
     "remaining_bytes": 0,
     "all_local_raw_retained": true
-  }
+  },
+  "retained_five_root_output_coverage": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261120_23/RETAINED_OUTPUT_COVERAGE.json"
 }
