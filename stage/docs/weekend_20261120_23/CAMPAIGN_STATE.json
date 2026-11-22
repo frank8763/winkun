@@ -1,5 +1,5 @@
 {
-  "epoch": 1795333183.4947567,
+  "epoch": 1795333372.1938312,
   "state": "T698_COMPLETE_RETAINED398_CORE412_TOTAL",
   "active_run": null,
   "unit": null,
@@ -14,7 +14,7 @@
   "new_campaign_optimizer": 18,
   "new_campaign_registration_pending": false,
   "current_job_must_exit_before_next": true,
-  "next_action": "Next heartbeat at most one <=8MiB/180s remaining22 T698 full episodes by path order and RESTORE_INDEX dedupe, all-Stage-exit guard, transport including future source300; no second batch or per-batch source sync.",
+  "next_action": "T698 all69 full NPZ verified; do not rerun archive_t698_episodes. Next heartbeat at most one <=8MiB/180s remaining22 T696 full episodes by existing archive_t696_episodes.py with RESTORE_INDEX dedupe and full Stage stopped guard, transport+future300 admission; then four pending groups can share one source300 only after exit, not this heartbeat.",
   "authorization": "AUTHORIZATION.json",
   "prior_group_current_ledger": {
     "physics": 64463885,
@@ -1320,12 +1320,12 @@
   "T691R_state": "COMPLETE_BOTH_KL_REJECTED",
   "nominal_recovered_independent_audit": "PASS64_NOT_REEXECUTED_LIVE_SHADOW",
   "T692_state": "COMPLETE_HELDOUT_ACTION_GATE_FAILED_NO_NATIVE",
-  "last_raw_backup": "WEEKEND_T698_FULL_EPISODES_0",
+  "last_raw_backup": "WEEKEND_T698_FULL_EPISODES_1",
   "T693_state": "NOT_LAUNCHED_TIME_ADMISSION_FAILED",
   "raw_deleted": 0,
   "T693_time_capacity": "DRAFT_SINGLE_2H_ROOT_NOT_ADMITTED;3_SEQUENTIAL_BOUNDED_CHILD_LAYOUT_UNREGISTERED",
   "new_campaign_science_seconds": 31592.1190867424,
-  "new_campaign_transport_seconds": 15075.350353002548,
+  "new_campaign_transport_seconds": 15099.086010456085,
   "T693_original_absolute_all_stop_local": "2026-11-21T22:13:50.483903+08:00",
   "T693_registered_original_deadline_not_extended": true,
   "next_research_agent": null,
@@ -1336,7 +1336,8 @@
   "raw_members_newly_verified": 33,
   "local_raw_backup_metadata_pending_source_sync": [
     "WEEKEND_T698_SUPPLEMENTARY_SUCCESS_0",
-    "WEEKEND_T698_FULL_EPISODES_0"
+    "WEEKEND_T698_FULL_EPISODES_0",
+    "WEEKEND_T698_FULL_EPISODES_1"
   ],
   "source_sync_batch_policy": "Accumulate up to4 verified smallraw batches then one source300 sync, or sooner on materialstatechange/finalhandoff; never duplicate or exceed transport budget",
   "last_grouped_source_sync": {
@@ -1361,8 +1362,8 @@
   "immutable_retained_parent": "T501",
   "last_completed_run": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t695_frozen_neighborhood",
   "last_health_check": {
-    "state": "T698_RETAINED_ALL_EXITED_FULL_BATCH0_REMOTE_VERIFIED",
-    "epoch": 1795333183.4947588,
+    "state": "T698_RETAINED_ALL69_FULL_REMOTE_VERIFIED",
+    "epoch": 1795333372.1938324,
     "model_unchanged": true,
     "retained_model_sha256": "dbb7a6d9ae73f5054f93f02961e2eb72cb9fcf5078c74536afbce83a24e8b4b0",
     "core_success": 398,
@@ -1373,11 +1374,11 @@
     "new_optimizer": 0,
     "backup": {
       "state": "FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED",
-      "group": "WEEKEND_T698_FULL_EPISODES_0",
-      "members": 33,
-      "source_bytes": 8375614,
-      "compressed_bytes": 8142326,
-      "elapsed_seconds": 16.56068778038025,
+      "group": "WEEKEND_T698_FULL_EPISODES_1",
+      "members": 22,
+      "source_bytes": 6643960,
+      "compressed_bytes": 6472420,
+      "elapsed_seconds": 23.73297667503357,
       "deleted": 0,
       "all_weekend_science_driver_helper_units_checked": true,
       "no_new_optimizer_or_native": true
@@ -1385,14 +1386,14 @@
     "coverage": {
       "scope": "stage/runs/t698_cross_representation_success/evaluation/episodes/*.npz",
       "total": 69,
-      "remote_verified": 47,
-      "remaining": 22,
-      "remaining_bytes": 6643960,
+      "remote_verified": 69,
+      "remaining": 0,
+      "remaining_bytes": 0,
       "other_compact_pending": true,
       "all_local_raw_retained": true
     },
     "run_bytes": 2905570819,
-    "free_bytes": 220914503680
+    "free_bytes": 220910100480
   },
   "next_planned_run": null,
   "source_charge_pending_until_all_science_exit": {
@@ -2344,9 +2345,9 @@
   "T698_full_episode_archive_coverage": {
     "scope": "stage/runs/t698_cross_representation_success/evaluation/episodes/*.npz",
     "total": 69,
-    "remote_verified": 47,
-    "remaining": 22,
-    "remaining_bytes": 6643960,
+    "remote_verified": 69,
+    "remaining": 0,
+    "remaining_bytes": 0,
     "other_compact_pending": true,
     "all_local_raw_retained": true
   }
