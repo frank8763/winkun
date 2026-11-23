@@ -68,6 +68,10 @@ def run_stage(code,name):
     assert (out/'protocol.json').exists()
     # Full tracked metadata only. Scientific models/NPZ remain in runs/Release.
     paths=[str(h.relative_to(ROOT)),str(d.relative_to(ROOT)),str((DOC/'PRIMARY_REVIEW.md').relative_to(ROOT)),str((DOC/'PLAN.md').relative_to(ROOT)),str((DOC/'AUTHORIZATION.json').relative_to(ROOT)),str((ROOT/'stage/experiments/overnight_20261123_24').relative_to(ROOT)),'stage/docs/RESEARCH_STATUS.md','stage/docs/weekend_20261120_23/LEDGER.json']
+    for prior in [ROOT/'stage/docs/day_20261123/t709',DOC/'t710']:
+        for filename in ['TRANSPORT_LEDGER.json','FINAL_SOURCE.json','FINALIZER_DONE.json']:
+            file=prior/filename
+            if file.exists():paths.append(str(file.relative_to(ROOT)))
     subprocess.run(['git','add','--',*paths],cwd=ROOT,check=True);subprocess.run(['git','commit','-m',f'Register {code.upper()} finite overnight Stage comparison'],cwd=ROOT,check=True)
     target=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=ROOT,text=True).strip()
     sync_start=time.time();result=command([str(PY),str(h/'run.py'),'sync'],d/'prelaunch_source.log',300)

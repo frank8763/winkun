@@ -103,8 +103,10 @@ def watch():
         if 'MainPID=0' in props and ('ActiveState=inactive' in props or 'ActiveState=failed' in props):break
         time.sleep(5)
     C.stopped();analysis();pending=read(DOC/'TRANSPORT_PENDING.json');charge(pending['remote_commit']);pending.update(accounted=True);save(DOC/'TRANSPORT_PENDING.json',pending)
-    try:backup()
-    except BaseException:save(DOC/'BACKUP_FAILURE.json',dict(error=traceback.format_exc(),all_local_preserved=True,no_retry=True))
+    if read(DOC/'TRANSPORT_LEDGER.json')['charged_seconds']+180+300<=read(DOC/'TRANSPORT_LEDGER.json')['cap']:
+        try:backup()
+        except BaseException:save(DOC/'BACKUP_FAILURE.json',dict(error=traceback.format_exc(),all_local_preserved=True,no_retry=True))
+    else:save(DOC/'BACKUP_DEFERRED.json',dict(state='PRIMARY_DEFERRED_TO_T711_WITHIN_FIXED_TRANSPORT_CAP',reason='Original failed source300 plus successful pre300 plus reserved final300 exhaust T710900 cap; all local bytes preserved',no_new_native_or_learning=True))
     C.stopped()
     paths=['stage/docs/overnight_20261123_24/t710','stage/experiments/t710_whole_head_replay','stage/docs/RESEARCH_STATUS.md',
         'stage/docs/weekend_20261120_23/LEDGER.json','stage/docs/weekend_20261120_23/RESTORE_INDEX.json']
