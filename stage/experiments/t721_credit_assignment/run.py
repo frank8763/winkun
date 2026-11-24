@@ -48,7 +48,10 @@ def stopped():
 
 def root_plan():
     global _root
-    if _root is None:_root=read(OUT/'protocol.json')
+    if _root is None:
+        _root=read(OUT/'protocol.json')
+        if '_study_data' in _root:
+            ref=_root['_study_data'];assert sha(ref['path'])==ref['sha256'];extra=read(ref['path']);assert not (set(extra)&set(_root));_root.update(extra)
     return _root
 
 def verify(p,*unused,force=False):
@@ -123,10 +126,12 @@ def register():
     assert used(ROOT/'stage/runs')+p['max_bytes']+128*2**20<8*2**30
     ledger=read(C.WEEKEND/'LEDGER.json');assert not any(j['id']=='T721' for j in ledger.get('new_tuesday_experiments',[]))
     for k,x,cap in [('physics',p['max_physics'],1500000000),('commands',p['max_commands'],45000),('science_seconds',29250+3600,180000),('audit_seconds',5760,18000)]:assert ledger[k]+x<=cap
-    inputs=dict(read(ROOT/'stage/runs/t720_complete_exposed_panels/protocol.json')['inputs']);extra=set(HERE.glob('*.py'))|{DOC/f for f in ['PLAN.md','AUTHORIZATION.json','PRIMARY_REVIEW.md','PREFLIGHT.json','PREFLIGHT_CALLS.jsonl','NATIVE_PREFLIGHT.json','PROSPECTIVE_INITIALS.json','STORAGE_BOUND.json','AFFINITY_PREPARATION_RECOVERY.json','PREPARATION_ACCOUNTING.json']}|{Path(p['learner_initial']['path']),ROOT/'stage/runs/t701r_native_entry/known_replay_refined108/summary.json',ROOT/'stage/runs/t720_complete_exposed_panels/SEALED.json',ROOT/'stage/docs/day_20261124/t720/FINALIZER_DONE.json'}
-    for panel in p['panels'].values():
+    data={k:p.pop(k) for k in list(p) if isinstance(p[k],(dict,list)) and len(json.dumps(p[k]))>20000}
+    study=HERE/'study_data.json';study.write_text(json.dumps(data,separators=(',',':'))+'\n');p['_study_data']=dict(path=str(study),sha256=sha(study))
+    inputs=dict(read(ROOT/'stage/runs/t720_complete_exposed_panels/protocol.json')['inputs']);extra=set(HERE.glob('*.py'))|{study}|{DOC/f for f in ['PLAN.md','AUTHORIZATION.json','PRIMARY_REVIEW.md','PREFLIGHT.json','PREFLIGHT_CALLS.jsonl','NATIVE_PREFLIGHT.json','PROSPECTIVE_INITIALS.json','STORAGE_BOUND.json','AFFINITY_PREPARATION_RECOVERY.json','PREPARATION_ACCOUNTING.json']}|{Path(p['learner_initial']['path']),ROOT/'stage/runs/t701r_native_entry/known_replay_refined108/summary.json',ROOT/'stage/runs/t720_complete_exposed_panels/SEALED.json',ROOT/'stage/docs/day_20261124/t720/FINALIZER_DONE.json'}
+    for panel in data.get('panels',p.get('panels',{})).values():
         for r in panel['baseline_rows']:extra.add(Path(r['path']))
-    for j in p['recovery_jobs']:extra.add(Path(j['source_path']))
+    for j in data.get('recovery_jobs',p.get('recovery_jobs',[])):extra.add(Path(j['source_path']))
     inputs.update({str(f):sha(f) for f in extra});entries=[[f,h,Path(f).stat().st_size,Path(f).stat().st_mtime_ns] for f,h in sorted(inputs.items())];(HERE/'inputs.json').write_text(json.dumps(entries,separators=(',',':'))+'\n')
     p['_input_manifest']=dict(path=str(HERE/'inputs.json'),sha256=sha(HERE/'inputs.json'));p.pop('inputs',None);p.pop('input_stats',None);blob=json.dumps(p,separators=(',',':'))+'\n';assert len(blob.encode())<2**21;(HERE/'protocol.json').write_text(blob);(OUT/'protocol.json').write_text(blob)
     # Preparation is conservatively charged once; optimizer counts remain distinct new-study counters.
