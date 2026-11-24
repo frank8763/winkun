@@ -1,6 +1,6 @@
 {
   "state": "ACTIVE",
-  "epoch": 1795496086.9197695,
+  "epoch": 1795500382.5609484,
   "unit": "stage-t714.service",
   "one_shot_finalizer": "stage-t714-finalizer.service",
   "quiet_while_healthy": true,
@@ -18,12 +18,15 @@
   "scientific_inputs_locked": true,
   "actual_status": {
     "state": "ACTIVE",
-    "child": "self_fit_audit",
-    "action": "audit",
-    "child_pid": 898107,
+    "child_pid": 917110,
+    "pid": 917110,
     "driver_pid": 897962,
-    "epoch": 1795496062.2940307,
-    "absolute_action_stop": 1795496962.2940307
+    "child": "acquisition_success",
+    "action": "main",
+    "epoch": 1795499905.9531403,
+    "physics": 975722,
+    "commands": 32,
+    "completed": 18
   },
   "inputs": 5741,
   "input_sha_mismatches": [],
@@ -35,15 +38,24 @@
     "self_shadow_gradient": 80
   },
   "helper_pid": 897976,
-  "actual_first_fit_running": true,
+  "actual_first_fit_running": false,
   "actual_independent_audits": {
-    "B0": {
-      "state": "PASS",
-      "producer_fit_audit_reused_by_SHA": true
-    },
-    "nominal": {
-      "state": "PASS",
-      "producer_fit_audit_reused_by_SHA": true
-    }
-  }
+    "B0": "PASS",
+    "nominal": "PASS",
+    "self": "PASS",
+    "success": "PASS"
+  },
+  "inputs_sha_mismatches": [],
+  "completed_native_blocks": [
+    "new_self",
+    "acquisition_self",
+    "known_success",
+    "new_success",
+    "known_self"
+  ],
+  "healthy": true,
+  "no_new_launch": true,
+  "handoff_relay": "stage-t714-handoff-relay.service",
+  "handoff_path": "stage/docs/day_20261124/t714_handoff/HANDOFF.md",
+  "phase": "FOUR_FIXED_MODEL_NEW_LAYOUT_TESTS"
 }
