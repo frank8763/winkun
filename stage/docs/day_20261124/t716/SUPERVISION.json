@@ -1,6 +1,6 @@
 {
   "state": "ACTIVE",
-  "epoch": 1795512757.4706006,
+  "epoch": 1795512921.476413,
   "unit": "stage-t716.service",
   "finalizer": "stage-t716-finalizer.service",
   "quiet_while_healthy": true,
@@ -10,14 +10,14 @@
   "no_next_science": true,
   "actual_status": {
     "state": "ACTIVE",
-    "child_pid": 972731,
-    "pid": 972731,
+    "child_pid": 973336,
+    "pid": 973336,
     "driver_pid": 972720,
-    "child": "recovery_compact",
+    "child": "recovery_replay50",
     "action": "main",
-    "epoch": 1795512753.7186978,
-    "physics": 196872,
-    "commands": 14,
+    "epoch": 1795512920.3396692,
+    "physics": 19165,
+    "commands": 11,
     "completed": 0
   },
   "locked_inputs": 6201,
@@ -35,5 +35,10 @@
     972773,
     972776
   ],
-  "no_learning_or_fit_events": true
+  "no_learning_or_fit_events": true,
+  "completed_native_blocks": [
+    "recovery_compact"
+  ],
+  "healthy": true,
+  "compact_summary_safe4of14": "INDEPENDENT_AUDIT_PASS_FULL18_GATE_PENDING"
 }
