@@ -47,7 +47,8 @@ def stopped():
 
 def root_plan():
     global _root
-    if _root is None:_root=read(OUT/'protocol.json')
+    if _root is None:
+        _root=read(OUT/'protocol.json');m=_root['_replay_manifest'];assert sha(m['path'])==m['sha256'];_root['replay_rows']=read(m['path'])['rows']
     return _root
 
 def verify(p,*unused,force=False):
@@ -103,8 +104,8 @@ def register():
     old=read(ROOT/'stage/runs/t718_stochastic_policy_comparison/protocol.json');inputs=dict(old['inputs']);extra=set(HERE.glob('*.py'))|{DOC/f for f in ['PLAN.md','AUTHORIZATION.json','FIXED_DATA.json','PRIMARY_REVIEW.md','PREFLIGHT.json','PREFLIGHT_CALLS.jsonl','NATIVE_PREFLIGHT.json']}|{ROOT/'stage/runs/t718_stochastic_policy_comparison/SEALED.json',ROOT/'stage/docs/day_20261124/t718/FINALIZER_DONE.json',ROOT/'stage/runs/t717_onpolicy_recovery/training/audit.json'}
     for row in p['replay_rows']:extra.add(Path(row['path']))
     inputs.update({str(f):sha(f) for f in extra});entries=[[f,h,Path(f).stat().st_size,Path(f).stat().st_mtime_ns] for f,h in sorted(inputs.items())];(HERE/'inputs.json').write_text(json.dumps(entries,separators=(',',':'))+'\n')
-    p['_input_manifest']=dict(path=str(HERE/'inputs.json'),sha256=sha(HERE/'inputs.json'));p.pop('inputs',None);p.pop('input_stats',None);blob=json.dumps(p,separators=(',',':'))+'\n';assert len(blob.encode())<2**21;(HERE/'protocol.json').write_text(blob);(OUT/'protocol.json').write_text(blob)
-    ledger.setdefault('new_tuesday_experiments',[]).append(dict(id='T719',state='RESERVED',out=str(OUT),max_physics=p['max_physics'],max_commands=86,independent_Actor_Adam_each=17,new_Value=0,old4096_counters_unchanged=True));save(C.WEEKEND/'LEDGER.json',ledger);save(DOC/'TRANSPORT_LEDGER.json',dict(cap=900,charged_seconds=0,source_commits=[],attempts=[]));save(DOC/'REGISTERED.json',dict(state='REGISTERED_NOT_LAUNCHED',inputs=len(inputs),max_physics=p['max_physics'],max_commands=86,absolute_learning_stop=p['absolute_learning_stop'],absolute_native_stop=p['absolute_native_stop'],absolute_all_stop=p['absolute_all_stop']))
+    p['_input_manifest']=dict(path=str(HERE/'inputs.json'),sha256=sha(HERE/'inputs.json'));p.pop('inputs',None);p.pop('input_stats',None);p['_replay_manifest']=dict(path=str(DOC/'FIXED_DATA.json'),sha256=sha(DOC/'FIXED_DATA.json'));p.pop('replay_rows');blob=json.dumps(p,separators=(',',':'))+'\n';assert len(blob.encode())<2**21;(HERE/'protocol.json').write_text(blob);(OUT/'protocol.json').write_text(blob)
+    ledger.setdefault('new_tuesday_experiments',[]).append(dict(id='T719',state='RESERVED',out=str(OUT),max_physics=p['max_physics'],max_commands=86,independent_Actor_Adam_each=17,new_Value=0,old4096_counters_unchanged=True));save(C.WEEKEND/'LEDGER.json',ledger);save(DOC/'TRANSPORT_LEDGER.json',dict(cap=900,charged_seconds=5,source_commits=[],attempts=[dict(state='NO_NETWORK_PREMATURE_LOCAL_ROOT_PROTOCOL_REJECTION',charged_seconds=5)]));save(DOC/'REGISTERED.json',dict(state='REGISTERED_NOT_LAUNCHED',inputs=len(inputs),max_physics=p['max_physics'],max_commands=86,absolute_learning_stop=p['absolute_learning_stop'],absolute_native_stop=p['absolute_native_stop'],absolute_all_stop=p['absolute_all_stop']))
     verify(read(OUT/'protocol.json'),force=True);print('T719_REGISTERED',len(inputs),flush=True)
 
 def sync(final=False):
