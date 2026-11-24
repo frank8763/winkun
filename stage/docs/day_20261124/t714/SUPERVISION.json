@@ -1,6 +1,6 @@
 {
-  "state": "REGISTERED_PENDING_EXACT_SOURCE",
-  "epoch": 1795495992.6961412,
+  "state": "ACTIVE",
+  "epoch": 1795496086.9197695,
   "unit": "stage-t714.service",
   "one_shot_finalizer": "stage-t714-finalizer.service",
   "quiet_while_healthy": true,
@@ -15,5 +15,35 @@
   "absolute_all_stop": 1795525200.0,
   "no_periodic_automation": true,
   "no_automatic_next_science": true,
-  "scientific_inputs_locked": true
+  "scientific_inputs_locked": true,
+  "actual_status": {
+    "state": "ACTIVE",
+    "child": "self_fit_audit",
+    "action": "audit",
+    "child_pid": 898107,
+    "driver_pid": 897962,
+    "epoch": 1795496062.2940307,
+    "absolute_action_stop": 1795496962.2940307
+  },
+  "inputs": 5741,
+  "input_sha_mismatches": [],
+  "pre_source_remote_commit": "55ec82e9f4dd63d8d3b3985b7b6fa10275ffad6a",
+  "fit_call_counts": {
+    "self_live_optimizer": 39,
+    "self_live_gradient": 80,
+    "self_shadow_optimizer": 39,
+    "self_shadow_gradient": 80
+  },
+  "helper_pid": 897976,
+  "actual_first_fit_running": true,
+  "actual_independent_audits": {
+    "B0": {
+      "state": "PASS",
+      "producer_fit_audit_reused_by_SHA": true
+    },
+    "nominal": {
+      "state": "PASS",
+      "producer_fit_audit_reused_by_SHA": true
+    }
+  }
 }
