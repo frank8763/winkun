@@ -2,7 +2,7 @@ from pathlib import Path
 import sys,importlib.util,os,time,io,gzip,json,fcntl
 HERE=Path(__file__).resolve().parent
 s=importlib.util.spec_from_file_location('T723_fit_controller',HERE/'run.py');C=importlib.util.module_from_spec(s);s.loader.exec_module(C)
-import learning as L
+_ls=importlib.util.spec_from_file_location('t723_function_learning',HERE/'learning.py');L=importlib.util.module_from_spec(_ls);_ls.loader.exec_module(L)
 import acquisition_native as RN
 
 def event(who):

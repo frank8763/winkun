@@ -119,7 +119,8 @@ def register():
         for row in panel.get('baseline_rows',[]):extra.add(Path(row['path']))
     for row in data.get('replay_manifest',p.get('replay_manifest',[])):extra.add(Path(row['path']))
     inputs.update({str(f):sha(f) for f in extra});entries=[[f,h,Path(f).stat().st_size,Path(f).stat().st_mtime_ns] for f,h in sorted(inputs.items())];(HERE/'inputs.json').write_text(json.dumps(entries,separators=(',',':'))+'\n');p['_input_manifest']=dict(path=str(HERE/'inputs.json'),sha256=sha(HERE/'inputs.json'));blob=json.dumps(p,separators=(',',':'))+'\n';assert len(blob.encode())<2**21;(HERE/'protocol.json').write_text(blob);(OUT/'protocol.json').write_text(blob)
-    l['science_seconds']+=1200;l.setdefault('new_wednesday_experiments',[]).append(dict(id='T723',state='RESERVED',out=str(OUT),max_physics=p['max_physics'],max_commands=p['max_commands'],new_independent_Actor_Adam_each=17,new_Value=0,new_RL=0,preparation_science_seconds=1200));save(C.WEEKEND/'LEDGER.json',l)
+    prep_charge=0 if (DOC/'PREPARATION_FAILURE_CHARGED.json').exists() else 1200
+    l['science_seconds']+=prep_charge;l.setdefault('new_wednesday_experiments',[]).append(dict(id='T723',state='RESERVED',out=str(OUT),max_physics=p['max_physics'],max_commands=p['max_commands'],new_independent_Actor_Adam_each=17,new_Value=0,new_RL=0,preparation_science_seconds=prep_charge,prior_failed_preparation_bound_preserved=(DOC/'PREPARATION_FAILURE_CHARGED.json').exists()));save(C.WEEKEND/'LEDGER.json',l)
     save(DOC/'TRANSPORT_LEDGER.json',dict(cap=900,charged_seconds=0,source_commits=[],attempts=[]));save(DOC/'REGISTERED.json',dict(state='REGISTERED_NOT_LAUNCHED',inputs=len(inputs),max_physics=p['max_physics'],max_commands=p['max_commands'],science_episodes=692,new_RL=0,new_Actor_Adam_each=17,absolute_native_stop=p['absolute_native_stop'],absolute_all_stop=p['absolute_all_stop'],worst_end=p['worst_end']));verify(root_plan(),force=True);print('T723_REGISTERED',len(inputs),flush=True)
 
 def sync():
@@ -173,7 +174,7 @@ def driver():
 if __name__=='__main__':
     mode=sys.argv[1]
     if mode in ['fit','fit_audit']:
-        import fit;fit.main(mode)
+        _fs=importlib.util.spec_from_file_location('t723_fit_entry',HERE/'fit.py');F=importlib.util.module_from_spec(_fs);_fs.loader.exec_module(F);F.main(mode)
     elif mode in ['evaluate','evaluate_audit']:
         import t723_runtime as T;getattr(T,mode)(sys.argv[2])
     else:{'register':register,'sync':sync,'launch':launch,'driver':driver}[mode]()

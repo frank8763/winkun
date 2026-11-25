@@ -3,14 +3,18 @@ from pathlib import Path
 import sys,importlib.util,copy,io,gzip,json,time,os,subprocess,traceback
 HERE=Path(__file__).resolve().parent
 s=importlib.util.spec_from_file_location('T723_prepare_controller',HERE/'run.py');C=importlib.util.module_from_spec(s);s.loader.exec_module(C)
-import learning as L
+_ls=importlib.util.spec_from_file_location('t723_function_learning',HERE/'learning.py');L=importlib.util.module_from_spec(_ls);_ls.loader.exec_module(L)
 import acquisition_native as RN
 
 def main():
-    start=time.time();C.old_stopped();C.unit_stopped(C.UNIT);assert C.read(C.ROOT/'stage/docs/day_20261125/t722/PAIRED_RESULTS.json')['complete_all_panels'];assert C.read(C.ROOT/'stage/runs/t722_mc_interpolation/FINAL_REPORT.json')['state']=='COMPLETE';assert not C.OUT.exists();C.OUT.mkdir();(C.OUT/'fit').mkdir();RN.Base.G._real_affinity(0,{15});L.torch.set_num_threads(1);L.torch.use_deterministic_algorithms(True)
+    start=time.time();C.old_stopped();C.unit_stopped(C.UNIT);assert C.read(C.ROOT/'stage/docs/day_20261125/t722/PAIRED_RESULTS.json')['complete_all_panels'];assert C.read(C.ROOT/'stage/runs/t722_mc_interpolation/FINAL_REPORT.json')['state']=='COMPLETE';if_unused=C.OUT.exists()
+    if if_unused:
+        recovery=C.read(C.DOC/'ENGINEERING_RECOVERY.json');assert recovery['zero_previous_native_optimizer'] and recovery['original_failure_preserved'];assert time.time()<recovery['absolute_preparation_stop'];assert sorted(str(f.relative_to(C.OUT)) for f in C.OUT.rglob('*'))==['fit'];assert not (C.DOC/'PREFLIGHT_CALLS.jsonl').exists()
+    else:C.OUT.mkdir();(C.OUT/'fit').mkdir()
+    RN.Base.G._real_affinity(0,{15});L.torch.set_num_threads(1);L.torch.use_deterministic_algorithms(True)
     p=C.read(C.ROOT/'stage/runs/t722_mc_interpolation/protocol.json');ref=p['_study_data'];assert C.sha(ref['path'])==ref['sha256'];p.update(C.read(ref['path']));p.update(C.read(C.DOC/'AUTHORIZATION.json'));p.pop('fixed_interpolation',None);p.update(new_learning=True,new_optimizer='ActorAdam',new_Actor_Adam_each=17,initial_model=p['candidate_model'],max_bytes=1536*2**20,child_bytes=640*2**20,global_bytes=10*2**30,admission_bytes=8*2**30,fit_main_seconds=2400,fit_audit_seconds=1200)
     assert C.used(C.ROOT/'stage/runs')+p['max_bytes']+128*2**20<8*2**30
-    def guard():assert time.time()<min(start+1150,p['absolute_learning_stop']-3600);C.M.resource_wait(p['absolute_all_stop'])
+    def guard():assert time.time()<min(start+1150,p['absolute_learning_stop']-3600,C.read(C.DOC/'ENGINEERING_RECOVERY.json')['absolute_preparation_stop'] if (C.DOC/'ENGINEERING_RECOVERY.json').exists() else start+1150);C.M.resource_wait(p['absolute_all_stop'])
     import mujoco
     mujoco.mj_step=lambda *a,**k:(_ for _ in ()).throw(AssertionError('No preparation physics'))
     b0=p['learner_initial'];mc=C.read(C.ROOT/'stage/runs/t721_credit_assignment/mc1_train2/summary.json')['model'];models=[b0,mc,p['initial_model']]
@@ -65,4 +69,4 @@ def main():
     print('T723_PREPARATION_PASS',len(data['x']),flush=True)
 if __name__=='__main__':
     try:main()
-    except BaseException:C.save(C.DOC/'PREPARATION_FAILURE.json',dict(error=traceback.format_exc(),raw_preserved=True,no_retry=True));raise
+    except BaseException:C.save(C.DOC/('PREPARATION_RECOVERY_FAILURE.json' if (C.DOC/'PREPARATION_FAILURE.json').exists() else 'PREPARATION_FAILURE.json'),dict(error=traceback.format_exc(),raw_preserved=True,no_retry=True));raise
