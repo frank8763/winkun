@@ -1,0 +1,13 @@
+{
+  "state": "FAILED",
+  "error": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t723_function_rehearsal/run.py\", line 163, in driver\n    action('fit' if x['kind']=='fit' else 'evaluate',x,False);action('fit_audit' if x['kind']=='fit' else 'evaluate_audit',x,True);assert read(folder/'audit.json')['state']=='PASS'\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t723_function_rehearsal/run.py\", line 143, in action\n    try:child.wait(timeout=seconds);assert child.returncode==0,(mode,child.returncode)\nAssertionError: ('fit_audit', 1)\n",
+  "scientific_pids": [
+    1123507,
+    1123511,
+    1126902
+  ],
+  "all_scientific_processes_stopped": true,
+  "helper_stopped": true,
+  "retained": "T698",
+  "epoch": 1795590197.5864549
+}
