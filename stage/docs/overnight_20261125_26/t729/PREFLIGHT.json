@@ -1,0 +1,118 @@
+{
+  "state": "PASS",
+  "new_native": 0,
+  "discarded_Actor_Value_Adam_each": 4,
+  "live_shadow_independent_exact": true,
+  "all24shared_owncarry_density_payload": true,
+  "per_arm_fits": {
+    "safe_terminal_target": {
+      "trace": {
+        "diagnostic": {
+          "raw_adv_mean": 0.6895299145299145,
+          "raw_adv_std": 0.46268608310418385,
+          "return_mean": 0.6895299145299145,
+          "return_std": 0.46268608310418385,
+          "value_MSE": 0.6446703724449118,
+          "approx_KL": 0.011737339140887735,
+          "clip_fraction": 0.1170940170940171
+        },
+        "advantage_lambda": 1.0,
+        "common_value_target": "undiscounted_terminal_safe_GOAL",
+        "training_sigma": [
+          0.2,
+          0.2
+        ],
+        "fixed_retention_reference_sigma": [
+          0.2,
+          0.2
+        ],
+        "simultaneous_old_behavior_rehearsal": true,
+        "trace": [
+          {
+            "epoch": 0,
+            "policy_loss": 0.0,
+            "old_mean_retention_penalty": 0.0,
+            "old_KL_weight": 1.0,
+            "gradient_norm": 0.8128057291459848
+          },
+          {
+            "epoch": 1,
+            "policy_loss": 0.006202431332327951,
+            "old_mean_retention_penalty": 0.007681460973393269,
+            "old_KL_weight": 1.0,
+            "gradient_norm": 4.241731614900385
+          }
+        ],
+        "value_trace": [
+          0.34476495726495726,
+          0.33533360004645263
+        ],
+        "Actor_Adam": 2,
+        "Value_Adam": 2,
+        "suffix_decisions": 4680,
+        "prefix_excluded": true,
+        "frozen_body": "2c2943a377e2a00a3309e54eb776a2bc5486dd1426e954f4aafe3d66324036b7"
+      },
+      "state_hash": "3d53008f6b7bc41ea136f22301de7812b8012c8cb67443ca6783d663494c858b"
+    },
+    "sigma_annealing": {
+      "trace": {
+        "diagnostic": {
+          "raw_adv_mean": 0.5054401035602022,
+          "raw_adv_std": 0.4938480004034064,
+          "return_mean": 0.5054401035602022,
+          "return_std": 0.4938480004034064,
+          "value_MSE": 0.4652650286707971,
+          "approx_KL": 0.01091406135024023,
+          "clip_fraction": 0.11923076923076924
+        },
+        "advantage_lambda": 1.0,
+        "common_value_target": "complete_discounted_return",
+        "training_sigma": [
+          0.2,
+          0.2
+        ],
+        "fixed_retention_reference_sigma": [
+          0.2,
+          0.2
+        ],
+        "simultaneous_old_behavior_rehearsal": true,
+        "trace": [
+          {
+            "epoch": 0,
+            "policy_loss": -5.551115123125783e-17,
+            "old_mean_retention_penalty": 0.0,
+            "old_KL_weight": 1.0,
+            "gradient_norm": 0.8798705468577124
+          },
+          {
+            "epoch": 1,
+            "policy_loss": 0.004125741276557265,
+            "old_mean_retention_penalty": 0.007112926117978239,
+            "old_KL_weight": 1.0,
+            "gradient_norm": 3.935956508873307
+          }
+        ],
+        "value_trace": [
+          0.24967777289469537,
+          0.24237288542787083
+        ],
+        "Actor_Adam": 2,
+        "Value_Adam": 2,
+        "suffix_decisions": 4680,
+        "prefix_excluded": true,
+        "frozen_body": "2c2943a377e2a00a3309e54eb776a2bc5486dd1426e954f4aafe3d66324036b7"
+      },
+      "state_hash": "ead63fb656cd7df238ea3de3c39f50b7c42728f77f21a967a48abad3907890dd"
+    }
+  },
+  "terminal_binary_targets_exact": true,
+  "sigma_checkpoint_worker_loader": true,
+  "sigma_restore_state_exact": true,
+  "same_original_MC_optimizer": true,
+  "real_worker_zero_native": true,
+  "actual_helper": true,
+  "corrupt_red": true,
+  "storage_worst_bytes": 1713506446,
+  "elapsed_seconds": 44.36975979804993
+}
