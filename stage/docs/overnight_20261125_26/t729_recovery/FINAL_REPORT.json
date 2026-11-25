@@ -1,0 +1,19 @@
+{
+  "state": "FAILED",
+  "error": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t729_unexecuted_recovery/run.py\", line 170, in driver\n    action('train' if x['kind']=='train' else 'evaluate',x,False);action('train_audit' if x['kind']=='train' else 'evaluate_audit',x,True);assert read(folder/'audit.json')['state']=='PASS'\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t729_unexecuted_recovery/run.py\", line 150, in action\n    try:child.wait(timeout=seconds);assert child.returncode==0,(mode,child.returncode)\n  File \"/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/subprocess.py\", line 1209, in wait\n    return self._wait(timeout=timeout)\n  File \"/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/subprocess.py\", line 1951, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh', '/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t729_unexecuted_recovery/run.py', 'evaluate', 'safe_terminal_target_recovery18']' timed out after 600 seconds\n",
+  "scientific_pids": [
+    1261207,
+    1261217,
+    1261222,
+    1261227,
+    1261243,
+    1261244,
+    1261246,
+    1261252,
+    1261256
+  ],
+  "all_scientific_processes_stopped": true,
+  "helper_stopped": true,
+  "retained": "T698",
+  "epoch": 1795617413.7381408
+}
