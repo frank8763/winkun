@@ -1,3 +1,5 @@
+2026-11-25 T722固定B0/MC小头参数各半插值验收结束：COMPLETE，完整=True、practical=False；0学习/0扩容，详见day_20261125/t722/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
+
 2026-11-25 用户要求下一步开始，T722固定B0与T721最终MC小头各半参数插值已REGISTERED未launch待精确source。0学习/0优化器/0扩容，完整old403+174曝光+18恢复+24现在曝光起点，共619fresh+73exact=692science/748含管理cmd；独立构造和真实worker/helper/完整payload/corruptred预检PASS，原preflight自守卫拒绝0native/optimizer保留。CPU8..15七worker，今日native12:30/all13:00与更早action从严。所有原件保留、T698保持，本机离线driver/finalizer，无外部heartbeat，见day_20261125/t722。
 
 2026-11-25 T721通宵GAE.95与完整折扣MC对照结束：COMPLETE，完整面板=True；结果见overnight_20261124_25/t721/FINDINGS及PAIRED_RESULTS。单paired训练seed、20198头/冻结GRU，T698保留，无自动新实验。
