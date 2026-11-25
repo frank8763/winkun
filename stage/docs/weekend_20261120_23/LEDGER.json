@@ -1,8 +1,8 @@
 {
-  "physics": 679662895,
-  "commands": 29271,
-  "science_seconds": 128817.73651174927,
-  "audit_seconds": 10105.706938028336,
+  "physics": 706743939,
+  "commands": 30607,
+  "science_seconds": 132905.24520329857,
+  "audit_seconds": 10461.298875570297,
   "transport_seconds": 17992.76906633377,
   "Actor_live": 4089,
   "Actor_shadow": 4089,
@@ -1723,14 +1723,35 @@
     },
     {
       "id": "T726",
-      "state": "RESERVED",
+      "state": "COMPLETE",
       "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t726_joint_training",
       "max_physics": 39067761,
       "max_commands": 1336,
       "new_Actor_Value_Adam_each": 50,
       "new_RL": true,
       "preparation_science_seconds": 900,
-      "prior_failed_preparation_bound_preserved": false
+      "prior_failed_preparation_bound_preserved": false,
+      "accounted": {
+        "physics": 27081044,
+        "commands": 1336,
+        "science_seconds": 4087.508691549301,
+        "audit_seconds": 355.59193754196167,
+        "new_optimizer_each": {
+          "live": {
+            "actor": 50,
+            "value": 50
+          },
+          "shadow": {
+            "actor": 50,
+            "value": 50
+          },
+          "independent": {
+            "actor": 50,
+            "value": 50
+          }
+        },
+        "new_RL": true
+      }
     }
   ]
 }

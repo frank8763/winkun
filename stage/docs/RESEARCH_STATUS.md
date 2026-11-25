@@ -1,3 +1,7 @@
+2026-11-25 T726固定容量新旧闭环联合训练参考验收结束：COMPLETE，完整=True、practical=False；48Actor+48ValueAdam/0扩容，详见day_20261125/t726/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
+
+2026-11-25 用户明确新授权今晚20:00停学习/23:00停native/23:30全停，T726新旧真实闭环联合训练参考已唯一启动：同B0/20198头/MC-PPO，12块每块12old+12new共144old144new，对照T721MC288new；48Actor+48Value各类+预检2=50独立新账，旧4096不变。原B0首12new同job+recovery_first/seed/owncarry/完整源SHA复用，新增420train+692eval=1112science/1336cmd/39067761physics最大。不是新continual算法，减半new曝光/物理成本明确报告；完整403/174/18/24面板不筛掉。完整schema逐job结构上界856753223B<own832MiB，global8GiB+128MiBmargin准入，不删原件。真实worker/helper/优化器独立预检PASS；6880输入SHA0变化。原准备任务ID重复需(ID,recovery_first)键的零步失败保留。T72512梯度/0Adam0native诊断完成，固定6点余弦全正/old:new<=1.18，不支持压制解释，normcap候选未准入不训练。T726本地Git精确树d90efadb/remoteDEFERRED/offlinefinalizer，无外部heartbeat；T698保留。
+
 2026-11-25 T724固定容量MC同步旧行为保持验收结束：COMPLETE，完整=True、practical=False；48Actor+48ValueAdam/0扩容，详见day_20261125/t724/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
 
 2026-11-25 用户要求继续推进，T724同步MC与旧行为KL保持已唯一启动：同B0/20198头、12块48Actor+48Value各live-shadow-independent，预检各2另计/旧4096冻结；完整T721同预算MC控制按SHA复用，首24fresh+12exact原B0共同数据复用0重物理，其余396新训练science及完整692验收，共1088science/1298cmd/41801301physics最大。真实worker/helper、全403标签末批边界、梯度与独立状态预检PASS。首块live/shadow各4Actor4Value已完成且保持项实际产生梯度，7workers8..14推进；6887输入SHA0变化。原准备selfguard/sigma列表拒绝零步失败保留。新学习17:00/native20:15/all21:00及更早action从严，localGit精确源b59154da/remoteDEFERRED，无外部heartbeat；T698保持，见day_20261125/t724。T723原FAILED不改，0更新切片诊断明确最后36行误取1024标签，原auditaction不足完整重建准入，独立续接未launch/0Adam0physics，不以新ID延长。
