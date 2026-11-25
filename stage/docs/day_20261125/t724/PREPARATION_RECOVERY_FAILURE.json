@@ -1,0 +1,5 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t724_online_rehearsal/prepare.py\", line 50, in <module>\n    try:main()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t724_online_rehearsal/prepare.py\", line 23, in main\n    guard();L.verify_old_targets(p,guard)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t724_online_rehearsal/t724_learning.py\", line 78, in verify_old_targets\n    d=old_replay(p);q=A.frozen(p,p['learner_initial']['path']);was=torch.get_num_threads();torch.set_num_threads(1)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t724_online_rehearsal/t724_learning.py\", line 73, in old_replay\n    _OLD=dict(x=dd['x'][:81956],y=dd['y'][:81956],weight=dd['weight'][:81956]/(.8*p['raw_sigma']**2))\nTypeError: unsupported operand type(s) for ** or pow(): 'list' and 'int'\n",
+  "originals_preserved": true,
+  "no_retry": true
+}
