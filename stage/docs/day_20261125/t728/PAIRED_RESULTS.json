@@ -1,0 +1,515 @@
+{
+  "state": "COMPLETE",
+  "complete": true,
+  "arms": {
+    "MC": {
+      "verified": true,
+      "model": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t721_credit_assignment/mc1_train2/model_11.pt.gz",
+        "sha256": "46bd913724445d873c28a9b3dff5d3776a8e696951dbb91c20a32ae8b4f0d4e9",
+        "bytes": 1978583,
+        "policy_hash": "799d77175d6234a2b66dfbd557d26c3e383f6b11c89432fd59e2ce78597835a2",
+        "joint_hash": "ce2bb70af0a01061c77b5828532595436171cb2f01d21845305ec1447f56ed4e"
+      },
+      "sampled_safe": 41,
+      "sampled_total": 54,
+      "deterministic_safe": 10,
+      "deterministic_total": 18,
+      "collision": 12,
+      "timeout": 1,
+      "paired_gap": 0.2037037037037037,
+      "condition_cluster_95CI": [
+        -0.03703703703703704,
+        0.4444444444444444
+      ],
+      "positive_gap_supported": false,
+      "groups": {
+        "train12": {
+          "conditions": 12,
+          "sampled_safe": 29,
+          "sampled_total": 36,
+          "deterministic_safe": 7,
+          "gap": 0.2222222222222222
+        },
+        "valid6": {
+          "conditions": 6,
+          "sampled_safe": 12,
+          "sampled_total": 18,
+          "deterministic_safe": 3,
+          "gap": 0.16666666666666666
+        }
+      },
+      "conditions": [
+        {
+          "job_id": "T699_new_dev_task6_15_xminus",
+          "train": false,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 3,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_dev_task6_15_yawminus",
+          "train": true,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 3,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_dev_task6_15_yminus",
+          "train": true,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 3,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_hold_task6_03_yplus",
+          "train": false,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 3,
+          "timeout": 0,
+          "gap": -1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset1_yawplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_xminus",
+          "train": false,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_xplus",
+          "train": false,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yawminus",
+          "train": true,
+          "sampled_safe": 2,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 1,
+          "gap": 0.6666666666666666
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yminus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector1_offset1_xminus",
+          "train": false,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector2_offset1_yplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector5_offset1_yawminus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset1_r04_a22.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a112.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a202.5",
+          "train": false,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a292.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T711_t502_field_sector5_offset1_r04_a22.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        }
+      ]
+    },
+    "T727": {
+      "verified": true,
+      "model": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t727_joint_rehearsal/train/model_11.pt.gz",
+        "sha256": "fccf20c33648812d7c7dc89cc5edfd73934441e9b330e5f9cd583349fd38ff2f",
+        "bytes": 1978597,
+        "policy_hash": "c1c6d047a77f33dc9ba01e4fcab53a293ab890b251184805118627e3ab1c4599",
+        "joint_hash": "3f881008b1006320f06fbda9d684cc5561055a65a8739c2591a7132655437b6e"
+      },
+      "sampled_safe": 38,
+      "sampled_total": 54,
+      "deterministic_safe": 3,
+      "deterministic_total": 18,
+      "collision": 8,
+      "timeout": 8,
+      "paired_gap": 0.537037037037037,
+      "condition_cluster_95CI": [
+        0.2962962962962963,
+        0.7592592592592592
+      ],
+      "positive_gap_supported": true,
+      "groups": {
+        "train12": {
+          "conditions": 12,
+          "sampled_safe": 30,
+          "sampled_total": 36,
+          "deterministic_safe": 3,
+          "gap": 0.5833333333333334
+        },
+        "valid6": {
+          "conditions": 6,
+          "sampled_safe": 8,
+          "sampled_total": 18,
+          "deterministic_safe": 0,
+          "gap": 0.4444444444444444
+        }
+      },
+      "conditions": [
+        {
+          "job_id": "T699_new_dev_task6_15_xminus",
+          "train": false,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 3,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_dev_task6_15_yawminus",
+          "train": true,
+          "sampled_safe": 1,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 2,
+          "timeout": 0,
+          "gap": -0.6666666666666667
+        },
+        {
+          "job_id": "T699_new_dev_task6_15_yminus",
+          "train": true,
+          "sampled_safe": 2,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 1,
+          "gap": 0.6666666666666666
+        },
+        {
+          "job_id": "T699_new_hold_task6_03_yplus",
+          "train": false,
+          "sampled_safe": 0,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 3,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset1_yawplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_xminus",
+          "train": false,
+          "sampled_safe": 1,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 2,
+          "gap": 0.3333333333333333
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_xplus",
+          "train": false,
+          "sampled_safe": 2,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 1,
+          "gap": 0.6666666666666666
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yawminus",
+          "train": true,
+          "sampled_safe": 1,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 2,
+          "gap": 0.3333333333333333
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yminus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector0_offset2_yplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector1_offset1_xminus",
+          "train": false,
+          "sampled_safe": 2,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 1,
+          "gap": 0.6666666666666666
+        },
+        {
+          "job_id": "T699_new_t502_field_sector2_offset1_yplus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T699_new_t502_field_sector5_offset1_yawminus",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset1_r04_a22.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 1,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 0.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a112.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a202.5",
+          "train": false,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector0_offset2_r04_a292.5",
+          "train": true,
+          "sampled_safe": 3,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 0,
+          "gap": 1.0
+        },
+        {
+          "job_id": "T711_t502_field_sector5_offset1_r04_a22.5",
+          "train": true,
+          "sampled_safe": 2,
+          "sampled_total": 3,
+          "deterministic_safe": 0,
+          "collision": 0,
+          "timeout": 1,
+          "gap": 0.6666666666666666
+        }
+      ]
+    }
+  },
+  "new_learning": 0,
+  "new_optimizer": 0,
+  "retained": "T698",
+  "cost": {
+    "state": "COMPLETE",
+    "totals": {
+      "physics": 6114714,
+      "commands": 244,
+      "science_seconds": 939.549825668335,
+      "audit_seconds": 68.35946822166443,
+      "new_optimizer_each": {
+        "live": {
+          "actor": 0,
+          "value": 0
+        },
+        "shadow": {
+          "actor": 0,
+          "value": 0
+        },
+        "independent": {
+          "actor": 0,
+          "value": 0
+        }
+      },
+      "new_RL": false
+    },
+    "children": [
+      {
+        "name": "MC",
+        "mode": "evaluate",
+        "pid": 1226280,
+        "audit": false,
+        "returncode": 0,
+        "elapsed_seconds": 410.1856427192688,
+        "physics": 2898084,
+        "commands": 122,
+        "conservative_upper_if_summary_missing": false
+      },
+      {
+        "name": "MC",
+        "mode": "evaluate_audit",
+        "pid": 1227866,
+        "audit": true,
+        "returncode": 0,
+        "elapsed_seconds": 32.87544870376587
+      },
+      {
+        "name": "T727",
+        "mode": "evaluate",
+        "pid": 1227949,
+        "audit": false,
+        "returncode": 0,
+        "elapsed_seconds": 529.3641829490662,
+        "physics": 3216630,
+        "commands": 122,
+        "conservative_upper_if_summary_missing": false
+      },
+      {
+        "name": "T727",
+        "mode": "evaluate_audit",
+        "pid": 1229696,
+        "audit": true,
+        "returncode": 0,
+        "elapsed_seconds": 35.48401951789856
+      }
+    ]
+  },
+  "not_independent_training_seeds": true,
+  "epoch": 1795611390.609967
+}
