@@ -1,0 +1,15 @@
+# T729原未执行块的独立工程续接
+
+用户22:21要求“重新开启”。原T729真实FAILED、error/raw/模型/summary/LEDGER/SEALED及原finalizer报告全部不改，不重新执行任何已消费Actor/Value或native。原07:30学习、08:15native、09:00全停不延，任何已开始块原absolute更早从严。
+
+原安全目标训练12块及独立48Actor48Value审计PASS、旧403为363审计PASS，直接引用原SHA，不重训不重测。原exposed174仅42正式行与7未提交raw，完整验收未过；接收失败根因尚不确定。7完整raw共135836physics与42行1104504合计1240340，与原summary一致，全部保留且不重物理。原exposed174已开始action deadline22:39:40，剩余墙钟无法准入完整剩余主验收和原300s审计；该完整面板明确missing/provisional，本续接不以新ID滚动延长它，也不补做该面板native或把7行直接叫正式成功。
+
+唯一driver顺序接原未开始safe recovery18、safe prospective24，再原未开始sigma_annealing训练及old403/exposed174/recovery18/prospective24完整验收。下一块只在原整体截止内全最坏路径准入。初始模型、原所有任务、seed/lr/old保持项、sigma序列/float64算术和每块48ActorValue均相同。原preflight已各角色各臂2步共4步、第一臂正式48步，原账各52；本续接仅未消费第二臂正式48，旧+续接每角色最多100，不新增预检优化器或扩旧4096。学习源码除本地模块名外字节等价，原预检按SHA复用；真实worker三checkpoint零physics加载和helper另做。
+
+接收器在可能阻塞的资源guard返回后重新poll，先接收已到达结果，300s active receive超时排除资源guard阻塞时间；进程死亡单独报exitcode。原外层action与native/all绝对deadline和guard照常约束，故障不延deadline。最小AST提取原receive的假时钟fixture实际RED（guard阻塞301s、结果已就绪却旧断言失败），新实现GREEN；死亡、300s真实无响应、原绝对截止均拒绝。它验证了一个可复现错误路径，不声称已经证明原历史卡死唯一起因。
+
+资源只CPU8..15/800%Nice19/8GiBnoSwap，7workers8..14、部署1thread/CPUonly。Phase只资源metadata，冲突仅暂停自己Stage组、截止照走。强守卫覆盖原T729全部98PID退出、unit/finalizer/原T730relay及全部旧根，不修改历史PID身份证明。科学活跃只读监督，无外写runs/archive/source或重复launch。
+
+原预算77463522physics/2596cmd减实际20475511/1050后剩余56988011physics/1546cmd；新schedule仍须不超该剩余，所有physics/命令/准备/审计实账独立并与原账合核。own960MiB，旧+续接仍≤原1664MiB；global9.5GiB+128MiB余量/10GiB硬限/free40GiB，原件0deleted。仅300s新工程准备上界，复用原学习预检不重消费。远端source与备份离线DEFERRED，0请求0transport；本地exactGit/protocol/SHA锁定唯一launch，one-shot本机finalizer等全部科学真退后报告verified/provisional/failed/missing。
+
+原T730因前序不完整停止的合同不复活。原第一臂完整exposed174缺测意味着两臂不构成完整四格比较，组合接力本次不自动启动；该缺项最终必须披露。T698保留，完整工程续接也不等于算法有效。
