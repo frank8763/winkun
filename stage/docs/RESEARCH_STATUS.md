@@ -1,3 +1,7 @@
+2026-11-25 T724固定容量MC同步旧行为保持验收结束：COMPLETE，完整=True、practical=False；48Actor+48ValueAdam/0扩容，详见day_20261125/t724/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
+
+2026-11-25 用户要求继续推进，T724同步MC与旧行为KL保持已唯一启动：同B0/20198头、12块48Actor+48Value各live-shadow-independent，预检各2另计/旧4096冻结；完整T721同预算MC控制按SHA复用，首24fresh+12exact原B0共同数据复用0重物理，其余396新训练science及完整692验收，共1088science/1298cmd/41801301physics最大。真实worker/helper、全403标签末批边界、梯度与独立状态预检PASS。首块live/shadow各4Actor4Value已完成且保持项实际产生梯度，7workers8..14推进；6887输入SHA0变化。原准备selfguard/sigma列表拒绝零步失败保留。新学习17:00/native20:15/all21:00及更早action从严，localGit精确源b59154da/remoteDEFERRED，无外部heartbeat；T698保持，见day_20261125/t724。T723原FAILED不改，0更新切片诊断明确最后36行误取1024标签，原auditaction不足完整重建准入，独立续接未launch/0Adam0physics，不以新ID延长。
+
 2026-11-25 T723固定容量函数回放整合验收结束：FAILED，完整=False、practical=False；16Adam/0扩容，详见day_20261125/t723/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
 
 2026-11-25 T722固定B0/MC小头参数各半插值验收结束：COMPLETE，完整=True、practical=False；0学习/0扩容，详见day_20261125/t722/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
