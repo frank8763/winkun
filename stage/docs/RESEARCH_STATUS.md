@@ -1,3 +1,9 @@
+2026-11-26 T729两固定机制对照结束：FAILED，完整=False；详见overnight_20261125_26/t729/PAIRED_RESULTS及FINDINGS，T698保留，无自动下一科学任务。
+
+2026-11-25 21:43 用户要求效果不足时合理通宵接力，T730单一条件组合候选已写好并挂本机one-shot等待：stage-t730-relay.service/PID1247174，14项新源码合同SHA一致，尚未科学注册/预检/launch，0forward/optimizer/native。只等T729科学及offline-finalizer全实际退出并读取两臂完整审计结果；任一practical门过则停止，两臂均完整但未过才在全账/实际储存/完整最坏deadline重新准入后执行唯一safe目标+sigma退火组合。同B0/seed/20198头/48ActorValue，独立新每角色50含预检，旧4096与T729100账不变。完整最坏13740s/own832MiB，仍限9.5GiB准入+128MiB余量/10GiB硬限/free40GiB，07:30/08:15/09:00不延；不够明确NOT_ADMITTED，不重跑旧physics、不扫来源seed权重。T729当前第一臂训练12/12及独立48Actor48Value重建PASS，正在old403验收，第二臂仍待原driver顺序执行；6997锁定输入SHA0变化，无当前能力结论。详见overnight_20261125_26/t730/{PLAN,RELAY_CONTRACT,SUPERVISION}，T698保留。
+
+2026-11-25 21:07 T729两固定机制通宵对照已唯一实际启动：safe_terminal_target先行、sigma_annealing后行，各同B0/20198头/144old144new/48ActorValue，完整old403/exposed174/recovery18/另24验收；共每角色Actor100/Value100含两臂预检，旧4096不变。用户明确授权11月26日07:30停学习/08:15停native/09:00全停和仅本组9.5GiB磁盘准入，10GiB硬限/8GiB RAM/原件0删除不变。预检三角色一致、安全终止标签及sigma序列化/恢复/实际worker零物理加载PASS；6997锁定输入SHA0变化。当前安全目标组完成2/12训练块、正式live/shadow各8Actor8Value，无最终能力结论。科学unit/driver/helper/七worker8..14推进，独立本机offline-finalizer已启动，无外部heartbeat/联网依赖；source本地e5e2b320，远端明确DEFERRED。注册最坏完整路径11月26日03:52:36，更早action绝对期限仍从严；完整组结果见overnight_20261125_26/t729，T698保持，无额外方法队列。
+
 2026-11-25 T728冻结最终策略采样/均值对照结束：COMPLETE，完整=True；见day_20261125/t728/PAIRED_RESULTS和FINDINGS，0学习，T698保持，无自动新训练。
 
 2026-11-25 T727完整复盘已完成：20:11:22结束/五独立auditPASS/全部science-driver-helper-finalizer退出；同candidate旧366/403、曝光65/174碰撞58、恢复3/18、另24为9/24，未达权衡门。零模型forward/梯度/优化器/native的后处理236.158s核验1326来源SHA，实际奖励为折扣势函数+goal/collision/timeout，非字面binarysafe目标；训练噪声成功与最终均值部署尚缺同模型成对验证，不能宣称已定位单一根因。T725六点不支持严重梯度压制，停止权重试探；下一冻结MC/T727同18恢复×3seed/216science/9772968physics诊断仅DRAFT未REGISTERED/未launch，不新增学习或延20:00。详见day_20261125/t727_postmortem/FINDINGS及NEXT_FROZEN_PROBE_DRAFT；T698保留。
