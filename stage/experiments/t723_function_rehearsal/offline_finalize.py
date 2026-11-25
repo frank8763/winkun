@@ -35,7 +35,7 @@ def main():
     C.stopped();
     analysis();C.save(D/'DEFERRED_TRANSPORT.json',dict(state='LOCAL_RESULTS_COMPLETE_REMOTE_PRIMARY_AND_FINAL_SOURCE_PENDING',new_remote_requests=0,all_models_and_raw_preserved=True))
     C.save(D/'FINALIZER_DONE.json',dict(state='STOPPED',network_required=False,no_next_science=True,remote_work_pending=True,epoch=time.time()))
-    paths=['stage/docs/day_20261125/t723','stage/experiments/t723_function_rehearsal','stage/docs/RESEARCH_STATUS.md','stage/docs/weekend_20261120_23/LEDGER.json'];subprocess.run(['git','add','--',*paths],check=True,cwd=C.ROOT);subprocess.run(['git','commit','-m','Save complete T723 fixed interpolation controls and offline receipts'],check=True,cwd=C.ROOT)
+    paths=['stage/docs/day_20261125/t723','stage/experiments/t723_function_rehearsal','stage/docs/RESEARCH_STATUS.md','stage/docs/weekend_20261120_23/LEDGER.json'];subprocess.run(['git','add','--',*paths],check=True,cwd=C.ROOT);subprocess.run(['git','commit','-m','Save complete T723 function rehearsal controls and offline receipts'],check=True,cwd=C.ROOT)
 if __name__=='__main__':
     try:main()
     except BaseException:C.save(D/'FINALIZER_FAILURE.json',dict(error=traceback.format_exc(),all_local_preserved=True,epoch=time.time()));raise

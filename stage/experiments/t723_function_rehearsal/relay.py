@@ -28,7 +28,11 @@ def preparation_charge_on_failure():
             if r['stage']=='BEFORE':counters[r['who']]+=1
     l.setdefault('new_wednesday_experiments',[]).append(dict(id='T723_PREPARATION',state='FAILED_NO_FORMAL_SCIENCE',science_seconds=1200,new_Actor_Adam_each=counters,raw_preserved=True));save(f,l);save(D/'PREPARATION_FAILURE_CHARGED.json',dict(science_seconds=1200,Actor_Adam_each=counters))
 def main():
-    assert not (D/'RELAY_STARTED.json').exists();auth=read(D/'AUTHORIZATION.json');save(D/'RELAY_STARTED.json',dict(pid=os.getpid(),epoch=time.time(),offline=True,unique=True))
+    auth=read(D/'AUTHORIZATION.json')
+    if (D/'RELAY_STARTED.json').exists():
+        old=read(D/'RELAY_STARTED.json');assert not Path('/proc',str(old['pid'])).exists() and not (D/'RELAY_RESUMED.json').exists() and not (ROOT/'stage/runs/t723_function_rehearsal').exists()
+        save(D/'RELAY_RESUMED.json',dict(pid=os.getpid(),prior_pid=old['pid'],epoch=time.time(),reason='Finish static orchestration checks before scientific preparation; no consumed work repeated'))
+    else:save(D/'RELAY_STARTED.json',dict(pid=os.getpid(),epoch=time.time(),offline=True,unique=True))
     # Worst1200prep+3600fit+a complete eval/audits/closing reserve, no rollingdeadline.
     while True:
         if time.time()+1200+2400+1200+7350+990+300+180>=auth['absolute_all_stop']:save(D/'RELAY_DONE.json',dict(state='NOT_ADMITTED_FULL_WORST_PATH',no_new_science=True));return

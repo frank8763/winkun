@@ -8,7 +8,7 @@ import acquisition_native as RN
 
 def main():
     start=time.time();C.old_stopped();C.unit_stopped(C.UNIT);assert C.read(C.ROOT/'stage/docs/day_20261125/t722/PAIRED_RESULTS.json')['complete_all_panels'];assert C.read(C.ROOT/'stage/runs/t722_mc_interpolation/FINAL_REPORT.json')['state']=='COMPLETE';assert not C.OUT.exists();C.OUT.mkdir();(C.OUT/'fit').mkdir();RN.Base.G._real_affinity(0,{15});L.torch.set_num_threads(1);L.torch.use_deterministic_algorithms(True)
-    p=C.read(C.ROOT/'stage/runs/t722_mc_interpolation/protocol.json');ref=p['_study_data'];assert C.sha(ref['path'])==ref['sha256'];p.update(C.read(ref['path']));p.update(C.read(C.DOC/'AUTHORIZATION.json'));p.update(initial_model=p['candidate_model'],max_bytes=1536*2**20,child_bytes=640*2**20,global_bytes=10*2**30,admission_bytes=8*2**30,fit_main_seconds=2400,fit_audit_seconds=1200)
+    p=C.read(C.ROOT/'stage/runs/t722_mc_interpolation/protocol.json');ref=p['_study_data'];assert C.sha(ref['path'])==ref['sha256'];p.update(C.read(ref['path']));p.update(C.read(C.DOC/'AUTHORIZATION.json'));p.pop('fixed_interpolation',None);p.update(new_learning=True,new_optimizer='ActorAdam',new_Actor_Adam_each=17,initial_model=p['candidate_model'],max_bytes=1536*2**20,child_bytes=640*2**20,global_bytes=10*2**30,admission_bytes=8*2**30,fit_main_seconds=2400,fit_audit_seconds=1200)
     assert C.used(C.ROOT/'stage/runs')+p['max_bytes']+128*2**20<8*2**30
     def guard():assert time.time()<min(start+1150,p['absolute_learning_stop']-3600);C.M.resource_wait(p['absolute_all_stop'])
     import mujoco
