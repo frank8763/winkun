@@ -1,3 +1,5 @@
+2026-11-25 T727完整复盘已完成：20:11:22结束/五独立auditPASS/全部science-driver-helper-finalizer退出；同candidate旧366/403、曝光65/174碰撞58、恢复3/18、另24为9/24，未达权衡门。零模型forward/梯度/优化器/native的后处理236.158s核验1326来源SHA，实际奖励为折扣势函数+goal/collision/timeout，非字面binarysafe目标；训练噪声成功与最终均值部署尚缺同模型成对验证，不能宣称已定位单一根因。T725六点不支持严重梯度压制，停止权重试探；下一冻结MC/T727同18恢复×3seed/216science/9772968physics诊断仅DRAFT未REGISTERED/未launch，不新增学习或延20:00。详见day_20261125/t727_postmortem/FINDINGS及NEXT_FROZEN_PROBE_DRAFT；T698保留。
+
 2026-11-25 T727固定容量联合训练加旧行为KL保持验收结束：COMPLETE，完整=True、practical=False；48Actor+48ValueAdam/0扩容，详见day_20261125/t727/FINDINGS及PAIRED_RESULTS。T698保持，无自动下一科学任务。
 
 2026-11-25 用户下一步开始后T727联合训练+旧行为KL已唯一启动：同T726B0/20198头/144old144new/12块48ActorValue，仅加入T724beta1精确旧403latentGaussianKL，预检各2+formal48=50独立新账。原B0首24fresh+12exact完整源复用不重物理，新增396train+692eval=1088science/1298cmd/38731761physics最大；完整403/174/18/24同candidate验收。三角色Adam/owncarry/真实worker/helper/corruptpayload预检PASS，6923锁定输入SHA0变化，local源c08f2900/remoteDEFERRED，offlinefinalizer已启动。原今晚20:00学习/23:00native/23:30全停和action更早绝对不延；worstpath22:24内，own832MiB/global8GiB+128MiBmargin结构准入，无删原件。T698保留，不称完整CLEAR/新算法，不自动下一轮。见day_20261125/t727。
