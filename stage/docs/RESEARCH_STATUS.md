@@ -1,3 +1,9 @@
+2026-11-26 T738完整复核与下一T739方案完成：resetAdam新7/12对照BC8/12/原继承0/12，新增2丢3（2碰撞），新训练/行为audit全PASS，15038inputSHA0失配、全部PID/unit/finalizer真退。首新Adam步组合loss恶化/KL.148，reset只部分缓解，非净能力进步或旧403/174门。T739仅设计：沿用T211/T216已有接受前loss改善+逐任务latentKL/完整Adam回退，在当前GRU与T738匹配控制下验证，非创新或安全保证；历史T211/T216新LEFT失败和T674/678反证明确保留。内核/预检/最坏预算仍pending，0新forward/gradient/optimizer/native、未注册未launch，不自动改时段；20:00学习/22native22:30all与更早deadlines保持。见t738/INTERPRETATION、t739/PLAN。
+
+2026-11-26 T738仅ActorAdam状态重置对照结束：COMPLETE，完整=True，BC8/12→原保留Adam0/12→新reset7/12；完整参数/数据/4epoch不变，见t738/PAIRED_RESULTS。原T735训练audit缺测不改，不冒称遗忘已解决或泛化；T698保留，无自动下一科学任务。
+
+2026-11-26 T738已19:11:56唯一实际launch：stage-t738.service MainPID1512708/driver1512710/helper1512720/train1512736，离线finalizer1512757仅stdlib等待真退。当前正式ActorAdam reset新分支4/4更新/每role，livecalls={'actor': 0, 'value': 0}，随后independent审计和同12确定性12fresh+12exact；15038inputstat0变化、CPU15学习/后7worker8..14、Phase无物理核冲突、约0.8GiB。用户20:00学习含审计/22native22:30all，registered更早rootnative19:46:11/all19:51:11从严；预计20—30min、最坏19:50附近结果。仅Actoroptimizer状态变量，原保留Adam控制复用，T735FAILED/训练audit缺测/T698全保留，无自动下一任务；source3eae0415/remoteDEFERRED。
+
 2026-11-26 T738已REGISTERED未launch：本组用户明确授权20:00学习含independent/22native22:30all，早于各action从严；BC参数/Value及optimizer完全一致，仅重置ActorAdam moment/step，原24首轮数据/12demo/4epoch/lr/clip/GRU/容量全固定；原保留Adam控制T736直接复用不重学。真实preflight每role1Actor1Value三份完全一致/完整resume/worker/helperPASS，正式新4/4各role，旧4096账不变。15038inputs锁定，own96MiB/global9.5GiB不增、0删raw；Stage8..15与Phase2/5/7物理核无重叠，CPUonly。原T735FAILED及独立训练auditMISSING不改；T698保留，离线有限单组无自动下一实验。
 
 2026-11-26 T738仅ActorAdam状态重置对照已完整准备，未REGISTERED未launch：BC边界参数/Value及optimizer逐hash一致，仅ActorAdam moment与step清空，原24首轮数据+12demo复用，正式新4Actor/4Value各role+预检1/1，0重跑原控制。零更新合同PASS实际18.38s/0gradient0optimizer0native；原packedNPZ接口错误留原error/source，仅decoder修复未消费检查。代码/完整预算/反证review已保存，最坏约41min、own96MiB、既有campaigncap/9.5GiB不增。19:00学习已过，需本组新明确学习时段才做真实预检和训练；原22native22:30all不延。T735FAILED/独立audit缺测不改，T698保留，无自动队列。见t738/PLAN。
