@@ -1,3 +1,11 @@
+2026-11-26 用户要求深入复盘/路线规划完成：71项Stage证据SHA核验，0forward/梯度/optimizer/native。T703同policy174合并77safe/53collision、old403全保，B0392/92、MC299/101等证据矩阵已对齐。新增回溯T669—T686：结果约束/全407采样/参数探索/OPE已有失败与反例，结果约束提案NOT_READY，不换名再跑。下一唯一建议是B0初始化/固定部署容量/明确完整可塑性+成功经验辅助闭环获取正参考；先数据/GRU梯度/预算合同，通过再研究共同可行性和保持。建议工程门与论文主张分开；未REGISTERED未launch，无新时段或自动队列，原17:00/20:15/21:00不延。见review_20261126/ROADMAP、PRIMARY_ROUTE_REVIEW、OUTCOME_CONSTRAINT_PROPOSAL。T698和全部原始失败/raw保留。
+
+2026-11-26 T734于14:52:28完整结束：六训练和三验收audit全PASS，最终exposed174 safe0/collision0/timeout174、另24 safe0/collision0/timeout24；首64探针safe0/collision12。冻结准入方案不足，少碰撞非能力成功。science/driver/helper/finalizer全真退，14559inputSHA0失配。现12训练任务各有既有原起点成功源，12rawSHA核验，仅两policy训练用库存非单policy12of12；完整数据/奖励/clock/动作合同待审，下一学习未注册未launch。T698/原失败/raw保留；17:00学习等截止不延。
+
+2026-11-26 T734完整网络从零TD3资格结束：COMPLETE，完整=True、新能力标记=False；见day_20261126/t734/PAIRED_RESULTS及FINDINGS。旧403未安排，不称遗忘或完整新旧比较；T698保留，无自动下一科学任务。
+
+2026-11-26 T734固定Critic先行机制试验已唯一launch：同T732初始SHA/seed/24轮/奖励/lr/sigma/完整MLP，仅前1024Critic禁Actor，之后原delay2；正式Actor1024/Critic3072各live-shadow-independent，加实际预检1/3独立新账。原首24fresh+6exact SHA/audit复用0重物理；round8首64Actor同12起点探针及最终完整174+另24固定，不按中期选择。old403 NOT_SCHEDULED，不称遗忘或完整新旧比较。真实worker/helper/EMA门槛/完整resume预检PASS，14559输入锁定；stage-t734.service/driver1385873、本机offlinefinalizer已接，无网络/外部heartbeat依赖。source本地f4b67601/remoteDEFERRED；own1000MiB/global9.5GiB+margin/10GiBhard不增，原17:00学习/20:15native/21:00及更早action从严，登记worst16:44:20。T698及所有FAILED/raw保持，无自动下一候选。
+
 2026-11-26 T733已12:06:47完整结束：initial/first64同12训练原起点均0/12、均12timeout/0collision，两臂各12fresh+12exact及独立audit PASS；final1536的0/12按T732原audit复用。首64后所有12终点距目标较initial更远，均值4.734→8.117m，最近距离4项改善/8项恶化，不等于成功率下降或唯一Critic根因。0学习/2162852physics/76cmd；14396输入SHA0失配，science/driver/helper/workers/offlinefinalizer全实际退出。T698保留，无下一训练自动launch。见day_20261126/t733/PAIRED_RESULTS及FINDINGS。
 
 2026-11-26 T732完整只读复盘：576fresh安全0，首64Actor后固定384状态两维饱和100%，首批归一化裁剪0；11954来源SHA符，0新增物理/梯度/optimizer，实际4.63s。T733固定initial/first64两模型同12原训练起点各12fresh+12exact的零学习对照已预检PASS并登记；最终1536模型0/12审计结果复用，不重复。仅本有限诊断，无自动新训练，T698保留。见day_20261126/t732_postmortem/FINDINGS及t733/PLAN。
