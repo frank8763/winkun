@@ -1,8 +1,8 @@
 {
-  "physics": 877821492,
-  "commands": 38014,
-  "science_seconds": 175757.79297141457,
-  "audit_seconds": 14248.408012628555,
+  "physics": 878826982,
+  "commands": 38052,
+  "science_seconds": 176758.218493742,
+  "audit_seconds": 14490.626571893692,
   "transport_seconds": 17992.76906633377,
   "Actor_live": 4089,
   "Actor_shadow": 4089,
@@ -2257,14 +2257,45 @@
     },
     {
       "id": "T739",
-      "state": "RESERVED",
+      "state": "COMPLETE",
       "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t739_accepted_step",
       "max_physics": 1081426,
       "max_commands": 38,
       "new_Actor_Adam_each": 5,
       "new_Value_Adam_each": 5,
       "preparation_accounted_separately": "T739_PREPARATION",
-      "new_RL": true
+      "new_RL": true,
+      "accounted": {
+        "physics": 1005490,
+        "commands": 38,
+        "science_seconds": 698.8664412498474,
+        "audit_seconds": 242.21855926513672,
+        "new_optimizer_each": {
+          "live": {
+            "actor": 5,
+            "value": 5
+          },
+          "shadow": {
+            "actor": 5,
+            "value": 5
+          },
+          "independent": {
+            "actor": 5,
+            "value": 5
+          }
+        },
+        "new_RL": true
+      },
+      "final_analysis_seconds": 1.5590810775756836
+    },
+    {
+      "id": "T740_PREPARATION_METADATA",
+      "science_seconds_charged_upper": 300,
+      "new_native": 0,
+      "new_gradient": 0,
+      "new_optimizer": 0,
+      "actual_work": "read_only_fixed_BC_prefix_inventory_and_result_checks",
+      "epoch": 1795697701.6575825
     }
   ]
 }
