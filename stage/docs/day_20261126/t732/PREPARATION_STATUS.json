@@ -1,0 +1,177 @@
+{
+  "state": "PREPARING_NOT_REGISTERED_NOT_LAUNCHED",
+  "checked_beijing": "2026-11-26T09:07:23.660420+08:00",
+  "cpu_resources_metadata_only": {
+    "state": "PASS",
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stage_physical_cores": [
+      [
+        "0",
+        "10"
+      ],
+      [
+        "0",
+        "11"
+      ],
+      [
+        "0",
+        "12"
+      ],
+      [
+        "0",
+        "13"
+      ],
+      [
+        "0",
+        "14"
+      ],
+      [
+        "0",
+        "15"
+      ],
+      [
+        "0",
+        "8"
+      ],
+      [
+        "0",
+        "9"
+      ]
+    ],
+    "phase_process_metadata_only": [
+      {
+        "pid": 1297783,
+        "allowed_cpus": [
+          5
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1297786,
+        "allowed_cpus": [
+          5
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306587,
+        "allowed_cpus": [
+          5
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306606,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306609,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306610,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306611,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306645,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306646,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1306647,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1307509,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      }
+    ],
+    "CPUQuota": "800%",
+    "Nice": 19,
+    "CPUWeight": 10,
+    "MemoryMax": 8589934592,
+    "MemorySwapMax": 0,
+    "GPU": "cuda0geometry_only_cpu_exact_deployment"
+  },
+  "predecessor_units": {
+    "stage-t729-partition.service": {
+      "MainPID": "0",
+      "ActiveState": "inactive"
+    },
+    "stage-t729-partition-offline-finalizer.service": {
+      "MainPID": "0",
+      "ActiveState": "inactive"
+    },
+    "stage-t731-resource-relay.service": {
+      "MainPID": "0",
+      "ActiveState": "inactive"
+    },
+    "stage-t731.service": {
+      "MainPID": "0",
+      "ActiveState": "inactive"
+    },
+    "stage-t731-offline-finalizer.service": {
+      "MainPID": "0",
+      "ActiveState": "inactive"
+    }
+  },
+  "preparation_source_sha256": {
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t732_full_network_td3/build_plan.py": "3e7583ba8c3833461d451a6d7cf49cd34d63f2d93a10b4178a2fccda7b2d3137",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t732_full_network_td3/td3_core.py": "faa159627d528a58676ccc0c4a8b0e6a1a431923aeea1abe32927e3bab42acc3",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t732_full_network_td3/task_schedule_draft.json": "449fa917e98055d407768a70552703a7ad03b30e1d062a0f81c7faeee017d18b",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/day_20261126/t732/PLAN.md": "4bde65494a73e10a29cf590a65237f537c901690875fccdd7149b941ade7bed0",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/day_20261126/t732/PLAN_DRAFT.json": "ad3ae8bc672863198fc8659e7ec8f446f650671868b97e9178ac66de653370df",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/day_20261126/t732/PRIMARY_IMPLEMENTATION_REVIEW.md": "68c345734ec12effd91260db96a976a09c7fc2479e874589f6250c589dc1761b",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/day_20261126/t732/STATIC_PREFLIGHT.json": "45d6dde6a09345511370e681ad0712db7755412715e3fed2ade8257f81fc8bb4",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t732_full_network_td3/native_actor.py": "5fc28474089887996c93d3a6e3c432158492da51e01185b7ab2da738cbc98800"
+  },
+  "actual_model_forward": 0,
+  "actual_gradient": 0,
+  "actual_optimizer": 0,
+  "actual_native": 0,
+  "scientific_root_exists": false,
+  "new_window": "REQUIRED_BEFORE_RUNTIME_PREFLIGHT_AND_LEARNING",
+  "native_runtime_implementation": "PENDING",
+  "old_originals_preserved": true,
+  "native_actor_adapter": "WRITTEN_SYNTAX_PASS_NOT_LOADED"
+}

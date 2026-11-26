@@ -1,3 +1,7 @@
+2026-11-26用户要求下一步已进入T732完整网络TD3可学习性准备：从零120→128→128→2 Actor32258/TwinCritic64770，无冻结父policy/无GRU/无旧任务保持项，仅固定12新原起点576fresh+144exact，最终完整601起点+55exact；正式Actor1536/Critic3072各live-shadow-independent加预检1/2独立账拟定。学习内核及元数据/语法静态检查已完成、0forward/梯度/optimizer/native；运行适配/真实预检尚待，未REGISTERED未launch/无科学root，不称实验已运行。最坏19230s/54,771,724physics/1754cmd、own1280MiB，campaign剩余静态可容；需新今天时段及T732专属9.5GiB准入授权，昨夜07:30/08:15/09:00已过不可沿用。原T729失败与T731relay OOM证据全部保持，T698保留。见day_20261126/t732/{PLAN.md,PLAN_DRAFT,STATIC_PREFLIGHT,PREPARATION_STATUS,PRIMARY_IMPLEMENTATION_REVIEW}。
+
+2026-11-26早晨实际复核：T729R2于00:01:26完成，sigma退火完整训练及四面板auditPASS，旧368/403、曝光89/174碰撞41、恢复7/18、另24为9/24；较T727新+24/旧+2但较B0旧-24/新-3，未过实用门，T698保留。safe-only原曝光174和恢复18完整missing不填补。追加T731的resource-relay于00:01:38被systemd记录oom-kill/SIGKILL，未REGISTERED/未建scientificroot/0学习0native，且无DONE；具体OOM机制未定位，不能把收集后的inactive/Result=success当完成。当前science/helper/driver/finalizer/relay均已实际退出，8929锁定输入SHA0失配/模型SHA全符；07:30学习和08:15native已过，不补启动或延时。见day_20261126/OVERNIGHT_STATUS_CHECK.json，旧FAILED/error/raw全保留。
+
 2026-11-26 T729R2两固定机制对照结束：COMPLETE，完整=False；详见overnight_20261125_26/t729_partition/PAIRED_RESULTS及FINDINGS，T698保留，无自动下一科学任务。
 
 2026-11-26 T729R两固定机制对照结束：FAILED，完整=False；详见overnight_20261125_26/t729_recovery/PAIRED_RESULTS及FINDINGS，T698保留，无自动下一科学任务。

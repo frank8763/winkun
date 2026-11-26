@@ -1,0 +1,127 @@
+{
+  "state": "DRAFT_PENDING_NEW_WINDOW_AND_FULL_PREFLIGHT",
+  "scientific_registered": false,
+  "scientific_launched": false,
+  "raw_sigma": [
+    0.2,
+    0.2
+  ],
+  "gamma_native": 0.999966667222216,
+  "task_schedule": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t732_full_network_td3/task_schedule_draft.json",
+    "sha256": "449fa917e98055d407768a70552703a7ad03b30e1d062a0f81c7faeee017d18b"
+  },
+  "full_actor_parameters": 32258,
+  "full_twin_critic_parameters": 64770,
+  "train_GRU": false,
+  "frozen_pretrained_policy": false,
+  "from_scratch": true,
+  "old_task_loss": false,
+  "train_fresh": 576,
+  "train_exact": 144,
+  "eval_fresh": 601,
+  "eval_exact": 55,
+  "max_physics": 54771724,
+  "max_commands": 1754,
+  "formal_Actor_Adam_each": 1536,
+  "formal_twin_Critic_Adam_each": 3072,
+  "preflight_Actor_each": 1,
+  "preflight_Critic_each": 2,
+  "max_Actor_Adam_each": 1537,
+  "max_Critic_Adam_each": 3074,
+  "independent_roles": [
+    "live",
+    "shadow",
+    "independent"
+  ],
+  "old_4096_counters_unchanged": true,
+  "max_bytes": 1342177280,
+  "structural_upper_bytes": 1202946686,
+  "observed_global_bytes": 8601858215,
+  "requested_admission_bytes": 10200547328,
+  "hard_global_bytes": 10737418240,
+  "reserve_margin_bytes": 134217728,
+  "free_required_bytes": 42949672960,
+  "worst_seconds": 19230,
+  "schedule": [
+    {
+      "kind": "train",
+      "round_start": 0,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "train",
+      "round_start": 4,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "train",
+      "round_start": 8,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "train",
+      "round_start": 12,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "train",
+      "round_start": 16,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "train",
+      "round_start": 20,
+      "rounds": 4,
+      "main_seconds": 1200,
+      "audit_seconds": 450,
+      "close_seconds": 60
+    },
+    {
+      "kind": "evaluate",
+      "panel": "old403",
+      "main_seconds": 3000,
+      "audit_seconds": 360,
+      "close_seconds": 60
+    },
+    {
+      "kind": "evaluate",
+      "panel": "exposed174",
+      "main_seconds": 2700,
+      "audit_seconds": 300,
+      "close_seconds": 60
+    },
+    {
+      "kind": "evaluate",
+      "panel": "prospective24",
+      "main_seconds": 750,
+      "audit_seconds": 180,
+      "close_seconds": 60
+    }
+  ],
+  "main_seconds": 13650,
+  "audit_seconds": 3540,
+  "preparation_seconds": 900,
+  "final_seconds": 300,
+  "new_learning_window": "PENDING_EXPLICIT_USER_TIME_AUTHORIZATION",
+  "new_storage_scope": "PENDING_T732_SPECIFIC_AUTHORIZATION",
+  "actual_forward": 0,
+  "actual_gradient_evaluations": 0,
+  "actual_optimizer": 0,
+  "actual_native": 0
+}
