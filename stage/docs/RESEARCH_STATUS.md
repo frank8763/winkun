@@ -1,3 +1,5 @@
+2026-11-26 T735固定容量全可塑性获取参考已REGISTERED未launch：14582inputs锁定、完整kernel/来源history/worker/helper预检PASS；B0初始化/87780可塑含GRU37248/部署2783560B不增，256BC+12轮自身PPO，正式Actor304/Value48每role，预检2/1独立账；原sourceσ校验失败保留且0学习/physics，仅未执行准备最小修复。精确支持裁剪12轨迹forward/gradient差0、监督步26.33→2.44s。用户明确授权本组19:00学习/22:00native/22:30全停；全worst约3h25，仍受更早action约束。0传统导航/0旧保持，完整旧403/新174/另24最终验收。仅本机离线有限driver，无自动下一组；T698/全部旧失败raw保留。
+
 2026-11-26 用户追问顶刊支撑并要求继续：已落地review_20261126/PAPER_CLAIM_CONTRACT及ACQUISITION_CONTRACT；当前没有合格算法创新/联合改善证据，不承诺期刊。B0实物权重/12成功源NPZ结构与14项SHA检查完成，部署2783560B，拟可塑87780参数（GRU37248），几何buffer固定；仅metadata实际0.84s，独立science上界60一次计，0forward/梯度/optimizer/native。完整数据/GRU梯度/学习与最坏预算合同仍未过，无新训练REGISTERED/launch，17:00/20:15/21:00不延，T698及全部原始失败/raw保留。
 
 2026-11-26 用户要求深入复盘/路线规划完成：71项Stage证据SHA核验，0forward/梯度/optimizer/native。T703同policy174合并77safe/53collision、old403全保，B0392/92、MC299/101等证据矩阵已对齐。新增回溯T669—T686：结果约束/全407采样/参数探索/OPE已有失败与反例，结果约束提案NOT_READY，不换名再跑。下一唯一建议是B0初始化/固定部署容量/明确完整可塑性+成功经验辅助闭环获取正参考；先数据/GRU梯度/预算合同，通过再研究共同可行性和保持。建议工程门与论文主张分开；未REGISTERED未launch，无新时段或自动队列，原17:00/20:15/21:00不延。见review_20261126/ROADMAP、PRIMARY_ROUTE_REVIEW、OUTCOME_CONSTRAINT_PROPOSAL。T698和全部原始失败/raw保留。
