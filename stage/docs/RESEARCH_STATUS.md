@@ -1,3 +1,9 @@
+2026-11-26 T737零更新固定history分析完成：24首批rollout/7416decision与12demo，共72完整history forward、47来源SHA、实际10.06s（science300上界一次）。BC→firstRL四Actor步后，裁剪代理loss约0→.06054，demo损失×123.47，组合loss更差；旧样本近似KL.10446/clipratio越界57.93%，latentGaussianKL均值.10879。连同T736同12确定性8→0→0，定位首RL块优化失稳，而非已证唯一Value/Adam/GRU根因。源码确认BC与RL共用Adam，下一仅“重置Actor Adam状态”的单变量诊断草案NOT_REGISTERED，无新梯度/native/模型；19:00学习截止保持，原T735FAILED/independentaudit缺测不修，T698保留。见t737/FINDINGS与NEXT_OPTIMIZER_TRANSITION。
+
+2026-11-26 T736固定模型同12起点零学习诊断结束：COMPLETE，完整=True；BC/firstRL/thirdRL safe=[8, 0, 0]，见day_20261126/t736/PAIRED_RESULTS。原T735FAILED/训练audit缺测不改，不作旧403/174泛化或具体梯度因果结论。T698保留，无下一自动科学任务。
+
+2026-11-26 T736已18:41唯一实际launch：stage-t736.service MainPID1497061/driver1497063/helper1497068/collector1497076；offlinefinalizer1497094仅stdlib等真退。当前bc模型同12原起点确定性诊断，七worker8..14，14821inputstat0变化、Phase资源metadata无冲突；0学习/0optimizer。后续firstRL/model0与thirdRL/model2由唯一driver顺序执行，各12fresh+12exact+audit，最坏约19:30结论，rootnative19:30:59/all19:35:59更早从严。T735FAILED/过期audit/全部raw不改，T698保留，无自动下一科学任务。
+
 2026-11-26 T736零学习固定模型同起点诊断REGISTERED未launch：T735BC/model0/model2各原12任务12fresh+12exact，36fresh+36exact/0梯度0optimizer0RL，14821inputs锁定，完整oldguard含T735FAILED+allPID/unit真退；预检三模型frozen/24旧完整history/腐坏拒绝/realworker与helperPASS。每arm600main180audit60收尾，原新授权22native/22:30all不延，登记更早rootnative约19:32/all19:37；不补T735过期audit，不称训练完整、旧403或174能力结论。仅固定checkpoint行为对照，T698及全部失败raw保留。
 
 2026-11-26 18:33复核T735真实FAILED：原train3500s不足，BC+shadow约2418s，仅完成3/12RL轮即450s下一完整块准入失败；原action18:01:35/childall18:27:35均已过，不重启/不补fit或原audit。完成BC256+RL12Actor/12Value各live-shadow（含prep累计270/13），formal independent0；新3598202physics/132cmd。旧403/新174/另24全MISSING，获取/联合门应读NOT_EVALUATED，原false只表示未过并非完整算法negative。训练采样17/24→0/24→2/24仅provisional不作确定性结论。所有science/driver/helper/worker/finalizer实际PID真退，14582inputstat0变；原error/raw/SEALED/T698保留。元数据AST已复现真实边界拒绝，无新forward/gradient/optimizer/native。见t735/CHECK_20261126_1833。
