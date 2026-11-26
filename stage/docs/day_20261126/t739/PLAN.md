@@ -1,6 +1,6 @@
 # T739草案：当前循环策略的接受前更新控制资格
 
-状态：**DRAFT_ONLY_NOT_REGISTERED_NOT_LAUNCHED**。用户本轮要求“检查，然后继续思考下一步的实验”，本文件是设计交付，没有启动新梯度、模型/仿真或自动队列。完整内核与资源预检尚未完成。原20:00学习（含independent）/22:00native/22:30all及更早action保持，不延T735/T738等旧job。
+状态：**KERNEL_IMPLEMENTED_ZERO_UPDATE_CONTRACT_PASS_NOT_REGISTERED_NOT_LAUNCHED**。用户已要求“继续推进”。内核/控制器/离线finalizer已实现，零梯度/零optimizer/零native合同实测19.20s通过；真实梯度及三角色预检仍待本组新学习时段授权。没有科学注册或启动。原20:00学习（含independent）/22:00native/22:30all及更早action保持，不延T735/T738等旧job。
 
 ## 为什么不是再换一个权重
 
@@ -50,3 +50,17 @@ Value的4次更新与T738定义一致，仅训练用；不得把Actor拒绝偷�
 原件全部保留，CPU8..15八physical/800%/Nice19/RAM8GiB/noSwap/CPUonly，Phase只资源metadata、冲突只让本Stage，global9.5GiB准入+128MiB余量/10GiB硬/free40GiB不增加。T738完成后实际剩余science约4842s/audit3752s、磁盘准入余量约665MB，均须注册时重新读实际账。本草案不授权超过剩余额度或新增时段。
 
 文献和已有反证见[PRIMARY_REVIEW.md](PRIMARY_REVIEW.md)。
+
+## 2026-11-26执行版本与准入预算
+
+实现位于`stage/experiments/t739_accepted_step`。零更新合同已核24完整history/12demo与owncarry/payload；固定BC参数/Value精确、初始KL逐ID均为0。完整36序列候选前向实测4.56s；非空合成Adam的全拒绝、异常恢复和1/4参数接受事务通过，0真实optimizer调用。前向速度不能替代真实三角色学习预检。
+
+最终锁定合同以本PLAN为准：下降至少1e-8，逐ID按两条rollout的decision数加权；逐ID对固定BC和preproposal两个KL均<=.01；四次提案机会，无拒绝后的额外补提案。PRIMARY_REVIEW中的1e-10和拒绝后停止是审查时草案建议，未执行；本实现保持本PLAN事前1e-8与固定四机会，不在结果后更改。全异常先完整回滚后抛错、结束作业。
+
+只在得到本组明确学习窗口且真实预检通过后唯一launch：每role预检1Actor/1Value，正式4Actor/4Value；新各5/5，拒绝也按实际Adam调用计。有限差分额外gradient独立注明，不混作optimizer更新。无新在线训练rollout；复用原24条已消费数据。仅最终不同policy做12fresh+12exact；全拒绝或逐tensor/sigma同BC直接复用原BC行为audit，0重物理。
+
+最坏准备总600s（其中零更新实际19.20s已计同一上界，不能再重复600）；正式live+shadow1200s、independent660s、评估600s、行为audit180s、两块close120s、source准备180s、final180s，总3720s=62min；注册另保守all3300/3600秒上界。当前science正式及final保留1980s、audit840s，完整fit/live-shadow-independent均必须在本组学习绝对截止前。
+
+own128MiB/child64MiB，结构raw上界78,274,428B；已用runs9,401,354,498B，本轮+128MiB margin仍低9.5GiB准入，10GiB硬限/RAM8GiB/free40GiB不变。旧模型、raw、失败0删除。只本机离线顺序运行；远端DEFERRED、0网络请求/0transport。
+
+原T738授权是仅本组且20:00结束学习。当前T739完整最坏不能在20:00前结束，因此请求仅T739学习含独立重演改至今天20:45；22:00native/22:30all不延。未收到授权不做真实gradient/optimizer预检或launch。不自动接后续方法、seed、权重或任务队列。
