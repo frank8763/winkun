@@ -33,7 +33,7 @@ def unit_stopped(unit):
     assert 'MainPID=0' in s.stdout and ('ActiveState=inactive' in s.stdout or 'ActiveState=failed' in s.stdout),(unit,s.stdout,s.stderr)
 
 def old_stopped():
-    spec=importlib.util.spec_from_file_location('t739_previous_guard',ROOT/'stage/experiments/t736_frozen_acquisition_probe/run.py')
+    spec=importlib.util.spec_from_file_location('t739_previous_guard',ROOT/'stage/experiments/t738_adam_transition/run.py')
     G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G);G.stopped()
     unit_stopped('stage-t738.service');unit_stopped('stage-t738-offline-finalizer.service');
     prior=read(ROOT/'stage/docs/day_20261126/t738/FINALIZER_DONE.json');assert prior['actual_science_driver_helper_workers_exit']

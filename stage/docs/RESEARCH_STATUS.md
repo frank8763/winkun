@@ -1,3 +1,5 @@
+2026-11-26 T739内核/控制器/离线finalizer已实现，零更新合同19.20s通过：24history/12demo完整来源与carry、逐ID初始KL0、非空合成Adam全拒绝/异常回退/缩步接受，0梯度/optimizer/native。真实梯度/三角色/worker/helper预检尚待；未REGISTERED未launch。当前原T738仅本组20:00学习不足T739完整最坏，已请求仅T73920:45学习/原22native22:30all不变，未授权不做真实预检。新准备600science已一次计，own128MiB/global9.5GiB+余量/10GiB硬限不增；全部旧失败/raw与T698保持。见day_20261126/t739/PLAN及IMPLEMENTATION_STATUS。
+
 2026-11-26 T738完整复核与下一T739方案完成：resetAdam新7/12对照BC8/12/原继承0/12，新增2丢3（2碰撞），新训练/行为audit全PASS，15038inputSHA0失配、全部PID/unit/finalizer真退。首新Adam步组合loss恶化/KL.148，reset只部分缓解，非净能力进步或旧403/174门。T739仅设计：沿用T211/T216已有接受前loss改善+逐任务latentKL/完整Adam回退，在当前GRU与T738匹配控制下验证，非创新或安全保证；历史T211/T216新LEFT失败和T674/678反证明确保留。内核/预检/最坏预算仍pending，0新forward/gradient/optimizer/native、未注册未launch，不自动改时段；20:00学习/22native22:30all与更早deadlines保持。见t738/INTERPRETATION、t739/PLAN。
 
 2026-11-26 T738仅ActorAdam状态重置对照结束：COMPLETE，完整=True，BC8/12→原保留Adam0/12→新reset7/12；完整参数/数据/4epoch不变，见t738/PAIRED_RESULTS。原T735训练audit缺测不改，不冒称遗忘已解决或泛化；T698保留，无自动下一科学任务。
