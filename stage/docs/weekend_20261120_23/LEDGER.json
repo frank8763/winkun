@@ -1,8 +1,8 @@
 {
-  "physics": 792185314,
-  "commands": 34589,
-  "science_seconds": 152464.0108735981,
-  "audit_seconds": 11634.096902608871,
+  "physics": 828446907,
+  "commands": 36343,
+  "science_seconds": 160305.89648703957,
+  "audit_seconds": 12768.844636917114,
   "transport_seconds": 17992.76906633377,
   "Actor_live": 4089,
   "Actor_shadow": 4089,
@@ -1931,14 +1931,61 @@
   "new_thursday_experiments": [
     {
       "id": "T732",
-      "state": "RESERVED",
+      "state": "COMPLETE",
       "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t732_full_network_td3",
       "max_physics": 54771724,
       "max_commands": 1754,
       "new_Actor_Adam_each": 1537,
       "new_Critic_Adam_each": 3074,
       "preparation_science_seconds": 900,
-      "new_RL": true
+      "new_RL": true,
+      "accounted": {
+        "physics": 36261593,
+        "commands": 1754,
+        "science_seconds": 6760.668564081192,
+        "audit_seconds": 1134.7477343082428,
+        "new_optimizer_each": {
+          "live": {
+            "actor": 1537,
+            "critic": 3074
+          },
+          "shadow": {
+            "actor": 1537,
+            "critic": 3074
+          },
+          "independent": {
+            "actor": 1537,
+            "critic": 3074
+          }
+        },
+        "new_RL": true
+      },
+      "final_analysis_seconds": 1.2170493602752686
+    },
+    {
+      "id": "T732_POSTMORTEM",
+      "state": "COMPLETE",
+      "science_seconds_charged_upper": 900,
+      "new_Actor": 0,
+      "new_Critic": 0,
+      "new_physics": 0,
+      "note": "Forward-only evidence postmortem, bounded once; no repeat charge.",
+      "actual_seconds": 4.631225109100342,
+      "actual_native": 0,
+      "actual_optimizer": 0,
+      "source_inputs_verified": 11954,
+      "upper_charge_already_recorded": true
+    },
+    {
+      "id": "T733",
+      "state": "RESERVED",
+      "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t733_first_update_probe",
+      "max_physics": 2162852,
+      "max_commands": 76,
+      "new_Actor_Adam_each": 0,
+      "new_Critic_Adam_each": 0,
+      "preparation_science_seconds": 180,
+      "new_RL": false
     }
   ]
 }
