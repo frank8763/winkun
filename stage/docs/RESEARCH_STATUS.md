@@ -1,3 +1,11 @@
+2026-11-26 T736零学习固定模型同起点诊断REGISTERED未launch：T735BC/model0/model2各原12任务12fresh+12exact，36fresh+36exact/0梯度0optimizer0RL，14821inputs锁定，完整oldguard含T735FAILED+allPID/unit真退；预检三模型frozen/24旧完整history/腐坏拒绝/realworker与helperPASS。每arm600main180audit60收尾，原新授权22native/22:30all不延，登记更早rootnative约19:32/all19:37；不补T735过期audit，不称训练完整、旧403或174能力结论。仅固定checkpoint行为对照，T698及全部失败raw保留。
+
+2026-11-26 18:33复核T735真实FAILED：原train3500s不足，BC+shadow约2418s，仅完成3/12RL轮即450s下一完整块准入失败；原action18:01:35/childall18:27:35均已过，不重启/不补fit或原audit。完成BC256+RL12Actor/12Value各live-shadow（含prep累计270/13），formal independent0；新3598202physics/132cmd。旧403/新174/另24全MISSING，获取/联合门应读NOT_EVALUATED，原false只表示未过并非完整算法negative。训练采样17/24→0/24→2/24仅provisional不作确定性结论。所有science/driver/helper/worker/finalizer实际PID真退，14582inputstat0变；原error/raw/SEALED/T698保留。元数据AST已复现真实边界拒绝，无新forward/gradient/optimizer/native。见t735/CHECK_20261126_1833。
+
+2026-11-26 T735固定容量全可塑性获取参考结束：FAILED、完整=False、获取门=False、联合标记=False；见day_20261126/t735/PAIRED_RESULTS及FINDINGS。监督+自身闭环RL，非新算法或泛化证明；T698保留，无自动下一科学任务。
+
+2026-11-26 T735已17:03唯一实际launch：stage-t735.service MainPID1474835/driver1474837/helper1474843/train1474844；本机离线wait-finalizer1474969已接，断网可顺序完成。当前BC live已28次BEFORE、Value0，尚未native；实际driver/helper/learner线程CPU15、约0.9GiB，14582inputstat0变化，资源metadata无Phase冲突。B0/87780可塑含GRU/固定2783560B、256BC+12轮PPO后完整old403/new174/另24；正式304Actor48Value各role加预检2/1，非新算法证明。用户新授权19:00学习（含独立重建）、22:00native、22:30全停，各action更早从严；按预算约20:30收尾，不保证正结果。source本地2c07570c/tree92be49ad精确/remoteDEFERRED；T698与所有旧失败raw保持，无自动下一科学任务。
+
 2026-11-26 T735固定容量全可塑性获取参考已REGISTERED未launch：14582inputs锁定、完整kernel/来源history/worker/helper预检PASS；B0初始化/87780可塑含GRU37248/部署2783560B不增，256BC+12轮自身PPO，正式Actor304/Value48每role，预检2/1独立账；原sourceσ校验失败保留且0学习/physics，仅未执行准备最小修复。精确支持裁剪12轨迹forward/gradient差0、监督步26.33→2.44s。用户明确授权本组19:00学习/22:00native/22:30全停；全worst约3h25，仍受更早action约束。0传统导航/0旧保持，完整旧403/新174/另24最终验收。仅本机离线有限driver，无自动下一组；T698/全部旧失败raw保留。
 
 2026-11-26 用户追问顶刊支撑并要求继续：已落地review_20261126/PAPER_CLAIM_CONTRACT及ACQUISITION_CONTRACT；当前没有合格算法创新/联合改善证据，不承诺期刊。B0实物权重/12成功源NPZ结构与14项SHA检查完成，部署2783560B，拟可塑87780参数（GRU37248），几何buffer固定；仅metadata实际0.84s，独立science上界60一次计，0forward/梯度/optimizer/native。完整数据/GRU梯度/学习与最坏预算合同仍未过，无新训练REGISTERED/launch，17:00/20:15/21:00不延，T698及全部原始失败/raw保留。

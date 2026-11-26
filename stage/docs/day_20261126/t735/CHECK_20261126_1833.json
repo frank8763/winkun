@@ -1,0 +1,42 @@
+{
+  "state": "FAILED_ENGINEERING_ADMISSION_COMPLETE_SCIENTIFIC_EVALUATION_MISSING",
+  "epoch": 1795689238.7339299,
+  "failure": "next full training block admission denied before round3 (zero indexed)",
+  "actual_predicate_ast": "time.time() + p['round_reserve_seconds'] < min(p['absolute_learning_stop'], rt.deadline)",
+  "observed_timestamp_predicate": false,
+  "edge_before": true,
+  "edge_after": false,
+  "original_action_deadline": 1795687295.9679816,
+  "original_child_all_deadline": 1795688855.9679816,
+  "original_action_and_child_deadlines_already_expired": true,
+  "BC_including_live_shadow_seconds": 2417.640512228012,
+  "observed_complete_round_seconds": [
+    290.14778661727905,
+    310.513986825943,
+    314.88486075401306
+  ],
+  "original_main_seconds": 3500,
+  "next_round_reserve_seconds": 450,
+  "formal_completed_BC_Actor_each_live_shadow": 256,
+  "formal_completed_RL_Actor_each_live_shadow": 12,
+  "formal_completed_RL_Value_each_live_shadow": 12,
+  "formal_independent_updates": 0,
+  "closed_loop_rounds_completed": 3,
+  "closed_loop_rounds_planned": 12,
+  "independent_training_audit": "MISSING",
+  "final_deterministic_panels": "ALL_MISSING",
+  "acquisition_gate": "NOT_EVALUATED",
+  "joint_gate": "NOT_EVALUATED",
+  "original_boolean_false_markers": "did not pass due incomplete; not complete algorithm negative",
+  "actual_science_driver_helper_workers_finalizer_all_absent": true,
+  "new_forward": 0,
+  "new_gradients": 0,
+  "new_optimizer": 0,
+  "new_native": 0,
+  "raw_and_failure_preserved": true,
+  "no_restart": true,
+  "original_unchanged_paths": {
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t735_plastic_acquisition/t735_runtime.py": "02dba9f17e515c8502f537951ce80d788dafd06ef13ebf0d9fbe7afa94e3e6dd",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t735_plastic_acquisition/SEALED.json": "d4dc155206dfad9868bbcce9da909d44819a61b2102b0d5b4d627aa3598b08ce"
+  }
+}

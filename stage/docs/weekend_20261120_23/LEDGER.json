@@ -1,7 +1,7 @@
 {
-  "physics": 870327788,
-  "commands": 37730,
-  "science_seconds": 170167.42918567086,
+  "physics": 873925990,
+  "commands": 37862,
+  "science_seconds": 173688.8492980423,
   "audit_seconds": 14059.456897735596,
   "transport_seconds": 17992.76906633377,
   "Actor_live": 4089,
@@ -2105,7 +2105,7 @@
     },
     {
       "id": "T735",
-      "state": "RESERVED",
+      "state": "FAILED",
       "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t735_plastic_acquisition",
       "max_physics": 38550334,
       "max_commands": 1226,
@@ -2114,7 +2114,50 @@
       "new_Actor_Adam_each": 306,
       "new_Value_Adam_each": 49,
       "new_RL": true,
-      "preparation_accounting": "separate T735_PREPARATION once"
+      "preparation_accounting": "separate T735_PREPARATION once",
+      "accounted": {
+        "physics": 3598202,
+        "commands": 132,
+        "science_seconds": 3338.3918476104736,
+        "audit_seconds": 0,
+        "new_optimizer_each": {
+          "live": {
+            "actor": 270,
+            "value": 13
+          },
+          "shadow": {
+            "actor": 270,
+            "value": 13
+          },
+          "independent": {
+            "actor": 2,
+            "value": 1
+          }
+        },
+        "new_RL": true
+      },
+      "final_analysis_seconds": 3.0282647609710693
+    },
+    {
+      "id": "T736_PREPARATION",
+      "state": "COMPLETE_PREFLIGHT",
+      "science_seconds_charged_upper": 180,
+      "native": 0,
+      "optimizer": 0,
+      "no_repeat_charge": true,
+      "actual_seconds": 17.761592149734497,
+      "syntax_failure_preserved": true
+    },
+    {
+      "id": "T736",
+      "state": "RESERVED",
+      "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t736_frozen_acquisition_probe",
+      "max_physics": 3244278,
+      "max_commands": 114,
+      "new_Actor_Adam_each": 0,
+      "new_Critic_Adam_each": 0,
+      "preparation_accounted_separately": "T736_PREPARATION",
+      "new_RL": false
     }
   ]
 }
