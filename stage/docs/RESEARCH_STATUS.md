@@ -1,3 +1,5 @@
+2026-11-26 T738仅ActorAdam状态重置对照已完整准备，未REGISTERED未launch：BC边界参数/Value及optimizer逐hash一致，仅ActorAdam moment与step清空，原24首轮数据+12demo复用，正式新4Actor/4Value各role+预检1/1，0重跑原控制。零更新合同PASS实际18.38s/0gradient0optimizer0native；原packedNPZ接口错误留原error/source，仅decoder修复未消费检查。代码/完整预算/反证review已保存，最坏约41min、own96MiB、既有campaigncap/9.5GiB不增。19:00学习已过，需本组新明确学习时段才做真实预检和训练；原22native22:30all不延。T735FAILED/独立audit缺测不改，T698保留，无自动队列。见t738/PLAN。
+
 2026-11-26 T737零更新固定history分析完成：24首批rollout/7416decision与12demo，共72完整history forward、47来源SHA、实际10.06s（science300上界一次）。BC→firstRL四Actor步后，裁剪代理loss约0→.06054，demo损失×123.47，组合loss更差；旧样本近似KL.10446/clipratio越界57.93%，latentGaussianKL均值.10879。连同T736同12确定性8→0→0，定位首RL块优化失稳，而非已证唯一Value/Adam/GRU根因。源码确认BC与RL共用Adam，下一仅“重置Actor Adam状态”的单变量诊断草案NOT_REGISTERED，无新梯度/native/模型；19:00学习截止保持，原T735FAILED/independentaudit缺测不修，T698保留。见t737/FINDINGS与NEXT_OPTIMIZER_TRANSITION。
 
 2026-11-26 T736固定模型同12起点零学习诊断结束：COMPLETE，完整=True；BC/firstRL/thirdRL safe=[8, 0, 0]，见day_20261126/t736/PAIRED_RESULTS。原T735FAILED/训练audit缺测不改，不作旧403/174泛化或具体梯度因果结论。T698保留，无下一自动科学任务。
