@@ -59,7 +59,7 @@ Value的4次更新与T738定义一致，仅训练用；不得把Actor拒绝偷�
 
 只在得到本组明确学习窗口且真实预检通过后唯一launch：每role预检1Actor/1Value，正式4Actor/4Value；新各5/5，拒绝也按实际Adam调用计。有限差分额外gradient独立注明，不混作optimizer更新。无新在线训练rollout；复用原24条已消费数据。仅最终不同policy做12fresh+12exact；全拒绝或逐tensor/sigma同BC直接复用原BC行为audit，0重物理。
 
-最坏准备总600s（其中零更新实际19.20s已计同一上界，不能再重复600）；正式live+shadow1200s、independent660s、评估600s、行为audit180s、两块close120s、source准备180s、final180s，总3720s=62min；注册另保守all3300/3600秒上界。当前science正式及final保留1980s、audit840s，完整fit/live-shadow-independent均必须在本组学习绝对截止前。
+最坏准备总600s（其中零更新实际19.20s已计同一上界，不能再重复600）；正式live+shadow1200s、independent660s、评估600s、行为audit180s、两块close120s、source准备180s、final180s，总3720s=62min；注册另保守all3300/3600秒上界。当前science正式/source及final保留2160s、audit840s，完整fit/live-shadow-independent均必须在本组学习绝对截止前。
 
 own128MiB/child64MiB，结构raw上界78,274,428B；已用runs9,401,354,498B，本轮+128MiB margin仍低9.5GiB准入，10GiB硬限/RAM8GiB/free40GiB不变。旧模型、raw、失败0删除。只本机离线顺序运行；远端DEFERRED、0网络请求/0transport。
 

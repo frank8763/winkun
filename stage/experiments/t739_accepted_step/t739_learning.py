@@ -52,7 +52,8 @@ def objective(q,frozen,demos,p,guard,backward=False,reference=None,step_referenc
 def interpolate(q,before,proposal,factor):
     # named_parameters only: geometric buffers are never interpolated.
     with torch.no_grad():
-        for name,w in q.named_parameters():w.copy_(before[name]+factor*(proposal[name]-before[name]))
+        for name,w in q.named_parameters():
+            w.copy_(proposal[name] if factor==1. else before[name]+factor*(proposal[name]-before[name]))
 
 def transaction(q,ao,propose,evaluate,factors=FACTORS):
     before=copy.deepcopy(q.state_dict());opt=copy.deepcopy(ao.state_dict());buffers=Previous.fixed(q);trace=[]

@@ -126,7 +126,7 @@ def register():
     p=read(OUT/'prepared.json');auth=read(DOC/'AUTHORIZATION.json');assert auth['learning_window_authorized'];p.update({k:auth[k] for k in ['absolute_learning_stop','absolute_native_stop','absolute_all_stop']});p['absolute_native_stop']=min(p['absolute_native_stop'],time.time()+3300);p['absolute_all_stop']=min(p['absolute_all_stop'],time.time()+3600);p.update(id='T739_ACCEPTED_STEP_QUALIFICATION',out=str(OUT),registration_epoch=time.time(),retained='T698')
     p['schedule']=schedule(p);p['max_physics']=sum(x['max_physics'] for x in p['schedule']);p['max_commands']=sum(x['max_commands'] for x in p['schedule']);p['worst_end']=admission(p,p['schedule'],180)
     ledger=read(C.WEEKEND/'LEDGER.json');assert not any(j['id']=='T739' for j in ledger.get('new_thursday_experiments',[]))
-    for k,x,cap in [('physics',p['max_physics'],1500000000),('commands',p['max_commands'],45000),('science_seconds',1980,180000),('audit_seconds',840,18000)]:assert ledger[k]+x<=cap
+    for k,x,cap in [('physics',p['max_physics'],1500000000),('commands',p['max_commands'],45000),('science_seconds',2160,180000),('audit_seconds',840,18000)]:assert ledger[k]+x<=cap
     assert used(ROOT/'stage/runs')+p['max_bytes']+128*2**20<p['admission_bytes']
     data={k:p.pop(k) for k in list(p) if isinstance(p[k],(dict,list)) and len(json.dumps(p[k]))>20000};study=HERE/'study_data.json';study.write_text(json.dumps(data,separators=(',',':'))+'\n');p['_study_data']=dict(path=str(study),sha256=sha(study))
     old=read(ROOT/'stage/runs/t735_plastic_acquisition/protocol.json');ref=old['_input_manifest'];assert sha(ref['path'])==ref['sha256'];inputs={f:h for f,h,*_ in read(ref['path'])}
