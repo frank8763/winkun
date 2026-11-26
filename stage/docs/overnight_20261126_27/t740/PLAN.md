@@ -56,3 +56,13 @@ A、B最终128step模型均完整验收原old403、exposed174、另24，共601�
 拟新夜间截止：2026-11-27北京07:30停学习含independent、08:15停native、09:00全停；各root/action更早absolute更严格。**未获此窗口、独立科学/审计账与9.75GiB准入授权前不做新学习/新原生科学launch。** 当前只有inventory和BC内核/协议准备；runtime适配、完整schema预留、真实0更新/学习/worker预检仍待完成。用户批准不是跳过这些门。
 
 精确预算见BUDGET_PROPOSAL.json：physics上界45739314，正式管理含命令1448+零物理worker预检至多112=1560；全部原生1336条fresh/exact，exact不增加独立样本。schema raw含两个完整面板与新恢复716374888B，模型/优化器/日志reserve后823329640B<own832MiB。9.75GiB准入保128MiBmargin可容，原9.5GiB不容。新metadata inventory/interface已用旧账300s一次计，不在新账再次收费；夜间其余准备另600s上限。正式学习前逐真实seq步耗时重新验证fullworst，超限则停止而不延时/减审计。
+
+预检发现并保留一个0native/0optimizer原拒绝：旧teacher原sigma元数据.05而BC/student为.2，通用loader在phash处拒绝。仅新独立adapter按固定模型path复制原config恢复teacher.05，权重/SHA/policyhash完全不改，student仍.2；本组全deterministic，依然保留各自density/tape审计，不以改原模型或忽略hash救预检。原PREPARATION_FAILURE与preflight.log保留，重做仅未消费的zero-update准备，计同一600s上界。
+
+## 最终执行准备补记（注册前）
+
+用户已明确授权本方案11月27日07:30/08:15/09时段、独立science18600/audit7800及9.75GiB准入，旧账不增。12来源、teacher自身原sigma身份、腐坏prefix红例、真实spawnworker加载两teacher且取消0physics、helper均PASS（修复后16.32s）；另实际名义BC单步live/shadow/independent及完整Adam恢复均PASS（23.67s，各1Actor/0Value），单步实测8.81/6.17/6.66s，按30%保守余量可容原A预算。此1次即两次预检额度中的A份，不重做；真实纠正数据audit后只做B的另1次三角色预检。每role预检仍总2，formal256，总258不变。相关PRELEARNING_KERNEL和固定调用记录锁输入。
+
+回查补充：T603已做42历史mean/tail聚合（冻结父策略、不同可塑分支）；T613从34/49模型+freshAdam、43历史的合格恢复学习首步因旧动作漂移门拒绝；T645/T645r已做迭代恢复聚合，原远程读取失败和续接实际128live步/NO_NEW_VERIFIED_RECOVERY停止均保留。故“真实恢复后缀聚合”并非本项目未试过，也非原创。T740仅在已验证8/12的当前BC完整可塑GRU边界、固定新12 BC占用、无旧动作门、两臂相同128步、完整601面板下回答一次匹配数据价值问题，不复活旧root、不借原失败扩大本预算。
+
+两臂若最终同policy/sigma，B同panel直接复用A既有audit，0重物理；若最终恰为BC，则复用T736已消费12起点/各exact原件，并仅执行该panel尚未消费任务。完整证据/新physics计数分开，重复行不冒充独立新样本。注册source/input/原子协议后不再改scientificcode；仅本root内部动态恢复数据/学习/结果按固定流水线写入。
