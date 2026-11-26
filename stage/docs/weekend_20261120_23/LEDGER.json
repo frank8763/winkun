@@ -1,8 +1,8 @@
 {
-  "physics": 828446907,
-  "commands": 36343,
-  "science_seconds": 160305.89648703957,
-  "audit_seconds": 12768.844636917114,
+  "physics": 830609759,
+  "commands": 36419,
+  "science_seconds": 161537.94793061638,
+  "audit_seconds": 12797.452238321304,
   "transport_seconds": 17992.76906633377,
   "Actor_live": 4089,
   "Actor_shadow": 4089,
@@ -1978,14 +1978,68 @@
     },
     {
       "id": "T733",
-      "state": "RESERVED",
+      "state": "COMPLETE",
       "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t733_first_update_probe",
       "max_physics": 2162852,
       "max_commands": 76,
       "new_Actor_Adam_each": 0,
       "new_Critic_Adam_each": 0,
       "preparation_science_seconds": 180,
-      "new_RL": false
+      "new_RL": false,
+      "accounted": {
+        "physics": 2162852,
+        "commands": 76,
+        "science_seconds": 332.05144357681274,
+        "audit_seconds": 28.607601404190063,
+        "new_optimizer_each": {
+          "live": {
+            "actor": 0,
+            "critic": 0
+          },
+          "shadow": {
+            "actor": 0,
+            "critic": 0
+          },
+          "independent": {
+            "actor": 0,
+            "critic": 0
+          }
+        },
+        "new_RL": false
+      }
+    },
+    {
+      "id": "T734_PREPARATION",
+      "state": "PREFLIGHT_PASS_CONTRACT_PENDING",
+      "science_seconds_charged_upper": 900,
+      "actual_optimizer_each": {
+        "live": {
+          "actor": 1,
+          "critic": 3
+        },
+        "shadow": {
+          "actor": 1,
+          "critic": 3
+        },
+        "independent": {
+          "actor": 1,
+          "critic": 3
+        }
+      },
+      "new_native": 0,
+      "actual_seconds": 13.932934522628784,
+      "no_repeat_charge": true
+    },
+    {
+      "id": "T734",
+      "state": "RESERVED",
+      "out": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t734_critic_first_td3",
+      "max_physics": 43484785,
+      "max_commands": 1311,
+      "new_Actor_Adam_each": 1025,
+      "new_Critic_Adam_each": 3075,
+      "preparation_science_seconds": 900,
+      "new_RL": true
     }
   ]
 }

@@ -1,3 +1,5 @@
+2026-11-26 T733已12:06:47完整结束：initial/first64同12训练原起点均0/12、均12timeout/0collision，两臂各12fresh+12exact及独立audit PASS；final1536的0/12按T732原audit复用。首64后所有12终点距目标较initial更远，均值4.734→8.117m，最近距离4项改善/8项恶化，不等于成功率下降或唯一Critic根因。0学习/2162852physics/76cmd；14396输入SHA0失配，science/driver/helper/workers/offlinefinalizer全实际退出。T698保留，无下一训练自动launch。见day_20261126/t733/PAIRED_RESULTS及FINDINGS。
+
 2026-11-26 T732完整只读复盘：576fresh安全0，首64Actor后固定384状态两维饱和100%，首批归一化裁剪0；11954来源SHA符，0新增物理/梯度/optimizer，实际4.63s。T733固定initial/first64两模型同12原训练起点各12fresh+12exact的零学习对照已预检PASS并登记；最终1536模型0/12审计结果复用，不重复。仅本有限诊断，无自动新训练，T698保留。见day_20261126/t732_postmortem/FINDINGS及t733/PLAN。
 
 2026-11-26 T732完整网络从零TD3资格结束：COMPLETE，完整=True、新能力标记=False；见day_20261126/t732/PAIRED_RESULTS及FINDINGS。旧403为从零能力剖面，不称遗忘；T698保留，无自动下一科学任务。
