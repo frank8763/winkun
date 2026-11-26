@@ -1,0 +1,339 @@
+{
+  "state": "PASS",
+  "initial_BC_actor_Value_exact": true,
+  "full_history_loss_per_ID_KL_guard": true,
+  "live_shadow_independent_exact": true,
+  "full_optimizer_resume_exact": true,
+  "preflight_Actor_each": 1,
+  "preflight_Value_each": 1,
+  "complete24source_payloads": true,
+  "real_worker_zero_native": true,
+  "actual_helper": true,
+  "new_native": 0,
+  "gradient_finite_difference": true,
+  "first_uncontrolled_proposal_rejected": true,
+  "first_controlled_proposal_accepted": true,
+  "nonempty_real_Adam_rejection_exception_rollback_exact": true,
+  "preflight_result": {
+    "Actor_Adam": 1,
+    "Value_Adam": 1,
+    "accepted_Actor": 1,
+    "trace": [
+      {
+        "proposal": 0,
+        "before": {
+          "policy_loss": 6.938893903907228e-17,
+          "weighted_demo_loss": 4.571248721151862e-06,
+          "combined_loss": 4.571248721221251e-06
+        },
+        "gradient_norm": 0.9802184058214856,
+        "accepted": true,
+        "factor": 0.125,
+        "candidates": [
+          {
+            "factor": 1.0,
+            "metrics": {
+              "policy_loss": 0.09254693229466987,
+              "weighted_demo_loss": 0.0005417031482842729,
+              "combined_loss": 0.09308863544295415,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.06904556096447131,
+                  "preproposal": 0.06904556096447131
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.025426760814400422,
+                  "preproposal": 0.025426760814400422
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.15565571618704288,
+                  "preproposal": 0.15565571618704288
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.17350710779091427,
+                  "preproposal": 0.17350710779091427
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.14570116557585472,
+                  "preproposal": 0.14570116557585472
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.1685384963329642,
+                  "preproposal": 0.1685384963329642
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.17923827607111273,
+                  "preproposal": 0.17923827607111273
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.1938591532754633,
+                  "preproposal": 0.1938591532754633
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.15901769235106836,
+                  "preproposal": 0.15901769235106836
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.155919302580459,
+                  "preproposal": 0.155919302580459
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.16894298023478463,
+                  "preproposal": 0.16894298023478463
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.14977448072858324,
+                  "preproposal": 0.14977448072858324
+                }
+              },
+              "max_decision_latent_KL": 0.36632543761602054
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.5,
+            "metrics": {
+              "policy_loss": 0.022540283267118322,
+              "weighted_demo_loss": 0.00013967143861617733,
+              "combined_loss": 0.0226799547057345,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.01716256347334037,
+                  "preproposal": 0.01716256347334037
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0062331464982960955,
+                  "preproposal": 0.0062331464982960955
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.039128563501713606,
+                  "preproposal": 0.039128563501713606
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.04362829581541735,
+                  "preproposal": 0.04362829581541735
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.03687414329314557,
+                  "preproposal": 0.03687414329314557
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.04238803361448441,
+                  "preproposal": 0.04238803361448441
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.044976639886309795,
+                  "preproposal": 0.044976639886309795
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.048687040057438284,
+                  "preproposal": 0.048687040057438284
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.039976842223583255,
+                  "preproposal": 0.039976842223583255
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.03916618692772296,
+                  "preproposal": 0.03916618692772296
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.04246776512585582,
+                  "preproposal": 0.04246776512585582
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.037461310551130306,
+                  "preproposal": 0.037461310551130306
+                }
+              },
+              "max_decision_latent_KL": 0.090839772643797
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.25,
+            "metrics": {
+              "policy_loss": -0.0008090613878859315,
+              "weighted_demo_loss": 3.846304016818097e-05,
+              "combined_loss": -0.0007705983477177506,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.0042782932370198255,
+                  "preproposal": 0.0042782932370198255
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0015435471933865912,
+                  "preproposal": 0.0015435471933865912
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.009805716430459955,
+                  "preproposal": 0.009805716430459955
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.010934273573443886,
+                  "preproposal": 0.010934273573443886
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.009273817707518166,
+                  "preproposal": 0.009273817707518166
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.010624605126322935,
+                  "preproposal": 0.010624605126322935
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.011259858259658409,
+                  "preproposal": 0.011259858259658409
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.012194450954567797,
+                  "preproposal": 0.012194450954567797
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.010018589828392644,
+                  "preproposal": 0.010018589828392644
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.009810363654444303,
+                  "preproposal": 0.009810363654444303
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.010641917262480472,
+                  "preproposal": 0.010641917262480472
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.009365096619630245,
+                  "preproposal": 0.009365096619630245
+                }
+              },
+              "max_decision_latent_KL": 0.02259350838994213
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.125,
+            "metrics": {
+              "policy_loss": -0.0029352203804871926,
+              "weighted_demo_loss": 1.306421277853429e-05,
+              "combined_loss": -0.002922156167708658,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.0010680305174399815,
+                  "preproposal": 0.0010680305174399815
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0003840887440881375,
+                  "preproposal": 0.0003840887440881375
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.002454168437583191,
+                  "preproposal": 0.002454168437583191
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.0027367006601197665,
+                  "preproposal": 0.0027367006601197665
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.00232530708895172,
+                  "preproposal": 0.00232530708895172
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.002659340525578902,
+                  "preproposal": 0.002659340525578902
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.0028165971016257947,
+                  "preproposal": 0.0028165971016257947
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0030511241995476272,
+                  "preproposal": 0.0030511241995476272
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0025074759712096937,
+                  "preproposal": 0.0025074759712096937
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.002454649707528104,
+                  "preproposal": 0.002454649707528104
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.0026633475839267025,
+                  "preproposal": 0.0026633475839267025
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.002341095948023306,
+                  "preproposal": 0.002341095948023306
+                }
+              },
+              "max_decision_latent_KL": 0.00563234472083507
+            },
+            "accepted": true
+          }
+        ],
+        "optimizer_moments": "unscaled_single_proposal"
+      }
+    ],
+    "value_trace": [
+      {
+        "epoch": 0,
+        "loss": 0.191763807750277,
+        "gradient_norm": 1.1636690567705998
+      }
+    ],
+    "actor_identical_BC": false,
+    "full_current_owncarry_BPTT": true,
+    "fixed_buffers": "47eac2bc03aa1efad8ba09d2591594f340d1b1f6dee9d66abde8e05538b5f00f",
+    "checkpoint_selected": "fixed_after_four_proposal_opportunities",
+    "old_control_training_audit": "MISSING_UNCHANGED"
+  },
+  "elapsed_seconds": 145.2146978378296
+}

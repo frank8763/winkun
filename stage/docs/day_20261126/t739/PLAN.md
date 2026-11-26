@@ -63,4 +63,6 @@ Value的4次更新与T738定义一致，仅训练用；不得把Actor拒绝偷�
 
 own128MiB/child64MiB，结构raw上界78,274,428B；已用runs9,401,354,498B，本轮+128MiB margin仍低9.5GiB准入，10GiB硬限/RAM8GiB/free40GiB不变。旧模型、raw、失败0删除。只本机离线顺序运行；远端DEFERRED、0网络请求/0transport。
 
-原T738授权是仅本组且20:00结束学习。当前T739完整最坏不能在20:00前结束，因此请求仅T739学习含独立重演改至今天20:45；22:00native/22:30all不延。未收到授权不做真实gradient/optimizer预检或launch。不自动接后续方法、seed、权重或任务队列。
+原T738授权是仅本组且20:00结束学习。当前T739完整最坏不能在20:00前结束，因此请求仅T739学习含独立重演改至今天20:45；22:00native/22:30all不延。2026-11-26用户已明确授权上述T739时段，真实预检PASS且剩余最坏预算准入后唯一launch。不自动接后续方法、seed、权重或任务队列。
+
+2026-11-26真实预检PASS：145.21s，gradient有限差分一致，live/shadow/independent完整state一致，各1Actor/1Value独立计；原裸提案loss.0930886、逐ID最大KL.193859拒绝，1/8处loss-.00292216、逐ID最大KL.00305112接受。非空真实Adam拒绝/异常完整回滚、实际worker取消0physics、helper均PASS。正式仍固定四提案，全部最终结果独立报告。
