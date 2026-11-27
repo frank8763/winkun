@@ -1,0 +1,1 @@
+T755独立冻结验证完成：新8项 normal=0/8、latched=2/8；新增2、丢失0、碰撞normal=5/latched=5，预声明探索迁移门=True。旧403/source7沿用同SHA T754完整审计，无重复原生。8个新reset均未在现存历史initial/scene/goal元数据出现，两新layout未在历史scene出现；小规模诊断，不证明普遍泛化。详见PAIRED_RESULTS.json。

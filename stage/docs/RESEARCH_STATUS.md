@@ -1,3 +1,5 @@
+2026-11-27 T755独立冻结验证完成：新8项 normal=0/8、latched=2/8；新增2、丢失0、碰撞normal=5/latched=5，预声明探索迁移门=True。旧403/source7沿用同SHA T754完整审计，无重复原生。8个新reset均未在现存历史initial/scene/goal元数据出现，两新layout未在历史scene出现；小规模诊断，不证明普遍泛化。详见PAIRED_RESULTS.json。
+
 2026-11-27 最新用户授权额外T755冻结独立验证，已REGISTERED未launch：4新起点+2新布局4项，normal vs原T754latched，20science/0learning，24321inputs。原六项全停/原自动接力已删除保持，下一只按weekend_20261127_29/t755协议唯一启动，不重训/扫参数；见HANDOFF。
 
 2026-11-27 T754完整有限正结果已独立核：主old403=403/source7=7、新18=16(原14)、0collision；同权重/几何逐步mask为14，原14零丢，两项T751已学恢复在持续接管下安全完成。两完整native/audit/所有PIDunit/23098SHAstat均通过；未知地图与完整174/72/24仍缺测、双模型5,567,648B非原fixedcapacity。六协议有限路线完成，39注册unit及防休眠/watchdog全退，automation stage已删除，无新任务；见weekend_20261127_29/t754/VERIFIED_FINAL_REVIEW及AUTOMATION_DONE。原T698/T743与所有失败/raw保持0删除，remoteDEFERRED。
