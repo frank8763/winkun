@@ -1,0 +1,39 @@
+# Stage：有限保旧与局部迁移证据包
+
+当前没有训练或原生实验运行。T761已完整结束；T762准备失败且未准入，原准备截止已过，不恢复、不换编号重跑。这里整理的是已经取得的证据与工作论文组件，不能当作新增算法能力或投稿完成。周末接力仍承担原定截止和已注册Stage控制组的检查、结算责任。
+
+已确认的成果：T754在有限曝光集合保留403旧任务与7来源任务，18项达到16/18；T755前瞻相关布局/新起点为0/8→2/8，双方5次碰撞；T761新的位置/半径扰动集合为0/4→1/4，双方3次碰撞。新迁移成功仍集中在sector0。T760共享后的唯一张量为2,945,672B，比原双模型减少47.09%，仍比正常策略多166,012B。不同模型、不同集合不拼分数；T698保留的412不同成功是398核心加14补充，不是412/407。
+
+## 阅读顺序
+
+| 文件 | 已完成内容 | 实际边界 |
+|---|---|---|
+| [CLAIMS_AND_GAPS.md](CLAIMS_AND_GAPS.md) |完整正、负、缺测结果及核心能力缺口|不是通用遗忘解决方案|
+| [ABSTRACT_INTRODUCTION_DRAFT.md](ABSTRACT_INTRODUCTION_DRAFT.md) |英文摘要、引言与有限贡献定位|工作稿，不宣称新算法或期刊就绪|
+| [METHODS_EVALUATION_DRAFT.md](METHODS_EVALUATION_DRAFT.md) |实际学习目标、保护入口、执行、共享、原生验收|显式区分偏置训练surrogate与原环境reward|
+| [RESULTS_DISCUSSION_DRAFT.md](RESULTS_DISCUSSION_DRAFT.md) |完整结果及参数遗忘/系统行为干扰的区别|不把冻结旧权重等同于部署行为不会丢失|
+| [NOVELTY_AND_FAIR_COMPARISONS.md](NOVELTY_AND_FAIR_COMPARISONS.md) |六项主文献、指定作者实现及公平比较合同|未审原实现、访问限制和未实现基线明确列出|
+| [CLAIM_PROVENANCE.json](CLAIM_PROVENANCE.json) |37数值/状态锚点、53源文件SHA、125声明成员SHA核验|保存证据核对，不是重跑全部科学审计|
+| [PROVENANCE_AUDIT.md](PROVENANCE_AUDIT.md) |上述锚点可读表|每项标注曝光、用途与缺测|
+| [SAVED_SUPPORT_COVERAGE.md](SAVED_SUPPORT_COVERAGE.md) |只读解释三条早碰撞为何不能靠只扩半径改变|实际轨迹上的条件结论，不推断更早接管会成功|
+| [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md) |模型身份、依赖闭包、纯数组查看入口|无科学重启命令；canonical依赖不能删除|
+| [finite_transfer.svg](finite_transfer.svg) |独立面板、容量、T761执行时序图|图已目检，不合并面板为独立世界样本|
+
+[原始T761完整结果](../t761/PAIRED_RESULTS.json)、[全退出/哈希复核](../t761/POST_FINALIZER_CHECK.json)、[T762未准入记录](../t762/NOT_ADMITTED.json)是状态入口。其他完整原件通过溯源表读取。`SOURCE_RECEIPT.json`只描述本地派生材料，不表示远端备份；本轮source/backups仍DEFERRED，transport0。
+
+## 仍然缺什么
+
+| 缺口 | 现有证据能否补出 | 后续科学条件 |
+|---|---|---|
+| 其他方向的早碰撞回避能力 |不能；原冻结恢复五例失败、风险资格十例全contact|需要真实有信息数据与成功闭环能力，不能把名义teacher动作当专家|
+| T761同共享容量termination消融 |不能；T762无科学结果|原准备已过期，不能据日志猜结果或绕过截止重启|
+| 多环境家族、交叉起点与学习seed |不能由相关轨迹数或exact repeats代替|新的独立预算、锁定划分及完整前瞻验收|
+| 公平的learned replay/EWC/P&C等对照 |未实现，不能填入虚构分数|真实实现、容量/可塑性/数据/交互与训练成本公平合同|
+| 原正常模型固定容量的新旧能力改善 |尚未证明；共享部署仍多166,012B|真实能力与代价共同权衡，不能把文件变小称为学习压缩|
+| 普遍抗遗忘、广泛泛化或期刊档次 |当前不能推导|须由完整新增科学证据支撑，不保证正结果或录用|
+
+## 后续工作准入与停止条件
+
+这份有限证据包的既定组件已完成。仅当出现明确、未回答且能由既有原件回答的问题，才继续新只读分析；不重复改稿、画同一图或为占满周末制造工作。新的学习或原生实验仍需完整独立科学准入，不能把文稿建议当作注册/启动授权，更不能恢复已过期的T762准备。所有原模型、失败、raw、SHA和SEALED保持不变。
+
+原2026-11-29北京时间07:30停学习（含独立构造/重演）、08:15停native、09:00全部停止，以及每个更早root/action截止均不延。Stage独立deadline/awake控制持续至交接结束；Phase只允许进程资源metadata，不读研究或结果、不动其进程。用户再次检查时，应直接报告上述实际状态，不说后台仍在训练。
