@@ -1,0 +1,5 @@
+# Primary review applied to the separate early-contact diagnosis
+
+[T756 primary review](../t756/PRIMARY_REVIEW.md) checked options, RecoveryRL, DAgger, off-policy evaluation and pinned author source. The distinction between initiation and recovery capability also applies when failure precedes the original invocation predicate. [T756 complete findings](../t756/FINDINGS.md) establish5such contacts; [T757 complete failure](../t757/VERIFIED_FINDINGS.md) stops widening the current near-goal support as a remedy.
+
+This next test does not import RecoveryRL's action relabeling or assume an expert. It uses exactly one retrospectively fixed1s lead per disjoint collision case, including all5, with actual reset/prefix replay and own carries. Hindsight time is not an executable safety policy, a calibrated risk probability or a training truth label. Contact avoidance and task completion remain separate. No route filter or success-conditioned invocation-time selection is allowed. The result concerns existing fixed skill at these prefixes only. No broad learning algorithm originality or RA-L promise follows.

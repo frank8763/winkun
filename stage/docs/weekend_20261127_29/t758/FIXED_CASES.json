@@ -1,0 +1,49 @@
+{
+  "state": "FIXED_BEFORE_ALL_NEW_NATIVE",
+  "cases": [
+    {
+      "id": "T755_nominal_sector2",
+      "first": 201,
+      "terminal_ticks": 20606,
+      "switch_ticks": 20100,
+      "retrospective_lead_seconds": 1.012,
+      "source_sha256": "53cac84125babe44ce6eddfd9d6bb25d4cfcaf35deb0e0d87e53cd285190639f"
+    },
+    {
+      "id": "T755_nominal_sector4",
+      "first": 189,
+      "terminal_ticks": 19489,
+      "switch_ticks": 18900,
+      "retrospective_lead_seconds": 1.178,
+      "source_sha256": "2a3d9eae9dd9bc349848015e1579392eb77a869542ad11105dab94c0f5fd33f8"
+    },
+    {
+      "id": "T755_nominal_sector6",
+      "first": 207,
+      "terminal_ticks": 21240,
+      "switch_ticks": 20700,
+      "retrospective_lead_seconds": 1.08,
+      "source_sha256": "ce89dae4aa00f520bc8b4aba61f06b32fc562db8d05612ba1b5a6f20c5b24592"
+    },
+    {
+      "id": "T755_heldout_A_sector4",
+      "first": 189,
+      "terminal_ticks": 19462,
+      "switch_ticks": 18900,
+      "retrospective_lead_seconds": 1.124,
+      "source_sha256": "f708fc393b530baef81503f67a444cfeee60a98c772f9f5dcb6755022b823041"
+    },
+    {
+      "id": "T755_heldout_B_sector4",
+      "first": 193,
+      "terminal_ticks": 19810,
+      "switch_ticks": 19300,
+      "retrospective_lead_seconds": 1.02,
+      "source_sha256": "078d0811d25e2cfd4d7c89403a1e527d8c13c3d6b5ed3885f61b2362d0f32b57"
+    }
+  ],
+  "all_five": true,
+  "oracle_not_deployment": true,
+  "rule": "latest recorded decision with before_ticks <= terminal_ticks-500",
+  "no_replacements": true
+}
