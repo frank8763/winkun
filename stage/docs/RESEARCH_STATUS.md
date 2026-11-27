@@ -1,3 +1,5 @@
+2026-11-27 用户恢复周末研究：T756零native诊断完成，六inactive中1项原predicate满足但support外、另5碰撞前predicate从未满足；T757单固定首次机会反事实已REGISTERED未launch，0学习/不改半径，见weekend_20261127_29/HANDOFF和t757/PLAN，勿重复旧已完成根。
+
 2026-11-27 T755首次前瞻冻结迁移验证COMPLETE/双auditPASS/全unit与finalizer真退：normal0/8→candidate2/8（新layouts0/4→2/4，新起点0/4→0/4），碰撞5→5，gain2/lost0；old403+source7复用同SHA T754原完整验收。24321SHA/stat0变化，0新学习/构造；8固定相关小样本，不宣称普遍泛化或解决遗忘。见weekend_20261127_29/t755/VERIFIED_FINDINGS与POST_FINALIZER_CHECK；原件0删/remoteDEFERRED，无新后台或周期任务。
 
 2026-11-27 T755独立冻结验证完成：新8项 normal=0/8、latched=2/8；新增2、丢失0、碰撞normal=5/latched=5，预声明探索迁移门=True。旧403/source7沿用同SHA T754完整审计，无重复原生。8个新reset均未在现存历史initial/scene/goal元数据出现，两新layout未在历史scene出现；小规模诊断，不证明普遍泛化。详见PAIRED_RESULTS.json。
