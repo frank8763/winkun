@@ -1,0 +1,65 @@
+{
+  "state": "WEIGHT_INVENTORY_ONLY_NO_EXECUTABLE_SHARING_YET",
+  "source_models": {
+    "architecture": "T749_causal_stagnation_two_frozen_neural_policies",
+    "normal": {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/fit/model.pt.gz",
+      "sha256": "61ecc20141592c8a913d9ed559744c899f1574b927a3b0c3325c406873caa8ea",
+      "bytes": 1975675,
+      "policy_hash": "d960fe76814feaa791884f1cb0073f965a0dd3ab4997add870c59c420076dd8a",
+      "joint_hash": "96fe5f5d433fb7e3a4aa756585e5181a2a31aa37139fcd43f1d85305abfc8ce7"
+    },
+    "recovery": {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/learn/model_16.pt.gz",
+      "sha256": "2112285fa9afff09913d169a4468f841247312c4d2fd19aff1939a6ffcf829d3",
+      "bytes": 2270781,
+      "policy_hash": "5a37088193153a2bf463590ab33075cddafd6b2cd782c89fc338f6ef962106dd",
+      "joint_hash": "a8af3092b64c2489ef727faebf2ac524a617c0b62424ebb78de2538d303cb59f",
+      "uncompressed_serialized_bytes": 3118644
+    },
+    "raw_sigma": [
+      0.05,
+      0.05
+    ],
+    "tree": {
+      "stall_ticks": 2000,
+      "progress_m": 0.05,
+      "recovery_min_ticks": 500,
+      "recovery_max_ticks": 2500,
+      "recovery_progress_m": 0.1,
+      "cooldown_ticks": 1000,
+      "max_entries": 2,
+      "near_goal_m": 0.3,
+      "approach_m": 2.0,
+      "terminal_commit": true
+    }
+  },
+  "normal_tensor_bytes": 2779660,
+  "recovery_tensor_bytes": 2783560,
+  "conservative_current_deployment_bytes": 5563220,
+  "common_tensor_keys": 21,
+  "common_byte_identical_bytes": 2621976,
+  "common_different_keys": [],
+  "normal_extra_keys": [
+    "projected_centers",
+    "projected_radii",
+    "projected_weights",
+    "projection"
+  ],
+  "recovery_extra_keys": [
+    "replay_head.0.bias",
+    "replay_head.0.weight",
+    "replay_head.2.bias",
+    "replay_head.2.weight"
+  ],
+  "potential_shared_tensor_bytes": 2941244,
+  "proposed_gate_centers_bytes": 4416,
+  "proposed_gate_radii_bytes": 12,
+  "sharing_executable_and_standalone_loader": "NOT_IMPLEMENTED_NOT_VERIFIED",
+  "normalizer_control_configuration_equivalence": "NOT_YET_VERIFIED",
+  "original_models_unchanged": true,
+  "new_model_forward": 0,
+  "new_gradient": 0,
+  "new_optimizer": 0,
+  "new_native": 0
+}

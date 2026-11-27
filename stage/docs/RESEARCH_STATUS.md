@@ -1,3 +1,7 @@
+2026-11-27 T752完整18全停核验：normal14/18、unlearned同结构11/18、learned5/18/1collision；T751局部新2能力不能掩盖旧14丢11，拒绝晋升，停止粗接管/权重追加。22836SHA/stat0变化及全PID/unit已核，T698/T743与所有原件保持。下一T753仅受保护状态支持initiation准备，主文献/实现合同已落，暂无REGISTERED/launch/scientific协议或真实构造。模型字节inventory0forward0grad0native证实21common tensors2,621,976B相同，潜在共享总2,941,244B+gate但实际未实现/验证，不报已缩容。拟完整old403真实native+full18/匹配逐步mask消融，前瞻reference+delta容量/独立解码器/真预检尚缺，79,006,513B准入余量不硬扩；见weekend_20261127_29/t753/IMPLEMENTATION_CONTRACT。
+
+2026-11-27 T752完整已曝光18匹配验收结束：COMPLETE，完整=True，normal14/18、parent=11/18、learned=5/18，完整部署门=False。每臂仅新测14，四项分别按相同policy原完整audit复用；不拼normal成功。old403/174/72/24未测，0新学习，T751两新恢复能力与本轮所有得失分开报告；见weekend_20261127_29/t752/FINDINGS，原件和T698保留。
+
 2026-11-27 T751真实接管恢复头RL结束：COMPLETE，完整=True，最终同hybrid确定性safe=2/4，能力资格=True；旧403/剩余14/174/布局72/other24未测，非抗遗忘或泛化结论。完整learning角色和新旧原件见weekend_20261127_29/t751/FINDINGS，T698/所有旧失败保留，remoteDEFERRED。
 
 2026-11-27 T751真实闭环恢复头RL已唯一离线launch：driver25076/fit25088/7worker8..14、offlinefinalizer25106真活跃，22354inputsSHA/stat0失配，formal AFTER={'live': 10, 'shadow': 10, 'independent': 0}，预检各role1另计，0Value。16新batch/每task2peer，20198head可塑、normal/GRU冻结，raw-latent因果score＋独立peer，occupancy辅助有偏且pilot不用于正式更新；先完整训练/独立重演再同hybrid4原生确定性验收，未有能力改善结论。学习/native/all更早截止见weekend_20261127_29/t751/SUPERVISION，完整worst2026-11-27T16:37:07.230852+08:00，0c19178b本地exact/remoteDEFERRED。格式前瞻fullfresh＋typed比对compactexact保留全部新证据，own192MiB/global9.95+余量/10GiB/RAM8/CPU8..15不增，0原件删除；T750辅助门通过但0/6，T749负结果和T698/T743原成果保持。
