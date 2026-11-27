@@ -1,6 +1,6 @@
 {
-  "state": "PROVENANCE_AND_METHODS_EVALUATION_DRAFT_COMPLETE",
-  "epoch": 1795798433.195474,
+  "state": "SEMANTIC_REVIEW_AND_REPRODUCIBILITY_GUIDE_COMPLETE",
+  "epoch": 1795798971.7640066,
   "figure": "finite_transfer.svg",
   "visual_QA": "PNG inspected; text/ticks/notes do not overlap after layout correction",
   "evidence": "CLAIMS_AND_GAPS.md",
@@ -10,9 +10,9 @@
   "new_samples": 0,
   "metadata_science_upper180_once": true,
   "next_work": [
-    "independent semantic audit of draft numbers against provenance; explicitly check all missing/exposure/capacity wording",
-    "reproducibility dependency guide and exact data-decoder entry points; no science rerun commands",
-    "primary literature novelty-boundary comparison and fair future-baseline design with unadmitted status"
+    "primary literature novelty boundary and fair future baseline comparison; actual methods only, no unadmitted learner",
+    "tie results/discussion to full positive and negative controls and maintain explicit missing T762",
+    "further saved evidence analysis only when it resolves a named claim gap, avoid repetitive monitoring"
   ],
   "metadata_budget": {
     "science_upper_once": 180,
@@ -47,6 +47,24 @@
       "state": "COMPLETE",
       "new_native": 0,
       "new_model_forward": 0
+    },
+    {
+      "id": "semantic_review",
+      "science_upper_once": 180,
+      "state": "COMPLETE",
+      "new_native": 0,
+      "new_model_forward": 0
+    },
+    {
+      "id": "reproducibility_guide",
+      "science_upper_once": 180,
+      "state": "COMPLETE",
+      "one_saved_case_array_decode": true,
+      "new_native": 0,
+      "new_model_forward": 0
     }
-  ]
+  ],
+  "semantic_review": "SEMANTIC_REVIEW.json",
+  "reproducibility_guide": "REPRODUCIBILITY_GUIDE.md",
+  "array_only_inspector": "inspect_t761_saved_case.py"
 }
