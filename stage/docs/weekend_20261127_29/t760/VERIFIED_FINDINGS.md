@@ -1,0 +1,11 @@
+# T760 completed shared-inference control
+
+Independent post-finalizer verification found all 64 registered scientific units inactive/MainPID0, all T760 recorded driver/helper/science/finalizer PIDs absent, and all 24,536 locked inputs unchanged in SHA256 and stat. The two restart deadline/awake controls remain active in their separate registry; the user's Sunday continuation is not stopped.
+
+All 436 complete existing observation sequences (91,759 decisions each live and independent) match the original dual actor byte for byte, including commands, proposal/head tapes, recurrent state and protected-option gate. Standalone storage is 2,945,672 tensor bytes, 47.09% below the previous 5,567,648. It is still 166,012 bytes above the original normal actor. No checkpoint/geometry fallback is needed at inference. Normalization/encoder/GRU run once; common compatibility readout arithmetic still runs separately in each head.
+
+Interleaved actor-step timing ratios shared/dual were 0.9083 live and 0.9008 independent, approximately 9.2% and 9.9% less time in this recorded-sequence benchmark. This is not a simulator throughput benchmark, independent navigation sample, new navigation success, or algorithm originality result. Old403/source7 retention and exposed16/18 are the original T754 evidence, not newly repeated native scores.
+
+Original source, all model/raw/error evidence and the proactively corrected metadata-interpreter receipts remain preserved. Finalizer wall 390.20s includes waiting for science; its elapsed tail after science SEALED was 7.93s. FINAL_ACCOUNTING conservatively charges its entire wait wall plus a separate 300s postreview allowance inside the unchanged science6000s cap; it does not pretend the planned metadata300s bounds the full waiting interval. No network transport or remote backup has occurred.
+
+Next preparation is a single prospective frozen shared-loader native validation on four new scene/start pairs, normal versus shared actor. It must pass independent reset novelty, geometry/observation consistency, full literal storage and real worker/helper/loader preflight. No job replacement, outcomes-based selection, learning, geometry refitting or parameter sweep. T761 is not registered or launched by this note.
