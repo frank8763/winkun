@@ -1,0 +1,9 @@
+# Frozen recovery fails all five early-contact invocations
+
+T758all5fresh+2actualnativeexact and full independent audit completed. Post-finalizer verification checked all24,442inputSHA/stat and actual science/driver/helper/worker/finalizer/unit exits. Fixed frozen models, no optimizer/native repetition, no source hidden transplant. Each1.012–1.178s oracle lead before the original contact was fixed before outcomes; these are retrospective skill qualifications, not one deployable policy.
+
+All5diagnostic branches collide,0safe/0timeout/0boundary. Actual recovery durations after switching:1.022,1.514,.810,1.084,1.198s. The saved executed commands differ from normal on every post-switch decision (5–8decisions each); max command differences.106–.160. Thus the frozen recovery is physically active, but it does not avoid these contacts. A single late intervention does not prove global irrecoverability. Do not tune lead times, radius, seed or teacher to rescue these cases. The current near-goal skill cannot be assumed a generic safety policy.
+
+Actual141224physics/37commands/science397.552includingprep300once/audit12.337; finalizer+postreviewupper180once within2400, combinedupper577.552. NoActor/Value/optimizer/newgeometry,0originaldeleted,remoteDEFERRED0transport. PriorT754old403+7/new18=16 andT755two prospective correlated layout gains remain retained; those are not scores of the diagnostic timing policy.
+
+Next prerequisite before a second learning mechanism is action-conditioned event-risk contrast. All-collision histories alone do not establish calibration/action support for a safety critic. T759fixes a small antithetic raw-noise contrast and two-second normal continuation; it must not call survival navigation success or import unexecuted actions as real transition labels. No second learner is yet admitted.

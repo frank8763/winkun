@@ -1,3 +1,5 @@
+2026-11-27 周末接力按最新用户恢复至11-29早上，stage heartbeat及独立restart硬停/防休眠已起。T758完整0/5safe、5coll，audit和24442SHAstat/实际unit退出核通过。当前T759动作风险标签资格已REGISTERED未launch，10fresh+2exact/0learning，先查actual；见weekend_20261127_29/HANDOFF和t759/PLAN。原保旧/两项迁移资产不覆盖，不扫幅度/leadtime/seed。
+
 2026-11-27 T758五个早碰撞prefix统一1s-lead诊断完成：safe=0/5、collision=5/5、timeout=0、boundary=0；全部5fresh+2实际exact及完整独立audit通过。固定神经权重、每项唯一回溯时点、原horizon；不代表可部署风险selector、泛化新样本或单一policy分数，不扫leadtime。
 
 2026-11-27 T757固定首次机会反事实完成：safe=False、collision=False、timeout=True、boundary=True；从原reset真实复现前308决策/61.6s物理与owncarry前缀后，仅诊断性绕过support一次，恢复持续66.624s。完整native+exact+独立audit通过；不是部署选择器/泛化验收/专家标签，不自动扩大半径或扫时刻。
