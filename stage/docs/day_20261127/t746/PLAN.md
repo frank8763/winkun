@@ -1,6 +1,6 @@
 # T746 固定容量的执行修正签名投影对照
 
-状态：实现和零真实拟合流程预检PASS，未REGISTERED、未launch、未进行真实投影/系数构造。只准备这一候选，不启动方法、seed、维度、正则、半径或来源队列。
+状态：用户已明确授权本组时段、独立额度和9.95GiB磁盘准入；实现和零真实拟合流程预检PASS，待最新准入后唯一注册启动，尚未进行真实投影/系数构造。只准备这一候选，不启动方法、seed、维度、正则、半径或来源队列。
 
 ## 已有证据和唯一假设
 
@@ -53,3 +53,5 @@ projection.py合成合同PASS：重复拟合精确、全局平移不改变距离
 资源Stage CPU8..15八physical/800%/Nice19，构造CPU15单线程、native7workers8..14、部署1thread、CPUonly；Phase只读资源metadata，冲突只暂停本组不动他人、deadline照走。guard覆盖T744真退、T745原失败与续接真退和全历史root/unit/helper/driver/source/PID身份原件。科学活跃只readprogress/resources/锁定输入SHA，不改锁定源/protocol、外写旧runs、并行其它science/audit/source/archive。
 
 离线本地Git精确tree后唯一启动，one-shot finalizer真退后统计/原件SHA索引/记账；remote source/backup DEFERRED、0网络transport、无周期任务、无自动下一方法。当前只待本组新授权（拟今日17:00学习含独立/20:15native/21:00all、独立9000/3000与9.95GiB准入），注册/唯一launch均尚未发生。
+
+2026-11-27授权落实：用户明确同意本组17:00学习（含独立构造）/20:15原生/21:00全停、science9000秒/audit3000秒、9.95GiB磁盘准入；AUTHORIZATION.json为现行授权，文中此前拟申请描述为准备历史。最新准入不通过则不启动。
