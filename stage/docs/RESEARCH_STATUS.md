@@ -1,3 +1,5 @@
+2026-11-27 T761独立冻结验证完成：新4项 normal=0/4、latched=1/4；新增1、丢失0、碰撞normal=3/latched=3，预声明探索迁移门=True。旧403/source7沿用同SHA T754完整审计，无重复原生。4个新reset均未在现存历史initial/scene/goal元数据出现，四新layout未在历史scene出现；小规模诊断，不证明普遍泛化。详见PAIRED_RESULTS.json。
+
 2026-11-27 T760共享推理一致性核验完成：全部436条既有观测序列、两组完整逐字节输出/记忆/gate核验通过，实际唯一张量2,945,672B（原双模型5,567,648B，减少47.09%）；独立模型包不再依赖原两checkpoint或geometry文件。编码器/GRU每步一次，但共同兼容读出仍分支各算。live测时shared/dual=0.9083，independent=0.9008，实际测时范围为actorstep，不是native速度/新导航能力。仍比原normal多166,012B，非原固定容量/新算法/普遍抗遗忘。
 
 2026-11-27 T759完整10/10contact/风险对比门FAIL，全24482SHAstat+unit退出核，拒绝当前局部risklearner。下一T760独立推理共享/容量控制已REGISTERED未launch：one standalonepack actual2945672B、预检2fixture和独立loader过，0native/grad、不冒充新导航能力；见weekend_20261127_29/HANDOFF，先查actual。

@@ -1,0 +1,1 @@
+T761独立冻结验证完成：新4项 normal=0/4、latched=1/4；新增1、丢失0、碰撞normal=3/latched=3，预声明探索迁移门=True。旧403/source7沿用同SHA T754完整审计，无重复原生。4个新reset均未在现存历史initial/scene/goal元数据出现，四新layout未在历史scene出现；小规模诊断，不证明普遍泛化。详见PAIRED_RESULTS.json。
