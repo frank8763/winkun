@@ -1,3 +1,15 @@
+# T754 固定保护型接管：完整原生验证与匹配消融
+
+代码与主预检已完成，尚未REGISTERED/launch。完整方案仍为下文固定两臂/428fresh+25exact每臂，0新学习/构造；不改变三中心、半径、数据、源、种子或门槛。所有成功/失败都完整报告。
+
+真实七worker、两模型、33,168次冻结policy分支step、完整旧物理fixture的owncarry/动作/rawclip/reward/geometry/新payload与独立decoder、三个损坏载荷、helper已在主预检窗口内PASS，0native/Adam。每个字段和ZIP/NPY文件头的schema上界已推导，reference容器固定开销最多11,500B，以14,000B保守计而非16,000B粗估，不依赖观察压缩率。总结构上界更新见BUDGET_PROPOSAL，低于70MiB；9.95GiB准入+128MiBmargin/10GiB硬限不变。
+
+原首次结构准入拒绝与源码完整保留preflight_failed_001，绝不把它改成PASS。后补fullfield factory检查在最终收尾断言比原准备截止晚1.097831秒，原FULLFIELD_FACTORY_FAILURE仍FAILED，不称按时通过、不重跑。独立只读ENGINEERING_PREFLIGHT_REVIEW记录：执行抵达最后收尾断言，之前两次CANCEL_PASS/0physics与worker exitcode0的源码断言已完成，但精确callback时间及workerPID未留存，因此不虚报时限合规。该复核不恢复已过准备action；新native-only协议按新的严格root/action上限及周末授权准入，原已过时限不延。此已知工程缺陷与原件一同锁定。
+
+另一个独立metadata-only检查已验证新record的job引用逐值往返、损坏SHA拒绝、七个同时返回batch的完整失败数组保存，以及最坏case JSON 5,903B低于6,000B上界，0forward/native/optimizer；这不是重复原准备/科学。科学成本在原14000s内另保守计60s元数据工程复核及2s迟收尾，未提高旧总账或本组额度。命令修正为968（906科学+两臂28worker管理+主预检30+fullfield补查4），physics上界25,432,646。
+
+collector遇任一行政错误停止新派发并保全七在途数据；不把行政失败当导航负结果。Phase冲突只停本Stage注册进程组，截止不延。所有模型/raw/失败0删除，remoteDEFERRED。每臂main4500s/audit1800s/close60s，最后180s；完整driver最坏约3h35，root注册后native4h/all4.5h及周日08:15/09:00更早从严；无新学习，原周日07:30学习界仍保留。
+
 # T754保护接管的完整原生验证与匹配消融——仅准备，未REGISTERED
 
 T753三角色已完成529个完整成功历史/111851个决策的有限入口资格。原helper失败和原root FAILED保留，独立续接仅执行未消费构造，无延时。T754固定复用该已核验几何，不重复构造或学习。

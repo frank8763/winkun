@@ -62,6 +62,11 @@ def encode(actual, reference=None):
             if hb.ndim==2 and last.shape==hb.shape[1:]:
                 shifted=np.concatenate([hb[1:],last[None]],axis=0)
                 if same(v,shifted):method=dict(kind='shifted_hidden',before='hidden_before',last='last_hidden_after')
+        if method is None and key=='next_states' and 'states' in actual:
+            states=actual['states']
+            if v.ndim==2 and v.shape==states.shape and len(v)>0 and same(v[:-1],states[1:]):
+                member=f'tail_{index:03d}.npy';buf=io.BytesIO();np.save(buf,v[-1:].copy(),allow_pickle=False)
+                literal[member]=buf.getvalue();method=dict(kind='shifted_states',states='states',member=member)
         if method is None:
             member=f'literal_{index:03d}.npy';buf=io.BytesIO();np.save(buf,v,allow_pickle=False)
             literal[member]=buf.getvalue();method=dict(kind='literal',member=member)
@@ -107,6 +112,13 @@ def decode(blob, expected_reference=None):
             elif d['kind']=='shifted_hidden':
                 before=field(d['before']);last=field(d['last'])
                 v=np.concatenate([before[1:],last[None]],axis=0)
+            elif d['kind']=='shifted_states':
+                states=field(d['states']);member=d['member']
+                assert member.startswith('tail_') and member.endswith('.npy') and '/' not in member
+                raw=archive.read(member);assert len(raw)<=4096+states[0].nbytes
+                tail=np.load(io.BytesIO(raw),allow_pickle=False);used.add(member)
+                assert tail.shape==(1,*states.shape[1:]) and tail.dtype.str==states.dtype.str
+                v=np.concatenate([states[1:],tail],axis=0)
             elif d['kind']=='literal':
                 member=d['member'];assert member.startswith('literal_') and member.endswith('.npy') and '/' not in member
                 raw=archive.read(member);assert len(raw)<=d['nbytes']+4096
@@ -137,11 +149,14 @@ def selftest():
            mode=np.zeros(3,np.uint8))
     a['same_action']=a['action'].copy()
     a['after']=np.concatenate([a['hidden_before'][1:],a['last_hidden_after'][None]],axis=0)
+    a['states']=np.arange(18,dtype=np.float32).reshape(3,6)
+    a['next_states']=np.concatenate([a['states'][1:],np.ones((1,6),np.float32)],axis=0)
     blob,meta=encode(a);decoded,_=decode(blob)
     assert all(same(decoded[k],v) for k,v in a.items())
     assert meta['fields']['after']['kind']=='shifted_hidden'
     assert meta['fields']['same_action']['kind']=='alias'
     assert meta['fields']['mode']['kind']=='constant'
+    assert meta['fields']['next_states']['kind']=='shifted_states'
     # Corruption at dtype/schema/value digest and graph edges must all reject.
     rejected=0
     for mutation in ['dtype','shape','bytes_sha256','cycle']:

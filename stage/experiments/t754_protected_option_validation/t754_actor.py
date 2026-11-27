@@ -12,6 +12,7 @@ import t703_actor as Base
 spec=importlib.util.spec_from_file_location('t754_fixed_qualified_geometry',ROOT/'stage/experiments/t753_protected_option_initiation/t753_geometry.py')
 G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G)
 torch,np,digest=Base.torch,Base.np,Base.digest
+_SINGLE_FROZEN=Base.frozen
 ARCH='T754_frozen_T743_T751_protected_initiation'
 
 
@@ -24,7 +25,7 @@ class Actor:
             self.centers=z['centers'].copy();self.radii=z['radii'].copy()
         assert G.typed_hash(self.centers)==geometry['centers_hash']
         assert G.typed_hash(self.radii)==geometry['radii_hash']
-        self.normal,self.recovery=[Base.frozen(dict(p,raw_sigma=[.05,.05]),manifest[k]['path']) for k in ['normal','recovery']]
+        self.normal,self.recovery=[_SINGLE_FROZEN(dict(p,raw_sigma=[.05,.05]),manifest[k]['path']) for k in ['normal','recovery']]
         for k,q in [('normal',self.normal),('recovery',self.recovery)]:
             assert G.sha(manifest[k]['path'])==manifest[k]['sha256'] and q.phash()==manifest[k]['policy_hash']
             q.requires_grad_(False)
@@ -75,5 +76,5 @@ class Actor:
 
 
 def frozen(p,path):
-    if not str(path).endswith('.json'):return Base.frozen(p,path)
+    if not str(path).endswith('.json'):return _SINGLE_FROZEN(p,path)
     return Actor(p,json.loads(Path(path).read_text()))
