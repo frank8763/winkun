@@ -1,3 +1,51 @@
+2026-11-27 T749恢复原生终止合同对照结束：COMPLETE，完整=True、局部门=False、safe=0/4（原4项全失败），其它14未测。0新学习/RL/optimizer，旧403未测，双模型容量非原fixedcapacity；全部science/driver/helper/unit实际退出，inputSHA0变化、remoteDEFERRED；T698/所有原始失败保留，无自动下一项。见day_20261127/t749/FINDINGS。
+
+2026-11-27 14:22 周末全权自主授权已落地：11月29日07:30学习含独立重演/08:15native/09:00全部停止，各root/action更早从严；独立预算/9.95GiB准入+128MiB余量/10GiB硬限/RAM8/Stage8..15不扩旧账，原件0删。首T749已唯一离线启动，保留T748入口/两权重，只将恢复退出改为原native终止，固定4+4exact、0新学习；22185inputSHA/stat0变化，driver12895/child12924、offlinefinalizer13056/截止watchdog12398真活跃。周末slice全组800%/8G/noSwap，30分钟本聊天有限期自动科研接力已建立；当前已注册science离线可完成，未来科研思考需联网。完整正负和下一项门见weekend_20261127_29/PLAN与HANDOFF，不是多参数网格。T698/T743有限成果及全部旧失败保持，remoteDEFERRED。
+
+2026-11-27 T748于13:32:05完整结束/独立audit PASS/全部PID与unit退出，目标4均0GOAL/0碰撞/4timeout并后续越界，原14/旧403未测。FINAL_CHECK时序证据：全4首次交接确实早于越界，但两次恢复均仅因10cm进展在距目标1.44–1.51m时退出并用完次数，之后正常分支再越界；进展退出不能当持续可行或完整恢复证书，尚不能独断唯一根因。拒绝自动距离/时长/teacher/学习队列；T747/746原结果、全部raw/失败与T698保持，remoteDEFERRED。
+
+2026-11-27 T748统一目标接近早交接验证结束：COMPLETE，完整=True、局部门=False、safe=0/4（原4项全失败），其它14未测。0新学习/RL/optimizer，旧403未测，双模型容量非原fixedcapacity；全部science/driver/helper/unit实际退出，inputSHA0变化、remoteDEFERRED；T698/所有原始失败保留，无自动下一项。见day_20261127/t748/FINDINGS。
+
+2026-11-27 T748于13:30唯一离线启动：只给原进入谓词加入goal-distance<=2m，其它T747神经权重/驻留/退出/冷却/动作域/horizon不变。原4失败+4exact局部时机对照，原14/旧403明确未测；0新学习/RL。关键修正：T747四项在首恢复前已越界3.2/3.4/11.2/11.8s，不能直接归因恢复能力或训练已不可挽回安全前缀；TIMING_DIAGNOSIS原件落证，原T747/所有失败不改。真实预检四完整identity/双carry/损坏拒绝/worker/helper/当前Dense事件与动作映射PASS；driver1718117/helper1718126/collector1718131、worker8..14原生推进，22121input完整SHA0变化，offlinefinalizer1718248已接。max512896physics/25cmd、独立science1000/audit300，own32MiB/原9.75GiB准入+128MiB余量/10GiB硬限不增；注册worst13:44:53/rootnative13:54:23/all14:04:23从严。source本地565bc940/remoteDEFERRED，无自动下一项，T698保留。
+
+2026-11-27 T747双神经分支停滞树资格验证结束：COMPLETE，完整=True、局部门=False、safe=14/18（原T74314）。0新学习/RL/optimizer，旧403未测，双模型容量非原fixedcapacity；全部science/driver/helper/unit实际退出，inputSHA0变化、remoteDEFERRED；T698/所有原始失败保留，无自动下一项。见day_20261127/t747/FINDINGS。
+
+2026-11-27 T747于13:10唯一离线启动：用户接受固定双分支树18fresh+18exact资格验证，normalT743/recovery固定T712replay50，4s无5cm进展触发/1–5s恢复/2s冷却/最多2次，非未来仿真预测。实际driver1711787/helper1711793/collector1711802，七worker8..14原生推进，22001input完整SHA0变化，offlinefinalizer1711829已接；此前双carry18identity/实际worker零native/损坏拒绝/helper/runtime加载合同PASS。0新学习/RL/optimizer，max1628828physics/53cmd含预检、独立science1800/audit600；own72MiB、原9.75GiB准入+128MiB余量/10GiB硬限不增，双模型tensor5563220B非fixedcapacity。注册worst13:34:37、rootnative13:43:37/all13:53:37从严；source本地26e5d9bb/remoteDEFERRED，无网络/周期任务/自动下一科学。T746负结果/所有原始失败和T698保持。
+
+2026-11-27 用户要求考虑加入导航决策树、仍以强化学习为主：已准备rl_tree_navigation/DESIGN与PREPARATION，讨论小型因果停滞树切换正常/恢复神经分支，明确放宽旧runtime-router限制仅此新混合方向，不加入地图规划/路点/TaskID。首项建议复用T743正常与固定T712replay50诊断恢复候选，18既有起点+18exact/1628828physics上界，0新RL/学习；先测结构价值，原T7165/18失败保持，不把两策略并集或冻结参数当单策略抗遗忘。触发数值、双carry/动作载荷合同、真实预检、full存储及独立新预算尚缺，未REGISTERED/未launch；T746负结果和T698保留。
+
+2026-11-27 T746单行为签名投影候选结束：COMPLETE，完整=True、旧保护=True、开发标记=False、布局迁移标记=False。全部科学/driver/helper/unit真退、输入SHA0变化；见day_20261127/t746/FINDINGS，原失败/raw与T698保留，无自动下一项/无晋升，remoteDEFERRED。
+
+2026-11-27 T746于11:32唯一离线启动：用户已明确授权本组17:00学习含独立构造/20:15native/21:00全停、独立science9000/audit3000和9.95GiB磁盘准入（10GiB硬限/RAM8/128MiB余量/原件0删）。最新时间/磁盘/全oldguard准入PASS，20461锁定输入完整SHA0变化；driver1679289/helper1679311/fit1679312真实CPU15单线程推进，首live投影构造已完成，系数/完整旧源命令门和shadow-independent尚待。one-shot offline-finalizer1679325已接，无外部heartbeat/网络依赖；source本地bb89e97a/tree精确、remoteDEFERRED。完整old410/new174/layout72/other24由唯一driver顺序执行，注册worst14:37:11；更早root学习13:12:11/native15:32:11/all16:02:11从严。新固定1737中心/2779660B候选尚无能力结论，T698及全部原始FAILED/raw保留，无自动下一项。
+
+2026-11-27 T746单行为签名投影候选已实施/零真实拟合预检PASS，未注册未launch。由原403旧/7成功源拟合184→8执行修正时序签名，固定1737中心/157684新增B，旧点零支持+403/7完整命令门和live-shadow-independent重建；不使用当前174/72失败/终局训练。普通/变化scene实际worker、完整载荷/损坏拒绝/helper均过，0真实新Actor/Adam/Value/native。完整old410/new174/layout72/other24，最坏3h17，拟独立science9000/audit3000/26910437physics/782cmd；完整raw使原9.75准入不足，本组拟9.95GiB准入（10GiB硬限/RAM8/128MiB余量/0删不变），等待单项新时段与额度授权。见day_20261127/t746/PLAN/PREFLIGHT/AUTHORIZATION_PROPOSAL；T745诊断完整，原失败与T698均保持，remoteDEFERRED，无后台训练。
+
+2026-11-27 T745保存轨迹诊断完成：三布局72中59条完整对比数组逐位相同；44共同失败40无候选basis、4改变命令仍失败，支持不足为主要可观测限制而非已证明唯一根因。原174为119无basis、42命令变化，gain7/loss2均实际动作变。原root导入核绑定15→14失败保留；仅未执行分析在原600秒截止内独立续接54.6秒/audit PASS，0Actor/Value/optimizer/native，所有PID/unit退出。T746仅准备固定容量行为签名投影单候选，真实构造/验收未授权未启动；T698保留，见day_20261127/t745/FINDINGS。
+
+2026-11-27 T744冻结场景变化验收结束：COMPLETE，完整=True、迁移标记=False；全部科学/driver/helper/unit实际退出，锁定输入SHA0变化，0新学习。见day_20261127/t744/FINDINGS/PAIRED_RESULTS；T743原174结果与汇总修正不改，T698保留、remoteDEFERRED、无自动下一科学。
+
+2026-11-27 T744于10:44唯一离线启动：冻结T743同一candidate在T713既定3布局72fresh+24exact首次运行，20,204锁定输入stat0变化，driver1656885/helper1656910/collector1656914，7workers8..14/Stage资源不变；offlinefinalizer已接上，0学习。已授权独立science3000/audit600、5214528physics/113cmd，root更早native11:33:57/all11:43:57、完整注册worst11:27:57，原日20:15/21上限不延。source本地1329afe4/remoteDEFERRED，全部旧失败/raw与T698保留，无自动下一science。T743核正后旧403+source7全保、新77→82/coll53→51仍为有限开发正结果，见t743/VERIFIED_FINDINGS。
+
+2026-11-27 T744零学习场景变化验收已实施/预检PASS，未REGISTERED未launch：冻结T743同一模型，在T713既定3布局72fresh+24exact首次运行候选，compact/parent/B0逐初态/scene/goal完整参照复用，不重复原native；T714replay50场景不同故本布局明确MISSING。独立拟physics5214528/cmd113、science3000/audit600、own128MiB、最坏51min，StageCPU/9.75GiB准入/10硬/RAM8/原件0删；T743原862命令已全消费不能借用，待本组native授权与最新准入。见day_20261127/t744/PLAN/PREFLIGHT/AUTHORIZATION_PROPOSAL；T743权威结果以VERIFIED_RESULTS_CORRECTION为准，旧403全保+new77→82/coll53→51，T698保留，无后台科学活跃。
+
+2026-11-27 T743汇总口径已独立核正：注册runtime仅fullfield任务适用边界，原finalizer误扣27个legacy8m。实际candidate旧403/403+source7/7，新82/174碰撞51；compact403+7、新77碰撞53；replay50旧380/source6、新92碰撞43；other均9/24。新增7丢2净5，固定容量有限开发标记为True；fit和六native审计全PASS、18301输入SHA0变化、全部进程真退。原错误汇总及科学原件保持，权威结果见day_20261127/t743/VERIFIED_FINDINGS、VERIFIED_RESULTS_CORRECTION；非泛化/多seed/创新算法证明，T698保留、remoteDEFERRED、无自动下一science。
+
+2026-11-27 T743结束：COMPLETE，完整=True、局部支持机制标记=False；candidate旧376/403、新82/174。全部科学/driver/helper/unit真退，输入SHA复核无变化，原失败/raw与T698保留。见day_20261127/t743/FINDINGS；无晋升/无自动下一科学，remoteDEFERRED。
+
+2026-11-27 T743于09:12唯一离线启动，已授权今日17学习/20:15native/21all、独立science9000/audit3000/9.75GiB准入，root更早学习10:21:45/native13:11:45/all13:41:45及每action从严。当前fit真实driver1622497/helper1622511/child1622518，CPU15构造/后7workers8..14，18301inputstat0变化；offlinefinalizer已实际接上，完整注册worst12:12:45。原T743准备存储拒绝/T741finalizer失败保持，T698保留，全部原件0删；本地source09081d62/remoteDEFERRED，不创建周期任务/无自动下一队列。见day_20261127/t743/SUPERVISION。
+
+2026-11-27 T743实现和零更新流程预检完成，未注册未launch：真实1737矩阵cond30096.99、完整载荷/损坏拒绝/真实worker两模型loader/helper cgroup PASS，0新系数构造/ActorAdam/Value/native。完整候选old403+source7/new174/other24及compact/replay50缺测补齐，最多30667691physics/862cmd、science9000/audit3000、整轮最坏3h13；own504MiB结构上界524548178B，9.75GiB准入内含128MiB余量，10GiB硬限/原件0删。初存储预检448MiB不足已保留，第二次PASS。旧07:30/09时段已过，AUTHORIZATION_PROPOSAL仅请求今日17学习/20:15native/21all，未授权不学习。见day_20261127/t743/PLAN、PREFLIGHT、BUDGET_PROPOSAL、PREPARATION_STATUS；T698保留，remoteDEFERRED，无自动下一队列。
+
+2026-11-27 T742只读支持范围诊断COMPLETE/audit PASS，9.36秒/0模型forward、梯度、Actor/Value/native/network；975/1737中心受其它源限制（其中878同任务），仅移除源隔离使486源命令变化，说明须耦合求系数而非直接放大。原T703半径逐位重现、输入SHA0变化、实际PID/unit退出；见day_20261127/t742/FINDINGS。T743唯一耦合插值候选数值内核/未执行构造草案已写，合成合同PASS但真实预检/控制器/预算/新时段尚缺，未注册未launch，不沿用07:30过期学习授权；T698及旧失败/raw保留。
+
+2026-11-27 T741完整科学结果已复核，全部进程退出：名义old260/403、新81/174碰撞45、other8/24；恢复增强old271/403、新85/174碰撞42、other8/24，train12为8→7、dev6为2→2。训练独立与六行为audit均PASS，15375输入SHA0变化。原自动finalizer因旧baseline文件清单缺success字段FAILED，保留原错误；独立metadata-only报告已恢复，无新学习/native、无晋升，T698保留。详见overnight_20261126_27/t741/RECOVERED_FINDINGS.md与REPORT_RECOVERY.json；remote仍DEFERRED，无自动下一实验。
+
+2026-11-26 T741已21:45唯一离线启动，当前固定BC失败4项×4seed随机恢复及exact；三支线为恢复采集+名义96步/增强96步并行CPU14/15，后独立审计和各完整601fresh+9exact。新任务已授权继续通宵，时段仍11月27日07:30学习/08:15native/09all；原T740终态不改，combined预算不增旧今晚cap。15375inputs stat0变化，7workers CPU8..14/driver helper finalizer真实活跃，RAM峰值约5GiB，Phase仅资源metadata检查无冲突。完整登记worst11月27日03:05；当前非新能力结论，无网络heartbeat依赖，无任意下一队列。source本地dfb3eba4/remoteDEFERRED，T698与全部原件0删。见overnight_20261126_27/t741/SUPERVISION、PLAN。
+
+2026-11-26 T740固定两臂纠正数据对照结束：COMPLETE，完整=False；scope_stop={'state': 'NO_USEFUL_CORRECTION_DATA', 'new_learning': 0, 'all_recoveries_reported': True}，新能力标记None、共同权衡标记None。全部source输入SHA0变化/science-driver-helper-workers真退，单seed已曝光面板非泛化或新算法；见overnight_20261126_27/t740/PAIRED_RESULTS。T698及全部旧失败/raw保留，remoteDEFERRED，无自动下一任务。
+
+2026-11-26 T740通宵已21:14唯一launch：stage-t740.service MainPID1550334/driver1550337/helper1550364/recovery1550383，实际worker1550405/1550430/1550433/1550450/1550460/1550464/1550470固定CPU8..14、offlinefinalizer1550418等待；helper实际PID以AFFINITY_GUARD为准。15258inputstat0变化，正在12fixedBCprefix真实teacher恢复及exact，正式学习尚未开始。真实名义BC预检三role状态精确、各1Actor0Value已计；恢复audit和数据价值门后只做B另1Actor预检，then两臂各128formal及各601+55exact完整面板。不凭过程loss/小KL称能力改善，无第三组/改seed/teacher/阈值。用户已授权11月27日07:30学习/08:15native/09all、独立science18600/audit7800及9.75GiB准入，10硬/RAM8/原件0删不变；本root更早native05:13:30/all05:43:30及每action从严，注册worst04:20:30。source本地238166fd/remoteDEFERRED，无外网/heartbeat依赖，T739负结果/T698/全部失败raw保留。见overnight_20261126_27/t740/SUPERVISION。
+
 2026-11-26 T739完整复核负结果：同12 BC8/T738reset7/T739guard3，gain0/lost5、1collision；training与行为auditPASS/所有science-driver-helper-finalizer-unit真退，15138inputstat0变化。目标下降与逐IDKL门仍不足闭环保持，停止继续KL/权重修补。T740通宵仅准备一次同BC起点名义BC继续训练 vs 已验证恢复后缀增强的匹配数据对照：各128fullGRU步，无PPO/Value；固定BC12偏离点compact9/replay50三项，zero-update接口8.50s PASS，0gradient/Adam/native，未REGISTERED未launch。完整两臂601+55exact，最坏7h17；需新11月27日07:30/08:15/09窗口、独立science18600/audit7800、仅本组9.75GiB准入（10硬/RAM8/原件0删不变）；原旧账不增，未授权。见overnight_20261126_27/t740/PLAN、BUDGET_PROPOSAL、PREPARATION_STATUS；T698保留。
 
 2026-11-26 T739接受前更新资格结束：COMPLETE，完整=True；BC8/T738reset7/新guard3of12，接受3/4，局部推进标记False。仅已曝光12训练起点，非旧403保持/泛化/新算法；全部原件与T698保留，无自动下一项。
