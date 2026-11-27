@@ -1,3 +1,5 @@
+2026-11-27 T759完整10/10contact/风险对比门FAIL，全24482SHAstat+unit退出核，拒绝当前局部risklearner。下一T760独立推理共享/容量控制已REGISTERED未launch：one standalonepack actual2945672B、预检2fixture和独立loader过，0native/grad、不冒充新导航能力；见weekend_20261127_29/HANDOFF，先查actual。
+
 2026-11-27 T759动作风险信号资格完成：train事件=[1, 1, 1, 1, 1, 1]、validation=[1, 1, 1, 1]，预声明局部风险对比门=False。10fresh+2实际exact/完整audit通过，0学习。两秒风险事件非导航成功，验证组不用于拟合，不扫幅度/leadtime/seed。
 
 2026-11-27 周末接力按最新用户恢复至11-29早上，stage heartbeat及独立restart硬停/防休眠已起。T758完整0/5safe、5coll，audit和24442SHAstat/实际unit退出核通过。当前T759动作风险标签资格已REGISTERED未launch，10fresh+2exact/0learning，先查actual；见weekend_20261127_29/HANDOFF和t759/PLAN。原保旧/两项迁移资产不覆盖，不扫幅度/leadtime/seed。
