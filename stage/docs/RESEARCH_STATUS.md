@@ -1,3 +1,7 @@
+2026-11-27 T754完整真实原生验收：主臂old403=403/403、source7=7/7、new18=16/18、collision=0；有限门=True。匹配逐步mask：old403=403/403、new18=14/18、collision=0。  保护集合已曝光用于构造；新174/布局72/other24未完整新验收。双模型未共享，不声称原固定容量、未知地图泛化或已解决遗忘。T698/T743及所有原始失败保留。 
+
+2026-11-27 T754固定保护接管两臂已唯一离线launch：23098输入SHA/stat0，driver75519/7worker8..14/collector真实推进，完整old403+source7+18每臂fresh+25exact待验收，0新学习/几何；source20e1ed5d/remoteDEFERRED。预算/原补查迟收尾FAILED和独立元数据复核限制见weekend_20261127_29/t754/SUPERVISION、PLAN、ENGINEERING_PREFLIGHT_REVIEW；未有新能力/遗忘结论，不改锁源，不重复launch。
+
 2026-11-27 T753原helper工程FAILED保留，未消费三角色独立续接COMPLETE：geometry qualified=True，529保护历史/111851决策；Actor/Value/optimizer/native0。仅资格非能力/fresh old403，下一原生未注册，见weekend_20261127_29/t753/unexecuted_helper_recovery/FINDINGS。
 
 2026-11-27 T752完整18全停核验：normal14/18、unlearned同结构11/18、learned5/18/1collision；T751局部新2能力不能掩盖旧14丢11，拒绝晋升，停止粗接管/权重追加。22836SHA/stat0变化及全PID/unit已核，T698/T743与所有原件保持。下一T753仅受保护状态支持initiation准备，主文献/实现合同已落，暂无REGISTERED/launch/scientific协议或真实构造。模型字节inventory0forward0grad0native证实21common tensors2,621,976B相同，潜在共享总2,941,244B+gate但实际未实现/验证，不报已缩容。拟完整old403真实native+full18/匹配逐步mask消融，前瞻reference+delta容量/独立解码器/真预检尚缺，79,006,513B准入余量不硬扩；见weekend_20261127_29/t753/IMPLEMENTATION_CONTRACT。
