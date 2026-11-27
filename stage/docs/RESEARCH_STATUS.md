@@ -1,3 +1,5 @@
+2026-11-27 T760共享推理一致性核验完成：全部436条既有观测序列、两组完整逐字节输出/记忆/gate核验通过，实际唯一张量2,945,672B（原双模型5,567,648B，减少47.09%）；独立模型包不再依赖原两checkpoint或geometry文件。编码器/GRU每步一次，但共同兼容读出仍分支各算。live测时shared/dual=0.9083，independent=0.9008，实际测时范围为actorstep，不是native速度/新导航能力。仍比原normal多166,012B，非原固定容量/新算法/普遍抗遗忘。
+
 2026-11-27 T759完整10/10contact/风险对比门FAIL，全24482SHAstat+unit退出核，拒绝当前局部risklearner。下一T760独立推理共享/容量控制已REGISTERED未launch：one standalonepack actual2945672B、预检2fixture和独立loader过，0native/grad、不冒充新导航能力；见weekend_20261127_29/HANDOFF，先查actual。
 
 2026-11-27 T759动作风险信号资格完成：train事件=[1, 1, 1, 1, 1, 1]、validation=[1, 1, 1, 1]，预声明局部风险对比门=False。10fresh+2实际exact/完整audit通过，0学习。两秒风险事件非导航成功，验证组不用于拟合，不扫幅度/leadtime/seed。

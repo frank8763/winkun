@@ -1,0 +1,136 @@
+{
+  "state": "VERIFIED_COMPLETE_EXACT_SHARED_INFERENCE",
+  "roles": {
+    "live": {
+      "state": "PASS",
+      "pid": 162414,
+      "seconds": 214.58156991004944,
+      "cases": 436,
+      "step_pairs": 91759,
+      "content_hash": "6f35faf719da72556ece00f23b13e430bbebe19936b1ecfc63fa2e620c694229",
+      "unique_tensor_bytes": 2945672,
+      "old_actor_step_seconds": 88.70893996663654,
+      "shared_actor_step_seconds": 80.57076631872042,
+      "timing_is_whole_actor_step_not_native": true,
+      "no_speedup_requirement": true,
+      "ratio_shared_over_old": 0.9082598253233903,
+      "per_trace_ratio_quantiles": [
+        0.8997860079446371,
+        0.9098451018627708,
+        0.9192758943384451
+      ],
+      "exact_forward_scope": "normalization_encoder_GRU_once; common compatibility readout recomputed in both heads",
+      "role": "live",
+      "independent_code_partition": false,
+      "new_native": 0,
+      "new_optimizer": 0
+    },
+    "shadow": {
+      "state": "PASS",
+      "pid": 162414,
+      "seconds": 5.7705371379852295,
+      "cases": 2,
+      "step_pairs": 288,
+      "content_hash": "6f35faf719da72556ece00f23b13e430bbebe19936b1ecfc63fa2e620c694229",
+      "unique_tensor_bytes": 2945672,
+      "old_actor_step_seconds": 0.28873338894482004,
+      "shared_actor_step_seconds": 0.2751278440555325,
+      "timing_is_whole_actor_step_not_native": true,
+      "no_speedup_requirement": true,
+      "ratio_shared_over_old": 0.9528785190413579,
+      "per_trace_ratio_quantiles": [
+        0.9454021054639151,
+        0.9496634971435176,
+        0.9539248888231202
+      ],
+      "exact_forward_scope": "normalization_encoder_GRU_once; common compatibility readout recomputed in both heads",
+      "role": "shadow",
+      "independent_code_partition": false,
+      "new_native": 0,
+      "new_optimizer": 0
+    },
+    "independent": {
+      "state": "PASS",
+      "pid": 163337,
+      "seconds": 214.16295504570007,
+      "cases": 436,
+      "step_pairs": 91759,
+      "content_hash": "6f35faf719da72556ece00f23b13e430bbebe19936b1ecfc63fa2e620c694229",
+      "unique_tensor_bytes": 2945672,
+      "old_actor_step_seconds": 89.07147759300278,
+      "shared_actor_step_seconds": 80.23561209338368,
+      "timing_is_whole_actor_step_not_native": true,
+      "no_speedup_requirement": true,
+      "ratio_shared_over_old": 0.9008002815447487,
+      "per_trace_ratio_quantiles": [
+        0.8899415785680933,
+        0.9043310907923079,
+        0.9133489710445922
+      ],
+      "exact_forward_scope": "normalization_encoder_GRU_once; common compatibility readout recomputed in both heads",
+      "role": "independent",
+      "independent_code_partition": true,
+      "new_native": 0,
+      "new_optimizer": 0
+    }
+  },
+  "unique_tensor_bytes": 2945672,
+  "previous_dual_tensor_bytes": 5567648,
+  "reduction_bytes": 2621976,
+  "reduction_fraction": 0.4709306335457989,
+  "original_normal_tensor_bytes": 2779660,
+  "increase_over_original_normal_bytes": 166012,
+  "original_fixed_capacity": false,
+  "standalone_model": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t760_exact_shared_backbone/shared_model.pt.gz",
+    "sha256": "674d3766694aa8dda2d579c746969920245313f198d6f87a5f99cced1078d8fd",
+    "policy_hash": "205be4c2cd708ac26e04934346319ccd20855e74c72565369a6794a4e43cb721",
+    "content_hash": "6f35faf719da72556ece00f23b13e430bbebe19936b1ecfc63fa2e620c694229"
+  },
+  "serialized_bytes": 2135084,
+  "original_weights_and_geometry_not_needed_at_inference": true,
+  "exact_common_tensor_storage_aliases": true,
+  "forward_scope": "normalization_encoder_GRU_once; common compatibility arithmetic still two original readouts",
+  "all436existing_observation_sequences_bitwise": true,
+  "new_native": 0,
+  "new_optimizer": 0,
+  "new_navigation_successes": 0,
+  "new_learning_mechanism": false,
+  "new_algorithm_originality": false,
+  "engineering_control_evidence_only": true,
+  "costs": {
+    "physics": 0,
+    "commands": 16,
+    "Actor": 0,
+    "Value": 0,
+    "optimizer": 0,
+    "closed_form_per_role_conservative": {
+      "live": 1,
+      "shadow": 1,
+      "independent": 1
+    },
+    "construction_actual_events": {
+      "live": {
+        "before": 1,
+        "after": 1
+      },
+      "shadow": {
+        "before": 1,
+        "after": 1
+      },
+      "independent": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    "science_seconds": 834.9359073638916,
+    "audit_seconds": 224.51031923294067,
+    "driver_overhead": 0.11532092094421387,
+    "preparation_upper_once": 600,
+    "uncompleted_role_counts_are_missing_not_zero": true
+  },
+  "finalizer_and_postreview_upper_once": 300,
+  "remote": "DEFERRED",
+  "transport": 0,
+  "originals_deleted": 0
+}
