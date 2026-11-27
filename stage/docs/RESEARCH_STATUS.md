@@ -1,3 +1,7 @@
+2026-11-27 T750真实接管状态冻结探索资格结束：COMPLETE，完整=True，辅助信号门=True，sampled safeGOAL=0/6；0新Actor/Value/optimizer/RL，非确定性能力/保旧结论。未来仅允许独立新数据的单恢复RL候选具体预检，不能用pilot选样更新，原T749负结果/T698全保留；见weekend_20261127_29/t750/FINDINGS。
+
+2026-11-27 周末自主接力T750已唯一离线启动：固定T749真实安全接管prefix的训练3×2peer+6exact、R50sigma[.05,.05]，只测探索/有偏occupancy辅助信号，0Actor/Value/optimizer/RL；22254inputsSHA/stat0变化，实际driver/worker见weekend_20261127_29/t750/SUPERVISION，offlinefinalizer与09:00watchdog/防休眠已接。原T749终止承诺仍0/4且全部实际进程退出，停止旧双策略规则修补。零更新预检源/原scipy缺失错误保留，未消费检查在原准备deadline内独立stdlib参考修复PASS；之后source/协议已锁不得改。用户再次明确自主决断，仍同一机制1候选、全周末最多2本质不同学习机制/6协议和总账硬限，不搜seed/阈值/权重。未来真正RL尚未实现，不把本采样或信号变好叫能力/保旧；T698/T743有限成果和全部原始失败保持，remoteDEFERRED。
+
 2026-11-27 T749恢复原生终止合同对照结束：COMPLETE，完整=True、局部门=False、safe=0/4（原4项全失败），其它14未测。0新学习/RL/optimizer，旧403未测，双模型容量非原fixedcapacity；全部science/driver/helper/unit实际退出，inputSHA0变化、remoteDEFERRED；T698/所有原始失败保留，无自动下一项。见day_20261127/t749/FINDINGS。
 
 2026-11-27 14:22 周末全权自主授权已落地：11月29日07:30学习含独立重演/08:15native/09:00全部停止，各root/action更早从严；独立预算/9.95GiB准入+128MiB余量/10GiB硬限/RAM8/Stage8..15不扩旧账，原件0删。首T749已唯一离线启动，保留T748入口/两权重，只将恢复退出改为原native终止，固定4+4exact、0新学习；22185inputSHA/stat0变化，driver12895/child12924、offlinefinalizer13056/截止watchdog12398真活跃。周末slice全组800%/8G/noSwap，30分钟本聊天有限期自动科研接力已建立；当前已注册science离线可完成，未来科研思考需联网。完整正负和下一项门见weekend_20261127_29/PLAN与HANDOFF，不是多参数网格。T698/T743有限成果及全部旧失败保持，remoteDEFERRED。

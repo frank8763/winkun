@@ -32,7 +32,7 @@
       "id": "T750_RECOVERY_SIGNAL_PILOT",
       "root": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t750_recovery_signal_pilot",
       "docs": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t750",
-      "state": "PREPARING_NOT_REGISTERED",
+      "state": "VERIFIED_COMPLETE_AUXILIARY_SIGNAL_ONLY",
       "reserved": {
         "science_seconds": 1000,
         "audit_seconds": 300,
@@ -42,8 +42,37 @@
         "Value_per_role": 0,
         "closed_form_per_role": 0,
         "max_bytes": 33554432
+      },
+      "actual": {
+        "physics": 769344,
+        "commands": 29,
+        "science_seconds": 410.03217363357544,
+        "audit_seconds": 15.663820028305054,
+        "driver_overhead_seconds": 7.098608732223511,
+        "Actor": 0,
+        "Value": 0,
+        "optimizer": 0,
+        "new_RL": false,
+        "preparation_reserved_once": 300
+      }
+    },
+    {
+      "id": "T751_COMMITTED_RECOVERY_RL",
+      "root": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl",
+      "docs": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751",
+      "state": "REGISTERED_NOT_LAUNCHED",
+      "mechanism": "bounded_auxiliary_episodic_recovery_head_RLOO",
+      "reserved": {
+        "science_seconds": 5000,
+        "audit_seconds": 2500,
+        "physics": 12822400,
+        "commands": 240,
+        "Actor_per_role": 17,
+        "Value_per_role": 0,
+        "closed_form_per_role": 0,
+        "max_bytes": 201326592
       }
     }
   ],
-  "epoch": 1795760905.7960362
+  "epoch": 1795761814.870036
 }
