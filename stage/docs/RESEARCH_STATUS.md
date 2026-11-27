@@ -1,3 +1,5 @@
+2026-11-27 T758五个早碰撞prefix统一1s-lead诊断完成：safe=0/5、collision=5/5、timeout=0、boundary=0；全部5fresh+2实际exact及完整独立audit通过。固定神经权重、每项唯一回溯时点、原horizon；不代表可部署风险selector、泛化新样本或单一policy分数，不扫leadtime。
+
 2026-11-27 T757固定首次机会反事实完成：safe=False、collision=False、timeout=True、boundary=True；从原reset真实复现前308决策/61.6s物理与owncarry前缀后，仅诊断性绕过support一次，恢复持续66.624s。完整native+exact+独立audit通过；不是部署选择器/泛化验收/专家标签，不自动扩大半径或扫时刻。
 
 2026-11-27 用户恢复周末研究：T756零native诊断完成，六inactive中1项原predicate满足但support外、另5碰撞前predicate从未满足；T757单固定首次机会反事实已REGISTERED未launch，0学习/不改半径，见weekend_20261127_29/HANDOFF和t757/PLAN，勿重复旧已完成根。
