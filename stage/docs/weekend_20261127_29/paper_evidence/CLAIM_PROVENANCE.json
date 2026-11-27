@@ -1,0 +1,1854 @@
+{
+  "schema": "stage.finite_claim_provenance.v1",
+  "epoch": 1795798360.343421,
+  "state": "VERIFIED_SAVED_METADATA_ANCHORS_AND_DECLARED_ARTIFACT_SHA",
+  "claims": [
+    {
+      "id": "T698_core_safe",
+      "study": "T698",
+      "value": 398,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/evaluation/summary.json",
+      "source_sha256": "aea3f5b16ffb1359441c8a047a6bba43dc344604bb63b83bfc757a33f8b9a6fb",
+      "json_pointer": "/full407/success",
+      "exposure": "exposed expanded supervision",
+      "inference_scope": "single distinct retained model; core407",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T698_supplemental_safe",
+      "study": "T698",
+      "value": 14,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/evaluation/cases.jsonl.gz",
+      "source_sha256": "30fabce7273a530134a9851ef3ff834e2a7a662f3e4b5c833993b158e76fd4d7",
+      "derivation": "same finalpolicy,exclude exact roles,safe=complete&success&!collision&(!fullfield || !field_boundary),uniquejobIDs minus protocol.core407_ids",
+      "protocol_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/protocol.json",
+      "protocol_sha256": "5231f1e13dbefaedfc2a581c8fe7bb041921cec38c1fce0cd691f9f44968648d",
+      "core": 398,
+      "total_distinct_safe": 412,
+      "supplemental_safe_ids": [
+        "t502_field_sector0_offset1_T695_xminus",
+        "t502_field_sector0_offset1_T695_xplus",
+        "t502_field_sector0_offset1_T695_yminus",
+        "t502_field_sector0_offset1_T695_yplus",
+        "t502_field_sector0_offset2_T695_xminus",
+        "t502_field_sector0_offset2_T695_yminus",
+        "t502_field_sector2_offset1_T695_xminus",
+        "t502_field_sector2_offset1_T695_xplus",
+        "t502_field_sector2_offset1_T695_yminus",
+        "t502_field_sector2_offset1_T695_yplus",
+        "t502_field_sector5_offset1_T695_xminus",
+        "t502_field_sector5_offset1_T695_xplus",
+        "t502_field_sector5_offset1_T695_yminus",
+        "t502_field_sector5_offset1_T695_yplus"
+      ],
+      "exposure": "exposed expanded supervision",
+      "inference_scope": "not412/407; not union with another policy",
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T743_old410_safe",
+      "study": "T743",
+      "value": 410,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_old410/summary.json",
+      "source_sha256": "3ae317f3064da274d71adafe2757665ee90fb29221c559cdfa667678e20169e7",
+      "json_pointer": "/success",
+      "exposure": "exposed old tasks",
+      "inference_scope": "correct registered classifier; old403+source7",
+      "missing_measurements": [
+        "later protected candidate full174/layout72/other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T743_new174_safe",
+      "study": "T743",
+      "value": 82,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_new174/summary.json",
+      "source_sha256": "ed53b4743d7561bf708c437a5d66e0867d0222b7f91560ac724297918f08a3e8",
+      "json_pointer": "/success",
+      "exposure": "exposed training/development tasks",
+      "inference_scope": "candidate same model; corrected prior aggregate",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T751_acquisition_safe",
+      "study": "T751",
+      "value": 2,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+      "source_sha256": "d1efef114cb8ede2575ac082a720b0977c0d3793c6f7e131c1d53d7d4f4f0d46",
+      "json_pointer": "/candidate/safe",
+      "exposure": "train3 plus exposed development1",
+      "inference_scope": "local4 only",
+      "missing_measurements": [
+        "old403 for broad acquisition hybrid",
+        "unseen maps"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T751_formal_updates_per_role",
+      "study": "T751",
+      "value": 16,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+      "source_sha256": "d1efef114cb8ede2575ac082a720b0977c0d3793c6f7e131c1d53d7d4f4f0d46",
+      "json_pointer": "/learning/formal_Actor_each_role",
+      "exposure": "new true RL data, fixed16batches",
+      "inference_scope": "preflight1each role is additional; total17each",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T752_normal18_safe",
+      "study": "T752",
+      "value": 14,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json",
+      "source_sha256": "6b8d47e196fb6be378b2c0519ac7551e311c406034316e150b576baddccaaa63",
+      "json_pointer": "/baseline_normal/safe",
+      "exposure": "fixed exposed18 panel",
+      "inference_scope": "not old403 retention",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T752_broad_hybrid_safe",
+      "study": "T752",
+      "value": 5,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json",
+      "source_sha256": "6b8d47e196fb6be378b2c0519ac7551e311c406034316e150b576baddccaaa63",
+      "json_pointer": "/arms/candidate/safe",
+      "exposure": "fixed exposed18 panel",
+      "inference_scope": "negative integration evidence; do not report only localgains",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T752_broad_hybrid_collision",
+      "study": "T752",
+      "value": 1,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json",
+      "source_sha256": "6b8d47e196fb6be378b2c0519ac7551e311c406034316e150b576baddccaaa63",
+      "json_pointer": "/arms/candidate/collisions",
+      "exposure": "fixed exposed18 panel",
+      "inference_scope": "all failure flags retained",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T753_protected_histories",
+      "study": "T753",
+      "value": 529,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t753/unexecuted_helper_recovery/PAIRED_RESULTS.json",
+      "source_sha256": "e21b95ff53dd8b5d6293bd9d1fc3444b0918c0a08295c72523c971a9febc3d9e",
+      "json_pointer": "/protected_cases",
+      "exposure": "all529 used to construct support",
+      "inference_scope": "qualification only; original rootFAILED preserved",
+      "missing_measurements": [
+        "new native ability",
+        "fresh old403 in T753"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T753_protected_decisions",
+      "study": "T753",
+      "value": 111851,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t753/unexecuted_helper_recovery/PAIRED_RESULTS.json",
+      "source_sha256": "e21b95ff53dd8b5d6293bd9d1fc3444b0918c0a08295c72523c971a9febc3d9e",
+      "json_pointer": "/protected_decisions",
+      "exposure": "correlated decisions from529 exposed histories",
+      "inference_scope": "not111851 independent tasks",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_latched_old403",
+      "study": "T754",
+      "value": 403,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/latched/old403_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_latched_source7",
+      "study": "T754",
+      "value": 7,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/latched/source7_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_latched_new18",
+      "study": "T754",
+      "value": 16,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/latched/new18_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_instantaneous_old403",
+      "study": "T754",
+      "value": 403,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/instantaneous/old403_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_instantaneous_source7",
+      "study": "T754",
+      "value": 7,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/instantaneous/source7_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_instantaneous_new18",
+      "study": "T754",
+      "value": 14,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/arms/instantaneous/new18_safe",
+      "exposure": "finite exposed support/training/development panels",
+      "inference_scope": "fresh native original dual capacity",
+      "missing_measurements": [
+        "complete new174",
+        "complete layout72",
+        "complete other24"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T754_dual_tensor_bytes",
+      "study": "T754",
+      "value": 5567648,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "source_sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "json_pointer": "/deployment_tensor_bytes",
+      "exposure": "fixed deployed models and gate",
+      "inference_scope": "not original normal capacity",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T755_normal_safe",
+      "study": "T755",
+      "value": 0,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+      "source_sha256": "0a946d6ff5867f7e99a1a53ddc0dc92654804137595b3f9592ac19bd98303679",
+      "json_pointer": "/arms/normal/total_safe",
+      "exposure": "prospective fixed panel before model evaluation",
+      "inference_scope": "T755 eight related pairs;T761 four scene/start pairs from one generator family, do not pool",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T755_normal_collisions",
+      "study": "T755",
+      "value": 5,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+      "source_sha256": "0a946d6ff5867f7e99a1a53ddc0dc92654804137595b3f9592ac19bd98303679",
+      "json_pointer": "/arms/normal/collisions",
+      "exposure": "prospective fixed panel",
+      "inference_scope": "no reduction in collision totals; exact repeats add0independentcases",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T755_latched_safe",
+      "study": "T755",
+      "value": 2,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+      "source_sha256": "0a946d6ff5867f7e99a1a53ddc0dc92654804137595b3f9592ac19bd98303679",
+      "json_pointer": "/arms/latched/total_safe",
+      "exposure": "prospective fixed panel before model evaluation",
+      "inference_scope": "T755 eight related pairs;T761 four scene/start pairs from one generator family, do not pool",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T755_latched_collisions",
+      "study": "T755",
+      "value": 5,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+      "source_sha256": "0a946d6ff5867f7e99a1a53ddc0dc92654804137595b3f9592ac19bd98303679",
+      "json_pointer": "/arms/latched/collisions",
+      "exposure": "prospective fixed panel",
+      "inference_scope": "no reduction in collision totals; exact repeats add0independentcases",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T761_normal_safe",
+      "study": "T761",
+      "value": 0,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json",
+      "source_sha256": "f4bb269b8845cd389894dd16492c0480ffefe2ad87d2d1372f9c9c351e98a47e",
+      "json_pointer": "/arms/normal/total_safe",
+      "exposure": "prospective fixed panel before model evaluation",
+      "inference_scope": "T755 eight related pairs;T761 four scene/start pairs from one generator family, do not pool",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T761_normal_collisions",
+      "study": "T761",
+      "value": 3,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json",
+      "source_sha256": "f4bb269b8845cd389894dd16492c0480ffefe2ad87d2d1372f9c9c351e98a47e",
+      "json_pointer": "/arms/normal/collisions",
+      "exposure": "prospective fixed panel",
+      "inference_scope": "no reduction in collision totals; exact repeats add0independentcases",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T761_latched_safe",
+      "study": "T761",
+      "value": 1,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json",
+      "source_sha256": "f4bb269b8845cd389894dd16492c0480ffefe2ad87d2d1372f9c9c351e98a47e",
+      "json_pointer": "/arms/latched/total_safe",
+      "exposure": "prospective fixed panel before model evaluation",
+      "inference_scope": "T755 eight related pairs;T761 four scene/start pairs from one generator family, do not pool",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T761_latched_collisions",
+      "study": "T761",
+      "value": 3,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json",
+      "source_sha256": "f4bb269b8845cd389894dd16492c0480ffefe2ad87d2d1372f9c9c351e98a47e",
+      "json_pointer": "/arms/latched/collisions",
+      "exposure": "prospective fixed panel",
+      "inference_scope": "no reduction in collision totals; exact repeats add0independentcases",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T757_first_opportunity_safe",
+      "study": "T757",
+      "value": false,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/PAIRED_RESULTS.json",
+      "source_sha256": "13061d50244bf2400c99f92f7bc85ab06d9bd58a7ef83c04bc9152426ac2ed00",
+      "json_pointer": "/result/safe",
+      "exposure": "post-T755 fixed diagnostic counterfactual",
+      "inference_scope": "not deployment or expertlabels",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T758_oracle_safe",
+      "study": "T758",
+      "value": 0,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json",
+      "source_sha256": "2b292b06c768b6fc64dd5d186091de99461bf99eae799d4cf989990233779392",
+      "json_pointer": "/tally/safe",
+      "exposure": "five fixed diagnostic leadpoints",
+      "inference_scope": "not one deployablepolicy score",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T758_oracle_collisions",
+      "study": "T758",
+      "value": 5,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json",
+      "source_sha256": "2b292b06c768b6fc64dd5d186091de99461bf99eae799d4cf989990233779392",
+      "json_pointer": "/tally/collision",
+      "exposure": "five fixed diagnostic leadpoints",
+      "inference_scope": "does not establish globaluncontrollability",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T759_risk_qualification",
+      "study": "T759",
+      "value": false,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json",
+      "source_sha256": "d53a812f4e4038f2e591449ae70502d3241df0b1b2564c993cd7731c10f9ae9c",
+      "json_pointer": "/risk_signal_qualification",
+      "exposure": "train6 qualification and validation4 not fitted",
+      "inference_scope": "allrisklabels1; no learner admitted",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T759_learner_admitted",
+      "study": "T759",
+      "value": false,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json",
+      "source_sha256": "d53a812f4e4038f2e591449ae70502d3241df0b1b2564c993cd7731c10f9ae9c",
+      "json_pointer": "/second_learner_admitted",
+      "exposure": "qualification only",
+      "inference_scope": "no fictional actorcritic",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T760_unique_tensor_bytes",
+      "study": "T760",
+      "value": 2945672,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+      "source_sha256": "460dd36c0bc8efb2fb3f87e1b83293e6bbf5e7fdabbbe791a507c5e915080fdb",
+      "json_pointer": "/unique_tensor_bytes",
+      "exposure": "436 already observed traces",
+      "inference_scope": "47.09%belowdual;166012aboveoriginalnormal",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T760_sequences_bitwise",
+      "study": "T760",
+      "value": true,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+      "source_sha256": "460dd36c0bc8efb2fb3f87e1b83293e6bbf5e7fdabbbe791a507c5e915080fdb",
+      "json_pointer": "/all436existing_observation_sequences_bitwise",
+      "exposure": "436 already observed traces",
+      "inference_scope": "not new native success/universalequivalence",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T760_live_actorstep_ratio",
+      "study": "T760",
+      "value": 0.9082598253233903,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+      "source_sha256": "460dd36c0bc8efb2fb3f87e1b83293e6bbf5e7fdabbbe791a507c5e915080fdb",
+      "json_pointer": "/roles/live/ratio_shared_over_old",
+      "exposure": "interleaved saved observations",
+      "inference_scope": "not native simulator throughput",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T760_independent_actorstep_ratio",
+      "study": "T760",
+      "value": 0.9008002815447487,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+      "source_sha256": "460dd36c0bc8efb2fb3f87e1b83293e6bbf5e7fdabbbe791a507c5e915080fdb",
+      "json_pointer": "/roles/independent/ratio_shared_over_old",
+      "exposure": "same observed catalog reverseorder",
+      "inference_scope": "independent codepath not independenttrainingseed",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T762_not_admitted",
+      "study": "T762",
+      "value": false,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t762/NOT_ADMITTED.json",
+      "source_sha256": "c64487a2fe32cf161c533da6b359eb4f77ed267f33a442d8c7341e71f750fd99",
+      "json_pointer": "/registered",
+      "exposure": "engineering preparation only",
+      "inference_scope": "not algorithm negative or mask result",
+      "missing_measurements": [
+        "native mask evaluation",
+        "actualhelpercompleted",
+        "timelyPREFLIGHTPASS"
+      ],
+      "new_independent_samples_from_this_audit": 0
+    },
+    {
+      "id": "T762_native_consumed",
+      "study": "T762",
+      "value": 0,
+      "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t762/NOT_ADMITTED.json",
+      "source_sha256": "c64487a2fe32cf161c533da6b359eb4f77ed267f33a442d8c7341e71f750fd99",
+      "json_pointer": "/actual_native",
+      "exposure": "engineering preparation only",
+      "inference_scope": "allfailedsource/raw preserved",
+      "missing_measurements": [],
+      "new_independent_samples_from_this_audit": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/protocol.json",
+      "sha256": "5231f1e13dbefaedfc2a581c8fe7bb041921cec38c1fce0cd691f9f44968648d",
+      "bytes": 2066735,
+      "role": "numeric_anchor"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/evaluation/summary.json",
+      "sha256": "aea3f5b16ffb1359441c8a047a6bba43dc344604bb63b83bfc757a33f8b9a6fb",
+      "bytes": 466089,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/fit/summary.json",
+      "sha256": "4e224bd1ad0642d888245eaa8bf838ebe4050d7ae79439f28717151ead8ec246",
+      "bytes": 2205,
+      "role": "numeric_anchor"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/evaluation/cases.jsonl.gz",
+      "sha256": "30fabce7273a530134a9851ef3ff834e2a7a662f3e4b5c833993b158e76fd4d7",
+      "bytes": 1066755,
+      "role": "raw_case_metadata"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_old410/summary.json",
+      "sha256": "3ae317f3064da274d71adafe2757665ee90fb29221c559cdfa667678e20169e7",
+      "bytes": 11590,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_new174/summary.json",
+      "sha256": "ed53b4743d7561bf708c437a5d66e0867d0222b7f91560ac724297918f08a3e8",
+      "bytes": 10359,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/day_20261127/t743/VERIFIED_FINDINGS.md",
+      "sha256": "b24a602b9a3abfd6f0e7ead8026664279953e976a15e6965b9d4fe1b706630e4",
+      "bytes": 1727,
+      "role": "authoritative_aggregate_correction_preserves_original"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+      "sha256": "d1efef114cb8ede2575ac082a720b0977c0d3793c6f7e131c1d53d7d4f4f0d46",
+      "bytes": 19586,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json",
+      "sha256": "6b8d47e196fb6be378b2c0519ac7551e311c406034316e150b576baddccaaa63",
+      "bytes": 23569,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t753/unexecuted_helper_recovery/PAIRED_RESULTS.json",
+      "sha256": "e21b95ff53dd8b5d6293bd9d1fc3444b0918c0a08295c72523c971a9febc3d9e",
+      "bytes": 3489,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+      "sha256": "fefcfec2b4422bfe020ffcee67ecff74fa3b5ef723d1ac914b790c2291dfce0a",
+      "bytes": 18622,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+      "sha256": "0a946d6ff5867f7e99a1a53ddc0dc92654804137595b3f9592ac19bd98303679",
+      "bytes": 11875,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json",
+      "sha256": "f4bb269b8845cd389894dd16492c0480ffefe2ad87d2d1372f9c9c351e98a47e",
+      "bytes": 7124,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/PAIRED_RESULTS.json",
+      "sha256": "13061d50244bf2400c99f92f7bc85ab06d9bd58a7ef83c04bc9152426ac2ed00",
+      "bytes": 2007,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json",
+      "sha256": "2b292b06c768b6fc64dd5d186091de99461bf99eae799d4cf989990233779392",
+      "bytes": 6991,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json",
+      "sha256": "d53a812f4e4038f2e591449ae70502d3241df0b1b2564c993cd7731c10f9ae9c",
+      "bytes": 11410,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+      "sha256": "460dd36c0bc8efb2fb3f87e1b83293e6bbf5e7fdabbbe791a507c5e915080fdb",
+      "bytes": 4734,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t762/NOT_ADMITTED.json",
+      "sha256": "c64487a2fe32cf161c533da6b359eb4f77ed267f33a442d8c7341e71f750fd99",
+      "bytes": 9648,
+      "role": "numeric_anchor"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/FINAL_CHECK.json",
+      "sha256": "9cb2ac098d8246ef9248ca5b5f905ccaee20b73e41db9258e1cd0a4a8f204d2b",
+      "bytes": 1769,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/FINAL_CHECK.json",
+      "sha256": "baafd26211a10ccbe65071b01afe950f782025683b59f6eb64361b111ffc6c08",
+      "bytes": 625,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t753/unexecuted_helper_recovery/FINAL_CHECK.json",
+      "sha256": "df9b97df4c78c556f59be04b9d10fe58f70b52f044ab17aa9a1e032108982a37",
+      "bytes": 276,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/FINAL_CHECK.json",
+      "sha256": "128dadec01822af4eac9ee9015b62ae1a02e4f012c8302a319d828452504f150",
+      "bytes": 267,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/FINAL_ACCOUNTING.json",
+      "sha256": "3d7a68400e2645afa66e36c74d9a6f8d0c743112f1c2762e2612047bdc0a355d",
+      "bytes": 804,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/FINAL_CHECK.json",
+      "sha256": "a4fa372a7f3d25c5fb113a54efaada644e3f78dff6cfffa643403859c1536fd9",
+      "bytes": 285,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/POST_FINALIZER_CHECK.json",
+      "sha256": "10b33cf4eba5651005055813f149181c557b145a2c659f281816ce35bc32e93d",
+      "bytes": 433,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/FINAL_ACCOUNTING.json",
+      "sha256": "c054452fd74c55344d13388eb2d247e544f672a4168ee791ee2f44d422b9889c",
+      "bytes": 678,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/POST_FINALIZER_CHECK.json",
+      "sha256": "1ee6468e28935846e4523b11660c4904b2b5ba2ff37570d0c6fdde34b09498d2",
+      "bytes": 392,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/FINAL_ACCOUNTING.json",
+      "sha256": "bd659a890c253f6fdab13b9c8f6e15f7f38f2ed2e6d654ebe90ea2822e1d51d4",
+      "bytes": 555,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/POST_FINALIZER_CHECK.json",
+      "sha256": "ef0eda19ed90b6823401f7966cbd1deedd58d48eafdf88cda1adf64738cccbc9",
+      "bytes": 374,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/FINAL_ACCOUNTING.json",
+      "sha256": "6cee47d7167cdc08d7d6eabb86d6d0356194b5e5afa774ee45eaacdb1f92048f",
+      "bytes": 549,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/POST_FINALIZER_CHECK.json",
+      "sha256": "52d04e5ca6075ea58f8d40e71e9ebc69afeec9be7a53d59124eb7d3c747e79fb",
+      "bytes": 397,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/FINAL_ACCOUNTING.json",
+      "sha256": "2b55bbc91a6456a2a254c18b51a4a6a3323b12061610a49d1ddbb7e72161a6b2",
+      "bytes": 569,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/FINAL_CHECK.json",
+      "sha256": "cb391f79d03724c88bdacd0f3f840e380b78101cb3e0f850c444785887e1bcd1",
+      "bytes": 357,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/POST_FINALIZER_CHECK.json",
+      "sha256": "e65d98067c8128524d0130901a9d168c16d2b99a39a157a916e5c6d8180ad6cd",
+      "bytes": 11335,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/FINAL_ACCOUNTING.json",
+      "sha256": "f0145e6c5e8e2e8e18999cd9ea8783142878969a47f82afe4c2eb8751f48e102",
+      "bytes": 1245,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/FINAL_CHECK.json",
+      "sha256": "8744d5fdcc570277e0902c9be66e377bf5ccb1bf9baeac0c06abf09f95b953fe",
+      "bytes": 285,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/POST_FINALIZER_CHECK.json",
+      "sha256": "596249104609446eac32c74413a2dde7f2c920548b849bbc28bf0eb38a02f6fb",
+      "bytes": 10281,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/FINAL_ACCOUNTING.json",
+      "sha256": "e5eb55741e7cb92a4d7e15209d9004a33febfbc2557a9831e5523d7be12f9b32",
+      "bytes": 589,
+      "role": "audit_or_result_chain"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t698_cross_representation_success/evaluation/audit.json",
+      "sha256": "ffd67346bbc3cfa8612a5e50bcfb9ccc3d6ca094415e1cc6ce743dd5c34e2fad",
+      "bytes": 22523,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_old410/audit.json",
+      "sha256": "9c9dfdfceaa13e8be89893b0268f70dbe53c6fd0ff6a8ed3b5240abd903b5771",
+      "bytes": 200,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/candidate_new174/audit.json",
+      "sha256": "99ede27d5c7009046e0461719b79c91e031648d54fd57d73d0b636a04f8281de",
+      "bytes": 200,
+      "role": "audited_panel_source"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/learn/audit.json",
+      "sha256": "a66571b2defcd1c1ffba532e2d0a84044ecfc55d6e91c67f6f6f30bf0193bf61",
+      "bytes": 347,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/deploy4/audit.json",
+      "sha256": "d51db15eda61d4c33da952f7fcde1af284e5c8c8ea23110b7bdcf571ac95f04e",
+      "bytes": 218,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/audit.json",
+      "sha256": "9ecb9a2304ded3d88670e791452ed8c5baa25c64fc0b2bf8bb8c4758ffe06a5c",
+      "bytes": 254,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/audit.json",
+      "sha256": "9ecb9a2304ded3d88670e791452ed8c5baa25c64fc0b2bf8bb8c4758ffe06a5c",
+      "bytes": 254,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/audit.json",
+      "sha256": "d49828c067cd370599879f9d70ecd02537ba9ed2327bd3dfba444970df22a35c",
+      "bytes": 316,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/audit.json",
+      "sha256": "d49828c067cd370599879f9d70ecd02537ba9ed2327bd3dfba444970df22a35c",
+      "bytes": 316,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/audit.json",
+      "sha256": "a9d6315386849cf5966bd795249d09906fc7be1398fbba30bc49aa470cf7467e",
+      "bytes": 348,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/audit.json",
+      "sha256": "a9d6315386849cf5966bd795249d09906fc7be1398fbba30bc49aa470cf7467e",
+      "bytes": 348,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/audit.json",
+      "sha256": "53c9b933a360617845a9931962fd7cd3cb40f7af4d43ba5c9c752b7a9f2cd833",
+      "bytes": 430,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t760_exact_shared_backbone/audit.json",
+      "sha256": "66474eabfb8602c398249a83657039446a0bef991f03b6ea23378e498e1a69ca",
+      "bytes": 203,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/latched/audit.json",
+      "sha256": "2c1f87c2dda49d904e5ba140e87bd11df1d5063312dcb3c28cd7d8650c44a392",
+      "bytes": 348,
+      "role": "original_independent_audit"
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/normal/audit.json",
+      "sha256": "2c1f87c2dda49d904e5ba140e87bd11df1d5063312dcb3c28cd7d8650c44a392",
+      "bytes": 348,
+      "role": "original_independent_audit"
+    }
+  ],
+  "direct_member_SHA_verified": [
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/deploy4/episodes/0000_deploy_fresh.npz",
+      "sha256": "fb3a5b35ca7095424f9f406b58e66f4fdbe12e20d8f9aff507f5f9dd686ad169",
+      "bytes": 1574861,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/deploy4/episodes/0001_deploy_fresh.npz",
+      "sha256": "9789595e1dbb9f257ef65d40b041fe545a00b740399607b792253d885ff18a80",
+      "bytes": 1574377,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/deploy4/episodes/0002_deploy_fresh.npz",
+      "sha256": "25b52e34aab3900b4b75411d343598699e8dad4d11351ba4fe9a54fcb0730d70",
+      "bytes": 985892,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/deploy4/episodes/0003_deploy_fresh.npz",
+      "sha256": "ff685f0eb021b5bc14c66f21f9e818e7aa9fcbe870746d6070ee306bd4e6bd6c",
+      "bytes": 985673,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/learn/model_16.pt.gz",
+      "sha256": "2112285fa9afff09913d169a4468f841247312c4d2fd19aff1939a6ffcf829d3",
+      "bytes": 2270781,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/FINAL_CHECK.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t751_committed_recovery_rl/learn/final_hybrid_model.json",
+      "sha256": "1e1a2e258be8cbc23013b1eb0c9e9257e75c1e9a09d941487ed4e843e93e8dc9",
+      "bytes": 1119,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t751/FINAL_CHECK.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t749_terminal_option_contract/hybrid_model.json",
+      "sha256": "ad9acb80ecc77fabb906ece02065900ae990dd057ed871ccf97e012270178bf1",
+      "bytes": 1084,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0000_rest14_fresh.npz",
+      "sha256": "beb024ec800cd5477669176ea61b0c0bf2027c0c4cd8e63c6fbd80295279db0d",
+      "bytes": 555372,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0001_rest14_fresh.npz",
+      "sha256": "fba0e4841962e24cfdf280b742a8aaaa655a42100478d002aa891cb2e9162acf",
+      "bytes": 534635,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0002_rest14_fresh.npz",
+      "sha256": "ddbbe8f0d12c3687188c06cf4aa4a588efb37e67508331369e2b924a752f7a12",
+      "bytes": 555565,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0003_rest14_fresh.npz",
+      "sha256": "2d01f62e2c04f0611da22253e48dbaf9f81761128d5189c9f23afd76005158e9",
+      "bytes": 405673,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0004_rest14_fresh.npz",
+      "sha256": "234317855532541eae1acbdd88a19bd0e8f5630a1d6feb5ffb3c777a84766b0d",
+      "bytes": 504649,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0005_rest14_fresh.npz",
+      "sha256": "91681b3440e09f693a28514d28d366e697c71a41bde30254e209535ba9f5761a",
+      "bytes": 552834,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0006_rest14_fresh.npz",
+      "sha256": "054b17d6008c38f75bd2d6429aaa918915d03644e11c7d5c13f189d2ed62bbe0",
+      "bytes": 942875,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0007_rest14_fresh.npz",
+      "sha256": "8eda290eafc7b621267840e446a75dbb9b50e2bbd93dfe3d33092a087b7ddb1f",
+      "bytes": 1588121,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0008_rest14_fresh.npz",
+      "sha256": "ebe1978cf32cb3910922ff03ec5184db576bda3f016ee986642cfb281d0bdaa0",
+      "bytes": 457365,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0009_rest14_fresh.npz",
+      "sha256": "0d80490b1fe3d8f952f88e08c5451696f34055176a234027e10be5b9ba292710",
+      "bytes": 1588904,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0010_rest14_fresh.npz",
+      "sha256": "9db7a910dc4a2f92079ed938c749fd4c9c9041289452dff2b9884681a4970b59",
+      "bytes": 962065,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0011_rest14_fresh.npz",
+      "sha256": "8bc4da8503173ae94afc52e736f3adc459b263e2002d8504467e13570596554d",
+      "bytes": 514521,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0012_rest14_fresh.npz",
+      "sha256": "15fbc7318071545b6bfd635d046b9b832bbab072a55c0edac319340f054756c1",
+      "bytes": 534767,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/parent14/episodes/0013_rest14_fresh.npz",
+      "sha256": "f9f5284dd413781bf0e5e41d25207c39a291343989ad12f5930d76ee087e57bc",
+      "bytes": 615640,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t749_terminal_option_contract/approach4/episodes/0000_fresh.npz",
+      "sha256": "7e53af0452022b56479c6b7fe9491a3ffaf74f540c01007046ff5b794f557694",
+      "bytes": 1589089,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t749_terminal_option_contract/approach4/episodes/0001_fresh.npz",
+      "sha256": "ccd144553f120a9e2b181a6932d6d53d772dead179098b5e58bacb3c46dc79aa",
+      "bytes": 1588068,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t749_terminal_option_contract/approach4/episodes/0002_fresh.npz",
+      "sha256": "fafadfa4b58038f780152569a1fcc85a1a36b05058c1845623eaf377abdafe44",
+      "bytes": 1588697,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t749_terminal_option_contract/approach4/episodes/0003_fresh.npz",
+      "sha256": "2534d7c45e6d26216f5131de82ab4510ec37383db508e87d65a4e7d22716d15e",
+      "bytes": 1588638,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0000_rest14_fresh.npz",
+      "sha256": "d743d4ce735d231bfce5cfe94b19e4450b7197e3de656ca9fe22db1008638abd",
+      "bytes": 534980,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0001_rest14_fresh.npz",
+      "sha256": "5719c62ab5fc382211076881a99df43a136e9861c9d2f73b33ab26ce8c8715cf",
+      "bytes": 437744,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0002_rest14_fresh.npz",
+      "sha256": "2de05a261c17a6e3f7a0c7f7c09e741d68f83e63fc47110ea6b80532c8c8e12d",
+      "bytes": 859806,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0003_rest14_fresh.npz",
+      "sha256": "4cee1cda096f48676f6cd47e4c136bee110b7a26654ab3944ab372907ae6c3a2",
+      "bytes": 856213,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0004_rest14_fresh.npz",
+      "sha256": "2f6ad8f55c08162e785f8add3ab832598a8d4da6d180d9a69f4844f3858073f5",
+      "bytes": 864189,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0005_rest14_fresh.npz",
+      "sha256": "a53139d1ed770c42139adef2f35b4ea1f0ec712e37e8001b20a949983485e44b",
+      "bytes": 859432,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0006_rest14_fresh.npz",
+      "sha256": "8e968e02ebb62dd12b969e072f83b39ca0ae05033ce6b69b5e73bb572c523850",
+      "bytes": 1573374,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0007_rest14_fresh.npz",
+      "sha256": "e495c320d41cd43b8f4ffc7dc0bae0f4a2487c30e8f0ec0ec9951de25b470538",
+      "bytes": 1574317,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0008_rest14_fresh.npz",
+      "sha256": "a4691150e4ea7a74eaeb6c2ff0bc32608771d207e393c928308a3c98bb7e3f90",
+      "bytes": 861821,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0009_rest14_fresh.npz",
+      "sha256": "580ccb70cd3728d2f4f31d4ff5edff3ce350eb7434a20abaee410f1dacb3ec02",
+      "bytes": 1573920,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0010_rest14_fresh.npz",
+      "sha256": "6fe038476c934239265dd4019117275e58cf1552a517a83af32d5a9d318f1e5b",
+      "bytes": 1574861,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0011_rest14_fresh.npz",
+      "sha256": "208d7e6989f6f4e90d3d0485635ca806df5054c65ef04f7bce0b04053411bbe3",
+      "bytes": 854384,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0012_rest14_fresh.npz",
+      "sha256": "d5fbe4daa469a8e052aa0dee289a767e707f97e856eeec0c60dc0c76d31014e5",
+      "bytes": 511703,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t752_recovery_retention18/candidate14/episodes/0013_rest14_fresh.npz",
+      "sha256": "e5bea612dbfad1db1903e579b490b044686b4fe6bf5a18717741adce16950fda",
+      "bytes": 545156,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t752/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0410_fresh.record",
+      "sha256": "92a7865c892eb6a11d4b383bc1169ff96c6b8733efad3bae997b56e68557cf9e",
+      "bytes": 20049,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0411_fresh.record",
+      "sha256": "c221048616dbab40c063bca624a6d1dbf74678ad2d2bae28a8730c2214cee5ee",
+      "bytes": 19423,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0412_fresh.record",
+      "sha256": "9a7fda5041aa6738d94e0f4f857c27e2f3f44f7a143859ebf62f10d36e004378",
+      "bytes": 20769,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0413_fresh.record",
+      "sha256": "44d36ba4f481a12f7d2dc9c5902836ad1d6405d26b35c5c13d7a85b6e528344d",
+      "bytes": 904882,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0414_fresh.record",
+      "sha256": "8de8d915f58acb91fd72f990b6d84590060a9ea19ebeab0d66e4bc8c8368e0c9",
+      "bytes": 904882,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0415_fresh.record",
+      "sha256": "17bb1198e6f0eb78252ff8e55e24f36ae66f987da31a3dafd26a0e598e335e43",
+      "bytes": 566519,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0416_fresh.record",
+      "sha256": "735f52d6e1ca4e5a5256f1c1573e5c3450269b8d2028aa2ecc4fd410b2da43ac",
+      "bytes": 17691,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0417_fresh.record",
+      "sha256": "800b90cdfdb980d18788ece871c13dd130cbb4ce6cb2c7700d0627b1192b6769",
+      "bytes": 19519,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0418_fresh.record",
+      "sha256": "e8e364dbc60eb601f5229d478ed8c15b61489d91f6ee8a882d92353f132ae0e1",
+      "bytes": 20721,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0419_fresh.record",
+      "sha256": "4578f5929614012125aa87e9860c858c73212c1be7a2a5f9dd8842326b2717ed",
+      "bytes": 28356,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0420_fresh.record",
+      "sha256": "d94d0327ac3156c9f3abe48285b46855befeb69e14090f9ca38803a9a5942cc5",
+      "bytes": 28404,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0421_fresh.record",
+      "sha256": "ad4f9736bcf652340e195ba41d93e1d55bfc04f48e9fc5bf0199d6c524eb7cf5",
+      "bytes": 18411,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0422_fresh.record",
+      "sha256": "0d6d913036f48121d97a25b4a9e108c81d35ecf5905bc70ec394781883b23ab2",
+      "bytes": 28500,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0423_fresh.record",
+      "sha256": "19718868f557882ec39d70e12bceed1febdda1fb78f4a5a5f04728d8caf462d8",
+      "bytes": 28356,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0424_fresh.record",
+      "sha256": "480f1a322938e93c704ae06fdd42d1cebddb19944c0c78b54280cb7edcba8279",
+      "bytes": 19903,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0425_fresh.record",
+      "sha256": "d85c89f5754ceac693d304f0744bec600d233aa5cc2caaed96ee1630cd298643",
+      "bytes": 19471,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0426_fresh.record",
+      "sha256": "cddf12ad3be1668922489dbcbc59e728722aaf4bd35932f121c9d988ce1ef958",
+      "bytes": 566519,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/latched/episodes/0427_fresh.record",
+      "sha256": "18451ea4b8f86aeae973c5c0f51c464f9ff6ede53a17aab3a1eec534e226293c",
+      "bytes": 20337,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t754_protected_option_validation/latched_model.json",
+      "sha256": "9dc4f58b0baf43667d6ce4b35dce42cbe7d89096a524a1347060c3469ffc3b68",
+      "bytes": 1390,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0410_fresh.record",
+      "sha256": "b2ab83fb3ddecaaa7ed18b09762d754dd495908922cbc389593533e3fcdb4245",
+      "bytes": 20049,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0411_fresh.record",
+      "sha256": "a88adea759d311cb8134a4a74d7e92be47452e157f0ace244d1b656ba3e3dde9",
+      "bytes": 19423,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0412_fresh.record",
+      "sha256": "3df1912d6886e46ec694aabbc018f112b14097005f06b11ae781da7d229d06e8",
+      "bytes": 20769,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0413_fresh.record",
+      "sha256": "8023a4cbe47ca2d458d6f1e014d5bc6fd06a77d2dd1d822acec4d7cf59069cba",
+      "bytes": 903994,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0414_fresh.record",
+      "sha256": "04a4f33808a859da1b7c7ce550ec1e2b99bf154bb7aafb20818b9ac44bac272b",
+      "bytes": 903994,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0415_fresh.record",
+      "sha256": "a5bfe4994a1a71b4ecc0bf2a48f07df90575dc4456e5d865338a640d3f138def",
+      "bytes": 904879,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0416_fresh.record",
+      "sha256": "6f01469da717eec8508d26a6cf58f1c167fced94fc93c0ca051d59b825410ac4",
+      "bytes": 17691,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0417_fresh.record",
+      "sha256": "89786f0ecdf746d409355e575867501c49ed8e86cf3693dfcd5bd4ba3837b35d",
+      "bytes": 19519,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0418_fresh.record",
+      "sha256": "0c057ba532f3288336329768559f80c056c61340badac7fa8ecd773ef251dfe1",
+      "bytes": 20721,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0419_fresh.record",
+      "sha256": "29421fc1dd35a007b631c1c7b5e27f674af1c69319d38cfe440464ecc0738101",
+      "bytes": 28356,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0420_fresh.record",
+      "sha256": "261f978d95f4f6be8bd718ed5b5738543ff739c864893126b66d6593d6d769d8",
+      "bytes": 28404,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0421_fresh.record",
+      "sha256": "b97e1faf3331161db192f2df15429628a50c76ffc4da9d16bb68fb26ba07a515",
+      "bytes": 18411,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0422_fresh.record",
+      "sha256": "78bc1d10b1ac74de45860c0e86d2f9db75e9859039d6033eb5539d8e9153a65b",
+      "bytes": 28500,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0423_fresh.record",
+      "sha256": "c1ecf7443ea60911555ad1877aac41ad3c773e8b9d9e5e7e681b2ccb4504e2ab",
+      "bytes": 28356,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0424_fresh.record",
+      "sha256": "5610084afe710825483fa0ccb40e156945f65d826a4657a74bed57c76151fcb8",
+      "bytes": 19903,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0425_fresh.record",
+      "sha256": "05544a7f604aeb0188fe9f1362c51dbed8967d4a94730e33d1d8024800cc7906",
+      "bytes": 19471,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0426_fresh.record",
+      "sha256": "8acaaca7f5cd17d7152ee02acf8374963b1602dda872b1f8c92d53fdd57b827b",
+      "bytes": 904879,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t754_protected_option_validation/instantaneous/episodes/0427_fresh.record",
+      "sha256": "6a28ee1a853b84cb3288637c5345ce80fe1227b74891e6044fa7adb12aec8bfd",
+      "bytes": 20337,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t754_protected_option_validation/instantaneous_model.json",
+      "sha256": "d5f56c846721201d0ce232726fea69249da616fcec5677bdbd5510dcf285e573",
+      "bytes": 1396,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t754/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0000_fresh.record",
+      "sha256": "9711025e4e1e427ab2b06b841b4fa5a12115b307213573f663c183ce27b08dcd",
+      "bytes": 850436,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0001_fresh.record",
+      "sha256": "53cac84125babe44ce6eddfd9d6bb25d4cfcaf35deb0e0d87e53cd285190639f",
+      "bytes": 284055,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0002_fresh.record",
+      "sha256": "2a3d9eae9dd9bc349848015e1579392eb77a869542ad11105dab94c0f5fd33f8",
+      "bytes": 268430,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0003_fresh.record",
+      "sha256": "ce89dae4aa00f520bc8b4aba61f06b32fc562db8d05612ba1b5a6f20c5b24592",
+      "bytes": 291869,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0004_fresh.record",
+      "sha256": "5228cfae4a093dd37d9136fc8f439d61d22f647d34808bb0600c1fce836ea7b1",
+      "bytes": 850436,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0005_fresh.record",
+      "sha256": "f708fc393b530baef81503f67a444cfeee60a98c772f9f5dcb6755022b823041",
+      "bytes": 268430,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0006_fresh.record",
+      "sha256": "711f10469264bf1d0ca1b7fb35d8a5c282595b93ccc300cb73e1c2be03e002c1",
+      "bytes": 850436,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/normal/episodes/0007_fresh.record",
+      "sha256": "078d0811d25e2cfd4d7c89403a1e527d8c13c3d6b5ed3885f61b2362d0f32b57",
+      "bytes": 273639,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/fit/model.pt.gz",
+      "sha256": "61ecc20141592c8a913d9ed559744c899f1574b927a3b0c3325c406873caa8ea",
+      "bytes": 1975675,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0000_fresh.record",
+      "sha256": "3a6339ff4f96277c8efab94fa38f71e839567f1d37990aac53aef43e9b798da9",
+      "bytes": 885697,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0001_fresh.record",
+      "sha256": "610bf314c37ec571866d463d46b58be02d1a9d832d38b9f394840abd0ce27f49",
+      "bytes": 298431,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0002_fresh.record",
+      "sha256": "df8d635de028aae232e006cff51d5d501d3639f1bf36c8b91524ecbcfb3cec39",
+      "bytes": 282227,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0003_fresh.record",
+      "sha256": "b2bf958aef8b516aeb63f4d32d4cf963be2fcd3119a74410cdd87f0b64a0343b",
+      "bytes": 306533,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0004_fresh.record",
+      "sha256": "d70752e04ab0e98bacda9cca63d7e68fcb11dddda1bfe84d2f4b7364931bc6dd",
+      "bytes": 567898,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0005_fresh.record",
+      "sha256": "d6eddc5f8958455c8aef8334afa525a860bc49be46035fbd2ef8618c6ffe91fd",
+      "bytes": 282227,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0006_fresh.record",
+      "sha256": "edcd0fdf42ebfc68fc87a22bcd96495886edb42eca63ade9f6de7b0baf1efebc",
+      "bytes": 562382,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t755_heldout_option_generalization/latched/episodes/0007_fresh.record",
+      "sha256": "8aebde3a1eeec5aeb1385beecabb0be00944f09aacbf000feb8b041df927ac03",
+      "bytes": 287631,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t755/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t757_first_opportunity_counterfactual/diagnostic/episodes/0000_fresh.record",
+      "sha256": "e10a7323b1e76094ae4c109363deb671b5febfe7eb848e473dd1f75842e54a25",
+      "bytes": 904880,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t757_first_opportunity_counterfactual/diagnostic_model.json",
+      "sha256": "02aeef62e3374c5228d40386777c658f7aecb1b72188f9930eb57e55874da930",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t757/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t758_early_collision_skill_qualification/diagnostic/episodes/0000_fresh.record",
+      "sha256": "7b4c974dca9e877214fdd80c79941a83a750cf466d03cdc1e58079768917b649",
+      "bytes": 305434,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t758_early_collision_skill_qualification/diagnostic_0.json",
+      "sha256": "29d41f76d920ea197e06b9d220e53dc9811b1b298b7c32ae7caaba191ea61fef",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t758_early_collision_skill_qualification/diagnostic/episodes/0001_fresh.record",
+      "sha256": "817cd96952bc99f59644376f351a734eeb2c931c9fa7235e6e6b2ce62a61c840",
+      "bytes": 291654,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t758_early_collision_skill_qualification/diagnostic_1.json",
+      "sha256": "c86d533b2c055ea3681f62fa2e5741980267a3d131c3e7efcf28cced4504cb16",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t758_early_collision_skill_qualification/diagnostic/episodes/0002_fresh.record",
+      "sha256": "a3ca286ed46f5e75f66ba8312b58a4e30f94fb7057816f1967d3314e3a945980",
+      "bytes": 312326,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t758_early_collision_skill_qualification/diagnostic_2.json",
+      "sha256": "4f6f123c3b72a410b4e4a258ee9c2cd8e8edb03630967d6f177082f66d86ac87",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t758_early_collision_skill_qualification/diagnostic/episodes/0003_fresh.record",
+      "sha256": "14f569c74691949989dd352ba03c2960340c97e7d7cffe1f8b48cc2f11a86135",
+      "bytes": 288894,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t758_early_collision_skill_qualification/diagnostic_3.json",
+      "sha256": "c86d533b2c055ea3681f62fa2e5741980267a3d131c3e7efcf28cced4504cb16",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t758_early_collision_skill_qualification/diagnostic/episodes/0004_fresh.record",
+      "sha256": "f55245d09135e25a0c6bbb71e3d99de51c5e4810a23c236e25483c0283bef143",
+      "bytes": 294410,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t758_early_collision_skill_qualification/diagnostic_4.json",
+      "sha256": "cccc12ef46a3058be85a8139ce7a1e4356d2878d8b96ebab2331e080cc10065b",
+      "bytes": 1427,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t758/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0000_fresh.record",
+      "sha256": "081ebda7803d3bb41d10a1762c87ea1e3f9c9439a3fc860e1edf87b08c4e9701",
+      "bytes": 284504,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0001_fresh.record",
+      "sha256": "0807ece81114c7c92b4ce023cc375747a4388cb72521d238ec9618d4c57bc6c4",
+      "bytes": 284504,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0002_fresh.record",
+      "sha256": "c3aeaadcaf0cf0ed1841821249d7fcc6a36f1ec71bf97759a67278c5573a247b",
+      "bytes": 270171,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0003_fresh.record",
+      "sha256": "b5d52a152ec74e0525be90030a5b0d83be916a51d3b8d4ba28070cf770c51316",
+      "bytes": 270171,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0004_fresh.record",
+      "sha256": "ddd6a1ae72e47025ac8e5c63477378ec0b13f2fb674e630a79499588eb93a5e0",
+      "bytes": 292324,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0005_fresh.record",
+      "sha256": "60ea3f5b6e7ba7ab9886e258c1d2505de92d69c2c2b3bb903714b2b0a03aa75a",
+      "bytes": 292324,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0006_fresh.record",
+      "sha256": "7e0760dcd6762721ac0e09e020cecb08ea236bdf1d95fcaebcd95af223e05f79",
+      "bytes": 268867,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0007_fresh.record",
+      "sha256": "00753ae210fc0d4552fb8e95e9e66ded891441f1ef2a51fe580fa36d76706c59",
+      "bytes": 270171,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0008_fresh.record",
+      "sha256": "70324cff7bd682ab2587b174f6181d237add573f5f9c3af5e6b56696348d9f65",
+      "bytes": 274080,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t759_action_risk_signal/diagnostic/episodes/0009_fresh.record",
+      "sha256": "3cdc4bf7639ecf1e227af3cbcf2ff3c6c2c77cd799749e07dde9567b47386263",
+      "bytes": 274080,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t759/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t760_exact_shared_backbone/shared_model.pt.gz",
+      "sha256": "674d3766694aa8dda2d579c746969920245313f198d6f87a5f99cced1078d8fd",
+      "bytes": 2135084,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t760/SHARED_INFERENCE_RESULTS.json",
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/normal/episodes/0000_fresh.record",
+      "sha256": "bac474c40646467ec304e2e81b13f019916c62fdfb520291f972ccdcf14598eb",
+      "bytes": 850436,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/normal/episodes/0001_fresh.record",
+      "sha256": "47ad51da05dd3a2a584e551f1316a4b362eff2e4e02c52fe3e8156b3fd2e6a92",
+      "bytes": 315305,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/normal/episodes/0002_fresh.record",
+      "sha256": "68cd8728888c5af170702274cdaeaea4fd6a8669dd15ab5d0b265886da354a70",
+      "bytes": 274941,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/normal/episodes/0003_fresh.record",
+      "sha256": "2a1976cebf7699dbe7a8bda9ecd9972b67936d3456965bb7219b8b433f4b422a",
+      "bytes": 327023,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/latched/episodes/0000_fresh.record",
+      "sha256": "30ecb00e4959eaf8a995586f1daa634e72eac0647c3359163c01591de17dfb0c",
+      "bytes": 592720,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/latched/episodes/0001_fresh.record",
+      "sha256": "2f8016f2cffbb1a5351b800780393bf434a760a8fea268c2201e99391aa94151",
+      "bytes": 330833,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/latched/episodes/0002_fresh.record",
+      "sha256": "105dbb89d457b1eedd2b4b7a5f3d698b6d038ea5bb2e9004db9a5b4ab509ae4d",
+      "bytes": 288981,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    },
+    {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t761_shared_native_transfer/latched/episodes/0003_fresh.record",
+      "sha256": "29909920aa21692193ae6bf37a2a4ddddb220387061408f0b04e5e3536358e77",
+      "bytes": 342983,
+      "referenced_from": [
+        "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t761/PAIRED_RESULTS.json"
+      ]
+    }
+  ],
+  "validation_scope": "sourceJSONpointers and samepolicyT698metadataaggregation; directlydeclaredpathSHA references; original auditfiles hashed, NOT rerun full model/native/fullraw audit",
+  "new_native": 0,
+  "new_policy_forward": 0,
+  "new_optimizer": 0,
+  "new_independent_samples": 0,
+  "originals_deleted": 0,
+  "remote": "DEFERRED",
+  "transport": 0,
+  "metadata_budget_upper_once180": true,
+  "actual_seconds": 0.08533191680908203
+}
