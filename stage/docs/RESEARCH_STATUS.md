@@ -1,3 +1,5 @@
+2026-11-27 T753原helper工程FAILED保留，未消费三角色独立续接COMPLETE：geometry qualified=True，529保护历史/111851决策；Actor/Value/optimizer/native0。仅资格非能力/fresh old403，下一原生未注册，见weekend_20261127_29/t753/unexecuted_helper_recovery/FINDINGS。
+
 2026-11-27 T752完整18全停核验：normal14/18、unlearned同结构11/18、learned5/18/1collision；T751局部新2能力不能掩盖旧14丢11，拒绝晋升，停止粗接管/权重追加。22836SHA/stat0变化及全PID/unit已核，T698/T743与所有原件保持。下一T753仅受保护状态支持initiation准备，主文献/实现合同已落，暂无REGISTERED/launch/scientific协议或真实构造。模型字节inventory0forward0grad0native证实21common tensors2,621,976B相同，潜在共享总2,941,244B+gate但实际未实现/验证，不报已缩容。拟完整old403真实native+full18/匹配逐步mask消融，前瞻reference+delta容量/独立解码器/真预检尚缺，79,006,513B准入余量不硬扩；见weekend_20261127_29/t753/IMPLEMENTATION_CONTRACT。
 
 2026-11-27 T752完整已曝光18匹配验收结束：COMPLETE，完整=True，normal14/18、parent=11/18、learned=5/18，完整部署门=False。每臂仅新测14，四项分别按相同policy原完整audit复用；不拼normal成功。old403/174/72/24未测，0新学习，T751两新恢复能力与本轮所有得失分开报告；见weekend_20261127_29/t752/FINDINGS，原件和T698保留。
