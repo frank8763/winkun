@@ -1,0 +1,9 @@
+# Coverage diagnosis: two distinct failure classes
+
+All16saved T755 records decoded, gate events reconstructed exactly, and independently reduced; main/audit units and processes exited, inputSHA/stat unchanged. No model forward, native step, optimizer or new geometry.
+
+The six inactive cases are physically identical to normal control for their complete histories. Nominal sector0 has first original causal predicate at61.6s (decision308), but no support. Closest eligible distance/radius=1.0470854 (not a calibrated risk). This is a genuine exclusion opportunity but recovery ability there is unknown. The other five cases collide at38.924–42.480s before any original predicate; minimum distance/radius9.75–9.97. Enlarging support alone cannot make the unchanged AND predicate intervene before these five collisions. Their lack of recovery is not evidence that the recovery would succeed if invoked earlier.
+
+Only one prespecified next counterfactual is informative under the unchanged predicate: nominal sector0, its first predicate decision308. Replay from original reset under normal commands and own recurrent histories, verify every pre-intervention physical/owncarry/history field against the full audited T755 normal record, then latch fixed recovery without the support conjunct. Keep the original remaining horizon. A new exact real-physics repeat and complete audit must fit a separately registered budget. Existing canonical full normal trajectory plus its actual exact T755 audit is reused as control, not called a new sample. No deployment promotion, radius expansion, alternative timing search, teacher data or off-policy training is authorized by a positive diagnostic.
+
+The two already verified new-layout gains remain intact; they are not rerun or added to this diagnosis score. This diagnoses coverage only, not recovery success or no-forgetting universality.
