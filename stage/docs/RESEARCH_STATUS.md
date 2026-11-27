@@ -1,3 +1,5 @@
+2026-11-27 T757固定首次机会反事实完成：safe=False、collision=False、timeout=True、boundary=True；从原reset真实复现前308决策/61.6s物理与owncarry前缀后，仅诊断性绕过support一次，恢复持续66.624s。完整native+exact+独立audit通过；不是部署选择器/泛化验收/专家标签，不自动扩大半径或扫时刻。
+
 2026-11-27 用户恢复周末研究：T756零native诊断完成，六inactive中1项原predicate满足但support外、另5碰撞前predicate从未满足；T757单固定首次机会反事实已REGISTERED未launch，0学习/不改半径，见weekend_20261127_29/HANDOFF和t757/PLAN，勿重复旧已完成根。
 
 2026-11-27 T755首次前瞻冻结迁移验证COMPLETE/双auditPASS/全unit与finalizer真退：normal0/8→candidate2/8（新layouts0/4→2/4，新起点0/4→0/4），碰撞5→5，gain2/lost0；old403+source7复用同SHA T754原完整验收。24321SHA/stat0变化，0新学习/构造；8固定相关小样本，不宣称普遍泛化或解决遗忘。见weekend_20261127_29/t755/VERIFIED_FINDINGS与POST_FINALIZER_CHECK；原件0删/remoteDEFERRED，无新后台或周期任务。
