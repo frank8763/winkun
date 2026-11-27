@@ -1,0 +1,9 @@
+# Frozen held-out validation: primary review
+
+The delegated research attempt failed with an upstream HTTP504 before producing a note. The main agent checked these primary sources directly; no claim that the delegated review completed.
+
+- [Cobbe et al., ICML2019](https://proceedings.mlr.press/v97/cobbe19a.html): training performance can hide overfitting; evaluate environments beyond the finite training set. For T755 the implication is to freeze both policies and the protection geometry before prospective reset/layout evaluation, and to keep known exposed scores separate. This is an experimental-design inference, not a claimed theorem from that paper.
+- [Author CoinRun implementation](https://github.com/openai/coinrun/blob/master/coinrun/config.py): `num_levels`, `set_seed`, and separate `test_eval` configuration provide an implementation example of separating level exposure. We do not use or claim reproduction of CoinRun, and two translated Stage layouts are not independent worlds or a sufficient benchmark.
+- [Sutton, Precup and Singh1999 original paper](https://people.cs.umass.edu/~barto/courses/cs687/Sutton-Precup-Singh-AIJ99.pdf): initiation, internal policy and termination are standard option components. Sustained recovery execution alone is not an originality claim. T755 tests transport of the exact existing option system, not a new RL algorithm.
+
+Counterevidence remains binding: T752 broad integration lost11 normal-safe cases; T754 protected16/18 uses exposed protection histories and dual-model capacity. A positive new8-case gate would be preliminary transfer evidence only. Zero activation, loss, collision or net-zero gain must be reported without selecting a better radius/layout/seed. Scene translations retain simulator and obstacle family, so this cannot establish unknown-world navigation. All prospective cases are fixed before policy outcomes and no feasibility route filter is allowed.
