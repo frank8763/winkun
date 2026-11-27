@@ -1,0 +1,11 @@
+# T753正式范围修订：先资格，后独立原生验收
+
+2026-11-27，尚未REGISTERED、尚无真实构造或native。当前剩余存储与codec未证实，先执行构造资格检验；不会用离线结论替代完整原生验收。原整合方案原样保存在INITIAL_INTEGRATION_CONTRACT.md。
+
+本协议只做固定三中心、全部529成功历史的距离与可执行gate零干预资格。live/shadow/independent各一次构造，0Actor/Value/optimizer/native。中心、184维precarry+normalized120、.49、保守float32规则、保护集和全候选否决条件均不变。完整680原始normal历史只用于固定格式分类及将来预算；529成功用于保护，未成功历史不能偷偷当保护成功。
+
+三角色输入采用原完整auditPASS绑定的normal hidden_before与真实state，不重新运行旧native或网络；本项检查feature归属/SHA/正常化实际loader合同，不声称独立重新审计全部网络递推。所有历史均已曝光构造数据。独立distance采用逐坐标顺序求和检查有限误差与live半径保守性，并用实际运行核逐点零gate检查；不虚报两种不同浮点归约逐位相等。shadow按反序源重新生成几何须逐位一致。
+
+若alias、非有限、不可表示正半径、任何漏保护或源不全，停止整个固定设计，不删失败中心、不换特征/阈值/种子。若通过，只表明所需有限入口可分离，不能叫恢复安全域或新能力。下一T754仅可能在完整codec/独立解码器/所有峰值存储/真实helper-worker/预算/source预检通过后，注册原固定latched主臂与instantaneous匹配消融，真实old403+source7+完整18与事前exact；不再构造中心或重复本次已消费步骤。
+
+本项使用第五protocol slot，最后一个留给上述完整native验证；不另外开启学习/方法队列。T753自身8MiB结构上限，原拟72MiB额度不用于无必要输出。前metadata inventory60science上界合并到本项准备600一次，只有未执行检查可在新540秒准备窗口进行，原已过inventory时限不复活。主live+shadow合计600s、independent600s、收尾180s；注册学习含独立构造35min、all40min及周日更早硬停从严。本项有0navigation结论。
