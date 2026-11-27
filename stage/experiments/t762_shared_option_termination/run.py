@@ -93,9 +93,10 @@ def verify(p,force=False):
 def helper():
     spec=importlib.util.spec_from_file_location('t762_stdlib_resource_helper',ROOT/'stage/experiments/t699_unexecuted_continuation/run.py')
     h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
-    test=len(sys.argv)>2 and sys.argv[2]=='preflight'
-    h.OUT=OUT/'helper_preflight' if test else OUT;h.DOC=DOC/'helper_preflight' if test else DOC
-    h.UNIT='stage-t762-helper-test.service' if test else UNIT;h.helper()
+    test=len(sys.argv)>2 and sys.argv[2].startswith('preflight')
+    folder='helper_preflight_final' if test and sys.argv[2]=='preflight_final' else 'helper_preflight'
+    h.OUT=OUT/folder if test else OUT;h.DOC=DOC/folder if test else DOC
+    h.UNIT=('stage-t762-helper-final.service' if folder=='helper_preflight_final' else 'stage-t762-helper-test.service') if test else UNIT;h.helper()
 
 
 def register():
