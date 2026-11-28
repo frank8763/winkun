@@ -1,0 +1,27 @@
+{
+  "epoch": 1795878936.3111951,
+  "original_stop": 1795879124.9635246,
+  "remaining_seconds": 188,
+  "code_commit": "31f45cdf8e083b3c8c012cea82c90fd2e268dcd2",
+  "argv": [
+    "systemd-run",
+    "--user",
+    "--collect",
+    "--unit=stage-completed-evidence-sync.service",
+    "--property=Type=exec",
+    "--property=AllowedCPUs=15",
+    "--property=CPUQuota=100%",
+    "--property=Nice=19",
+    "--property=MemoryMax=512M",
+    "--property=MemorySwapMax=0",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=5",
+    "--property=RuntimeMaxSec=188",
+    "--property=WorkingDirectory=/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun",
+    "--property=StandardOutput=append:/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/github_sync_20261128/transport.log",
+    "--property=StandardError=inherit",
+    "/usr/bin/python3",
+    "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/completed_run_sync/resume.py"
+  ],
+  "originals_deleted": 0
+}
