@@ -1,0 +1,8 @@
+{
+  "state": "ONE_SHOT_LOCAL_WAIT_THEN_FINALIZE",
+  "unit": "stage-t735-offline-finalizer.service",
+  "epoch": 1795683875.8529766,
+  "network_required": false,
+  "no_new_science": true,
+  "wait_code": "from pathlib import Path\nimport subprocess,time,os\nunit=\"stage-t735.service\"\ndeadline=1795703400.0\nwhile True:\n s=subprocess.check_output([\"systemctl\",\"--user\",\"show\",unit,\"-p\",\"MainPID\",\"-p\",\"ActiveState\"],text=True)\n if \"MainPID=0\" in s and (\"ActiveState=inactive\" in s or \"ActiveState=failed\" in s): break\n if time.time()>deadline-30:\n  subprocess.run([\"systemctl\",\"--user\",\"stop\",unit],check=True,timeout=15)\n  break\n time.sleep(3)\nroot=Path(\"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun\")\nos.execv(str(root/\"run_stage.sh\"),[str(root/\"run_stage.sh\"),str(root/\"stage/experiments/t735_plastic_acquisition/offline_finalize.py\")])\n"
+}

@@ -1,0 +1,75 @@
+{
+  "state": "ACTUAL_ACTIVE_BASELINE",
+  "epoch": 1795869929.7034411,
+  "launch": {
+    "epoch": 1795869838.4516225,
+    "unit": "stage-t763.service",
+    "argv": [
+      "systemd-run",
+      "--user",
+      "--collect",
+      "--unit=stage-t763.service",
+      "--property=Type=exec",
+      "--property=AllowedCPUs=8-15",
+      "--property=CPUQuota=800%",
+      "--property=CPUWeight=10",
+      "--property=Nice=19",
+      "--property=MemoryMax=8G",
+      "--property=MemorySwapMax=0",
+      "--property=KillMode=control-group",
+      "--property=TimeoutStopSec=5",
+      "--property=RuntimeMaxSec=23858",
+      "--property=WorkingDirectory=/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun",
+      "--property=StandardOutput=append:/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t763_native_ppo_acquisition/driver.log",
+      "--property=StandardError=inherit",
+      "--setenv=CUDA_VISIBLE_DEVICES=",
+      "--setenv=OMP_NUM_THREADS=1",
+      "--setenv=OPENBLAS_NUM_THREADS=1",
+      "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh",
+      "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t763_native_ppo_acquisition/run.py",
+      "driver"
+    ],
+    "commit": "9e01f424aadaf4e8fe90b1e5031cd84b4f5efae4",
+    "tree": "69bad018eb1fd147eb1a2539ace8b58c2e6c7b98",
+    "remote": "DEFERRED",
+    "transport": 0,
+    "protocol_sha256": "d85615b7432ff7bbf8f3febb8789c106971d4d1d751e7ccfc212867f24476bf9",
+    "input_manifest_sha256": "e602558f8d8a4a3b8141ceefbe27df58d35938585b1d7a88d268957f48fbb608"
+  },
+  "identities": [
+    {
+      "pid": 125266,
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/stage-t763.service",
+      "start_ticks": "4105744",
+      "cpu_affinity": [
+        15
+      ],
+      "command": "/home/linghu/miniconda3/envs/mk_mujoco/bin/python /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t763_native_ppo_acquisition/run.py driver "
+    },
+    {
+      "pid": 125331,
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/stage-t763.service",
+      "start_ticks": "4107097",
+      "cpu_affinity": [
+        15
+      ],
+      "command": "/home/linghu/miniconda3/envs/mk_mujoco/bin/python /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t763_native_ppo_acquisition/run.py learn "
+    },
+    {
+      "pid": 125353,
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/stage-t763.service",
+      "start_ticks": "4107896",
+      "cpu_affinity": [
+        8
+      ],
+      "command": "/home/linghu/miniconda3/envs/mk_mujoco/bin/python -B -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=7, pipe_handle=11) --multiprocessing-fork "
+    }
+  ],
+  "mode": "learn",
+  "formal_updates_seen": 0,
+  "preparation_Actor_Value_each": 2,
+  "result": "PENDING",
+  "remote": "DEFERRED",
+  "transport": 0,
+  "old_roots_not_restarted": true
+}

@@ -1,0 +1,1933 @@
+{
+  "state": "COMPLETE",
+  "complete_all_panels": true,
+  "training_audit": "PASS",
+  "panel": {
+    "verified": true,
+    "safe": 3,
+    "total": 12,
+    "success_ids": [
+      "T699_new_dev_task6_15_yawminus",
+      "T699_new_t502_field_sector0_offset1_yawplus",
+      "T699_new_t502_field_sector2_offset1_yplus"
+    ],
+    "collision_ids": [
+      "T699_new_dev_task6_15_yminus"
+    ],
+    "timeout_ids": [
+      "T699_new_t502_field_sector0_offset2_yawminus",
+      "T699_new_t502_field_sector0_offset2_yminus",
+      "T699_new_t502_field_sector0_offset2_yplus",
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ],
+    "lost_vs_BC": [
+      "T699_new_dev_task6_15_yminus",
+      "T699_new_t502_field_sector0_offset2_yawminus",
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ],
+    "gained_vs_BC": [],
+    "gained_vs_T738": [
+      "T699_new_dev_task6_15_yawminus"
+    ],
+    "lost_vs_T738": [
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ]
+  },
+  "BC_control": {
+    "verified": true,
+    "state": "COMPLETE",
+    "audit": "PASS",
+    "model": {
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t735_plastic_acquisition/train/bc_model.pt.gz",
+      "sha256": "dd927d613b2f8cd5ab92668affc2e41536668afbda89227506f8bd91a73a8db5",
+      "bytes": 1978561,
+      "policy_hash": "59ad00aa5e84ca4a89b671bb4ceb97e5c2d998f7ca39aa2bdce55ad4b3181947",
+      "joint_hash": "d0f1ac96338adef173a44311cc473a9caa99736f72dc30a0bc61dfc912a327b9"
+    },
+    "total": 12,
+    "safe": 8,
+    "success_ids": [
+      "T699_new_dev_task6_15_yawminus",
+      "T699_new_dev_task6_15_yminus",
+      "T699_new_t502_field_sector0_offset1_yawplus",
+      "T699_new_t502_field_sector0_offset2_yawminus",
+      "T699_new_t502_field_sector2_offset1_yplus",
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ],
+    "collision_ids": [],
+    "timeout_ids": [
+      "T699_new_t502_field_sector0_offset2_yminus",
+      "T699_new_t502_field_sector0_offset2_yplus",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5"
+    ],
+    "boundary_ids": [
+      "T699_new_t502_field_sector0_offset2_yminus",
+      "T699_new_t502_field_sector0_offset2_yplus",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5"
+    ],
+    "per_id": [
+      {
+        "id": "T699_new_dev_task6_15_yawminus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19995206226103412,
+        "final_m": 0.19995206226103412,
+        "native_steps": 21461,
+        "first_action": [
+          0.45728015899658203,
+          -0.08390945196151733
+        ],
+        "mean_location_abs": [
+          0.7796101761224811,
+          0.3541007340943457
+        ],
+        "saturation_fraction": [
+          0.11627906976744186,
+          0.0
+        ]
+      },
+      {
+        "id": "T699_new_dev_task6_15_yminus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19996826813540494,
+        "final_m": 0.19996826813540494,
+        "native_steps": 19801,
+        "first_action": [
+          0.5327359437942505,
+          -0.10104092210531235
+        ],
+        "mean_location_abs": [
+          0.8204563749684693,
+          0.34321955732050374
+        ],
+        "saturation_fraction": [
+          0.20100502512562815,
+          0.0
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector0_offset1_yawplus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19998801639054092,
+        "final_m": 0.19998801639054092,
+        "native_steps": 22410,
+        "first_action": [
+          0.8717803359031677,
+          -0.1077541932463646
+        ],
+        "mean_location_abs": [
+          1.0107360298226564,
+          0.14348543165482278
+        ],
+        "saturation_fraction": [
+          0.9644444444444444,
+          0.0
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector0_offset2_yawminus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19997685024267003,
+        "final_m": 0.19997685024267003,
+        "native_steps": 37697,
+        "first_action": [
+          0.6388968229293823,
+          -0.36807894706726074
+        ],
+        "mean_location_abs": [
+          0.8760811251474848,
+          0.16897186650370416
+        ],
+        "saturation_fraction": [
+          0.4509283819628647,
+          0.0
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector0_offset2_yminus",
+        "safe": false,
+        "collision": false,
+        "timeout": true,
+        "boundary": true,
+        "closest_m": 0.22372178978123775,
+        "final_m": 3.011625837345217,
+        "native_steps": 64112,
+        "first_action": [
+          0.7086981534957886,
+          -0.4711737334728241
+        ],
+        "mean_location_abs": [
+          0.8036956503131737,
+          0.46791116853282144
+        ],
+        "saturation_fraction": [
+          0.24143302180685358,
+          0.35669781931464173
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector0_offset2_yplus",
+        "safe": false,
+        "collision": false,
+        "timeout": true,
+        "boundary": true,
+        "closest_m": 0.41025516402036394,
+        "final_m": 2.915806749797763,
+        "native_steps": 64112,
+        "first_action": [
+          0.618476927280426,
+          -0.3419896066188812
+        ],
+        "mean_location_abs": [
+          0.7770686148753844,
+          0.5338921328485813
+        ],
+        "saturation_fraction": [
+          0.21651090342679127,
+          0.3987538940809969
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector2_offset1_yplus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19985729237874575,
+        "final_m": 0.19985729237874575,
+        "native_steps": 16266,
+        "first_action": [
+          0.8866838812828064,
+          -0.1987718641757965
+        ],
+        "mean_location_abs": [
+          1.0264393046928242,
+          0.2073388617116715
+        ],
+        "saturation_fraction": [
+          0.9877300613496932,
+          0.0
+        ]
+      },
+      {
+        "id": "T699_new_t502_field_sector5_offset1_yawminus",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19985665470639002,
+        "final_m": 0.19985665470639002,
+        "native_steps": 20249,
+        "first_action": [
+          0.854099452495575,
+          -0.08511551469564438
+        ],
+        "mean_location_abs": [
+          1.0184568553144886,
+          0.12037149457847306
+        ],
+        "saturation_fraction": [
+          0.9950738916256158,
+          0.0
+        ]
+      },
+      {
+        "id": "T711_t502_field_sector0_offset1_r04_a22.5",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19978027555434888,
+        "final_m": 0.19978027555434888,
+        "native_steps": 22448,
+        "first_action": [
+          0.8755155801773071,
+          -0.10667786002159119
+        ],
+        "mean_location_abs": [
+          1.0106322615290753,
+          0.11573236776434387
+        ],
+        "saturation_fraction": [
+          0.9955555555555555,
+          0.0
+        ]
+      },
+      {
+        "id": "T711_t502_field_sector0_offset2_r04_a112.5",
+        "safe": false,
+        "collision": false,
+        "timeout": true,
+        "boundary": true,
+        "closest_m": 0.41281965107007534,
+        "final_m": 2.9243476438280878,
+        "native_steps": 64112,
+        "first_action": [
+          0.673536479473114,
+          -0.41533204913139343
+        ],
+        "mean_location_abs": [
+          0.7776549537832812,
+          0.53797190878845
+        ],
+        "saturation_fraction": [
+          0.2118380062305296,
+          0.40031152647975077
+        ]
+      },
+      {
+        "id": "T711_t502_field_sector0_offset2_r04_a292.5",
+        "safe": false,
+        "collision": false,
+        "timeout": true,
+        "boundary": true,
+        "closest_m": 0.4250741830657916,
+        "final_m": 2.8923534084331957,
+        "native_steps": 64112,
+        "first_action": [
+          0.6243729591369629,
+          -0.33352401852607727
+        ],
+        "mean_location_abs": [
+          0.7734406144596192,
+          0.535124946628091
+        ],
+        "saturation_fraction": [
+          0.21339563862928349,
+          0.3878504672897196
+        ]
+      },
+      {
+        "id": "T711_t502_field_sector5_offset1_r04_a22.5",
+        "safe": true,
+        "collision": false,
+        "timeout": false,
+        "boundary": false,
+        "closest_m": 0.19989682453365126,
+        "final_m": 0.19989682453365126,
+        "native_steps": 19792,
+        "first_action": [
+          0.844107985496521,
+          -0.1252252161502838
+        ],
+        "mean_location_abs": [
+          1.0222204896925542,
+          0.1273004633746404
+        ],
+        "saturation_fraction": [
+          0.9949494949494949,
+          0.0
+        ]
+      }
+    ],
+    "mean_final_m": 1.1119508236339208,
+    "mean_closest_m": 0.2559289193450212
+  },
+  "T738_control": {
+    "verified": true,
+    "total": 12,
+    "safe": 7,
+    "success_ids": [
+      "T699_new_t502_field_sector0_offset1_yawplus",
+      "T699_new_t502_field_sector2_offset1_yplus",
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ],
+    "collision_ids": [
+      "T699_new_dev_task6_15_yawminus",
+      "T699_new_dev_task6_15_yminus"
+    ],
+    "timeout_ids": [
+      "T699_new_t502_field_sector0_offset2_yawminus",
+      "T699_new_t502_field_sector0_offset2_yminus",
+      "T699_new_t502_field_sector0_offset2_yplus"
+    ],
+    "boundary_ids": [
+      "T699_new_t502_field_sector0_offset2_yawminus",
+      "T699_new_t502_field_sector0_offset2_yminus",
+      "T699_new_t502_field_sector0_offset2_yplus"
+    ],
+    "lost_vs_BC": [
+      "T699_new_dev_task6_15_yawminus",
+      "T699_new_dev_task6_15_yminus",
+      "T699_new_t502_field_sector0_offset2_yawminus"
+    ],
+    "gained_vs_BC": [
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5"
+    ],
+    "gained_vs_retained_Adam": [
+      "T699_new_t502_field_sector0_offset1_yawplus",
+      "T699_new_t502_field_sector2_offset1_yplus",
+      "T699_new_t502_field_sector5_offset1_yawminus",
+      "T711_t502_field_sector0_offset1_r04_a22.5",
+      "T711_t502_field_sector0_offset2_r04_a112.5",
+      "T711_t502_field_sector0_offset2_r04_a292.5",
+      "T711_t502_field_sector5_offset1_r04_a22.5"
+    ],
+    "lost_vs_retained_Adam": []
+  },
+  "accepted_proposals": 3,
+  "fit": {
+    "Actor_Adam": 4,
+    "Value_Adam": 4,
+    "accepted_Actor": 3,
+    "trace": [
+      {
+        "proposal": 0,
+        "before": {
+          "policy_loss": 6.938893903907228e-17,
+          "weighted_demo_loss": 4.571248721151862e-06,
+          "combined_loss": 4.571248721221251e-06
+        },
+        "gradient_norm": 0.9802184058214856,
+        "accepted": true,
+        "factor": 0.125,
+        "candidates": [
+          {
+            "factor": 1.0,
+            "metrics": {
+              "policy_loss": 0.09254693229466987,
+              "weighted_demo_loss": 0.0005417031482842729,
+              "combined_loss": 0.09308863544295415,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.06904556096447131,
+                  "preproposal": 0.06904556096447131
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.025426760814400422,
+                  "preproposal": 0.025426760814400422
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.15565571618704288,
+                  "preproposal": 0.15565571618704288
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.17350710779091427,
+                  "preproposal": 0.17350710779091427
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.14570116557585472,
+                  "preproposal": 0.14570116557585472
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.1685384963329642,
+                  "preproposal": 0.1685384963329642
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.17923827607111273,
+                  "preproposal": 0.17923827607111273
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.1938591532754633,
+                  "preproposal": 0.1938591532754633
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.15901769235106836,
+                  "preproposal": 0.15901769235106836
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.155919302580459,
+                  "preproposal": 0.155919302580459
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.16894298023478463,
+                  "preproposal": 0.16894298023478463
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.14977448072858324,
+                  "preproposal": 0.14977448072858324
+                }
+              },
+              "max_decision_latent_KL": 0.36632543761602054
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.5,
+            "metrics": {
+              "policy_loss": 0.022540283267118322,
+              "weighted_demo_loss": 0.00013967143861617733,
+              "combined_loss": 0.0226799547057345,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.01716256347334037,
+                  "preproposal": 0.01716256347334037
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0062331464982960955,
+                  "preproposal": 0.0062331464982960955
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.039128563501713606,
+                  "preproposal": 0.039128563501713606
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.04362829581541735,
+                  "preproposal": 0.04362829581541735
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.03687414329314557,
+                  "preproposal": 0.03687414329314557
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.04238803361448441,
+                  "preproposal": 0.04238803361448441
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.044976639886309795,
+                  "preproposal": 0.044976639886309795
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.048687040057438284,
+                  "preproposal": 0.048687040057438284
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.039976842223583255,
+                  "preproposal": 0.039976842223583255
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.03916618692772296,
+                  "preproposal": 0.03916618692772296
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.04246776512585582,
+                  "preproposal": 0.04246776512585582
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.037461310551130306,
+                  "preproposal": 0.037461310551130306
+                }
+              },
+              "max_decision_latent_KL": 0.090839772643797
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.25,
+            "metrics": {
+              "policy_loss": -0.0008090613878859315,
+              "weighted_demo_loss": 3.846304016818097e-05,
+              "combined_loss": -0.0007705983477177506,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.0042782932370198255,
+                  "preproposal": 0.0042782932370198255
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0015435471933865912,
+                  "preproposal": 0.0015435471933865912
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.009805716430459955,
+                  "preproposal": 0.009805716430459955
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.010934273573443886,
+                  "preproposal": 0.010934273573443886
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.009273817707518166,
+                  "preproposal": 0.009273817707518166
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.010624605126322935,
+                  "preproposal": 0.010624605126322935
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.011259858259658409,
+                  "preproposal": 0.011259858259658409
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.012194450954567797,
+                  "preproposal": 0.012194450954567797
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.010018589828392644,
+                  "preproposal": 0.010018589828392644
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.009810363654444303,
+                  "preproposal": 0.009810363654444303
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.010641917262480472,
+                  "preproposal": 0.010641917262480472
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.009365096619630245,
+                  "preproposal": 0.009365096619630245
+                }
+              },
+              "max_decision_latent_KL": 0.02259350838994213
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.125,
+            "metrics": {
+              "policy_loss": -0.0029352203804871926,
+              "weighted_demo_loss": 1.306421277853429e-05,
+              "combined_loss": -0.002922156167708658,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.0010680305174399815,
+                  "preproposal": 0.0010680305174399815
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0003840887440881375,
+                  "preproposal": 0.0003840887440881375
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.002454168437583191,
+                  "preproposal": 0.002454168437583191
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.0027367006601197665,
+                  "preproposal": 0.0027367006601197665
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.00232530708895172,
+                  "preproposal": 0.00232530708895172
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.002659340525578902,
+                  "preproposal": 0.002659340525578902
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.0028165971016257947,
+                  "preproposal": 0.0028165971016257947
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0030511241995476272,
+                  "preproposal": 0.0030511241995476272
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0025074759712096937,
+                  "preproposal": 0.0025074759712096937
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.002454649707528104,
+                  "preproposal": 0.002454649707528104
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.0026633475839267025,
+                  "preproposal": 0.0026633475839267025
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.002341095948023306,
+                  "preproposal": 0.002341095948023306
+                }
+              },
+              "max_decision_latent_KL": 0.00563234472083507
+            },
+            "accepted": true
+          }
+        ],
+        "optimizer_moments": "unscaled_single_proposal"
+      },
+      {
+        "proposal": 1,
+        "before": {
+          "policy_loss": -0.0029352203804871926,
+          "weighted_demo_loss": 1.306421277853429e-05,
+          "combined_loss": -0.002922156167708658
+        },
+        "gradient_norm": 0.5981317756219826,
+        "accepted": true,
+        "factor": 0.125,
+        "candidates": [
+          {
+            "factor": 1.0,
+            "metrics": {
+              "policy_loss": 0.041016547030552616,
+              "weighted_demo_loss": 0.00021804039394474964,
+              "combined_loss": 0.041234587424497364,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.11046883101789538,
+                  "preproposal": 0.0910165880075562
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.043609391726718696,
+                  "preproposal": 0.03711810274504823
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.04035214163358168,
+                  "preproposal": 0.02390003185821902
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.062436818126891225,
+                  "preproposal": 0.040307375803903416
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.07263281978942292,
+                  "preproposal": 0.051282758114691226
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.0599895756890899,
+                  "preproposal": 0.038587149821079185
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.05195268966021955,
+                  "preproposal": 0.031798766513275824
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.06583485223807259,
+                  "preproposal": 0.041052466376397444
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.04095938241522831,
+                  "preproposal": 0.024166936588936035
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.098829290679313,
+                  "preproposal": 0.07322255400766368
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.05906285239200545,
+                  "preproposal": 0.038079490540219516
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.07364536700680047,
+                  "preproposal": 0.05126542514704767
+                }
+              },
+              "max_decision_latent_KL": 0.41256821972651436
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.5,
+            "metrics": {
+              "policy_loss": 0.008330176948086916,
+              "weighted_demo_loss": 7.894701702046104e-05,
+              "combined_loss": 0.008409123965107377,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.03285694831789125,
+                  "preproposal": 0.022626574060504518
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.012549310831168965,
+                  "preproposal": 0.009141908635714971
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.015431514541082549,
+                  "preproposal": 0.005982030227083623
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.02256755896676205,
+                  "preproposal": 0.010132818696995087
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.025134978441455878,
+                  "preproposal": 0.013212739964590601
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.02172222507404352,
+                  "preproposal": 0.00968967903290243
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.01942932316708189,
+                  "preproposal": 0.00795210664443913
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0241780270063653,
+                  "preproposal": 0.01026661870948011
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.015695208991481507,
+                  "preproposal": 0.006048590270678389
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.032233143768051,
+                  "preproposal": 0.01820073632200943
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.02140851144034035,
+                  "preproposal": 0.009582372489793078
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.024755536196291443,
+                  "preproposal": 0.012458658965042837
+                }
+              },
+              "max_decision_latent_KL": 0.12893286268694293
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.25,
+            "metrics": {
+              "policy_loss": -0.0018996979713113218,
+              "weighted_demo_loss": 3.684202952612298e-05,
+              "combined_loss": -0.001862855941785199,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.011280854440772007,
+                  "preproposal": 0.005639740531962217
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.004156543373950268,
+                  "preproposal": 0.002268362097119719
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.007447098313654462,
+                  "preproposal": 0.0014963068778640221
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.010126074701439228,
+                  "preproposal": 0.0025402464776951516
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.010500435448313717,
+                  "preproposal": 0.0033549492578474815
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.009773745365688216,
+                  "preproposal": 0.0024276988350319176
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.009132817324978055,
+                  "preproposal": 0.0019881567699099926
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.011046539995248498,
+                  "preproposal": 0.0025668777306778797
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.00758900367612425,
+                  "preproposal": 0.0015129202015598678
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.012776088484338206,
+                  "preproposal": 0.004534423184363638
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.009648658231484314,
+                  "preproposal": 0.0024035026120261004
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.010374172202015197,
+                  "preproposal": 0.0030714080908033478
+                }
+              },
+              "max_decision_latent_KL": 0.046040152217915645
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.125,
+            "metrics": {
+              "policy_loss": -0.003745657152339911,
+              "weighted_demo_loss": 2.26601314693509e-05,
+              "combined_loss": -0.00372299702087056,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.004760234530584878,
+                  "preproposal": 0.0014077633096707832
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0016992062662540873,
+                  "preproposal": 0.0005649589074065649
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.004576377713039149,
+                  "preproposal": 0.0003741717253700375
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.005797198181114914,
+                  "preproposal": 0.0006359455910113362
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.005586268569035842,
+                  "preproposal": 0.0008453791918487183
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.005610259542458052,
+                  "preproposal": 0.0006075797600592552
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.005477082566016441,
+                  "preproposal": 0.0004970447530754778
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.006406692548820085,
+                  "preproposal": 0.0006417338668839928
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0046698439985633725,
+                  "preproposal": 0.00037832134625050286
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.006478858326107816,
+                  "preproposal": 0.0011314603342642553
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.005556190435328112,
+                  "preproposal": 0.0006018713821061258
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.005580393117188606,
+                  "preproposal": 0.0007625465703476311
+                }
+              },
+              "max_decision_latent_KL": 0.020086652235875354
+            },
+            "accepted": true
+          }
+        ],
+        "optimizer_moments": "unscaled_single_proposal"
+      },
+      {
+        "proposal": 2,
+        "before": {
+          "policy_loss": -0.003745657152339911,
+          "weighted_demo_loss": 2.26601314693509e-05,
+          "combined_loss": -0.00372299702087056
+        },
+        "gradient_norm": 1.3416948035667713,
+        "accepted": true,
+        "factor": 0.125,
+        "candidates": [
+          {
+            "factor": 1.0,
+            "metrics": {
+              "policy_loss": 0.013849545041715941,
+              "weighted_demo_loss": 0.0001634260041653107,
+              "combined_loss": 0.014012971045881251,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.1046867638307609,
+                  "preproposal": 0.06845170082311072
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.061732432806566394,
+                  "preproposal": 0.046469810300761305
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.026968478448677256,
+                  "preproposal": 0.0420535992384186
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.02659510483028251,
+                  "preproposal": 0.03505852600298305
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.05001340477900294,
+                  "preproposal": 0.04616339666470209
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.024798975480192935,
+                  "preproposal": 0.03363250521481022
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.02740567524469002,
+                  "preproposal": 0.03988582909729381
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.010466725174751567,
+                  "preproposal": 0.02168447274916596
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.026544829679676304,
+                  "preproposal": 0.041946996115087384
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.033261077854728587,
+                  "preproposal": 0.030438612424016447
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.029064548284490326,
+                  "preproposal": 0.03820926792300697
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.007678999459366869,
+                  "preproposal": 0.011789282122287999
+                }
+              },
+              "max_decision_latent_KL": 0.3903437812510364
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.5,
+            "metrics": {
+              "policy_loss": -0.002411718499249524,
+              "weighted_demo_loss": 4.807989898981802e-05,
+              "combined_loss": -0.002363638600259706,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.03735678932963544,
+                  "preproposal": 0.016942009693776162
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.019902792379110856,
+                  "preproposal": 0.01147885138382659
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.005275926393932092,
+                  "preproposal": 0.010538543729896623
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.007450772746399297,
+                  "preproposal": 0.00878883183553524
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.016574686300407055,
+                  "preproposal": 0.01175119040501505
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.006807216871012685,
+                  "preproposal": 0.008422733781714507
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.006480304980058021,
+                  "preproposal": 0.009994515501439254
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0030240946933847166,
+                  "preproposal": 0.005441734180369835
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.005136137635206243,
+                  "preproposal": 0.010510022475986926
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.012248853094546024,
+                  "preproposal": 0.007590211703335981
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.007783686823171521,
+                  "preproposal": 0.009587106961062065
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.003655798764440459,
+                  "preproposal": 0.0029312794203385953
+                }
+              },
+              "max_decision_latent_KL": 0.14171365371617167
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.25,
+            "metrics": {
+              "policy_loss": -0.004696060001855122,
+              "weighted_demo_loss": 2.4117431120531794e-05,
+              "combined_loss": -0.00467194257073459,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.016779679094957853,
+                  "preproposal": 0.004213585096584548
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.007899317143826669,
+                  "preproposal": 0.0028521692040250554
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.002292624788165359,
+                  "preproposal": 0.0026375624210495797
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.004428607253389352,
+                  "preproposal": 0.002200087015411257
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.008197451944177423,
+                  "preproposal": 0.0029651518363316403
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.00410391301898745,
+                  "preproposal": 0.0021073375760079357
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.0034797691440533974,
+                  "preproposal": 0.0025013262361263415
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.003354574241848715,
+                  "preproposal": 0.0013629682571695294
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0022764887766529417,
+                  "preproposal": 0.0026302010077664637
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.007465286292786392,
+                  "preproposal": 0.0018949028765190476
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.004275284288846888,
+                  "preproposal": 0.0024009962603857345
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.0038807404277194702,
+                  "preproposal": 0.0007308427306908975
+                }
+              },
+              "max_decision_latent_KL": 0.06389528553476506
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.125,
+            "metrics": {
+              "policy_loss": -0.004659790432286683,
+              "weighted_demo_loss": 2.0574449298000107e-05,
+              "combined_loss": -0.004639215982988682,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.00970835209124677,
+                  "preproposal": 0.0010506241007959439
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.00408039010011266,
+                  "preproposal": 0.0007108381347139602
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.002775039156134331,
+                  "preproposal": 0.0006597426925988563
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.00456299304771679,
+                  "preproposal": 0.0005503725958527258
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.006161044708493899,
+                  "preproposal": 0.0007447744875654225
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.004330270859453078,
+                  "preproposal": 0.0005270305158430311
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.003852694260048392,
+                  "preproposal": 0.0006256569569626358
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.004539488915357975,
+                  "preproposal": 0.00034105620162009677
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.00281554666977554,
+                  "preproposal": 0.0006578736720454669
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.006498364509268746,
+                  "preproposal": 0.00047338086383634693
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.004315507571188416,
+                  "preproposal": 0.0006007684842379499
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.00454698075093268,
+                  "preproposal": 0.00018246526961433244
+                }
+              },
+              "max_decision_latent_KL": 0.036587560289579726
+            },
+            "accepted": true
+          }
+        ],
+        "optimizer_moments": "unscaled_single_proposal"
+      },
+      {
+        "proposal": 3,
+        "before": {
+          "policy_loss": -0.004659790432286683,
+          "weighted_demo_loss": 2.0574449298000107e-05,
+          "combined_loss": -0.004639215982988682
+        },
+        "gradient_norm": 0.7359329540385021,
+        "accepted": false,
+        "factor": null,
+        "candidates": [
+          {
+            "factor": 1.0,
+            "metrics": {
+              "policy_loss": 0.03287315792004869,
+              "weighted_demo_loss": 0.00023852563130388692,
+              "combined_loss": 0.03311168355135258,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.08539203230871464,
+                  "preproposal": 0.04211575045320063
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.06508746676836703,
+                  "preproposal": 0.04040854704177935
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.05794433291328301,
+                  "preproposal": 0.06771973338822598
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.05346000834906394,
+                  "preproposal": 0.06196120316744759
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.06401957318037053,
+                  "preproposal": 0.05783809290266829
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.051769293868433014,
+                  "preproposal": 0.06092987244609972
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.056112714886759923,
+                  "preproposal": 0.06513244419221066
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.030662754741864175,
+                  "preproposal": 0.04681349676411662
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.05801351310269889,
+                  "preproposal": 0.06834423706972333
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.04343289987430847,
+                  "preproposal": 0.056934491585413256
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.05700539315690881,
+                  "preproposal": 0.0649264358947139
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.02486078323786938,
+                  "preproposal": 0.041819399319663976
+                }
+              },
+              "max_decision_latent_KL": 0.30435113142894343
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.5,
+            "metrics": {
+              "policy_loss": 0.0009747735325270346,
+              "weighted_demo_loss": 6.946938103641532e-05,
+              "combined_loss": 0.0010442429135634498,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.036791314913581896,
+                  "preproposal": 0.010408168390682789
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.024305025686915723,
+                  "preproposal": 0.010001312749234974
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.013485967561493664,
+                  "preproposal": 0.016987232475619517
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.013558884630914083,
+                  "preproposal": 0.015526480034476839
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.020769674271641805,
+                  "preproposal": 0.014540781607204057
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.012847273574404938,
+                  "preproposal": 0.0152599741316071
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.013747084622107244,
+                  "preproposal": 0.016339046000917266
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.00593051737435807,
+                  "preproposal": 0.011742869216876988
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.01338451558812596,
+                  "preproposal": 0.01714414350828136
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.010779936341770682,
+                  "preproposal": 0.014296153067103228
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.014475877776134061,
+                  "preproposal": 0.01627863511619088
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.004306775140336223,
+                  "preproposal": 0.010551356174419952
+                }
+              },
+              "max_decision_latent_KL": 0.1372937356814002
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.25,
+            "metrics": {
+              "policy_loss": -0.0046217384783410476,
+              "weighted_demo_loss": 2.996637568251686e-05,
+              "combined_loss": -0.004591772102658531,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.02060532200019444,
+                  "preproposal": 0.002587009244915308
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.01166080840284631,
+                  "preproposal": 0.002487755327309638
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.0038903491118028603,
+                  "preproposal": 0.0042534301048410455
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.005183965257113928,
+                  "preproposal": 0.003885598994837754
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.00985493200431084,
+                  "preproposal": 0.0036450864652031864
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.004777542446344981,
+                  "preproposal": 0.003817880012401797
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.004719763279536672,
+                  "preproposal": 0.00409127932938008
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0023026142970019375,
+                  "preproposal": 0.002940405449660832
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0038205075376357726,
+                  "preproposal": 0.004292739942835629
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.005069322541559966,
+                  "preproposal": 0.0035815617257833523
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.005331668322099175,
+                  "preproposal": 0.004075001198118872
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.0017916034453560573,
+                  "preproposal": 0.002649768291853855
+                }
+              },
+              "max_decision_latent_KL": 0.07875757884138779
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.125,
+            "metrics": {
+              "policy_loss": -0.005206914892795657,
+              "weighted_demo_loss": 2.1502871749189045e-05,
+              "combined_loss": -0.005185412021046468,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.014501334645799419,
+                  "preproposal": 0.0006448774500936974
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.007242342326180295,
+                  "preproposal": 0.0006203696049716597
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.0022701765804814126,
+                  "preproposal": 0.0010641509583746358
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.0039027463231001425,
+                  "preproposal": 0.0009718630972209251
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.007101714729993981,
+                  "preproposal": 0.0009124914437209749
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.0036000155393908083,
+                  "preproposal": 0.0009547963387891554
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.0032637527525774907,
+                  "preproposal": 0.001023604257863436
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.0026862211358782855,
+                  "preproposal": 0.0007356716291058368
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0022456362449765695,
+                  "preproposal": 0.0010739882694557434
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.004888589729896223,
+                  "preproposal": 0.000896311928894837
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.0038055813899684774,
+                  "preproposal": 0.0010193844891562005
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.00250603367243837,
+                  "preproposal": 0.0006639234552563643
+                }
+              },
+              "max_decision_latent_KL": 0.0556423049900815
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.0625,
+            "metrics": {
+              "policy_loss": -0.0050819689694830555,
+              "weighted_demo_loss": 2.0096361106389798e-05,
+              "combined_loss": -0.005061872608376666,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.011941669224307228,
+                  "preproposal": 0.0001609852792380459
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.0055048908395581,
+                  "preproposal": 0.00015489641127832828
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.0022566836463720737,
+                  "preproposal": 0.00026613475761143405
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.0039900152038642445,
+                  "preproposal": 0.00024302156525244417
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.006404360228066892,
+                  "preproposal": 0.00022827430751921546
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.0037265500606872073,
+                  "preproposal": 0.00023873772329060727
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.003302312269339647,
+                  "preproposal": 0.00025599720288235235
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.003428937656764207,
+                  "preproposal": 0.0001839881998663261
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0022621952205117038,
+                  "preproposal": 0.0002685952881521662
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.005469322404066379,
+                  "preproposal": 0.0002241919658712168
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.003805807508174185,
+                  "preproposal": 0.00025492329199392155
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.0033601420252004476,
+                  "preproposal": 0.00016616538215233662
+                }
+              },
+              "max_decision_latent_KL": 0.04560940339832347
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.03125,
+            "metrics": {
+              "policy_loss": -0.004907897238121774,
+              "weighted_demo_loss": 2.0099778252902303e-05,
+              "combined_loss": -0.004887797459868871,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.010784304691445725,
+                  "preproposal": 4.021707682746037e-05
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.004753595171233446,
+                  "preproposal": 3.869961472783479e-05
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.002449344439212154,
+                  "preproposal": 6.654568109494121e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.004215770028197712,
+                  "preproposal": 6.076223218522638e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.006225891662174303,
+                  "preproposal": 5.708744330697067e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.003968748073410122,
+                  "preproposal": 5.9689126115253485e-05
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.0035134897690447084,
+                  "preproposal": 6.401119770156357e-05
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.003938208159494424,
+                  "preproposal": 4.600577442488333e-05
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0024717355311803706,
+                  "preproposal": 6.716096218712194e-05
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.005927762649827224,
+                  "preproposal": 5.606216357142644e-05
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.00399694480176594,
+                  "preproposal": 6.374033762130947e-05
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.003911901563894622,
+                  "preproposal": 4.1564368069220485e-05
+                }
+              },
+              "max_decision_latent_KL": 0.04097236020562586
+            },
+            "accepted": false
+          },
+          {
+            "factor": 0.015625,
+            "metrics": {
+              "policy_loss": -0.004792658895646368,
+              "weighted_demo_loss": 2.027820053257174e-05,
+              "combined_loss": -0.004772380695113796,
+              "per_ID_KL": {
+                "T699_new_dev_task6_15_yawminus": {
+                  "decisions": 420,
+                  "BC": 0.010236162838832013,
+                  "preproposal": 1.0050614932182105e-05
+                },
+                "T699_new_dev_task6_15_yminus": {
+                  "decisions": 221,
+                  "BC": 0.004407240500006709,
+                  "preproposal": 9.671843349933523e-06
+                },
+                "T699_new_t502_field_sector0_offset1_yawplus": {
+                  "decisions": 375,
+                  "BC": 0.0025955581283036676,
+                  "preproposal": 1.663791074735274e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yawminus": {
+                  "decisions": 756,
+                  "BC": 0.004374195512172069,
+                  "preproposal": 1.5191404842625881e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yminus": {
+                  "decisions": 1021,
+                  "BC": 0.006179258520361914,
+                  "preproposal": 1.4274215108329975e-05
+                },
+                "T699_new_t502_field_sector0_offset2_yplus": {
+                  "decisions": 769,
+                  "BC": 0.004134592165936092,
+                  "preproposal": 1.492286003407136e-05
+                },
+                "T699_new_t502_field_sector2_offset1_yplus": {
+                  "decisions": 373,
+                  "BC": 0.003667084232803812,
+                  "preproposal": 1.6004279007743363e-05
+                },
+                "T699_new_t502_field_sector5_offset1_yawminus": {
+                  "decisions": 369,
+                  "BC": 0.004227344059990599,
+                  "preproposal": 1.150253027527613e-05
+                },
+                "T711_t502_field_sector0_offset1_r04_a22.5": {
+                  "decisions": 386,
+                  "BC": 0.0026268527629549885,
+                  "preproposal": 1.679174945643349e-05
+                },
+                "T711_t502_field_sector0_offset2_r04_a112.5": {
+                  "decisions": 1284,
+                  "BC": 0.006199038145284158,
+                  "preproposal": 1.4017307645262609e-05
+                },
+                "T711_t502_field_sector0_offset2_r04_a292.5": {
+                  "decisions": 748,
+                  "BC": 0.0041402944978039015,
+                  "preproposal": 1.5936265506114874e-05
+                },
+                "T711_t502_field_sector5_offset1_r04_a22.5": {
+                  "decisions": 694,
+                  "BC": 0.00421901765449266,
+                  "preproposal": 1.0393967150024069e-05
+                }
+              },
+              "max_decision_latent_KL": 0.038748462796480296
+            },
+            "accepted": false
+          }
+        ],
+        "rollback_exact": true
+      }
+    ],
+    "value_trace": [
+      {
+        "epoch": 0,
+        "loss": 0.191763807750277,
+        "gradient_norm": 1.1636690567705998
+      },
+      {
+        "epoch": 1,
+        "loss": 0.18436841032841073,
+        "gradient_norm": 1.1160969059177235
+      },
+      {
+        "epoch": 2,
+        "loss": 0.17448104304962322,
+        "gradient_norm": 1.1739536518865314
+      },
+      {
+        "epoch": 3,
+        "loss": 0.1624091196996925,
+        "gradient_norm": 1.2087630498071882
+      }
+    ],
+    "actor_identical_BC": false,
+    "full_current_owncarry_BPTT": true,
+    "fixed_buffers": "47eac2bc03aa1efad8ba09d2591594f340d1b1f6dee9d66abde8e05538b5f00f",
+    "checkpoint_selected": "fixed_after_four_proposal_opportunities",
+    "old_control_training_audit": "MISSING_UNCHANGED"
+  },
+  "reused_identical_BC_behavior": false,
+  "local_progress_marker": false,
+  "formal_Actor_each": 4,
+  "formal_Value_each": 4,
+  "preflight_each": 1,
+  "only_variable": "accepted_Adam_displacement_full_history_loss_and_per_ID_latent_KL",
+  "old_T735_training_audit": "MISSING_UNCHANGED",
+  "exposed_training_starts_only": true,
+  "no_old403_or_full174_claim": true,
+  "no_automatic_model_promotion": true,
+  "retained": "T698",
+  "cost": {
+    "state": "COMPLETE",
+    "totals": {
+      "physics": 1005490,
+      "commands": 38,
+      "science_seconds": 698.8664412498474,
+      "audit_seconds": 242.21855926513672,
+      "new_optimizer_each": {
+        "live": {
+          "actor": 5,
+          "value": 5
+        },
+        "shadow": {
+          "actor": 5,
+          "value": 5
+        },
+        "independent": {
+          "actor": 5,
+          "value": 5
+        }
+      },
+      "new_RL": true
+    },
+    "children": [
+      {
+        "name": "train",
+        "mode": "train",
+        "pid": 1527015,
+        "audit": false,
+        "returncode": 0,
+        "elapsed_seconds": 531.9511976242065,
+        "physics": 0,
+        "commands": 0,
+        "conservative_upper_if_summary_missing": false
+      },
+      {
+        "name": "train",
+        "mode": "train_audit",
+        "pid": 1529621,
+        "audit": true,
+        "returncode": 0,
+        "elapsed_seconds": 224.99782991409302
+      },
+      {
+        "name": "accepted_step",
+        "mode": "evaluate",
+        "pid": 1531884,
+        "audit": false,
+        "returncode": 0,
+        "elapsed_seconds": 166.91524362564087,
+        "physics": 1005490,
+        "commands": 38,
+        "conservative_upper_if_summary_missing": false
+      },
+      {
+        "name": "accepted_step",
+        "mode": "evaluate_audit",
+        "pid": 1532548,
+        "audit": true,
+        "returncode": 0,
+        "elapsed_seconds": 17.2207293510437
+      }
+    ]
+  },
+  "epoch": 1795694446.2824228
+}

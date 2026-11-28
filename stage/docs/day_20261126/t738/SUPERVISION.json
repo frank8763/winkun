@@ -1,0 +1,150 @@
+{
+  "state": "ACTIVE",
+  "epoch": 1795691551.2920258,
+  "actual_pids": [
+    1512710,
+    1512736,
+    1512720
+  ],
+  "status": {
+    "state": "ACTIVE",
+    "child": "train",
+    "action": "train",
+    "child_pid": 1512736,
+    "driver_pid": 1512710,
+    "epoch": 1795691516.4176786,
+    "absolute_action_stop": 1795692116.4176786
+  },
+  "actual_thread_CPU_masks": {
+    "1512710": [
+      15
+    ],
+    "1512736": [
+      15
+    ],
+    "1512720": [
+      15
+    ]
+  },
+  "locked_inputs": 15038,
+  "input_stat_mismatches": 0,
+  "science_only_update_calls": {
+    "live": {
+      "actor": 0,
+      "value": 0
+    },
+    "shadow": {
+      "actor": 0,
+      "value": 0
+    },
+    "independent": {
+      "actor": 0,
+      "value": 0
+    }
+  },
+  "resource_metadata": {
+    "state": "PASS",
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stage_physical_cores": [
+      [
+        "0",
+        "10"
+      ],
+      [
+        "0",
+        "11"
+      ],
+      [
+        "0",
+        "12"
+      ],
+      [
+        "0",
+        "13"
+      ],
+      [
+        "0",
+        "14"
+      ],
+      [
+        "0",
+        "15"
+      ],
+      [
+        "0",
+        "8"
+      ],
+      [
+        "0",
+        "9"
+      ]
+    ],
+    "phase_process_metadata_only": [
+      {
+        "pid": 1504912,
+        "allowed_cpus": [
+          5
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1504926,
+        "allowed_cpus": [
+          5
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1504928,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1504929,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1504930,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      },
+      {
+        "pid": 1504931,
+        "allowed_cpus": [
+          2
+        ],
+        "physical_overlap": []
+      }
+    ],
+    "CPUQuota": "800%",
+    "Nice": 19,
+    "CPUWeight": 10,
+    "MemoryMax": 8589934592,
+    "MemorySwapMax": 0,
+    "GPU": "cuda0geometry_only_cpu_exact_deployment"
+  },
+  "absolute_learning_stop": 1795694400.0,
+  "absolute_native_stop": 1795693571.4839432,
+  "absolute_all_stop": 1795693871.4839468,
+  "offline_finalizer_pid": 1512757,
+  "local_source_commit": "3eae0415a3e781b0de731fdcbb9b396bb9d1ab10",
+  "original_T735_failed_preserved": true,
+  "original_training_audit": "MISSING_UNCHANGED",
+  "retained": "T698"
+}

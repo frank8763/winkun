@@ -1,0 +1,126 @@
+{
+  "state": "FAILED",
+  "complete_all_panels": false,
+  "acquisition_gate": false,
+  "joint_marker": false,
+  "model": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t735_plastic_acquisition/train/model_2.pt.gz",
+    "sha256": "f44f5316679aeb8ca13c4cd1e62c306c139369149f3c58e7ee2e7eda1eb321cc",
+    "bytes": 1978629,
+    "policy_hash": "13e6a48f73534b74df01929482af4c65740332464a60d2efeda0cb06aa1f79bc",
+    "joint_hash": "91f17529c8526e2acfc5a4f4152d4eb1533306e2cdf476c6661a8b3fea119cee"
+  },
+  "training_audit": "MISSING",
+  "panels": {
+    "old403": {
+      "verified": false,
+      "state": "MISSING",
+      "audit": "MISSING",
+      "total": 403,
+      "safe": null,
+      "success_ids": null,
+      "collision_ids": null,
+      "timeout_ids": null,
+      "boundary_ids": null,
+      "B0_safe": 392,
+      "gained_vs_B0": null,
+      "lost_vs_B0": null,
+      "MC_safe": 299
+    },
+    "exposed174": {
+      "verified": false,
+      "state": "MISSING",
+      "audit": "MISSING",
+      "total": 174,
+      "safe": null,
+      "success_ids": null,
+      "collision_ids": null,
+      "timeout_ids": null,
+      "boundary_ids": null,
+      "B0_safe": 92,
+      "gained_vs_B0": null,
+      "lost_vs_B0": null,
+      "MC_safe": 101
+    },
+    "prospective24": {
+      "verified": false,
+      "state": "MISSING",
+      "audit": "MISSING",
+      "total": 24,
+      "safe": null,
+      "success_ids": null,
+      "collision_ids": null,
+      "timeout_ids": null,
+      "boundary_ids": null,
+      "B0_safe": 8,
+      "gained_vs_B0": null,
+      "lost_vs_B0": null,
+      "MC_safe": 12
+    }
+  },
+  "subsets": {
+    "train12": {
+      "total": 12,
+      "safe": null,
+      "success_ids": null
+    },
+    "development6": {
+      "total": 6,
+      "safe": null,
+      "success_ids": null
+    }
+  },
+  "formal_Actor_Adam_each": 304,
+  "formal_Value_Adam_each": 48,
+  "preflight_Actor_each": 2,
+  "preflight_Value_each": 1,
+  "trainable_parameters": 87780,
+  "deployment_tensor_bytes": 2783560,
+  "train_GRU": true,
+  "full_BPTT": true,
+  "BC_then_own_RL_with_decaying_executed_demo_loss": true,
+  "old_task_loss": false,
+  "no_algorithm_novelty_claim": true,
+  "all_panels_exposed_same_map": true,
+  "not_single_factor": true,
+  "cost": {
+    "state": "FAILED",
+    "totals": {
+      "physics": 3598202,
+      "commands": 132,
+      "science_seconds": 3338.3918476104736,
+      "audit_seconds": 0,
+      "new_optimizer_each": {
+        "live": {
+          "actor": 270,
+          "value": 13
+        },
+        "shadow": {
+          "actor": 270,
+          "value": 13
+        },
+        "independent": {
+          "actor": 2,
+          "value": 1
+        }
+      },
+      "new_RL": true
+    },
+    "children": [
+      {
+        "name": "train",
+        "mode": "train",
+        "pid": 1474844,
+        "audit": false,
+        "returncode": 1,
+        "elapsed_seconds": 3338.3918476104736,
+        "physics": 3598202,
+        "commands": 132,
+        "conservative_upper_if_summary_missing": false
+      }
+    ]
+  },
+  "retained": "T698",
+  "no_automatic_promotion_or_next_science": true,
+  "epoch": 1795687143.6104565
+}

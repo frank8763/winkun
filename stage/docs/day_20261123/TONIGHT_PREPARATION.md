@@ -1,0 +1,30 @@
+# 2026-11-23 evening: preparation before the T709 outcome
+
+Draft prepared at the user's request while T709 is ACTIVE. No new scientific job, source lock, collection, fit, simulation, audit, archive or source synchronization is launched by this document. T709's actual process, immutable inputs and earlier absolute deadlines remain unchanged. This file is outside T709's locked inputs. Read the final independent audits and paired IDs before admitting any next job; partial success counts cannot choose a branch.
+
+## The question that earns another experiment
+
+At the same161584 added deployment bytes, can we improve retention and local transfer jointly, rather than buy a few additional transfer successes with many old failures? Current results are all exposed same-map regression. They do not establish unseen-map generalization, independent-world sample size, algorithm novelty or superiority to a full published method.
+
+Relevant complete points (old403 losses lower is better, joint224 successes higher is better): original refined108 B0=(11,97), T705 balanced=(15,97), T705 source-constrained=(12,100), T708 mean=(13,98), T708 worst=(21,100). T709's matched causal control remains T705 balanced, but improvement over that dominated control alone is insufficient to call a research breakthrough. Also compare the existing B0/T705-constrained frontier, all seven source outcomes, collisions, capacity, construction cost and paired losses/regains. Keep the formal retained T698 separate from these common-parent403 comparisons.
+
+## Work that can be prepared now
+
+- Assemble the existing immutable baseline SHA/audit references and an empty result table for known403, source7, joint224 and covered51/uncovered352. Do not inspect partial T709 outcomes to select tasks.
+- Specify the next comparison's single question, parameter scope, exact training-operation counters, complete native suites, wall/storage/transport admission and stop conditions. New bound numbers are chosen and recorded before launch, not inferred to extend a previous task.
+- Prepare a fresh-evaluation design separately from the exposed224 regression. Related XY/yaw perturbations are clustered by parent; no relabeling them as independent maps. New independent geometry must use the verified Stage factory, with validity rules and exclusions fixed before outcome inspection. Until that contract passes zero-step preflight, it remains a design, not a promised benchmark.
+- Use the existing primary reviews now. Any new admitted experiment must still complete its own primary-paper/author-code/counterevidence check and real loader/worker/audit preflight. Do not create a broad method-review queue or start parallel science while T709 runs.
+
+## Decision after T709 completes
+
+1. **If T709 improves the credible retention–transfer frontier:** prioritize a confirmation experiment and a new locked evaluation distribution, not another surrogate-loss variant. Replication must vary an actual independent factor. Reseeding an unchanged frozen-feature unique convex readout is not an independent training replication. A meaningful initialization replication would require separately training the compact head's representation under the same declared procedure and budget; do not conflate it with repeated deterministic solves. Fresh tests must preserve all failures and report clusters, source outcomes and cost.
+2. **If T709 only improves balanced but remains dominated, or trades off one axis:** report the limited causal data-coverage finding. It does not justify scaling collection or claiming the central question solved. Check whether the gain is confined to the51 covered old IDs or is offset among the352 uncovered IDs, and whether source successes declined.
+3. **If this fixed-feature coverage candidate fails:** stop this particular fixed-hidden coverage variant. A possible genuinely different next question is whether freezing the learned tanh representation, rather than deployment capacity alone, is the bottleneck. A matched design would compare nominal versus the same fixed induced-data mixture with the entire existing compact MLP head trainable, parent encoder/GRU/readout frozen, unchanged161584 deployment bytes. The old fixed-readout arms are historical audited references, not native reruns. This requires a new literature/counterevidence review, matched optimizer/operation budget and a new bounded protocol. It is an optimization/representation experiment, not a retry with a different source subset, weight, teacher, radius or conic solver. No claim of a global nonlinear optimum.
+
+Teacher T694's query on an induced history is well-defined but unproved to be a recovery action. T691/T668 failures remain relevant; no next design may quietly treat these labels as certified safe recovery. If the representation question is not supported after the final coverage result, do not fill the night with another marginal replay grid.
+
+## Overnight scope and completion
+
+Do not spend the whole night on many serial pilots. Admit one main matched comparison and, only if warranted and independently budgeted, one confirmation/fresh-evaluation stage. Reuse completed controls by exact model/input/environment contracts, report missing/failed blocks explicitly, and reserve final audit and evidence transport before admitting training. No runtime teacher, router, planner, waypoints, Phase research/model/result access, or unregistered resource use. Only own Stage cgroups may be controlled.
+
+If tonight's overnight execution is subsequently admitted, the familiar proposed local cutoffs would be **2026-11-24 07:30 stop new learning,08:15 stop native,09:00 all stop**, with every earlier job/action absolute stricter. These are planning cutoffs, not a registered job or an extension of T709 (learning2026-11-23 21:06:49.873/native2026-11-24 00:51:49.873/all01:06:49.873). Do not instantiate new absolute bounds or a recurring automation from this draft. An empty compute queue is preferable to repeating a consumed experiment.
