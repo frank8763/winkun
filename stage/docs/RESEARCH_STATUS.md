@@ -1,3 +1,5 @@
+2026-11-28用户明确要求加快并运行至周一早上：新延期仅适用于独立新root，Mon11-30北京07:30learning/08:15native/09:00all，旧T751/T759/T762截止和消费不延。新T763_NATIVE_PPO_ACQUISITION已真实PREFLIGHT PASS并REGISTERED_NOT_LAUNCHED：冻结原normal骨干、6018参数残差Actor的clipped PPO与185参数MC Value，native原回报，无occupancy bonus；8固定轮/16训练回合、32formal+2prep Actor/Value各role，2.3M全部physics，20MiB上界，20000science(含prep1800一次)+5000audit。8固定同nominal场景新起点normal/final配对+各1实际exact，共34native；末轮唯一候选，不扫seed/幅度，不复活失败riskcritic。新stage-monday-extension-deadline/awake实际active，旧controls不复活。新文件t763/REGISTERED、protocol及extension授权优先；仅完成localexact源码提交后唯一launch，实际以unit/PID/launch为准。总保守science68940/audit26880/physics46816718/cmd1930/Actor51eachrole/Value34eachrole，原caps不变，原件0删、remoteDEFERRED0transport。
+
 2026-11-28深诊断：T761三碰撞前约1s窗口归一化0裁剪，不能据旧gate邻居查询诊断head容量不足；直接onpolicy学习无必须先有成功示范前提，真实回报信号和native验收仍需资格。0新训练/native，见weekend_20261127_29/paper_evidence/DEEP_DIAGNOSIS_20261128.md。
 
 2026-11-28继续推进：已保存529成功历史/111851决策对三固定失败状态的覆盖查询，0exactfeaturematch；不是无覆盖/不可学证明或expert资格。查询按期完成，文档收尾超时被入口拒绝，单独metadata记账，无新训练/native。见weekend_20261127_29/paper_evidence/SUCCESS_COVERAGE_PHASE.json。
