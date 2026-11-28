@@ -1,3 +1,5 @@
+2026-11-28继续推进：已保存529成功历史/111851决策对三固定失败状态的覆盖查询，0exactfeaturematch；不是无覆盖/不可学证明或expert资格。查询按期完成，文档收尾超时被入口拒绝，单独metadata记账，无新训练/native。见weekend_20261127_29/paper_evidence/SUCCESS_COVERAGE_PHASE.json。
+
 2026-11-28用户要求改进：新saved诊断量化T759延时对动作有响应但偏好方向反转，仍10/10contact，延迟不是避障。下一能力缺口与证伪合同见weekend_20261127_29/paper_evidence/IMPROVEMENT_DECISION_20261128.md；0新学习/native，无新准入，不恢复T762。
 
 2026-11-28 T761真实新几何验证normal0/4→shared1/4（双方3coll，唯一sector0局部迁移）；T762终止机制消融仅准备失败/未注册未启动，原准备截止已过、0native/optimizer，不复活不计科学负结果。继续saved-evidence机制分析与论文缺口整理至Sunday，原件全保留。
