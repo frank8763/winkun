@@ -47,7 +47,16 @@ def request(method,url,data=None,binary=False):
         location=e.headers['Location']
         assert urllib.parse.urlparse(location).hostname in ['release-assets.githubusercontent.com','objects.githubusercontent.com']
         # Never forward GitHub credentials to the signed asset host.
-        response=urllib.request.urlopen(urllib.request.Request(location,headers={'User-Agent':'Stage-completed-evidence-sync'}),timeout=60)
+        last=None
+        for attempt in range(6):
+            try:
+                response=urllib.request.urlopen(urllib.request.Request(location,headers={'User-Agent':'Stage-completed-evidence-sync'}),timeout=60)
+                break
+            except (urllib.error.URLError,TimeoutError,OSError) as exc:
+                last=exc
+                time.sleep(min(8, 1+attempt))
+        else:
+            raise last
     with response:
         b=response.read(16*2**20+1); assert len(b)<=16*2**20
     return b if binary else json.loads(b)
