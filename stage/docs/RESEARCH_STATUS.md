@@ -1,3 +1,5 @@
+2026-11-30 用户要求准备通宵、沿用老规矩：T768重叠支持有限资格门已写数值核/合成测试/独立main-audit入口，7合成测试PASS、5437原输入SHAstat无变化＋1纯资源依赖核验（最终5438）；0新Stage模型加载/forward/backward/optimizer/native，无runs/新service/自动化。去源中心距离cap而保旧距离cap、一次KW=D，不是新算法或已获闭环进步。日期及总audit30000→32000、global hard/admission各+16MiB待用户确认；仅PROPOSED，真实预检/注册/控制尚未完成，闭环pilot未准备/未准入。入口overnight_20261130_1201/PLAN.md及PROPOSED.json。手工准备metadata3600上界一次，总science90920，audit29940/其它科学counts/caps不变，旧root不复活。
+
 2026-11-30 用户确认导师最后期限12月9日（周三），需面向至少二区目标的核心点；已保存paper_evidence/ADVISOR_DECISION_BRIEF_20261130.md作为手工讨论稿/倒排计划，非新科学准入。毕业最低硬条件仍待导师/学校确认，不承诺等级或录用。stage自动化已删除、两control均PID0/inactive，无新model forward/backward/optimizer/native、无自动队列；本次文档metadata300保守一次，science总87320，其余caps/count不变。
 
 2026-11-30 应用户请求完成Stage整线创新复盘，未重启自动化或科研：主候选为T546→T694/T698→T703的自身循环历史/有限执行命令兼容扩展，有限保持已成立，资源匹配迁移优势、方法原创性及顶刊核心贡献尚未成立。入口paper_evidence/WHOLE_LINE_ASSESSMENT_20261129.md及WHOLE_LINE_PRIMARY_NOVELTY_REVIEW_20261129.md；请求日期文件名沿用11月29日。手工metadata300保守记账一次，总science87020，其余caps/count不变；0新model forward/backward/optimizer/native，stage自动化已删除、Monday两个control均PID0/inactive，无自动下一工作。
