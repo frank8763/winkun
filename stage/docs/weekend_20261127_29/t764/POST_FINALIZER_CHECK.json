@@ -1,0 +1,168 @@
+{
+  "state": "VERIFIED_COMPLETE_REGISTERED_SCIENCE_EXITED",
+  "epoch": 1795915607.070066,
+  "units_checked": 83,
+  "source_commit": "2e582f4f2b675f40feb5227a10931ad265a09ea2",
+  "input_count": 24691,
+  "input_SHA256_mismatches": 0,
+  "input_stat_mismatches": 0,
+  "actual": {
+    "state": "COMPLETE",
+    "pid": 317951,
+    "worker_pid": 317978,
+    "worker_exited": true,
+    "error": null,
+    "physics": 768649,
+    "commands": 29,
+    "completed_records": 25,
+    "completed_rounds": 8,
+    "Actor_each": 32,
+    "Value_each": 32,
+    "seconds": 1264.411628961563
+  },
+  "audit": {
+    "state": "PASS",
+    "epoch": 1795915444.5493376,
+    "records": 25,
+    "compact_raw_sha_and_likelihood_rewards_verified": true,
+    "actual_exact_repeats": 1,
+    "formal_Actor_each": 32,
+    "formal_Value_each": 32,
+    "preparation_Actor_each": 2,
+    "preparation_Value_each": 2,
+    "all_three_roles_optimizer_gradient_state_exact": true,
+    "new_native": 0,
+    "no_full_native_physical_arrays_claim": true
+  },
+  "cost": {
+    "children": [
+      {
+        "mode": "learn",
+        "pid": 317951,
+        "returncode": 0,
+        "seconds": 1273.0637874603271
+      },
+      {
+        "mode": "audit",
+        "pid": 327288,
+        "returncode": 0,
+        "seconds": 416.7425961494446
+      }
+    ],
+    "preparation_upper_once": 1800,
+    "science_seconds_upper": 3073.063787460327,
+    "audit_seconds": 416.7425961494446
+  },
+  "paired_panel_size": 8,
+  "T763_safe": 1,
+  "T764_safe": 0,
+  "T763_collisions": 6,
+  "T764_collisions": 6,
+  "safe_success_delta": -1,
+  "collisions_avoided_delta": 0,
+  "development_progress_gate": false,
+  "T763_success_retained": false,
+  "gained_cases": [],
+  "lost_cases": [
+    "T763_test_sector0_offset-0.11"
+  ],
+  "outcomes_T763": [
+    "safe_goal",
+    "boundary",
+    "collision",
+    "collision",
+    "collision",
+    "collision",
+    "collision",
+    "collision"
+  ],
+  "outcomes_T764": [
+    "boundary",
+    "boundary",
+    "collision",
+    "collision",
+    "collision",
+    "collision",
+    "collision",
+    "collision"
+  ],
+  "candidate_rows": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "test_start_keys": [
+    [
+      0,
+      [
+        6.8,
+        -0.11,
+        2.348171321723
+      ]
+    ],
+    [
+      0,
+      [
+        6.8,
+        0.11,
+        2.364348497761
+      ]
+    ],
+    [
+      2,
+      [
+        -0.11,
+        6.8,
+        -2.348040482624
+      ]
+    ],
+    [
+      2,
+      [
+        0.11,
+        6.8,
+        -2.364217658661
+      ]
+    ],
+    [
+      4,
+      [
+        -6.8,
+        -0.11,
+        -0.777244155829
+      ]
+    ],
+    [
+      4,
+      [
+        -6.8,
+        0.11,
+        -0.793421331867
+      ]
+    ],
+    [
+      6,
+      [
+        -0.11,
+        -6.8,
+        0.777374994928
+      ]
+    ],
+    [
+      6,
+      [
+        0.11,
+        -6.8,
+        0.793552170966
+      ]
+    ]
+  ],
+  "originals_deleted": 0,
+  "postcheck_new_native": 0,
+  "postcheck_new_optimizer": 0
+}

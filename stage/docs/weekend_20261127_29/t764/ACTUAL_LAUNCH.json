@@ -1,0 +1,44 @@
+{
+  "state": "ACTUAL_NATIVE_STUDY_LAUNCH_VERIFIED",
+  "epoch": 1795913781.6749244,
+  "properties": {
+    "MainPID": "317933",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/stage-t764.service",
+    "CPUQuotaPerSecUSec": "8s",
+    "AllowedCPUs": "8-15",
+    "MemoryMax": "8589934592",
+    "MemorySwapMax": "0",
+    "Nice": "19",
+    "ActiveState": "active"
+  },
+  "identity": {
+    "pid": 317933,
+    "start_ticks": "8495422",
+    "cmdline": "/home/linghu/miniconda3/envs/mk_mujoco/bin/python /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t764_correlated_ppo/run.py driver ",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/stage-t764.service\n",
+    "affinity": [
+      15
+    ]
+  },
+  "source_commit": "2e582f4f2b675f40feb5227a10931ad265a09ea2",
+  "source_remote_lsremote_verified": true,
+  "initial_results_not_yet_complete": true,
+  "verified_worker": {
+    "pid": 317978,
+    "start_ticks": "8497574",
+    "cpu": 8
+  },
+  "verified_learner": {
+    "pid": 317951,
+    "start_ticks": "8496755",
+    "cpu": 15
+  },
+  "last_observed_progress": {
+    "state": "ACTIVE",
+    "episodes": 4,
+    "rounds": 1,
+    "physics": 117799,
+    "Actor_each": 4,
+    "epoch": 1795913949.412808
+  }
+}

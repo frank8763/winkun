@@ -1,8 +1,10 @@
 # Stage：有限保旧与局部迁移证据包
 
-当前没有训练或原生实验运行。T761已完整结束；T762准备失败且未准入，原准备截止已过，不恢复、不换编号重跑。这里整理的是已经取得的证据与工作论文组件，不能当作新增算法能力或投稿完成。周末接力仍承担原定截止和已注册Stage控制组的检查、结算责任。
+T761 and the T764 follow-up have completed. T762 preparation failed and was never admitted. The evidence package records both the positive limited T763 result and the negative T764 correlated-exploration follow-up. It remains a working evidence package, not a submission-ready manuscript.
 
 已确认的成果：T754在有限曝光集合保留403旧任务与7来源任务，18项达到16/18；T755前瞻相关布局/新起点为0/8→2/8，双方5次碰撞；T761新的位置/半径扰动集合为0/4→1/4，双方3次碰撞。新迁移成功仍集中在sector0。T760共享后的唯一张量为2,945,672B，比原双模型减少47.09%，仍比正常策略多166,012B。不同模型、不同集合不拼分数；T698保留的412不同成功是398核心加14补充，不是412/407。
+
+T764 tested temporally correlated PPO exploration on the same locked eight-start development panel. T763 was 1/8 safe with six collisions. T764 was 0/8 safe with six collisions, two boundary terminations and two timeouts. The predeclared progress gate failed. See [T764 results](T764_CORRELATED_EXPLORATION_RESULTS.md).
 
 ## 阅读顺序
 

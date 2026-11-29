@@ -18,6 +18,10 @@ A matched instantaneous eligibility mask with the same weights and support prese
 
 ### Prospective transfer remains local
 
+### Targeted exploration follow-up
+
+The six T763 contacts motivated one controlled follow-up that changed the temporal structure of PPO exploration while preserving the native reward, residual actor size, value-head size, update count and locked development panel. T764 used an AR(1) action residual with a one-second correlation time and the correct conditional likelihood. Its preflight and independent optimizer replay passed. The final panel produced 0/8 safe goals, six collisions, two boundary terminations and two timeouts, compared with T763's 1/8 safe goal, six collisions, one boundary termination and one timeout. The gate required at least three safe goals, at most four collisions and retention of T763's safe case. It failed. T764 recorded five safe training episodes, but the locked deterministic panel remained the acceptance result. The result rejects this single-factor exploration change as sufficient for the observed collision family.
+
 T755 locks a prospective panel before final policy evaluation. Normal succeeds in none of eight new scene/start pairs and the protected actor in two, while each has five collision cases. Both gains occur in sector0 on two related translated layouts; the original-map new starts yield no successes. These observations support limited transfer, with no reduction in collision count.
 
 T761 tests the standalone shared implementation on four newly fixed position/radius-perturbed layouts with new starts. The normal score is0/4 and the shared protected score1/4; both collide on the other three cases. The new safe goal is again sector0, at82.882seconds after19.482seconds of recovery. Before the initial recovery decision317 at63.4seconds, recorded observations, carry and executed actions match the normal prefix. This demonstrates that the actual shared deployment, rather than only an offline sequence replay, realizes one local transfer.
