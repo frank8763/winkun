@@ -1,0 +1,73 @@
+{
+  "state": "DERIVED_PAPER_STATUS_RECONCILED",
+  "epoch": 1795924531.4905434,
+  "user_source": "继续",
+  "source_base_commit": "c18e14fba79acd684459b94f151151be03d589ef",
+  "corrections": [
+    "Restore T763 identity, positive local gate and T763 physics/input/update counts from its independent closure",
+    "Record T764 completion and failed development gate in its own follow-up entry",
+    "Replace old Sunday control dates with the authorized Monday schedule",
+    "Record historical catch-up closure as partial while retaining separate full T763 and T764 backup receipts",
+    "State that boundary and timeout flags can overlap"
+  ],
+  "source_sha256": {
+    "t763/POST_FINALIZER_CHECK.json": "f17f83caff582f1dcc87e87ce0d9bd93b7f7baf4d375376a1b1a0c6256ce0f00",
+    "t763/ACTUAL_LAUNCH.json": "08a8fd7b4acb7e49acf097ecfdc7abcaf897ff970af2fce9b5e88114b9fb511f",
+    "t764/POST_FINALIZER_CHECK.json": "96c6a2c12cafa852703dd80fc9f4ec20e80171e0d6b19623dd1f70e83231281f",
+    "t764/PAIRED_RESULTS.json": "fc9f0be30ffa78a8c989d806d82c71c2b424a60877d7ad00574c74891b12ccbf",
+    "t764/EVIDENCE_REMOTE_RECEIPT.json": "1601e4cc71d74b292440e48a16811bd4e1b7e58547478807ea6d2643aec1c49c",
+    "github_sync_20261128/T763_REMOTE_RECEIPT.json": "14d14e80edd24e5e8b349c1a1c44ce0c38099ad3b99e69c6aa928168d7a7305a",
+    "github_sync_20261128/PARTIAL_RESTORE_INDEX.json": "d09fea9358e9d936cc920a0816c987b734d04de4e71e545d6a2c776797bdf5b1",
+    "github_sync_20261128/CLOSURE.json": "52a95f01888c36da3dec435981eedac71673b5baa70332025ba8661ebe01a483",
+    "extension_until_monday/AUTHORIZATION.json": "bde341f11d0a4b4162d35e1479a02fd07ca8d518e98a46ac0393fba6a89ae1e6"
+  },
+  "derived_before_sha256": {
+    "README.md": "879878fac22f7b9c72a39c6ea7b30296eb79f3abc463b5790cf50b93ec337535",
+    "PROGRESS.json": "24bd1fe981be9ae09aa082ec33eeafe171b3ffb27a5471e75dd928f3b5d64f5d",
+    "PACKAGE_CHECK.json": "d5c4e0656456d4333c21afa400b0dac73fb40a856737d7de2532c523ed83c9a2",
+    "METADATA_ACCOUNTING.json": "a54ce9dff8e50dfe47e0f25f2454182fa471dcf0a682581e25ee6c49b409ed70",
+    "CLAIMS_AND_GAPS.md": "b574b5bae60b4579fc7e6ff8b01172d9c19dfd53248017cd830a661d72a95ca7",
+    "T764_CORRELATED_EXPLORATION_RESULTS.md": "b384219eff14cef3e3969bfe6a469c8b75257ea62b8fdcac8d23438f0dcfa46e"
+  },
+  "derived_after_sha256": {
+    "README.md": "4c7ee8eb43a6d4ef31a397cd5eebded3a82c15f837f31c6873c5371c93a8e58f",
+    "PROGRESS.json": "07fd1745d0c032d65c54d222f74cd947bcd11ecdf8dea6c9446cce8e05e8a2b6",
+    "PACKAGE_CHECK.json": "1fcea7e0d1cf7de5df7c2e165bf14d55a57b577e9af2ae8134dbe848168d09c5",
+    "METADATA_ACCOUNTING.json": "8ba4338f159f195b736be459f16e332002ce3136d90e79c0c60b52293976c711",
+    "CLAIMS_AND_GAPS.md": "d7d2fc03ec8cc1ec1e571c6d24e0ee668d2ec9906d4b7b6b6da8825cab289eef",
+    "T764_CORRELATED_EXPLORATION_RESULTS.md": "8f38b7f6ac0a24166817c4eef34aa8b49b2a3c280c13a175ccbb93508ddece44"
+  },
+  "checks": {
+    "T763_local_gate": true,
+    "T763_safe": 1,
+    "T764_safe": 0,
+    "T763_collisions": 6,
+    "T764_collisions": 6,
+    "T764_progress_gate": false,
+    "local_links_checked": 19,
+    "missing_links": [],
+    "controls": [
+      {
+        "unit": "stage-monday-extension-deadline.service",
+        "pid": 114984,
+        "active_state": "active",
+        "start_ticks": 3996772
+      },
+      {
+        "unit": "stage-monday-extension-awake.service",
+        "pid": 114986,
+        "active_state": "active",
+        "start_ticks": 3996774
+      }
+    ],
+    "combined_science_reservation_conservative": 77480
+  },
+  "metadata_science_upper_once": 180,
+  "actual_script_seconds": 0.026462316513061523,
+  "new_native": 0,
+  "new_model_forward": 0,
+  "new_optimizer": 0,
+  "new_scientific_results": false,
+  "originals_deleted": 0,
+  "historical_receipts_preserved": true
+}

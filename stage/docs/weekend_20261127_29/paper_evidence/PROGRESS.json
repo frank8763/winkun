@@ -1,6 +1,6 @@
 {
   "state": "FINITE_EVIDENCE_PACKAGE_UPDATED_WITH_T764_NEGATIVE_FOLLOWUP",
-  "epoch": 1795915881.737552,
+  "epoch": 1795924531.468586,
   "figure": "finite_transfer.svg",
   "visual_QA": "PNG inspected; text/ticks/notes do not overlap after layout correction",
   "evidence": "CLAIMS_AND_GAPS.md",
@@ -10,9 +10,9 @@
   "new_samples": 0,
   "metadata_science_upper180_once": true,
   "next_work": [
-    "continue own registered control/deadline responsibility until Sunday or explicit user stop",
-    "only act on a new named evidence gap, real state change or user steering; no duplicate documentation/analysis/experiments",
-    "at Sunday09:00 verify all own units exited, final positive/negative/missing and cost summary, remove exact stage automation and stop restart controls"
+    "continue the registered Monday controls until 2026-11-30 09:00 Asia/Shanghai or explicit user stop",
+    "act on a new named evidence gap, material state change or user steering",
+    "at Monday 09:00 Beijing verify all registered science and transport units exited, summarize evidence, costs and backup coverage, stop the two Monday controls and delete exact automation stage"
   ],
   "metadata_budget": {
     "science_upper_once": 180,
@@ -135,6 +135,16 @@
       "new_actor_forward": 0,
       "new_optimizer": 0,
       "record": "REPRESENTATION_DIAGNOSIS_PHASE.json"
+    },
+    {
+      "id": "user_directed_paper_status_reconciliation_20261129",
+      "state": "COMPLETE",
+      "science_upper_once": 180,
+      "new_native": 0,
+      "new_actor_forward": 0,
+      "new_optimizer": 0,
+      "scope": "Correct derived study attribution, control dates and backup coverage from completed receipts",
+      "record": "STATUS_RECONCILIATION_20261129.json"
     }
   ],
   "semantic_review": "SEMANTIC_REVIEW.json",
@@ -156,11 +166,29 @@
   "results_abstract_check": "RESULTS_ABSTRACT_CHECK.json",
   "entrypoint": "README.md",
   "package_check": "PACKAGE_CHECK.json",
-  "latest_user_steering": "2026-11-29 complete T764 then continue paper work",
+  "latest_user_steering": "2026-11-29 user asked to continue; reconcile paper status with completed independent receipts",
   "improvement_decision": "IMPROVEMENT_DECISION_20261128.md",
   "saved_action_contrast": "ACTION_AUTHORITY_SAVED_REVIEW.json",
   "focused_primary_review": "CONTINUOUS_FAILURE_SIGNAL_REVIEW.md",
-  "control_actual_state": "Bothrestartcontrols inactive,alreadyreported; nofuturelaunchmayassumewatchdogactive",
+  "control_actual_state": {
+    "verified_epoch": 1795924531.4896743,
+    "authorization": "../extension_until_monday/AUTHORIZATION.json",
+    "controls": [
+      {
+        "unit": "stage-monday-extension-deadline.service",
+        "pid": 114984,
+        "active_state": "active",
+        "start_ticks": 3996772
+      },
+      {
+        "unit": "stage-monday-extension-awake.service",
+        "pid": 114986,
+        "active_state": "active",
+        "start_ticks": 3996774
+      }
+    ],
+    "all_stop": 1796000400.0
+  },
   "success_coverage_qualification": "SUCCESS_COVERAGE_QUALIFICATION.json",
   "success_coverage_state": "SAVED_QUERY_COMPLETED_BEFORE_DEADLINE_DOCUMENT_CLOSE_REJECTED_AFTER_DEADLINE",
   "deep_diagnosis": "DEEP_DIAGNOSIS_20261128.md",
@@ -169,35 +197,41 @@
   "extension": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/extension_until_monday/AUTHORIZATION.json",
   "new_study": {
     "id": "T763",
-    "state": "VERIFIED_COMPLETE_NEGATIVE_GATE_FAILED",
+    "state": "VERIFIED_COMPLETE_ALL_77_REGISTERED_UNITS_EXITED",
     "registration": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t763/REGISTERED.json",
-    "old_finite_paper_package_unchanged": true,
     "launch_receipt": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t763/ACTUAL_LAUNCH.json",
-    "formal_updates_seen": 0,
     "post_check": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t763/POST_FINALIZER_CHECK.json",
     "normal_safe": 0,
     "candidate_safe": 1,
     "collision_each": 6,
-    "formal_updates_each": 32,
-    "safe_success_delta": -1,
-    "collisions_avoided_delta": 0,
-    "development_progress_gate": false,
-    "audit": "PASS",
-    "input_count": 24691,
-    "physics": 768649,
+    "formal_updates_seen": 32,
     "formal_Actor_each": 32,
     "formal_Value_each": 32,
-    "source_commit": "2e582f4f2b675f40feb5227a10931ad265a09ea2"
+    "safe_success_delta": 1,
+    "collisions_avoided_delta": 0,
+    "local_gate": true,
+    "audit": "PASS",
+    "input_count": 24626,
+    "physics": 1062731,
+    "source_commit": "9e01f424aadaf4e8fe90b1e5031cd84b4f5efae4",
+    "old403_measured": false,
+    "broad_map_generalization_measured": false
   },
   "completed_experiment_sync": {
     "policy": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/COMPLETED_EXPERIMENT_SYNC.md",
     "source_receipt": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/github_sync_20261128/SOURCE_REMOTE_RECEIPT.json",
     "latest_raw_receipt": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/github_sync_20261128/T763_REMOTE_RECEIPT.json",
-    "catchup_state": "ACTIVE"
+    "catchup_state": "PARTIAL_BACKUP_VERIFIED_REMAINING_EXPLICIT",
+    "catchup_closure": "../github_sync_20261128/CLOSURE.json",
+    "catchup_restore_index": "../github_sync_20261128/PARTIAL_RESTORE_INDEX.json",
+    "verified_batches": 95,
+    "total_batches": 228,
+    "remaining_paths": 37502,
+    "remaining_logical_bytes": 5588306243
   },
   "latest_user_collision_review": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t763_collision_review_20261129/FINDINGS.md",
   "T764_targeted_followup": {
-    "state": "ACTUAL_TRAINING_ACTIVE_ONE_FIXED_RUN",
+    "state": "VERIFIED_COMPLETE_REGISTERED_SCIENCE_EXITED",
     "authorization": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t764/AUTHORIZATION.json",
     "method": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t764/METHOD_CONTRACT.md",
     "actual_launch": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/weekend_20261127_29/t764/ACTUAL_LAUNCH.json",
@@ -206,8 +240,23 @@
     "evidence_release": "https://github.com/frank8763/winkun/releases/tag/stage-t764-correlated-ppo-2026-11-29",
     "evidence_batches": 1,
     "originals_deleted": 0,
-    "evidence_receipt": "../t764/EVIDENCE_REMOTE_RECEIPT.json"
+    "evidence_receipt": "../t764/EVIDENCE_REMOTE_RECEIPT.json",
+    "post_check": "../t764/POST_FINALIZER_CHECK.json",
+    "T763_safe": 1,
+    "T764_safe": 0,
+    "T763_collisions": 6,
+    "T764_collisions": 6,
+    "safe_success_delta": -1,
+    "collisions_avoided_delta": 0,
+    "development_progress_gate": false,
+    "T763_success_retained": false,
+    "input_count": 24691,
+    "physics": 768649,
+    "formal_Actor_each": 32,
+    "formal_Value_each": 32,
+    "audit": "PASS"
   },
   "T764_results": "T764_CORRELATED_EXPLORATION_RESULTS.md",
-  "T764_closure": "../t764/POST_FINALIZER_CHECK.json"
+  "T764_closure": "../t764/POST_FINALIZER_CHECK.json",
+  "status_reconciliation": "STATUS_RECONCILIATION_20261129.json"
 }

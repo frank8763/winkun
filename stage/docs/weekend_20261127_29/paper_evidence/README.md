@@ -21,7 +21,7 @@ T764 tested temporally correlated PPO exploration on the same locked eight-start
 | [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md) |模型身份、依赖闭包、纯数组查看入口|无科学重启命令；canonical依赖不能删除|
 | [finite_transfer.svg](finite_transfer.svg) |独立面板、容量、T761执行时序图|图已目检，不合并面板为独立世界样本|
 
-[原始T761完整结果](../t761/PAIRED_RESULTS.json)、[全退出/哈希复核](../t761/POST_FINALIZER_CHECK.json)、[T762未准入记录](../t762/NOT_ADMITTED.json)是状态入口。其他完整原件通过溯源表读取。`SOURCE_RECEIPT.json`只描述本地派生材料，不表示远端备份；本轮source/backups仍DEFERRED，transport0。
+[原始T761完整结果](../t761/PAIRED_RESULTS.json)、[全退出/哈希复核](../t761/POST_FINALIZER_CHECK.json)、[T762未准入记录](../t762/NOT_ADMITTED.json)是状态入口。其他完整原件通过溯源表读取。`SOURCE_RECEIPT.json`保存较早版本的本地哈希快照，当前源码、文档和结果已推送至GitHub。T763的65个原文件已完成远端逐SHA读回，T764及碰撞分析也已完成完整批次和索引读回。历史补传已关闭，95/228批核验完成，尚余37,502个路径、5,588,306,243逻辑字节，原件保留。详见[T763备份回执](../github_sync_20261128/T763_REMOTE_RECEIPT.json)、[T764备份回执](../t764/EVIDENCE_REMOTE_RECEIPT.json)和[历史部分恢复索引](../github_sync_20261128/PARTIAL_RESTORE_INDEX.json)。
 
 ## 仍然缺什么
 
@@ -38,4 +38,4 @@ T764 tested temporally correlated PPO exploration on the same locked eight-start
 
 这份有限证据包的既定组件已完成。仅当出现明确、未回答且能由既有原件回答的问题，才继续新只读分析；不重复改稿、画同一图或为占满周末制造工作。新的学习或原生实验仍需完整独立科学准入，不能把文稿建议当作注册/启动授权，更不能恢复已过期的T762准备。所有原模型、失败、raw、SHA和SEALED保持不变。
 
-原2026-11-29北京时间07:30停学习（含独立构造/重演）、08:15停native、09:00全部停止，以及每个更早root/action截止均不延。Stage独立deadline/awake控制持续至交接结束；Phase只允许进程资源metadata，不读研究或结果、不动其进程。用户再次检查时，应直接报告上述实际状态，不说后台仍在训练。
+当前接力按[周一延期授权](../extension_until_monday/AUTHORIZATION.json)执行，北京时间2026-11-30 07:30停止学习及独立重演、08:15停止native、09:00全部收尾。各旧root/action沿用原先更早截止。T763、T764及本次备份服务均已退出，Stage的deadline/awake控制持续至交接结束。Phase访问范围限于进程资源metadata。最新状态归属及核验依据见[状态核对回执](STATUS_RECONCILIATION_20261129.json)。
