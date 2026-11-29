@@ -1,3 +1,5 @@
+2026-11-30 用户确认导师最后期限12月9日（周三），需面向至少二区目标的核心点；已保存paper_evidence/ADVISOR_DECISION_BRIEF_20261130.md作为手工讨论稿/倒排计划，非新科学准入。毕业最低硬条件仍待导师/学校确认，不承诺等级或录用。stage自动化已删除、两control均PID0/inactive，无新model forward/backward/optimizer/native、无自动队列；本次文档metadata300保守一次，science总87320，其余caps/count不变。
+
 2026-11-30 应用户请求完成Stage整线创新复盘，未重启自动化或科研：主候选为T546→T694/T698→T703的自身循环历史/有限执行命令兼容扩展，有限保持已成立，资源匹配迁移优势、方法原创性及顶刊核心贡献尚未成立。入口paper_evidence/WHOLE_LINE_ASSESSMENT_20261129.md及WHOLE_LINE_PRIMARY_NOVELTY_REVIEW_20261129.md；请求日期文件名沿用11月29日。手工metadata300保守记账一次，总science87020，其余caps/count不变；0新model forward/backward/optimizer/native，stage自动化已删除、Monday两个control均PID0/inactive，无自动下一工作。
 
 2026-11-29 用户明确要求“停止安排的时间运行；现在复盘这两天结果”。北京时间23:47:52核验98登记科研/同步unit全PID0后，精确停止Monday deadline/awake两个control并通过应用工具删除automation stage，不等待周一、不新建周期。两天复盘及成本见paper_evidence/TWO_DAY_RETROSPECTIVE_20261129.{md,json}，停止回执extension_until_monday/USER_STOP_20261129.json。T763局部1/8、T765局部2/8与3coll、T767三回放2/3无gain/loss，未取得共同保持或广泛泛化突破；原件/模型全留，T763—T767独立备份完整、旧95/228历史partial不复活。本次只整理metadata300保守记账一次（初估180不足、初值保留），science保守86720，其余caps/count不变，0新native/model forward/backward/optimizer，无自动下一工作。

@@ -1,4 +1,6 @@
 # Stage：有限保旧与局部迁移证据包
+用户确认12月9日需交面向至少二区目标的核心点，供导师审阅的[收敛讨论稿与倒排计划](ADVISOR_DECISION_BRIEF_20261130.md)已保存；它不是新算法结果或实验启动授权。
+
 整条Stage线的创新与顶刊核心判断见[整线评估](WHOLE_LINE_ASSESSMENT_20261129.md)及[一手近邻审查](WHOLE_LINE_PRIMARY_NOVELTY_REVIEW_20261129.md)。这是用户要求的手工复盘，定时任务与科学运行保持停止。
 
 
