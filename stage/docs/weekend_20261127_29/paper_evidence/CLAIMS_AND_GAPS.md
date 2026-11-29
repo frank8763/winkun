@@ -1,4 +1,4 @@
-# Evidence position after T761 — 2026-11-28 Beijing
+# Evidence position after T764 — 2026-11-29 Beijing
 
 The defensible result is finite retention plus local transfer of a genuinely learned recovery skill, with exact sharing of identical backbone tensors. The complete evidence does not yet support broad avoidance generalization, original fixed-capacity continual learning, or a new RL algorithm. T762 is a preparation failure and supplies no termination-ablation outcome. It must appear as unavailable in every scientific table.
 
@@ -17,9 +17,10 @@ The defensible result is finite retention plus local transfer of a genuinely lea
 | T759 local action-risk qualification |all10branchcontact;train6/6 andvalidation4/4 risklabels1;gatefalse|Current data do not qualify a useful binary action-risk critic; no dose/time/seed rescue allowed|
 | T760 shared inference |2945672unique tensorB vs dual5567648;436full observation traces/91759decisions per complete role byteequal;actorstep time ratio.9083/.9008|Not originalnormal capacity2779660B; not an approximate learned compression, new native outcome or simulator-speed benchmark|
 | T761 shared native prospective panel |normal0/4→shared1/4;both3collisions;gainsector0;safe goal82.882s|One position/radius perturbation family, coupled scene/sector, small n, no population significance or broad anti-forgetting proof|
+| T764 correlated-exploration follow-up |same locked eight-start development panel: T7631/8safe,6collisions;T7640/8safe,6collisions,2boundary,2timeouts;independent audit PASS|Single AR(1) correlation time, exposed development panel, no old403 or broad-map test; gate failed and T763 safe case was lost|
 | T762 post-result mask diagnostic |NOT_ADMITTED: preparation errors and original preparation deadline expired;0native/optimizer|No scientific mask result; never a negative algorithm result or completed ablation|
 
-Sources: immutable per-study PAIRED_RESULTS/LEDGER/audit files and t761/VERIFIED_FINDINGS, t760/SHARED_INFERENCE_RESULTS, t762/NOT_ADMITTED. Figure source hashes are in FIGURE_RECEIPT.json. Derived metadata use no policy or simulator forward and add no independent samples. Original errors, model checkpoints and raw records remain intact. Remote copies remain deferred.
+Sources: immutable per-study PAIRED_RESULTS/LEDGER/audit files and t761/VERIFIED_FINDINGS, t760/SHARED_INFERENCE_RESULTS, t762/NOT_ADMITTED, and t764/POST_FINALIZER_CHECK. Figure source hashes are in FIGURE_RECEIPT.json. Derived metadata use no policy or simulator forward and add no independent samples. Original errors, model checkpoints and raw records remain intact. T764 evidence has a separate full remote readback receipt.
 
 ## Method statement appropriate for the current draft
 
@@ -37,7 +38,7 @@ This is an elementary finite nonintervention observation, not a new safety theor
 
 T754's matched latch/mask comparison supports a sustained-execution effect on two exposed tasks. T761's saved arrays show a new scene's sector0 prefix remains identical to normal through decision317 at63.4s; the first differing executed action occurs at that decision, and the recovery then remains active19.482s until goal. The other three cases collide before the original signal and remain identical to normal. This distinguishes failure to intervene from intervention that fails, but does not establish that earlier recovery would help. The T761-specific same-capacity termination counterfactual remains missing because T762 did not pass preparation. Do not infer its expected outcome from T754 or from saved mode duration.
 
-The main capability deficit is early collision avoidance across other approach directions. Current skill, initiation geometry and data do not supply a demonstrated successful correction there. Stronger guarantees about retaining an already successful normal function cannot manufacture that missing skill. Repeating the old risk learner on all-positive labels would fail the prerequisite that motivated it.
+The main capability deficit is early collision avoidance across other approach directions. Current skill, initiation geometry and data do not supply a demonstrated successful correction there. T764's targeted temporal exploration follow-up failed its gate and lost T763's one safe case, so this single-factor change did not close the deficit. Stronger guarantees about retaining an already successful normal function cannot manufacture that missing skill. Repeating the old risk learner on all-positive labels would fail the prerequisite that motivated it.
 
 ## Required evidence before a strong journal claim
 
