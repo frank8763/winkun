@@ -1,4 +1,6 @@
 # Stage：有限保旧与局部迁移证据包
+整条Stage线的创新与顶刊核心判断见[整线评估](WHOLE_LINE_ASSESSMENT_20261129.md)及[一手近邻审查](WHOLE_LINE_PRIMARY_NOVELTY_REVIEW_20261129.md)。这是用户要求的手工复盘，定时任务与科学运行保持停止。
+
 
 用户要求的定时接力已停止；[11月28—29日完整复盘](TWO_DAY_RETROSPECTIVE_20261129.md)记录结果、机制边界、成本及备份缺口。
 
