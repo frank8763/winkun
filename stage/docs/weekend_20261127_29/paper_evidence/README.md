@@ -1,5 +1,7 @@
 # Stage：有限保旧与局部迁移证据包
 
+最新有界跟进：[T766冻结诊断](../t766/RESULTS.md)与[T767确定性共同回放](../t767/RESULTS.md)均完成并通过独立复核。T767保住T765两条sector2成功，未恢复sector0，三回放起点仍2/3；联合动作MSE下降79.050%而无新增安全到达。它不是完整八项开发面板或泛化测试，不把跨模型成功并集拼成单策略成绩。
+
 T761, T763, T764 and T765 have completed. T762 preparation failed and was never admitted. T765 consolidated retained stochastic successes into two deterministic sector 2 safe goals on the exposed development panel. It lost the prior sector 0 success and failed the registered acceptance gates. The evidence package remains a working manuscript with open retention and generalization gaps.
 
 已确认的成果：T754在有限曝光集合保留403旧任务与7来源任务，18项达到16/18；T755前瞻相关布局/新起点为0/8→2/8，双方5次碰撞；T761新的位置/半径扰动集合为0/4→1/4，双方3次碰撞。新迁移成功仍集中在sector0。T760共享后的唯一张量为2,945,672B，比原双模型减少47.09%，仍比正常策略多166,012B。不同模型、不同集合不拼分数；T698保留的412不同成功是398核心加14补充，不是412/407。
