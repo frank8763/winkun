@@ -44,7 +44,7 @@ The main capability deficit is early collision avoidance across other approach d
 
 ## Required evidence before a strong journal claim
 
-1. Complete a prospective, adequately sized panel with independent environment families and balanced starts, with policies and inclusion criteria frozen before outcomes. Current sectors/layouts are coupled and gains are allsector0.
+1. Complete a prospective, adequately sized panel with independent environment families and balanced starts, with policies and inclusion criteria frozen before outcomes. The prospective T755/T761 panels couple sectors with layouts and their gains occurred in sector 0. T765 adds two successes in sector 2 on an exposed development panel.
 2. Acquire a new avoidance capability using data that support action-conditioned distinctions or real successful closed-loop corrections. Establish training/validation separation and predictive calibration before using a critic to move an actor. Existing nominal teacher outputs and the failed fixed interventions do not supply these labels.
 3. Show a capacity/compute-matched learned baseline with the same interaction, supervision and evaluation budget. Shared actor remains166012tensorB above normal; compare explicit cost, not just model count. Such a future learner requires separate admission and storage rather than silently reusing consumed budgets.
 4. Expand mechanism controls, including a genuine same-capacity termination comparison, then preserve all losses and collision changes. T762 is missing; do not present it as completed.

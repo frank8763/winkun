@@ -23,7 +23,7 @@ T765使用T764全部5条安全成功训练轨迹做固定256次行为克隆。�
 | [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md) |模型身份、依赖闭包、纯数组查看入口|无科学重启命令；canonical依赖不能删除|
 | [finite_transfer.svg](finite_transfer.svg) |独立面板、容量、T761执行时序图|图已目检，不合并面板为独立世界样本|
 
-[原始T761完整结果](../t761/PAIRED_RESULTS.json)、[全退出/哈希复核](../t761/POST_FINALIZER_CHECK.json)、[T762未准入记录](../t762/NOT_ADMITTED.json)是状态入口。其他完整原件通过溯源表读取。`SOURCE_RECEIPT.json`保存较早版本的本地哈希快照，当前源码、文档和结果已推送至GitHub。T763的65个原文件已完成远端逐SHA读回，T764及碰撞分析也已完成完整批次和索引读回。历史补传已关闭，95/228批核验完成，尚余37,502个路径、5,588,306,243逻辑字节，原件保留。详见[T763备份回执](../github_sync_20261128/T763_REMOTE_RECEIPT.json)、[T764备份回执](../t764/EVIDENCE_REMOTE_RECEIPT.json)和[历史部分恢复索引](../github_sync_20261128/PARTIAL_RESTORE_INDEX.json)。
+[原始T761完整结果](../t761/PAIRED_RESULTS.json)、[全退出/哈希复核](../t761/POST_FINALIZER_CHECK.json)、[T762未准入记录](../t762/NOT_ADMITTED.json)是状态入口。其他完整原件通过溯源表读取。`SOURCE_RECEIPT.json`保存较早版本的本地哈希快照，当前源码、文档和结果已推送至GitHub。T763的65个原文件已完成远端逐SHA读回，T764及碰撞分析也已完成完整批次和索引读回。T765的36个路径已完成完整远端读回，包含33个唯一成员和3个一致别名。历史补传已关闭，95/228批核验完成，尚余37,502个路径、5,588,306,243逻辑字节，原件保留。详见[T763备份回执](../github_sync_20261128/T763_REMOTE_RECEIPT.json)、[T764备份回执](../t764/EVIDENCE_REMOTE_RECEIPT.json)、[T765备份回执](../t765/EVIDENCE_REMOTE_RECEIPT.json)和[历史部分恢复索引](../github_sync_20261128/PARTIAL_RESTORE_INDEX.json)。
 
 ## 仍然缺什么
 
