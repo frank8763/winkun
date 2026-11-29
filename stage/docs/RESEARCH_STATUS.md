@@ -1,3 +1,5 @@
+2026-11-29 T766原始诊断2文件/73336B已独立Release stage-t766-frozen-diagnosis-2026-11-29完整byte/memberSHA及restore-index读回，93科研/同步登记unit实际PID0。t766/EVIDENCE_REMOTE_RECEIPT为准；主科学与审计已完成，无在训/待传，无新learner。总保守science84440/audit29760，其它counts/caps不变；只静默周一controls，旧95/228partial仍不续。
+
 2026-11-29 T766冻结拟合/偏离诊断已完成、独立进程逐字段重算PASS，0新native/backward/optimizer。sector0/2示范MSE .009805/.009651近似，但source失败/成功不同；成功sector2也早偏离，不能以偏离本身定因。T763原成功动作在±.3残差内、因果重建精确，保持参考资格成立但未训练/无闭环保持保证。固定LIDAR<.3窗口全部决策满足、无判别力；近邻不足确诊跨方向多模态。主/审各5282forward、9.955/9.705s、prep2forward，24701SHAstat0；原准备配置缺字段在forward前失败保留、原stop内修复。92科学登记unit实际全退；入口t766/{RESULTS.md,POST_FINALIZER_CHECK.json}。新总保守science84440/audit29760，其它caps/count不变，无自动下一learner。仅本新原始诊断待证据同步，旧95/228partial不复活，周一controls继续。
 
 2026-11-29 T765本轮证据同步已完成，36路径/33unique+3一致alias，1批全远端byte/memberSHA及restore-index读回PASS，Release stage-t765-success-consolidation-2026-11-29。初次conda HTTPS SSL EOF失败保留，原transport900s内使用system Python恢复完成，原stop未延，原件0删。88登记unit实际全退，独立audit/结果/成本均见t765/POST_FINALIZER_CHECK，备份见t765/EVIDENCE_REMOTE_RECEIPT。T765开发2/8safe/3coll，较T763+1safe/少3coll，sector2两新增但sector0一丢失，source1/2和开发门均失败。只继续周一controls，无自动下一learner，原95/228历史partial不续。
