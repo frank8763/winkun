@@ -1,0 +1,532 @@
+{
+  "id": "T764_CORRELATED_PPO",
+  "base_model": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/fit/model.pt.gz",
+    "sha256": "61ecc20141592c8a913d9ed559744c899f1574b927a3b0c3325c406873caa8ea",
+    "bytes": 1975675,
+    "policy_hash": "d960fe76814feaa791884f1cb0073f965a0dd3ab4997add870c59c420076dd8a",
+    "joint_hash": "96fe5f5d433fb7e3a4aa756585e5181a2a31aa37139fcd43f1d85305abfc8ce7"
+  },
+  "absolute_learning_stop": 1795923576.8172863,
+  "absolute_native_stop": 1795922076.8172863,
+  "absolute_all_stop": 1795927476.8172863,
+  "max_physics": 2100000,
+  "max_commands": 40,
+  "max_bytes": 13107200,
+  "gamma_native": 0.999966667222216,
+  "noise_rho": 0.8187307530779818,
+  "noise_correlation_seconds": 1.0,
+  "rounds": 8,
+  "epochs": 4,
+  "raw_sigma": [
+    0.15,
+    0.15
+  ],
+  "training_jobs": [
+    {
+      "id": "T764_train_sector0_offset0.053",
+      "source_reset_id": "T764_train_sector0_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        6.8,
+        0.053,
+        2.3601067755392213
+      ],
+      "fullfield_goal_xy": [
+        4.1637991171010006e-16,
+        6.8
+      ],
+      "start_sector": 0,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_train_sector2_offset0.053",
+      "source_reset_id": "T764_train_sector2_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -0.05299999999999958,
+        6.8,
+        -2.3522822048454683
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_train_sector4_offset0.053",
+      "source_reset_id": "T764_train_sector4_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -6.8,
+        -0.052999999999999166,
+        -0.7814858780505719
+      ],
+      "fullfield_goal_xy": [
+        -1.2491397351303002e-15,
+        -6.8
+      ],
+      "start_sector": 4,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_train_sector6_offset0.053",
+      "source_reset_id": "T764_train_sector6_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        0.05299999999999875,
+        -6.8,
+        0.7893104487443247
+      ],
+      "fullfield_goal_xy": [
+        6.8,
+        -1.6655196468404002e-15
+      ],
+      "start_sector": 6,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    }
+  ],
+  "test_jobs": [
+    {
+      "id": "T764_test_sector0_offset-0.11",
+      "source_reset_id": "T764_test_sector0_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        6.8,
+        -0.11,
+        2.3481713217232456
+      ],
+      "fullfield_goal_xy": [
+        4.1637991171010006e-16,
+        6.8
+      ],
+      "start_sector": 0,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector0_offset0.11",
+      "source_reset_id": "T764_test_sector0_offset0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.539187596436081,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        6.8,
+        0.11,
+        2.364348497761044
+      ],
+      "fullfield_goal_xy": [
+        4.1637991171010006e-16,
+        6.8
+      ],
+      "start_sector": 0,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector2_offset-0.11",
+      "source_reset_id": "T764_test_sector2_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        0.11000000000000042,
+        6.8,
+        -2.3642176586614445
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector2_offset0.11",
+      "source_reset_id": "T764_test_sector2_offset0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.539187596436081,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -0.10999999999999958,
+        6.8,
+        -2.348040482623646
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector4_offset-0.11",
+      "source_reset_id": "T764_test_sector4_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -6.8,
+        0.11000000000000083,
+        -0.793421331866548
+      ],
+      "fullfield_goal_xy": [
+        -1.2491397351303002e-15,
+        -6.8
+      ],
+      "start_sector": 4,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector4_offset0.11",
+      "source_reset_id": "T764_test_sector4_offset0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.539187596436081,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -6.8,
+        -0.10999999999999917,
+        -0.7772441558287495
+      ],
+      "fullfield_goal_xy": [
+        -1.2491397351303002e-15,
+        -6.8
+      ],
+      "start_sector": 4,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector6_offset-0.11",
+      "source_reset_id": "T764_test_sector6_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -0.11000000000000125,
+        -6.8,
+        0.7773749949283486
+      ],
+      "fullfield_goal_xy": [
+        6.8,
+        -1.6655196468404002e-15
+      ],
+      "start_sector": 6,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T764_test_sector6_offset0.11",
+      "source_reset_id": "T764_test_sector6_offset0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.539187596436081,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        0.10999999999999875,
+        -6.8,
+        0.7935521709661469
+      ],
+      "fullfield_goal_xy": [
+        6.8,
+        -1.6655196468404002e-15
+      ],
+      "start_sector": 6,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    }
+  ],
+  "round_job_indices": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "round_seeds": [
+    [
+      2026112876300,
+      2026112876301
+    ],
+    [
+      2026112876302,
+      2026112876303
+    ],
+    [
+      2026112876304,
+      2026112876305
+    ],
+    [
+      2026112876306,
+      2026112876307
+    ],
+    [
+      2026112876308,
+      2026112876309
+    ],
+    [
+      2026112876310,
+      2026112876311
+    ],
+    [
+      2026112876312,
+      2026112876313
+    ],
+    [
+      2026112876314,
+      2026112876315
+    ]
+  ],
+  "selection": "final fixed eighth-round checkpoint only",
+  "objective": "original native discounted reward and completed Monte Carlo returns; no occupancy bonus",
+  "endpoint": "safe native GOAL; contact,boundary,timeout,losses reported separately",
+  "transfer_scope": "Previously exposed T763 eight-case development panel, no independent heldout/generalization claim",
+  "promotion": "strictly more safe test GOALs than zero-head normal, no increased contacts and no lost baseline safe test; no automatic deployment",
+  "storage": {
+    "record_max": 400000,
+    "record_count": 25,
+    "checkpoints": 1771000,
+    "one_worker_failure": 860000,
+    "two_native_workspaces": 65536,
+    "metadata_logs_fixture": 262144
+  },
+  "native_full_history_scope": "compact decision observations/raw commands/locations/rewards/poses/end flags plus per-hold integration digests; full payload compared only for the two actual exact repeats; no claim of full physical-array archival",
+  "input_template": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t761_shared_native_transfer/protocol.json"
+}
