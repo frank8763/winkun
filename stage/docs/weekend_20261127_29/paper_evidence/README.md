@@ -1,5 +1,8 @@
 # Stage：有限保旧与局部迁移证据包
 
+用户要求的定时接力已停止；[11月28—29日完整复盘](TWO_DAY_RETROSPECTIVE_20261129.md)记录结果、机制边界、成本及备份缺口。
+
+
 最新有界跟进：[T766冻结诊断](../t766/RESULTS.md)与[T767确定性共同回放](../t767/RESULTS.md)均完成并通过独立复核。T767保住T765两条sector2成功，未恢复sector0，三回放起点仍2/3；联合动作MSE下降79.050%而无新增安全到达。它不是完整八项开发面板或泛化测试，不把跨模型成功并集拼成单策略成绩。
 
 T761, T763, T764 and T765 have completed. T762 preparation failed and was never admitted. T765 consolidated retained stochastic successes into two deterministic sector 2 safe goals on the exposed development panel. It lost the prior sector 0 success and failed the registered acceptance gates. The evidence package remains a working manuscript with open retention and generalization gaps.
@@ -42,4 +45,4 @@ T765使用T764全部5条安全成功训练轨迹做固定256次行为克隆。�
 
 这份有限证据包的既定组件已完成。仅当出现明确、未回答且能由既有原件回答的问题，才继续新只读分析；不重复改稿、画同一图或为占满周末制造工作。新的学习或原生实验仍需完整独立科学准入，不能把文稿建议当作注册/启动授权，更不能恢复已过期的T762准备。所有原模型、失败、raw、SHA和SEALED保持不变。
 
-当前接力按[周一延期授权](../extension_until_monday/AUTHORIZATION.json)执行，北京时间2026-11-30 07:30停止学习及独立重演、08:15停止native、09:00全部收尾。各旧root/action沿用原先更早截止。T763、T764、T765的科研服务均已退出，Stage的deadline/awake控制持续至交接结束。Phase访问范围限于进程资源metadata。最新状态归属及核验依据见[状态核对回执](STATUS_RECONCILIATION_20261129.json)。
+用户于北京时间2026-11-29要求立即停止安排的运行。98个登记科研/同步服务均已退出，两个Monday控制服务已停止，精确automation `stage` 已删除；原周一等待安排终止，没有新周期或下一learner。见[停止回执](../extension_until_monday/USER_STOP_20261129.json)与[两天复盘](TWO_DAY_RETROSPECTIVE_20261129.md)。历史授权原件保留，Phase隔离继续。

@@ -1,6 +1,6 @@
 {
-  "state": "FINITE_EVIDENCE_PACKAGE_UPDATED_WITH_T765_PARTIAL_GAIN_GATE_FAILED",
-  "epoch": 1795926482.8255186,
+  "state": "USER_STOPPED_SCHEDULED_RELAY_RETROSPECTIVE_COMPLETE",
+  "epoch": 1795967465.758287,
   "figure": "finite_transfer.svg",
   "visual_QA": "PNG inspected; text/ticks/notes do not overlap after layout correction",
   "evidence": "CLAIMS_AND_GAPS.md",
@@ -9,11 +9,7 @@
   "new_optimizer": 0,
   "new_samples": 0,
   "metadata_science_upper180_once": true,
-  "next_work": [
-    "continue the registered Monday controls until 2026-11-30 09:00 Asia/Shanghai or explicit user stop",
-    "act on a new named evidence gap, material state change or user steering",
-    "at Monday 09:00 Beijing verify all registered science and transport units exited, summarize evidence, costs and backup coverage, stop the two Monday controls and delete exact automation stage"
-  ],
+  "next_work": [],
   "metadata_budget": {
     "science_upper_once": 180,
     "actual_new_native": 0,
@@ -166,28 +162,28 @@
   "results_abstract_check": "RESULTS_ABSTRACT_CHECK.json",
   "entrypoint": "README.md",
   "package_check": "PACKAGE_CHECK.json",
-  "latest_user_steering": "\u8981\u601d\u8003\u7740\u8dd1\u5b9e\u9a8c\uff01",
+  "latest_user_steering": "停止安排的时间运行；现在复盘这两天结果",
   "improvement_decision": "IMPROVEMENT_DECISION_20261128.md",
   "saved_action_contrast": "ACTION_AUTHORITY_SAVED_REVIEW.json",
   "focused_primary_review": "CONTINUOUS_FAILURE_SIGNAL_REVIEW.md",
   "control_actual_state": {
-    "verified_epoch": 1795924531.4896743,
-    "authorization": "../extension_until_monday/AUTHORIZATION.json",
+    "verified_epoch": 1795967272.7639658,
     "controls": [
       {
-        "unit": "stage-monday-extension-deadline.service",
-        "pid": 114984,
-        "active_state": "active",
-        "start_ticks": 3996772
+        "MainPID": "0",
+        "Id": "stage-monday-extension-awake.service",
+        "ActiveState": "inactive"
       },
       {
-        "unit": "stage-monday-extension-awake.service",
-        "pid": 114986,
-        "active_state": "active",
-        "start_ticks": 3996774
+        "MainPID": "0",
+        "Id": "stage-monday-extension-deadline.service",
+        "ActiveState": "inactive"
       }
     ],
-    "all_stop": 1796000400.0
+    "registered_science_transport_exited": 98,
+    "automation_id": "stage",
+    "automation_deleted": true,
+    "user_stop_overrides_monday_wait": true
   },
   "success_coverage_qualification": "SUCCESS_COVERAGE_QUALIFICATION.json",
   "success_coverage_state": "SAVED_QUERY_COMPLETED_BEFORE_DEADLINE_DOCUMENT_CLOSE_REJECTED_AFTER_DEADLINE",
@@ -317,5 +313,8 @@
     "new_navigation_success": false,
     "next_learner_admitted": false,
     "evidence_backup": "FULL_BYTE_MEMBER_SHA_AND_RESTORE_INDEX_READBACK_VERIFIED"
-  }
+  },
+  "automatic_work_admitted": false,
+  "user_stop": "../extension_until_monday/USER_STOP_20261129.json",
+  "retrospective": "TWO_DAY_RETROSPECTIVE_20261129.md"
 }
