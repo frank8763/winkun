@@ -1,10 +1,12 @@
 # Stage：有限保旧与局部迁移证据包
 
-T761 and the T764 follow-up have completed. T762 preparation failed and was never admitted. The evidence package records both the positive limited T763 result and the negative T764 correlated-exploration follow-up. It remains a working evidence package, not a submission-ready manuscript.
+T761, T763, T764 and T765 have completed. T762 preparation failed and was never admitted. T765 consolidated retained stochastic successes into two deterministic sector 2 safe goals on the exposed development panel. It lost the prior sector 0 success and failed the registered acceptance gates. The evidence package remains a working manuscript with open retention and generalization gaps.
 
 已确认的成果：T754在有限曝光集合保留403旧任务与7来源任务，18项达到16/18；T755前瞻相关布局/新起点为0/8→2/8，双方5次碰撞；T761新的位置/半径扰动集合为0/4→1/4，双方3次碰撞。新迁移成功仍集中在sector0。T760共享后的唯一张量为2,945,672B，比原双模型减少47.09%，仍比正常策略多166,012B。不同模型、不同集合不拼分数；T698保留的412不同成功是398核心加14补充，不是412/407。
 
 T764 tested temporally correlated PPO exploration on the same locked eight-start development panel. T763 was 1/8 safe with six collisions. T764 was 0/8 safe with six collisions, two boundary terminations and two timeouts. The predeclared progress gate failed. See [T764 results](T764_CORRELATED_EXPLORATION_RESULTS.md).
+
+T765使用T764全部5条安全成功训练轨迹做固定256次行为克隆。开发面板为2/8安全到达、3次碰撞，相比T763净增1次成功、少3次碰撞，同时失去T763的sector0成功。源起点仅1/2成功，两个接受门槛均失败。结果和局限见[T765成功轨迹巩固结果](T765_SUCCESS_CONSOLIDATION_RESULTS.md)。
 
 ## 阅读顺序
 
@@ -27,7 +29,7 @@ T764 tested temporally correlated PPO exploration on the same locked eight-start
 
 | 缺口 | 现有证据能否补出 | 后续科学条件 |
 |---|---|---|
-| 其他方向的早碰撞回避能力 |不能；原冻结恢复五例失败、风险资格十例全contact|需要真实有信息数据与成功闭环能力，不能把名义teacher动作当专家|
+| 跨方向避碰与成功保留 |T765在sector2新增两例安全到达，失去sector0成功；sector4/6仍无安全到达|需要同时保留已有能力并解决剩余方向的完整闭环验证|
 | T761同共享容量termination消融 |不能；T762无科学结果|原准备已过期，不能据日志猜结果或绕过截止重启|
 | 多环境家族、交叉起点与学习seed |不能由相关轨迹数或exact repeats代替|新的独立预算、锁定划分及完整前瞻验收|
 | 公平的learned replay/EWC/P&C等对照 |未实现，不能填入虚构分数|真实实现、容量/可塑性/数据/交互与训练成本公平合同|
@@ -38,4 +40,4 @@ T764 tested temporally correlated PPO exploration on the same locked eight-start
 
 这份有限证据包的既定组件已完成。仅当出现明确、未回答且能由既有原件回答的问题，才继续新只读分析；不重复改稿、画同一图或为占满周末制造工作。新的学习或原生实验仍需完整独立科学准入，不能把文稿建议当作注册/启动授权，更不能恢复已过期的T762准备。所有原模型、失败、raw、SHA和SEALED保持不变。
 
-当前接力按[周一延期授权](../extension_until_monday/AUTHORIZATION.json)执行，北京时间2026-11-30 07:30停止学习及独立重演、08:15停止native、09:00全部收尾。各旧root/action沿用原先更早截止。T763、T764及本次备份服务均已退出，Stage的deadline/awake控制持续至交接结束。Phase访问范围限于进程资源metadata。最新状态归属及核验依据见[状态核对回执](STATUS_RECONCILIATION_20261129.json)。
+当前接力按[周一延期授权](../extension_until_monday/AUTHORIZATION.json)执行，北京时间2026-11-30 07:30停止学习及独立重演、08:15停止native、09:00全部收尾。各旧root/action沿用原先更早截止。T763、T764、T765的科研服务均已退出，Stage的deadline/awake控制持续至交接结束。Phase访问范围限于进程资源metadata。最新状态归属及核验依据见[状态核对回执](STATUS_RECONCILIATION_20261129.json)。

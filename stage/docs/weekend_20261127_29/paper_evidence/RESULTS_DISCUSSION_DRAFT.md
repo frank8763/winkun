@@ -30,6 +30,12 @@ The three collision cases have no original signal or support activation, and the
 
 These panels must remain separate. T755 has related translated scenes and same-map starts; T761 has one position/radius generator family with layout and sector coupled. The three reported prospective gains are allsector0 and arise from a single acquired recovery checkpoint, not three independent learning replications. No population confidence interval, independent-world count or general navigation success rate is inferred from their union.
 
+### Consolidating retained stochastic successes
+
+T765 trained the same residual architecture on all five safe T764 training trajectories using a fixed 256-update behavioral-cloning objective. On the exposed development panel it reached 2/8 safely with three collisions, compared with T763's 1/8 and six collisions and T764's 0/8 and six collisions. Both new safe goals were in sector 2. The earlier sector 0 success was lost. One further avoided collision ended at a boundary with a timeout flag. Thus the three fewer collision flags comprised two new safe goals and one remaining failure. Source-start reproduction was 1/2. The development gate and source gate both failed, and the independent audit passed.
+
+This is a measured directional gain from the retained successful experience. The protected T754/T761 policy and T765 are different candidates, so their successes cannot be combined into a single retained score. The objective and update budget changed together relative to PPO. Training loss reduction alone does not establish the cause of failure or broad transfer. Old403 retention, new map families and independent learning runs remain unmeasured for T765. Full outcomes and costs are in [the T765 result](T765_SUCCESS_CONSOLIDATION_RESULTS.md).
+
 ### Exact sharing reduces duplication, with a remaining capacity difference
 
 T760 stores21identical frozen tensors once and evaluates their common encoder/GRU once per decision. On436complete already observed sequences, commands, branch proposals, carry and gate telemetry match the original dual implementation byte for byte. Live and separate independent code paths each check91,759decisions; the latter is an arithmetic reconstruction role, not a new training seed or native sample.
