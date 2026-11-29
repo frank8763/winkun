@@ -1,0 +1,58 @@
+{
+  "state": "CORRECTED_GARBAGE_COLLECTED_SYSTEMCTL_TIMESTAMPS",
+  "epoch": 1795959835.8330297,
+  "original_derived_ledger": {
+    "main_seconds": 0.0,
+    "audit_seconds": 0.0,
+    "preparation_upper_once": 600,
+    "review_upper_once": 180,
+    "science_upper_with_prep": 600.0,
+    "science_total_conservative": 86420,
+    "audit_total_conservative": 29940
+  },
+  "journal_receipts": [
+    {
+      "USER_UNIT": "stage-t767.service",
+      "MESSAGE": "Started stage-t767.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t767_joint_success_replay/run.py learn.",
+      "__MONOTONIC_TIMESTAMP": "130550850298",
+      "__REALTIME_TIMESTAMP": "1795959330914562",
+      "USER_INVOCATION_ID": "ad2edacae49741c48929690c3e9a5df8"
+    },
+    {
+      "USER_UNIT": "stage-t767.service",
+      "MESSAGE": "stage-t767.service: Consumed 8min 16.463s CPU time, 1.0G memory peak, 0B memory swap peak.",
+      "__MONOTONIC_TIMESTAMP": "130842331400",
+      "__REALTIME_TIMESTAMP": "1795959622395663",
+      "USER_INVOCATION_ID": "ad2edacae49741c48929690c3e9a5df8",
+      "CPU_USAGE_NSEC": "496463540000"
+    },
+    {
+      "USER_UNIT": "stage-t767-audit.service",
+      "MESSAGE": "Started stage-t767-audit.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t767_joint_success_replay/run.py audit.",
+      "__MONOTONIC_TIMESTAMP": "130871524230",
+      "__REALTIME_TIMESTAMP": "1795959651588494",
+      "USER_INVOCATION_ID": "7fee38d094834d2492aac73704815c12"
+    },
+    {
+      "USER_UNIT": "stage-t767-audit.service",
+      "MESSAGE": "stage-t767-audit.service: Consumed 45.488s CPU time, 1.7M memory peak, 0B memory swap peak.",
+      "__MONOTONIC_TIMESTAMP": "130919594320",
+      "__REALTIME_TIMESTAMP": "1795959699658584",
+      "USER_INVOCATION_ID": "7fee38d094834d2492aac73704815c12",
+      "CPU_USAGE_NSEC": "45488520000"
+    }
+  ],
+  "corrected": {
+    "main_seconds": 291.481102,
+    "audit_seconds": 48.07009,
+    "preparation_upper_once": 600,
+    "review_upper_once": 180,
+    "science_upper_with_prep": 891.481102,
+    "science_total_conservative": 86420,
+    "audit_total_conservative": 29940,
+    "main_CPU_seconds": 496.46354,
+    "audit_CPU_seconds": 45.48852,
+    "source": "matching invocation systemd journal start to terminal resource receipt, monotonic wall"
+  },
+  "explanation": "Transient systemctl ExecMain timestamps were already zero after unit GC; zero is unavailable, not zero runtime. Journal invocation/monotonic receipts recover observed full action wall time."
+}
