@@ -1,0 +1,512 @@
+{
+  "id": "T767_JOINT_DETERMINISTIC_SUCCESS_REPLAY",
+  "base_model": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t743_coupled_support/fit/model.pt.gz",
+    "sha256": "61ecc20141592c8a913d9ed559744c899f1574b927a3b0c3325c406873caa8ea",
+    "bytes": 1975675,
+    "policy_hash": "d960fe76814feaa791884f1cb0073f965a0dd3ab4997add870c59c420076dd8a",
+    "joint_hash": "96fe5f5d433fb7e3a4aa756585e5181a2a31aa37139fcd43f1d85305abfc8ce7"
+  },
+  "gamma_native": 0.999966667222216,
+  "initial_checkpoint": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/final.pt.gz",
+  "initial_checkpoint_sha256": "bcdd307b37f2fa890bdf65d603f08cfdbabbacc516da7d06ccfe1d4cb364ce5e",
+  "deterministic_records": [
+    {
+      "study": "t763_native_ppo_acquisition",
+      "row": 25,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t763_native_ppo_acquisition/episode_025.npz",
+      "sha256": "eea33e9a513174c0d654a804964da5f2371f6c57c0fae8b5575d24041f7759ac",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t763_native_ppo_acquisition/model_08.pt.gz",
+        "sha256": "1df9070f4244a5c33c5f557f24e7696ea2c43ae56429e6b315990bd035362d7b",
+        "bytes": 140141,
+        "serialization_upper": 156106,
+        "joint_hash": "60d82c8f2c585727b88d87d06b8ae8b21bb9246feb6f89c8c47f0cc04eba6509",
+        "policy_hash": "3a07eb2dbc121779d4bf262192151357e623148e0673bb15d9a65bdcfdac7f7f"
+      },
+      "task": {
+        "id": "T763_test_sector0_offset-0.11",
+        "source_reset_id": "T763_test_sector0_offset-0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.69474599976709,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          6.8,
+          -0.11,
+          2.3481713217232456
+        ],
+        "fullfield_goal_xy": [
+          4.1637991171010006e-16,
+          6.8
+        ],
+        "start_sector": 0,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 0
+    },
+    {
+      "study": "t765_success_consolidation",
+      "row": 4,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/episode_004.npz",
+      "sha256": "d006c46541d017d76d2bf9428ee8ad40b983ed71966888003bafcdad161bc9e4",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/final.pt.gz",
+        "sha256": "bcdd307b37f2fa890bdf65d603f08cfdbabbacc516da7d06ccfe1d4cb364ce5e",
+        "bytes": 135363,
+        "serialization_upper": 149536,
+        "joint_hash": "5160b6de5ea72eb542dd0a7439eafeff1996836298999f25912f9de34d317b3c",
+        "policy_hash": "9eaa1ed347faf23f968f11d8196c3da4807d52ee910fadcd260cf397ffd2281d"
+      },
+      "task": {
+        "id": "T765_development_sector2_offset-0.11",
+        "source_reset_id": "T764_test_sector2_offset-0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.69474599976709,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          0.11000000000000042,
+          6.8,
+          -2.3642176586614445
+        ],
+        "fullfield_goal_xy": [
+          -6.8,
+          8.327598234202001e-16
+        ],
+        "start_sector": 2,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 2
+    },
+    {
+      "study": "t765_success_consolidation",
+      "row": 5,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/episode_005.npz",
+      "sha256": "b56ae07325278d75cc284705a6c3efe87aac036db471fb24b465b8b8589b2b27",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/final.pt.gz",
+        "sha256": "bcdd307b37f2fa890bdf65d603f08cfdbabbacc516da7d06ccfe1d4cb364ce5e",
+        "bytes": 135363,
+        "serialization_upper": 149536,
+        "joint_hash": "5160b6de5ea72eb542dd0a7439eafeff1996836298999f25912f9de34d317b3c",
+        "policy_hash": "9eaa1ed347faf23f968f11d8196c3da4807d52ee910fadcd260cf397ffd2281d"
+      },
+      "task": {
+        "id": "T765_development_sector2_offset0.11",
+        "source_reset_id": "T764_test_sector2_offset0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.539187596436081,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          -0.10999999999999958,
+          6.8,
+          -2.348040482623646
+        ],
+        "fullfield_goal_xy": [
+          -6.8,
+          8.327598234202001e-16
+        ],
+        "start_sector": 2,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 2
+    }
+  ],
+  "successful_records": [
+    {
+      "study": "t763_native_ppo_acquisition",
+      "row": 25,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t763_native_ppo_acquisition/episode_025.npz",
+      "sha256": "eea33e9a513174c0d654a804964da5f2371f6c57c0fae8b5575d24041f7759ac",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t763_native_ppo_acquisition/model_08.pt.gz",
+        "sha256": "1df9070f4244a5c33c5f557f24e7696ea2c43ae56429e6b315990bd035362d7b",
+        "bytes": 140141,
+        "serialization_upper": 156106,
+        "joint_hash": "60d82c8f2c585727b88d87d06b8ae8b21bb9246feb6f89c8c47f0cc04eba6509",
+        "policy_hash": "3a07eb2dbc121779d4bf262192151357e623148e0673bb15d9a65bdcfdac7f7f"
+      },
+      "task": {
+        "id": "T763_test_sector0_offset-0.11",
+        "source_reset_id": "T763_test_sector0_offset-0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.69474599976709,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          6.8,
+          -0.11,
+          2.3481713217232456
+        ],
+        "fullfield_goal_xy": [
+          4.1637991171010006e-16,
+          6.8
+        ],
+        "start_sector": 0,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 0
+    },
+    {
+      "study": "t765_success_consolidation",
+      "row": 4,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/episode_004.npz",
+      "sha256": "d006c46541d017d76d2bf9428ee8ad40b983ed71966888003bafcdad161bc9e4",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/final.pt.gz",
+        "sha256": "bcdd307b37f2fa890bdf65d603f08cfdbabbacc516da7d06ccfe1d4cb364ce5e",
+        "bytes": 135363,
+        "serialization_upper": 149536,
+        "joint_hash": "5160b6de5ea72eb542dd0a7439eafeff1996836298999f25912f9de34d317b3c",
+        "policy_hash": "9eaa1ed347faf23f968f11d8196c3da4807d52ee910fadcd260cf397ffd2281d"
+      },
+      "task": {
+        "id": "T765_development_sector2_offset-0.11",
+        "source_reset_id": "T764_test_sector2_offset-0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.69474599976709,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          0.11000000000000042,
+          6.8,
+          -2.3642176586614445
+        ],
+        "fullfield_goal_xy": [
+          -6.8,
+          8.327598234202001e-16
+        ],
+        "start_sector": 2,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 2
+    },
+    {
+      "study": "t765_success_consolidation",
+      "row": 5,
+      "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/episode_005.npz",
+      "sha256": "b56ae07325278d75cc284705a6c3efe87aac036db471fb24b465b8b8589b2b27",
+      "model_ref": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t765_success_consolidation/final.pt.gz",
+        "sha256": "bcdd307b37f2fa890bdf65d603f08cfdbabbacc516da7d06ccfe1d4cb364ce5e",
+        "bytes": 135363,
+        "serialization_upper": 149536,
+        "joint_hash": "5160b6de5ea72eb542dd0a7439eafeff1996836298999f25912f9de34d317b3c",
+        "policy_hash": "9eaa1ed347faf23f968f11d8196c3da4807d52ee910fadcd260cf397ffd2281d"
+      },
+      "task": {
+        "id": "T765_development_sector2_offset0.11",
+        "source_reset_id": "T764_test_sector2_offset0.11",
+        "group": "6m_LEFT",
+        "case": {
+          "id": "6m_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 9.539187596436081,
+          "step_cap": 64112,
+          "group": "original_5m_primary"
+        },
+        "delta_x_m": 0.0,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 0.0,
+        "seed": 0,
+        "mode": "deterministic",
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "expected_initial120_sha256": null,
+        "wide_course": true,
+        "circle_shift_x_m": 0.6,
+        "fullfield_start_pose": [
+          -0.10999999999999958,
+          6.8,
+          -2.348040482623646
+        ],
+        "fullfield_goal_xy": [
+          -6.8,
+          8.327598234202001e-16
+        ],
+        "start_sector": 2,
+        "sector_offset": 2,
+        "layout_id": "nominal"
+      },
+      "sector": 2
+    }
+  ],
+  "source_jobs": [
+    {
+      "id": "T767_source_sector0",
+      "source_reset_id": "T764_train_sector0_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        6.8,
+        0.053,
+        2.3601067755392213
+      ],
+      "fullfield_goal_xy": [
+        4.1637991171010006e-16,
+        6.8
+      ],
+      "start_sector": 0,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T767_source_sector2",
+      "source_reset_id": "T764_train_sector2_offset0.053",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.579248874520381,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -0.05299999999999958,
+        6.8,
+        -2.3522822048454683
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    }
+  ],
+  "test_jobs": [
+    {
+      "id": "T767_rehearsed_sector0_offset-0.11",
+      "source_reset_id": "T763_test_sector0_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        6.8,
+        -0.11,
+        2.3481713217232456
+      ],
+      "fullfield_goal_xy": [
+        4.1637991171010006e-16,
+        6.8
+      ],
+      "start_sector": 0,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T767_rehearsed_sector2_offset-0.11",
+      "source_reset_id": "T764_test_sector2_offset-0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.69474599976709,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        0.11000000000000042,
+        6.8,
+        -2.3642176586614445
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    },
+    {
+      "id": "T767_rehearsed_sector2_offset0.11",
+      "source_reset_id": "T764_test_sector2_offset0.11",
+      "group": "6m_LEFT",
+      "case": {
+        "id": "6m_LEFT",
+        "seed": 2029653601,
+        "angle_deg": -17.3,
+        "side": "LEFT",
+        "distance_m": 9.539187596436081,
+        "step_cap": 64112,
+        "group": "original_5m_primary"
+      },
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "delta_yaw_deg": 0.0,
+      "seed": 0,
+      "mode": "deterministic",
+      "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+      "expected_initial120_sha256": null,
+      "wide_course": true,
+      "circle_shift_x_m": 0.6,
+      "fullfield_start_pose": [
+        -0.10999999999999958,
+        6.8,
+        -2.348040482623646
+      ],
+      "fullfield_goal_xy": [
+        -6.8,
+        8.327598234202001e-16
+      ],
+      "start_sector": 2,
+      "sector_offset": 2,
+      "layout_id": "nominal"
+    }
+  ],
+  "fit_steps": 128,
+  "max_physics": 384672,
+  "max_commands": 10,
+  "max_bytes": 3500000,
+  "absolute_learning_stop": 1795962636.9293606,
+  "absolute_native_stop": 1795962336.9293606,
+  "absolute_all_stop": 1795963536.9293606,
+  "storage": {
+    "record_max": 386000,
+    "record_count": 6
+  },
+  "target": "recorded raw deterministic policy locations; equal weight each of three complete trajectories",
+  "objective": "mean per-episode squared action error",
+  "old403_measured": false,
+  "broad_map_generalization_measured": false,
+  "automatic_promotion": false
+}
