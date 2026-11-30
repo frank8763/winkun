@@ -1,0 +1,172 @@
+{
+  "state": "VERIFIED",
+  "error": null,
+  "preflight": {
+    "state": "PASS",
+    "physics": 0,
+    "raw_controls": 3,
+    "actual_reset": {
+      "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+      "initial120_sha256": "77b85b20711299b4c5b4fa6a5fba37f6114c7781ff6d150740885aad8ef75065",
+      "integration_sha256": "fbe2c621879fef81b4c96c5e0a47fd4599e8a4d5a43b2f26337d1af7899d1ba2",
+      "goal_xy": [
+        1.5750185651952417,
+        -3.676543648434686
+      ]
+    },
+    "cap": 23334,
+    "candidate": {
+      "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+      "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c"
+    },
+    "max_uncompressed_record_bytes": 380654
+  },
+  "independent_audit": true,
+  "results": {
+    "arms": [
+      {
+        "arm": "10",
+        "baseline_prefix_decisions": 35,
+        "early_pair_prefix_decisions": null,
+        "windows": [
+          {
+            "start": 35,
+            "end": 55,
+            "decisions": 20,
+            "changed": 20,
+            "qualified": true
+          }
+        ],
+        "physics": 13868,
+        "goal": false,
+        "collision": true,
+        "timeout": false,
+        "remaining_m": 1.3510754526309159,
+        "safe_goal": false,
+        "qualified_all_windows": true,
+        "sha256": "b29f88565beacd0bcb5d13b9da13f752518cc2ef64081584d1865f78bd369a67"
+      },
+      {
+        "arm": "01",
+        "baseline_prefix_decisions": 123,
+        "early_pair_prefix_decisions": null,
+        "windows": [
+          {
+            "start": 123,
+            "end": 143,
+            "decisions": 19,
+            "changed": 19,
+            "qualified": true
+          }
+        ],
+        "physics": 14153,
+        "goal": false,
+        "collision": true,
+        "timeout": false,
+        "remaining_m": 1.3163421894498848,
+        "safe_goal": false,
+        "qualified_all_windows": true,
+        "sha256": "e31ae67128a47abcd298e33014757bbd5237a7c9bf51c95b9811a2ce83e0e48f"
+      },
+      {
+        "arm": "11",
+        "baseline_prefix_decisions": 35,
+        "early_pair_prefix_decisions": 123,
+        "windows": [
+          {
+            "start": 35,
+            "end": 55,
+            "decisions": 20,
+            "changed": 20,
+            "qualified": true
+          },
+          {
+            "start": 123,
+            "end": 143,
+            "decisions": 16,
+            "changed": 16,
+            "qualified": true
+          }
+        ],
+        "physics": 13850,
+        "goal": false,
+        "collision": true,
+        "timeout": false,
+        "remaining_m": 1.3529308652028476,
+        "safe_goal": false,
+        "qualified_all_windows": true,
+        "sha256": "b2317e165d5c4f9a5f8aa0598f80207f719c07ff589526610e0b3dc72e7f9228"
+      }
+    ],
+    "gates": [
+      {
+        "arm": "10",
+        "window": 35,
+        "step": 3500,
+        "prefix": "PASS",
+        "t786": [
+          0.9428835511207581,
+          -0.33936449885368347
+        ],
+        "t501": [
+          0.9424455165863037,
+          -0.3401085436344147
+        ],
+        "changed": true
+      },
+      {
+        "arm": "01",
+        "window": 123,
+        "step": 12300,
+        "prefix": "PASS",
+        "t786": [
+          0.9558095932006836,
+          0.6436935067176819
+        ],
+        "t501": [
+          0.9566983580589294,
+          0.6441707015037537
+        ],
+        "changed": true
+      },
+      {
+        "arm": "11",
+        "window": 35,
+        "step": 3500,
+        "prefix": "PASS",
+        "t786": [
+          0.9428835511207581,
+          -0.33936449885368347
+        ],
+        "t501": [
+          0.9424455165863037,
+          -0.3401085436344147
+        ],
+        "changed": true
+      },
+      {
+        "arm": "11",
+        "window": 123,
+        "step": 12300,
+        "prefix": "PASS",
+        "t786": [
+          0.9602420926094055,
+          0.6446607708930969
+        ],
+        "t501": [
+          0.9611464142799377,
+          0.6451252102851868
+        ],
+        "changed": true
+      }
+    ],
+    "physics": 41871,
+    "native": 3,
+    "commands": 6,
+    "optimizer": 0,
+    "backward": 0,
+    "independent_audit_physics": 0,
+    "exclusively_diagnostic": true
+  },
+  "scientific_source_commit": "2654672db3bb5d3f680b25f8bacaab145539dfb1"
+}
