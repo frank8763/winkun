@@ -8,7 +8,7 @@ import subprocess
 import time
 import traceback
 from zoneinfo import ZoneInfo
-import resources
+import stage1130_resources as resources
 
 ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT/'stage/docs/night_20261130_1201'
