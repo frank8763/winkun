@@ -25,7 +25,10 @@
     "stage-night-t786-science-sync.service",
     "stage-night-t787-main.service",
     "stage-night-t787-audit.service",
-    "stage-night-t787-sync.service"
+    "stage-night-t787-sync.service",
+    "stage-night-t788-main.service",
+    "stage-night-t788-audit.service",
+    "stage-night-t788-sync.service"
   ],
   "control_units": [
     "stage-night-20261130-deadline.service",
@@ -56,14 +59,18 @@
     "stage-night-t786-science-sync.service": "all",
     "stage-night-t787-main.service": "native",
     "stage-night-t787-audit.service": "all",
-    "stage-night-t787-sync.service": "all"
+    "stage-night-t787-sync.service": "all",
+    "stage-night-t788-main.service": "native",
+    "stage-night-t788-audit.service": "all",
+    "stage-night-t788-sync.service": "all"
   },
   "queue_supervisor_units": [
     "stage-night-20261130-queue.service",
     "stage-night-t786-supervisor.service",
     "stage-night-t786-recovery.service",
     "stage-night-t787-supervisor.service",
-    "stage-night-t787-admission-resume.service"
+    "stage-night-t787-admission-resume.service",
+    "stage-night-t788-supervisor.service"
   ],
   "queue_supervisor_role": "Finalize after all scientific/transport units are stopped; its own RuntimeMax is morning cutoff plus60s."
 }
