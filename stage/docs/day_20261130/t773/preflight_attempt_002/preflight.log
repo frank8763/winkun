@@ -1,0 +1,18 @@
+libEGL warning: pci id for fd 16: 10de:2d59, driver (null)
+
+libEGL warning: pci id for fd 16: 10de:2d59, driver (null)
+
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t773_recovery_transfer/run.py", line 231, in <module>
+    entry()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t773_recovery_transfer/run.py", line 223, in entry
+    dict(preflight=preflight,main=main,audit=audit)[mode](C.protocol())
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t773_recovery_transfer/run.py", line 42, in preflight
+    rows = active.request([dict(job=p['jobs'][key], case=key, number=-1, cancel_probe=True) for key in batch])
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 43, in request
+    return [self.receive(i) for i in range(len(requests))]
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 43, in <listcomp>
+    return [self.receive(i) for i in range(len(requests))]
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 37, in receive
+    if isinstance(value,dict) and value.get('state')=='FAILED':raise RuntimeError(value)
+RuntimeError: {'state': 'FAILED', 'error': 'Traceback (most recent call last):\n  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t771_sustained_feedback/t771_native.py", line 102, in worker\n    result=episode(p,request,owner,E,native,create,wrapper,guard,counts,index,old)\n  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t773_recovery_transfer/t773_native.py", line 91, in episode\n    session = owner.Session(request[\'job\'], native, create, wrapper, guard, charge, q)\n  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t651_canonical_outcome_pg/t651_native.py", line 14, in __init__\n    assert self.scene==expected,\'Task static geometry changed before first action\'\nAssertionError: Task static geometry changed before first action\n', 'physics': 0}

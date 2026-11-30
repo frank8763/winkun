@@ -28,12 +28,16 @@ def action(mode):
     end=min(start+CAPS[mode],latest)
     seconds=CAPS[mode]
     if mode=='preflight':
-        attempt=C.DOC/'preflight_attempt_001/ACTUAL_PREFLIGHT_EXIT.json'
-        if attempt.exists():
-            seconds-=int(C.read(attempt)['wall_launch_to_confirmed_exit_s'])+1
+        attempts=list(C.DOC.glob('preflight_attempt_*/ACTUAL_PREFLIGHT_EXIT.json'))
+        if attempts:
+            seconds-=sum(int(C.read(attempt)['wall_launch_to_confirmed_exit_s'])+1 for attempt in attempts)
             seconds=min(seconds,int(latest-start))
             assert seconds>=15
             end=start+seconds
+    if mode=='main':
+        seconds=min(seconds,int(latest-start))
+        assert seconds>=185
+        end=start+seconds
     assert end-start>=seconds-0.25
     unit=a['units'][mode]
     log=C.DOC/f'{mode}.log'

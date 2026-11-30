@@ -1,7 +1,7 @@
 {
   "state": "REGISTERED_BEFORE_LAUNCH",
-  "authorization_sha256": "799b81b116f176b867b202b4326519f6f5686f0b6411c504c60f4ba3c1c8752e",
-  "input_manifest_sha256": "c63737a5461c73b0f408f91278cd09a918b1f14767f1fff9aaf1ec950ce7e062",
+  "authorization_sha256": "5b7ecbe1cf80d0c6f0fbcd977783a1d58c4b00d8a2a2a2463cc72f43e7789228",
+  "input_manifest_sha256": "f56372bd9f6b2cf2704ef13f0cbf32c12108cdd8ab1b493a2762a2ce477c9e98",
   "input_count": 747,
   "units": {
     "preflight": "stage-t773-preflight.service",
@@ -11,5 +11,6 @@
   },
   "prior_units_PID0": 131,
   "engineering_correction": "Legacy fullfield reset ignores obstacle-shift parameter. Apply exactly the registered +0.023m relative to the original actual obstacle in B only, refresh canonical history. Prior preflight 0 native, same deadline and 45s aggregate cap.",
-  "history_refresh": "Refresh lidar sectors for B and retain factory reset witness metadata."
+  "history_refresh": "Refresh lidar sectors for B and retain factory reset witness metadata.",
+  "holdout_session": "B uses canonical FieldSession and its own audited reset instead of inherited old-scene hash."
 }

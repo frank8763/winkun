@@ -88,7 +88,8 @@ def episode(p, request, owner, E, native, create, wrapper, guard, counts, index,
         q.step = command
         if request['case'] == 'B':
             runtime.task_env = shifted
-        session = owner.Session(request['job'], native, create, wrapper, guard, charge, q)
+        session_type = owner.F.FieldSession if request['case'] == 'B' else owner.Session
+        session = session_type(request['job'], native, create, wrapper, guard, charge, q)
         assert session.steps == 0 and not session.rows
         job = request['job']
         actual_pose = np.asarray(session.env._pose()[:3])
