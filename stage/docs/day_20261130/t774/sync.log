@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/completed_run_sync/sync.py", line 44, in request
+    try: response=urllib.request.build_opener(NoRedirect()).open(req,timeout=60)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t774_support_diagnosis/transport.py", line 49, in <lambda>
+    opener.open=lambda req,timeout:raw_open(req,timeout=limit())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 302: Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t774_support_diagnosis/transport.py", line 89, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t774_support_diagnosis/transport.py", line 79, in main
+    module.main()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/completed_run_sync/sync.py", line 168, in main
+    b=request('GET',API+f"releases/assets/{a['id']}?readback={time.time_ns()}",binary=True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t774_support_diagnosis/transport.py", line 62, in bounded
+    result=request(method,url,data,binary)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/completed_run_sync/sync.py", line 53, in request
+    response=urllib.request.urlopen(urllib.request.Request(location,headers={'User-Agent':'Stage-completed-evidence-sync'}),timeout=60)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t774_support_diagnosis/transport.py", line 53, in <lambda>
+    urllib.request.urlopen=lambda req,timeout:real_urlopen(req,timeout=limit())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: main.<locals>.build_opener.<locals>.<lambda>() takes 2 positional arguments but 3 were given
