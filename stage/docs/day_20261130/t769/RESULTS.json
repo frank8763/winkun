@@ -1,0 +1,136 @@
+{
+  "state": "COMPLETE_NEGATIVE_PROGRESS_GATE_AUDIT_PASS",
+  "epoch": 1796000668.9245558,
+  "source_commit": "3ae50c0a34a09f81b81b987309bb31857d65923f",
+  "model": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t768_overlap_support_qualification/scientific/candidate.pt.gz",
+    "sha256": "68a70918db8443253d76602bcb9fd00f31cd5e0563cc80c8297190c23ebda8d6",
+    "bytes": 1975676,
+    "policy_hash": "d1f96a644aa4230d991e1087e1b8b4ba3a71d380a84dc2c4592c03bd0b68c73b",
+    "joint_hash": "1df2eb1b370c3cc946ffe80ade3cfc22d885a458d95531c278f3c03841e7e6ff"
+  },
+  "reference": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t703_projected_local/fit/proj8.pt.gz",
+    "sha256": "19d2b4535d5f7e814e93ce3dfdab788048cf2fc10466c50c1703d29863ffe2b3",
+    "bytes": 1974765,
+    "policy_hash": "317abfbf8cb2aa9ac1eca376405c3adbba5d6f5795968285c38161ff2fcb90e3",
+    "joint_hash": "0c0b45aa025b3ab19c5af20372656894d714e2dffb4c0c5bff815e94646c0de6"
+  },
+  "panel_lock": "PANEL_LOCK.json",
+  "panel_is_exposed_development": true,
+  "paired_results": {
+    "state": "COMPLETE",
+    "candidate_safe": 15,
+    "reference_safe": 15,
+    "candidate_collisions": 2,
+    "reference_collisions": 2,
+    "safe_delta": 0,
+    "gained": [],
+    "lost": [],
+    "candidate_safe_ids": [
+      "T699_new_dev_task6_05_yawminus",
+      "T699_new_dev_task6_15_xplus",
+      "T699_new_hold_task6_03_yminus",
+      "T699_new_t502_field_sector0_offset1_xplus",
+      "T699_new_t502_field_sector0_offset2_xplus",
+      "T699_new_t502_field_sector2_offset1_T695_xplus_xplus",
+      "T699_new_t502_field_sector2_offset1_T695_xplus_yawminus",
+      "T699_new_t502_field_sector2_offset1_T695_xplus_yawplus",
+      "T699_new_t502_field_sector2_offset1_T695_xplus_yminus",
+      "T699_new_t502_field_sector2_offset1_T695_xplus_yplus",
+      "T699_new_t502_field_sector2_offset1_xminus",
+      "T699_new_t502_field_sector2_offset1_xplus",
+      "T699_new_t502_field_sector2_offset1_yawplus",
+      "T699_new_t502_field_sector5_offset1_xplus",
+      "T699_new_t502_field_sector5_offset1_yawplus"
+    ],
+    "candidate_collision_ids": [
+      "T699_new_dev_task6_11_yawplus",
+      "T699_new_t502_field_sector2_offset2_xminus"
+    ],
+    "reference_collision_ids": [
+      "T699_new_dev_task6_11_yawplus",
+      "T699_new_t502_field_sector2_offset2_xminus"
+    ],
+    "progress_gate": false,
+    "panel_exposed_development": true,
+    "physics": 689440,
+    "records": 27,
+    "new_optimizer": 0,
+    "new_gradient": 0,
+    "old403_source7_eligibility": "Reused same-checkpoint T768 finite owncarry exact gate, not fresh native403",
+    "elapsed_seconds": 263.5433228410002,
+    "main_commands_including_worker_start_stop": 31,
+    "all_workers_exited": true
+  },
+  "audit": {
+    "state": "PASS",
+    "records": 27,
+    "physics": 689440,
+    "saved_causal_records_replayed": true,
+    "two_baseline_full_payload_anchors_exact": true,
+    "one_candidate_full_RAM_payload_exact": true,
+    "complete_physical_arrays_archived": false,
+    "independent_results_recomputed": true,
+    "native": 0,
+    "gradient": 0,
+    "optimizer": 0,
+    "seconds": 10.485170926000137
+  },
+  "record_roles": {
+    "anchor": 2,
+    "candidate": 24,
+    "exact": 1
+  },
+  "records": 27,
+  "actual_physics_increment": 689440,
+  "max_physics_reserved": 979612,
+  "actual_commands_including_preflight_and_all_worker_start_stop": 37,
+  "cost": {
+    "preflight": {
+      "unit": "stage-t769-preflight.service",
+      "first_manager_monotonic_us": 1627918207,
+      "last_manager_exit_accounting_us": 1640725727,
+      "unit_wall_upper_seconds": 12.80752,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    },
+    "main": {
+      "unit": "stage-t769.service",
+      "first_manager_monotonic_us": 1720246349,
+      "last_manager_exit_accounting_us": 1988542900,
+      "unit_wall_upper_seconds": 268.296551,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    },
+    "audit": {
+      "unit": "stage-t769-audit.service",
+      "first_manager_monotonic_us": 2032005183,
+      "last_manager_exit_accounting_us": 2044247688,
+      "unit_wall_upper_seconds": 12.242505,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    }
+  },
+  "new_optimizer": 0,
+  "new_gradient": 0,
+  "new_fits": 0,
+  "executed_commands_exact_to_reference_cases": 20,
+  "raw_actions_exact_cases": 19,
+  "all_common_saved_fields_exact_cases": 19,
+  "no_gain_is_not_proof_of_no_policy_change": true,
+  "strict_terminal_boundary_is_diagnostic_not_changed_acceptance": true,
+  "old403_source7": "Reused same SHA T768 finite causal command retention; no fresh403native",
+  "no_generalization_or_novelty_claim": true,
+  "no_automatic_successor": true,
+  "conservative_science_total": 97520,
+  "conservative_audit_total": 31980,
+  "science_cap": 100000,
+  "audit_cap": 32000,
+  "conservative_physics_total_after_reserved_increment": 51081002,
+  "physics_previous_total_plus_actual_increment": 50790830,
+  "commands_previous_total_plus_actual_increment": 2037,
+  "commands_conservative_total_after_max": 2040,
+  "Actor_gradient_each_role": 473,
+  "Value_gradient_each_role": 68,
+  "closedform_each_role": 3,
+  "original_ledgers_unchanged": true,
+  "all_preexisting_and_scientific_units_exited_before_backup": true
+}

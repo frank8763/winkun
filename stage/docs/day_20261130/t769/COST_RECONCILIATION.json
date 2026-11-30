@@ -1,0 +1,37 @@
+{
+  "state": "NONZERO_FULL_UNIT_JOURNAL_COST_RECONCILED",
+  "epoch": 1796000668.9260232,
+  "cost": {
+    "preflight": {
+      "unit": "stage-t769-preflight.service",
+      "first_manager_monotonic_us": 1627918207,
+      "last_manager_exit_accounting_us": 1640725727,
+      "unit_wall_upper_seconds": 12.80752,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    },
+    "main": {
+      "unit": "stage-t769.service",
+      "first_manager_monotonic_us": 1720246349,
+      "last_manager_exit_accounting_us": 1988542900,
+      "unit_wall_upper_seconds": 268.296551,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    },
+    "audit": {
+      "unit": "stage-t769-audit.service",
+      "first_manager_monotonic_us": 2032005183,
+      "last_manager_exit_accounting_us": 2044247688,
+      "unit_wall_upper_seconds": 12.242505,
+      "scope": "Unique registered unit manager start through completion accounting, includes small manager overhead; journal preserved. GC systemctl zero fields are not zero cost."
+    }
+  },
+  "internal_main_seconds": 263.5433228410002,
+  "internal_audit_seconds": 10.485170926000137,
+  "reserved_science_once": 3000,
+  "reserved_audit_once": 240,
+  "preparation_once900_includes_source_inspection_implementation_and_preflight": true,
+  "no_budget_extension": true,
+  "no_source_or_scientific_change_while_active": true,
+  "actual_preflight_commands": 6,
+  "actual_main_commands": 31,
+  "root_stop_unchanged": 1796002969.6
+}
