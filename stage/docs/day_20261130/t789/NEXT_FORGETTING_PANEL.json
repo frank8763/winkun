@@ -1,0 +1,173 @@
+{
+  "state": "PROPOSED_SEALED_NO_LAUNCH",
+  "selection_order": "T665 then T671; lexicographically first eligible ID in each source",
+  "sources": [
+    {
+      "path": "stage/docs/day_20261130/t786/OLD_RETENTION_PANEL.json",
+      "sha256": "2838b6420157fe22d6801524845cf183537b90f6eda34f659d253d5226504588"
+    },
+    {
+      "path": "stage/docs/day_20261130/t786/RESULTS.json",
+      "sha256": "6f6e5ecf6cc733bb8c8901d776e209e9af48f2c631224ef618af9b2185c6e018"
+    },
+    {
+      "path": "stage/docs/day_20261130/t786/INPUT_CONTRACT.json",
+      "sha256": "3889ace40cc10cd337171e2cc3db66c98f30919aa5af1d68c918cb45ed10d2a9"
+    },
+    {
+      "path": "stage/docs/day_20261130/t789/RESULTS.json",
+      "sha256": "58ac689185b5d0268fadcf227f58ef493e43891ce210f3a9d7054a12501f0dca"
+    },
+    {
+      "path": "stage/runs/t665_remaining_verification/protocol.json",
+      "sha256": "b72b8d48cfdef7806b2cdeec92789b60f324d387ccb3e6edbbd95fc4b5907c6f"
+    },
+    {
+      "path": "stage/docs/day_20261119/innovation_reset/UNIQUE_387_REFERENCE_CONTRACT.json",
+      "sha256": "c6073bc2c7e66099af258faa6b75b90013f01abc1652157b94855edfe4743a8b"
+    },
+    {
+      "path": "stage/runs/t665_remaining_verification/ppo_collision_s005/summary.json",
+      "sha256": "61333ac16f9f35323a7197f17518ef85b10b12d0648b061aa930b722b50bb18b"
+    },
+    {
+      "path": "stage/runs/t665_remaining_verification/ppo_collision_s005/audit.json",
+      "sha256": "69bf425adae2d26989ec71e16debe5a07faac9bc7237f8d0df16e39aebe42d2d"
+    },
+    {
+      "path": "stage/docs/weekend_20261120_23/t671/FINAL_REPORT.json",
+      "sha256": "19e028067b78f874cf069a9c29244b157fadc80f376383e83d9a9d03fea0c08c"
+    }
+  ],
+  "candidate": {
+    "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+    "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c"
+  },
+  "base_actor": {
+    "path": "stage/runs/t501_joint_command_repair/joint/proposal.pt.gz",
+    "sha256": "6c8cf7128cd096801aed3a20c672791bcfa64ca0c50cc7bf1c4e3e77bea18187"
+  },
+  "excluded_ids": [
+    "dev_task3_00",
+    "dev_task3_16",
+    "dev_task4_22",
+    "dev_task6_00",
+    "dev_task6_13",
+    "dev_task6_20",
+    "dev_task6_21",
+    "dev_task6_23",
+    "dev_task7_17",
+    "hold_task6_06",
+    "hold_task7_00",
+    "t502_field_sector0_offset1",
+    "t502_field_sector2_offset1",
+    "t502_field_sector3_offset2",
+    "t502_field_sector5_offset1",
+    "t502_field_sector7_offset2",
+    "wide117_80_dev6_RIGHT_00",
+    "wide117_8m_dev6_LEFT_25"
+  ],
+  "rows": [
+    {
+      "id": "dev_task6_03",
+      "library_role": "training_side_only",
+      "historical_pressure_source": "T665",
+      "eligible_ids": [
+        "dev_task6_03",
+        "dev_task6_26"
+      ],
+      "reference": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/a5123b9e28c47167ee680f22fed9e9c203d1ad893960d8f64ac0e78aa85d4d15.npz",
+        "sha256": "a5123b9e28c47167ee680f22fed9e9c203d1ad893960d8f64ac0e78aa85d4d15"
+      },
+      "reset_snapshot": {
+        "path": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c"
+      },
+      "initial_contract": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "967d0814d73f260ca92349e8c275380f6a2e6e4060b214468e3d19c337e56585",
+        "integration_sha256": "3475acfa02d1c3ec106d6df3e32a84e681666ac01bb3eef64acfde8a9b6bf02b",
+        "goal_xy": [
+          1.5750185651952417,
+          -3.676543648434686
+        ]
+      },
+      "baseline": "SAFE_GOAL",
+      "baseline_physics": 19629,
+      "job": {
+        "id": "dev_task6_03",
+        "group": "task6",
+        "case": {
+          "id": "5m_2029653601_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 5.0,
+          "step_cap": 23334,
+          "group": "original_5m_primary"
+        },
+        "exact_snapshot": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "delta_x_m": -0.03,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": -2.0
+      }
+    },
+    {
+      "id": "dev_task6_25",
+      "library_role": "training_side_only",
+      "historical_pressure_source": "T671",
+      "eligible_ids": [
+        "dev_task6_25"
+      ],
+      "reference": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/e0d85b6fdf24d78797cda929ba7d2dd8b74d3f2fefac2e66b3383d34c3016cef.npz",
+        "sha256": "e0d85b6fdf24d78797cda929ba7d2dd8b74d3f2fefac2e66b3383d34c3016cef"
+      },
+      "reset_snapshot": {
+        "path": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c"
+      },
+      "initial_contract": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "afc8f107aad3bf88e26e776420609b82a87af2860745733001762e96784c0d3a",
+        "integration_sha256": "c9e48ee7d10aa958b503a0ce3ecba03c4c8f6a6c852f0c3e6b0f7cf55032da33",
+        "goal_xy": [
+          1.5750185651952417,
+          -3.676543648434686
+        ]
+      },
+      "baseline": "SAFE_GOAL",
+      "baseline_physics": 20177,
+      "job": {
+        "id": "dev_task6_25",
+        "group": "task6",
+        "case": {
+          "id": "5m_2029653601_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 5.0,
+          "step_cap": 23334,
+          "group": "original_5m_primary"
+        },
+        "exact_snapshot": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "delta_x_m": 0.03,
+        "delta_y_m": 0.03,
+        "delta_yaw_deg": 0.0
+      }
+    }
+  ],
+  "adaptive_rule": "exact replay and conditional takeover only for first T786 loss in panel order",
+  "limits": {
+    "screen_native": 2,
+    "max_native": 4,
+    "max_physics": 93336,
+    "max_commands": 8,
+    "science_seconds": 180,
+    "audit_seconds": 20,
+    "transport_seconds": 60,
+    "peak_bytes": 4194304,
+    "optimizer": 0
+  }
+}
