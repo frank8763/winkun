@@ -66,7 +66,8 @@ def main():
     assert used+own_bytes+128*2**20 < admission_bytes
     now = time.time()
     stops = dict(preflight=now+110,main=now+370,audit=now+435,sync=now+650)
-    authorization = {key:old[key] for key in ('worker_cpus','stage_cpus')}
+    ancestor = C.read(C.DOC.parent/'t773/AUTHORIZATION.json')
+    authorization = {key:ancestor[key] for key in ('worker_cpus','stage_cpus','candidate')}
     authorization.update(id='T778_A_DISTILLATION_TRANSFER',epoch=now,user_source='继续推进实验',
        jobs=jobs, initial=old['fixed_reference']['initial'], delta=old['delta'], student_delta=delta, baseline=old['baseline_A'],
        fixed_reference=old['fixed_reference'],protected_successes=old['protected_successes'], phase_latest_stop=stops,
