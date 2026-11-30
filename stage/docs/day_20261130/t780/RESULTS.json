@@ -1,0 +1,79 @@
+{
+  "state": "PARTIAL_STOPPED_AT_FIXED_AUDIT_DEADLINE",
+  "retention_main": {
+    "passed": true,
+    "rows": 84451,
+    "histories": 410,
+    "carry_exact": true,
+    "gate_exact_zero": true,
+    "command_bits_exact": true,
+    "signed_zero_checked": true,
+    "commands_sha256": "c6aa970bf3ad7fb7ce39489ad069eb8e3be9da6f74dad6dcf4f3708c7db36f97"
+  },
+  "retention_independent": {
+    "passed": true,
+    "rows": 84451,
+    "histories": 410,
+    "carry_exact": true,
+    "gate_exact_zero": true,
+    "command_bits_exact": true,
+    "signed_zero_checked": true,
+    "commands_sha256": "c6aa970bf3ad7fb7ce39489ad069eb8e3be9da6f74dad6dcf4f3708c7db36f97"
+  },
+  "fit": {
+    "decisions": 390,
+    "nonzero_label_centers": 389,
+    "rank": 132,
+    "rank_cutoff": 8.637535131583718e-14,
+    "min_protected_distance": 0.10803257761468286,
+    "weights_sha": "581e771457a7544657cb568c0840448e78b4df7a28639b78609e91e5a03b0afb",
+    "geometry_sha": "02b0cb81b3521898cfaa5c117bdfd9f0c46957a36220dfcdb76ea86921c13d48"
+  },
+  "distinct_history_gate": "MISSING",
+  "full_independent_audit": "INCOMPLETE",
+  "reason": "Main missing compact archive base_command field; fixed schema in independent reconstruction, which reached original fixed audit cutoff during exact nearest-neighbor query.",
+  "engineering_import_failure": "common module collision before model load, fixed in original preparation allowance",
+  "audit_reserved_s": 130,
+  "audit_actual_launch_available_s": 85.24432301521301,
+  "audit_start_delay": "Engineering schema repair reduced the remaining phase window to 85.244 seconds.",
+  "optimizer": 0,
+  "backward": 0,
+  "physics": 0,
+  "native_commands": 0,
+  "closed_form_main": 1,
+  "closed_form_independent": 1,
+  "candidate_artifact_saved": false,
+  "native_11_executed": false,
+  "automatic_successor": false,
+  "costs": [
+    {
+      "unit": "stage-t780-main.service",
+      "unit_runtime_s": 1.108771,
+      "observed_launch_to_exit_s": 1.2638174010062357
+    },
+    {
+      "unit": "stage-t780-main2.service",
+      "unit_runtime_s": 80.421836,
+      "observed_launch_to_exit_s": 80.46055610199983
+    },
+    {
+      "unit": "stage-t780-audit2.service",
+      "unit_runtime_s": 85.306075,
+      "observed_launch_to_exit_s": 85.47800973599806
+    }
+  ],
+  "input_count": 835,
+  "input_SHA_stat_mismatches": 0,
+  "registered_units_PID0": 163,
+  "reserve": {
+    "science": 430,
+    "audit": 130,
+    "transport": 90
+  },
+  "conservative_totals": {
+    "science": 105830,
+    "audit": 32615,
+    "physics": 53709594,
+    "commands": 2163
+  }
+}
