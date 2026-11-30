@@ -3,7 +3,7 @@ import importlib.util
 import time
 import traceback
 
-import common as C
+import t771_common as C
 
 
 def main():

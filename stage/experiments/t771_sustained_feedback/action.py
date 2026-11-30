@@ -6,9 +6,9 @@ import subprocess
 import time
 from pathlib import Path
 
-import common as C
+import t771_common as C
 
-CAPS={'preflight':30,'main':240,'audit':20,'sync':120}
+CAPS={'preflight':28,'main':240,'audit':20,'sync':120}
 
 
 def show(unit):
@@ -46,7 +46,7 @@ def action(mode):
                maximum_seconds=120,unit=unit,new_science=0,originals_deleted=0))
         command+=['/usr/bin/python3',str(C.HERE/'transport.py')]
     else:
-        command += [str(C.ROOT/'run_stage.sh'),str(C.HERE/'run.py'),mode]
+        command += [str(C.ROOT/'run_stage.sh'),str(C.HERE/'t771_run.py'),mode]
     before=time.monotonic()
     subprocess.run(command,check=True)
     launched=show(unit)

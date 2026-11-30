@@ -7,7 +7,7 @@ import time
 import traceback
 from pathlib import Path
 
-import common as C
+import t771_common as C
 import t769_native as N
 
 np, torch, digest = N.np, N.torch, N.digest

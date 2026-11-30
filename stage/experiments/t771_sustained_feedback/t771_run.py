@@ -9,8 +9,8 @@ import time
 import traceback
 from pathlib import Path
 
-import common as C
-import native as N
+import t771_common as C
+import t771_native as N
 
 spec=importlib.util.spec_from_file_location('t771_pool_interface',C.ROOT/'stage/experiments/t769_overlap_support_native/run.py')
 pool_interface=importlib.util.module_from_spec(spec)
