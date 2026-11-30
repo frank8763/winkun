@@ -31,7 +31,9 @@ def action(mode):
         attempt=C.DOC/'preflight_attempt_001/ACTUAL_PREFLIGHT_EXIT.json'
         if attempt.exists():
             seconds-=int(C.read(attempt)['wall_launch_to_confirmed_exit_s'])+1
-            end=min(start+seconds,latest)
+            seconds=min(seconds,int(latest-start))
+            assert seconds>=15
+            end=start+seconds
     assert end-start>=seconds-0.25
     unit=a['units'][mode]
     log=C.DOC/f'{mode}.log'
@@ -60,7 +62,7 @@ def action(mode):
         except FileNotFoundError:
             pass
     C.save(C.DOC/f'ACTUAL_{mode.upper()}_LAUNCH.json',
-           dict(launched,epoch=start,action_stop=end,maximum_seconds=CAPS[mode]))
+           dict(launched,epoch=start,action_stop=end,maximum_seconds=seconds))
     while True:
         state=show(unit)
         if state['MainPID']=='0' and state['ActiveState'] in ('inactive','failed'):

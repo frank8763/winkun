@@ -30,6 +30,26 @@ def episode(p, request, owner, E, native, create, wrapper, guard, counts, index,
     count = 0
     session = None
     number = request['number']
+    runtime = E.N.K.R
+    factory = runtime.task_env
+
+    def shifted(create_env, job):
+        env, _, actual = factory(create_env, job)
+        geom = mujoco.mj_name2id(env.model, mujoco.mjtObj.mjOBJ_GEOM, 'real_circle_obs_9')
+        assert geom >= 0 and env.model.geom_bodyid[geom] == 0
+        snapshot = runtime.integration(env).copy()
+        original = env.model.geom_pos.copy()
+        env.model.geom_pos[geom,0] += job['circle_shift_x_m'] - p['jobs']['anchor']['circle_shift_x_m']
+        mujoco.mj_setConst(env.model,env.data)
+        mujoco.mj_setState(env.model,env.data,snapshot,mujoco.mjtState.mjSTATE_INTEGRATION)
+        mujoco.mj_forward(env.model,env.data)
+        mujoco.mj_setState(env.model,env.data,snapshot,mujoco.mjtState.mjSTATE_INTEGRATION)
+        assert np.array_equal(snapshot,runtime.integration(env))
+        other = np.arange(env.model.ngeom)!=geom
+        assert np.array_equal(original[other],env.model.geom_pos[other])
+        obs = wrapper.alternate(env,np.asarray(job['fullfield_goal_xy']),wrapper.get(env))
+        assert np.array_equal(snapshot,runtime.integration(env))
+        return env,obs,actual
 
     def charge():
         nonlocal count
@@ -54,6 +74,8 @@ def episode(p, request, owner, E, native, create, wrapper, guard, counts, index,
 
     try:
         q.step = command
+        if request['case'] == 'B':
+            runtime.task_env = shifted
         session = owner.Session(request['job'], native, create, wrapper, guard, charge, q)
         assert session.steps == 0 and not session.rows
         job = request['job']
@@ -110,5 +132,6 @@ def episode(p, request, owner, E, native, create, wrapper, guard, counts, index,
             Existing.write_record(number, data, p['record_bytes'])
         raise
     finally:
+        runtime.task_env = factory
         if session is not None:
             session.close()

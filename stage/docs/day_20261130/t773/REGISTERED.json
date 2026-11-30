@@ -1,7 +1,7 @@
 {
   "state": "REGISTERED_BEFORE_LAUNCH",
   "authorization_sha256": "10b4a38a9824cd791ed7f6825a77ee915109c7d4ddf83190a0cfcd298a62f77a",
-  "input_manifest_sha256": "200eb3f673fe6db433fe6559bf99801ff7ffff7653a2e0070552d403f8bd8f84",
+  "input_manifest_sha256": "83f33739d5af2ccaf111a9c5d6e584a9bd97dcf7fd4e28bcaed5713009df5ecf",
   "input_count": 747,
   "units": {
     "preflight": "stage-t773-preflight.service",
@@ -9,5 +9,6 @@
     "audit": "stage-t773-audit.service",
     "sync": "stage-t773-sync.service"
   },
-  "prior_units_PID0": 131
+  "prior_units_PID0": 131,
+  "engineering_correction": "Legacy fullfield reset ignores obstacle-shift parameter. Apply exactly the registered +0.023m relative to the original actual obstacle in B only, refresh canonical history. Prior preflight 0 native, same deadline and 45s aggregate cap."
 }

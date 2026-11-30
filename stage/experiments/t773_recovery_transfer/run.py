@@ -46,6 +46,7 @@ def preflight(p):
         assert sum(active.counts) == 0
     finally:
         active.close()
+    print('preflight_reset_witness',initial,flush=True)
     a, b, anchor = (initial[key] for key in ('A','B','anchor'))
     assert all(anchor[key] == p['initial'][key] for key in ('packet_hash','native_hash','scene'))
     assert a['scene'] == anchor['scene'] and a['obstacle_x'] == anchor['obstacle_x']
