@@ -3,7 +3,7 @@ import importlib.util
 import subprocess
 import time
 import traceback
-from run import ROOT, DOC as ROOTDOC, OUT, read, service_state
+from run import ROOT, DOC as ROOTDOC, ROOTOUT as OUT, read, service_state
 
 DOC = ROOTDOC / 'evidence_sync'
 

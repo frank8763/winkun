@@ -31,6 +31,8 @@ def main():
     sys.path.insert(0, str(ROOT / 'stage/experiments/t703_projected_local'))
     import t703_actor as A
     A.torch.set_num_threads(1); A.torch.use_deterministic_algorithms(True)
+    os.sched_setaffinity(0, {15})
+    assert os.sched_getaffinity(0) == {15}
     import mujoco
     def forbidden(*args, **kwargs):
         raise AssertionError('No native or update in qualification preflight')
@@ -55,7 +57,8 @@ def main():
             traces.append(rows)
     q.reset_noise()
     assert traces[0] == traces[1] and A.digest(q.state_dict()) == before
-    save_new(DOC / 'PREFLIGHT.json', dict(state='PASS', epoch=time.time(),
+    assert os.sched_getaffinity(0) == {15}
+    save_new(DOC / 'PREFLIGHT_AFTER_AFFINITY_FIX.json', dict(state='PASS', epoch=time.time(),
              seconds=time.monotonic()-started, input_files=len(entries), SHA_stat_mismatches=0,
              real_baseline_loader_hash_exact=True, synthetic_baseline_forward=4,
              candidate_constructed=False, data_cache_loaded=False,

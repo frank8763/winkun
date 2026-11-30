@@ -6,6 +6,7 @@ import sys
 import time
 import traceback
 from run import ROOT, DOC, OUT, HERE, read, save_new, service_state
+RECEIPTS = DOC / 'execution_after_import_fix'
 
 
 def stop_owned(a):
@@ -15,7 +16,7 @@ def stop_owned(a):
         state = service_state(unit)
         if state['MainPID'] == '0':
             continue
-        record = DOC / f'ACTUAL_{key.upper()}_LAUNCH.json'
+        record = RECEIPTS / f'ACTUAL_{key.upper()}_LAUNCH.json'
         assert record.exists(), ('Unknown invocation; refuse to touch', unit)
         assert read(record)['InvocationID'] == state['InvocationID']
         subprocess.run(['systemctl','--user','stop',unit],check=True)
@@ -25,7 +26,7 @@ def driver():
     a = read(DOC / 'AUTHORIZATION.json')
     children = []
     try:
-        assert read(DOC / 'PREFLIGHT.json')['state'] == 'PASS'
+        assert read(DOC / 'PREFLIGHT_AFTER_AFFINITY_FIX.json')['state'] == 'PASS'
         assert read(DOC / 'REGISTERED.json')['state'] == 'REGISTERED'
         for mode in ['main','audit']:
             if mode == 'audit' and not any((OUT / name).exists() for name in ['main_summary.json','main_failure.json']):
@@ -49,7 +50,7 @@ def driver():
             if state['MainPID'] != '0':
                 state.update(startticks=__import__('pathlib').Path('/proc',state['MainPID'],'stat').read_text().split()[21])
             state.update(epoch=time.time(), action=mode)
-            save_new(DOC / f'ACTUAL_{mode.upper()}_LAUNCH.json',state)
+            save_new(RECEIPTS / f'ACTUAL_{mode.upper()}_LAUNCH.json',state)
             while True:
                 state = service_state(unit)
                 if state['MainPID'] == '0' and state['ActiveState'] in ('inactive','failed'):
@@ -58,10 +59,10 @@ def driver():
                 time.sleep(2)
             child = dict(mode=mode,elapsed_seconds=time.monotonic()-start,actual_final=state)
             children.append(child)
-            save_new(DOC / f'ACTUAL_{mode.upper()}_EXIT.json',child)
-        save_new(DOC / 'DRIVER_DONE.json',dict(state='COMPLETE_ACTIONS_EXITED',children=children,epoch=time.time()))
+            save_new(RECEIPTS / f'ACTUAL_{mode.upper()}_EXIT.json',child)
+        save_new(RECEIPTS / 'DRIVER_DONE.json',dict(state='COMPLETE_ACTIONS_EXITED',children=children,epoch=time.time()))
     except BaseException:
-        save_new(DOC / 'DRIVER_FAILURE.json',dict(state='FAILED_NO_RETRY',children=children,error=traceback.format_exc(),epoch=time.time()))
+        save_new(RECEIPTS / 'DRIVER_FAILURE.json',dict(state='FAILED_NO_RETRY',children=children,error=traceback.format_exc(),epoch=time.time()))
         stop_owned(a)
         raise
 
@@ -71,7 +72,7 @@ def deadline():
     while time.time() < a['absolute_all_stop']:
         time.sleep(min(10,a['absolute_all_stop']-time.time()))
     stop_owned(a)
-    save_new(DOC / 'DEADLINE_REACHED.json',dict(epoch=time.time(),exact_owned_units_stopped=True))
+    save_new(RECEIPTS / 'DEADLINE_REACHED.json',dict(epoch=time.time(),exact_owned_units_stopped=True))
 
 
 if __name__ == '__main__':

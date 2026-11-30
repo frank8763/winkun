@@ -2,16 +2,17 @@
   "state": "REGISTERED",
   "epoch": 1795998961.6889021,
   "id": "T768_OVERLAP_SUPPORT_QUALIFICATION",
-  "authorization_sha256": "42061831e65bbc8c554c269e8b34be3abc5094c651226fdac546a73be93c4873",
+  "authorization_sha256": "4c88b3eeab6b74e85937de58e6a62754ba5c84a790f6662b76e05b2bc5b7fb38",
   "units": {
-    "main": "stage-t768-qualification.service",
-    "audit": "stage-t768-qualification-audit.service",
+    "main": "stage-t768-qualification-science.service",
+    "audit": "stage-t768-qualification-science-audit.service",
     "transport": "stage-t768-qualification-sync.service",
-    "driver": "stage-t768-qualification-driver.service",
-    "deadline": "stage-t768-qualification-deadline.service",
-    "awake": "stage-t768-qualification-awake.service",
+    "driver": "stage-t768-qualification-science-driver.service",
+    "deadline": "stage-t768-qualification-science-deadline.service",
+    "awake": "stage-t768-qualification-science-awake.service",
     "preflight": "stage-t768-qualification-preflight.service",
-    "preflight_corrected": "stage-t768-qualification-preflight2.service"
+    "preflight_corrected": "stage-t768-qualification-preflight2.service",
+    "preflight_final": "stage-t768-qualification-preflight3.service"
   },
   "exited_previous_units": [
     "stage-completed-evidence-sync.service",
@@ -621,5 +622,8 @@
     "timing": "Recorded after the corrected zero-native preflight exited, before main/independent scientific launches. Original preflight unit was registered before launch; corrected unit suffix was omitted from registry until this reconciliation. This is not retroactively claimed as prelaunch registration.",
     "actual_state": "inactive/PID0",
     "scope": "Baseline loader and 4 synthetic steps only; no candidate/data-cache/native/optimizer"
-  }
+  },
+  "engineering_attempts_exited_and_retained": true,
+  "scientific_construction_not_yet_started": true,
+  "updated_before_final_preflight_and_scientific_launch_epoch": 1795999186.7565262
 }

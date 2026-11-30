@@ -11,19 +11,20 @@
   "user_approved_new_audit_cap": true,
   "user_approved_new_storage_caps": true,
   "units": {
-    "main": "stage-t768-qualification.service",
-    "audit": "stage-t768-qualification-audit.service",
+    "main": "stage-t768-qualification-science.service",
+    "audit": "stage-t768-qualification-science-audit.service",
     "transport": "stage-t768-qualification-sync.service",
-    "driver": "stage-t768-qualification-driver.service",
-    "deadline": "stage-t768-qualification-deadline.service",
-    "awake": "stage-t768-qualification-awake.service",
+    "driver": "stage-t768-qualification-science-driver.service",
+    "deadline": "stage-t768-qualification-science-deadline.service",
+    "awake": "stage-t768-qualification-science-awake.service",
     "preflight": "stage-t768-qualification-preflight.service",
-    "preflight_corrected": "stage-t768-qualification-preflight2.service"
+    "preflight_corrected": "stage-t768-qualification-preflight2.service",
+    "preflight_final": "stage-t768-qualification-preflight3.service"
   },
   "units_registered": false,
   "input_manifest": {
     "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/docs/overnight_20261130_1201/DAYTIME_INPUT_MANIFEST.json",
-    "sha256": "19468e44b1e9d0cf4143ac046242cb6a970b26ccc93e83e0400d3c00c81f3446"
+    "sha256": "3e0585dd49ada5b4ec39a482c28327c420bee924d2bde9889565ac071e1f8e7e"
   },
   "setup_seconds": 600,
   "main_seconds": 2400,
@@ -65,5 +66,23 @@
   "daytime_supervised": true,
   "total_science_conservative_after_this_root": 94520,
   "total_audit_conservative_after_this_root": 31740,
-  "no_old_root_resurrection": true
+  "no_old_root_resurrection": true,
+  "engineering_preparation_original_units": {
+    "main": "stage-t768-qualification.service",
+    "audit": "stage-t768-qualification-audit.service",
+    "transport": "stage-t768-qualification-sync.service",
+    "driver": "stage-t768-qualification-driver.service",
+    "deadline": "stage-t768-qualification-deadline.service",
+    "awake": "stage-t768-qualification-awake.service",
+    "preflight": "stage-t768-qualification-preflight.service",
+    "preflight_corrected": "stage-t768-qualification-preflight2.service"
+  },
+  "scientific_output_subdirectory": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t768_overlap_support_qualification/scientific",
+  "preconstruction_engineering_correction": {
+    "candidate_constructions_before": 0,
+    "solves_before": 0,
+    "original_fixed_bounds_unchanged": true,
+    "old_engineering_actions_charged_to_setup600": true,
+    "no_post_scientific_gate_retry": true
+  }
 }

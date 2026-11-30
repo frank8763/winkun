@@ -21,7 +21,8 @@ import traceback
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 DOC = ROOT / 'stage/docs/overnight_20261130_1201'
-OUT = ROOT / 'stage/runs/t768_overlap_support_qualification'
+ROOTOUT = ROOT / 'stage/runs/t768_overlap_support_qualification'
+OUT = ROOTOUT / 'scientific'
 ID = 'T768_OVERLAP_SUPPORT_QUALIFICATION'
 MARGIN = 128 * 2**20
 
@@ -121,7 +122,7 @@ class Contract:
             return
         self.last_scan = time.monotonic()
         assert sha(self.auth_path) == self.auth_sha
-        assert logical_used(OUT) < self.auth['own_bytes']
+        assert logical_used(ROOTOUT) < self.auth['own_bytes']
         total = logical_used(ROOT / 'stage/runs')
         assert total < self.auth['global_hard_bytes']
         assert total + MARGIN < self.auth['admission_bytes']
@@ -151,6 +152,10 @@ def action(mode, authorization):
         torch = A.torch
         torch.set_num_threads(1)
         torch.use_deterministic_algorithms(True)
+        # Historical scientific imports set their own Stage mask. Restore the
+        # narrower registered mask before cache/model work, then verify it.
+        os.sched_setaffinity(0, {15})
+        assert os.sched_getaffinity(0) == {15}
         assert not torch.cuda.is_initialized()
         # Any accidental expansion of scope fails before an integration/update.
         def forbidden(*args, **kwargs):
