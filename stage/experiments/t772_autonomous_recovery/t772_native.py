@@ -2,8 +2,8 @@
 import time
 from pathlib import Path
 
-import common as C
-import model as M
+import t772_common as C
+import t772_model as M
 import t771_native as Existing
 
 np, torch, digest = M.np, M.torch, M.digest

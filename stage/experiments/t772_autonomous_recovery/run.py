@@ -6,9 +6,9 @@ import os
 import time
 import traceback
 
-import common as C
-import model as M
-import native as N
+import t772_common as C
+import t772_model as M
+import t772_native as N
 
 np, torch, digest = M.np, M.torch, M.digest
 spec = importlib.util.spec_from_file_location('t772_pool', C.ROOT / 'stage/experiments/t769_overlap_support_native/run.py')

@@ -2,7 +2,7 @@
 import gzip
 import io
 
-import common as C
+import t772_common as C
 import t769_native as Native
 
 A = Native.A

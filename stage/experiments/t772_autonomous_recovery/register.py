@@ -2,7 +2,7 @@
 from pathlib import Path
 import time
 
-import common as C
+import t772_common as C
 
 
 def main():
