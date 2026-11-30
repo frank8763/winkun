@@ -20,6 +20,7 @@ PATHS = [path.relative_to(P.ROOT) for path in (
     P.HERE, P.DOC, P.PANEL, P.DESIGN / 'OLD_RETENTION_PROTOCOL.md')]
 REGISTRY = P.NIGHT / 'REGISTERED_UNITS.json'
 LEDGER = P.NIGHT / 'LEDGER.json'
+RESUMED_SUPERVISOR = 'stage-night-t787-admission-resume.service'
 
 
 def launch():
@@ -100,12 +101,17 @@ def transport():
 
 def supervise():
     a = P.read(P.DOC / 'AUTHORIZATION.json')
-    assert P.SUPERVISOR in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
+    resumed = (P.DOC / 'ADMISSION_RESUME.json').exists()
+    supervisor = RESUMED_SUPERVISOR if resumed else P.SUPERVISOR
+    assert supervisor in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=P.ROOT, text=True).strip()
-    assert head == P.read(P.DOC / 'SOURCE_REMOTE_RECEIPT.json')['commit']
+    source = 'RESUME_SOURCE_REMOTE_RECEIPT.json' if resumed else 'SOURCE_REMOTE_RECEIPT.json'
+    assert head == P.read(P.DOC / source)['commit']
     error = None
     try:
-        Night.Resources.require_available()
+        while Night.Resources.snapshot()['overlap']:
+            assert time.time() + 405 < a['native_stop'], 'Phase overlap persisted to native cutoff'
+            time.sleep(5)
         phase('main', a['native_stop'])
         assert P.read(P.OUT / 'PREFLIGHT.json')['state'] == 'PASS'
         phase('audit', a['absolute_end'])
@@ -148,5 +154,39 @@ def supervise():
     Night.publish('Publish T787 evidence readback and final receipts', PATHS)
 
 
+def resume_admission():
+    with (P.DOC / 'launch.lock').open('a+b') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        Night.controls()
+        Night.exited([P.SUPERVISOR, RESUMED_SUPERVISOR, *P.UNITS.values()])
+        assert not (P.DOC / 'ADMISSION_RESUME.json').exists()
+        assert not (P.DOC / 'ACTUAL_MAIN_LAUNCH.json').exists() and not P.OUT.exists()
+        original = P.read(P.DOC / 'RESULTS.json')
+        assert original['results'] is None and original['preflight'] is None
+        assert 'Stage admission waits for physically separate CPU resources' in original['error']
+        a = P.read(P.DOC / 'AUTHORIZATION.json')
+        assert time.time() + 405 < a['native_stop']
+        retained = P.DOC / 'initial_resource_deferral'
+        retained.mkdir()
+        for filename in ('RESULTS.json', 'RESULTS.md', 'POST_FINALIZER_CHECK.json'):
+            (P.DOC / filename).rename(retained / filename)
+        registry = P.read(REGISTRY)
+        registry['queue_supervisor_units'].append(RESUMED_SUPERVISOR)
+        Night.save(REGISTRY, registry)
+        P.save(P.DOC / 'ADMISSION_RESUME.json', dict(epoch=time.time(), original_physics=0,
+              original_reset_calls=0, original_candidate_launches=0, science_and_transport_uncharged=True,
+              source_failure='Phase overlap deferred the initial supervisor before any action',
+              supervisor=RESUMED_SUPERVISOR, native_stop=a['native_stop'],
+              no_additional_science_slots=True))
+        head = Night.publish('Wait for Stage physical-core isolation before first T787 evaluation',
+                             PATHS + [REGISTRY.relative_to(P.ROOT)])
+        P.save(P.DOC / 'RESUME_SOURCE_REMOTE_RECEIPT.json', dict(commit=head, lsremote_verified=True))
+        runtime = a['absolute_end'] - time.time() - 5
+        actual = Night.start(RESUMED_SUPERVISOR, runtime, '15', '15', '384M',
+                            ['/usr/bin/python3', str(P.HERE / 'control.py'), 'supervise'], 'admission_resume')
+        print(json.dumps(actual, indent=2))
+
+
 if __name__ == '__main__':
-    {'launch': launch, 'supervise': supervise, 'transport': transport}[sys.argv[1]]()
+    {'launch': launch, 'resume': resume_admission, 'supervise': supervise,
+     'transport': transport}[sys.argv[1]]()
