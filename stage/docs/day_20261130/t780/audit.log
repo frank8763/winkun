@@ -1,0 +1,20 @@
+Fit ready {'decisions': 390, 'nonzero_label_centers': 389, 'rank': 132, 'rank_cutoff': 8.637535131583718e-14, 'min_protected_distance': 0.10803257761468286, 'weights_sha': '581e771457a7544657cb568c0840448e78b4df7a28639b78609e91e5a03b0afb', 'geometry_sha': '02b0cb81b3521898cfaa5c117bdfd9f0c46957a36220dfcdb76ea86921c13d48'}
+Retention passed {'passed': True, 'rows': 84451, 'histories': 410, 'carry_exact': True, 'gate_exact_zero': True, 'command_bits_exact': True, 'signed_zero_checked': True, 'commands_sha256': 'c6aa970bf3ad7fb7ce39489ad069eb8e3be9da6f74dad6dcf4f3708c7db36f97'}
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 295, in <module>
+    entry()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 287, in entry
+    run(mode)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 254, in run
+    queries[str(number)],latency[str(number)] = query_report(model,ctx,data,features,bases,True)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 198, in query_report
+    ref,r,j,g = model.command(base,feature[None])
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 75, in command
+    geometry = self.values(feature)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 63, in values
+    d, i = nearest(z,self.protection,self.block)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 26, in nearest
+    C.guard()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/t780_common.py", line 21, in guard
+    assert time.time() < float(os.environ['T780_ACTION_STOP']), 'T780 fixed cutoff'
+AssertionError: T780 fixed cutoff

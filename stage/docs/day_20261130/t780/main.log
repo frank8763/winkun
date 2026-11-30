@@ -1,0 +1,12 @@
+Fit ready {'decisions': 390, 'nonzero_label_centers': 389, 'rank': 132, 'rank_cutoff': 8.637535131583718e-14, 'min_protected_distance': 0.10803257761468286, 'weights_sha': '581e771457a7544657cb568c0840448e78b4df7a28639b78609e91e5a03b0afb', 'geometry_sha': '02b0cb81b3521898cfaa5c117bdfd9f0c46957a36220dfcdb76ea86921c13d48'}
+Retention passed {'passed': True, 'rows': 84451, 'histories': 410, 'carry_exact': True, 'gate_exact_zero': True, 'command_bits_exact': True, 'signed_zero_checked': True, 'commands_sha256': 'c6aa970bf3ad7fb7ce39489ad069eb8e3be9da6f74dad6dcf4f3708c7db36f97'}
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 286, in <module>
+    entry()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 278, in entry
+    run(mode)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 244, in run
+    data,features,bases = replay(q,C.ROOT/f'stage/runs/t769_overlap_support_native/record_{number:03d}_candidate.npz')
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t780_query_dependent_preflight/run.py", line 89, in replay
+    features, bases = M.trace(q,data,data['base_command'],C.guard)
+KeyError: 'base_command'
