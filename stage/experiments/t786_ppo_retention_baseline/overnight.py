@@ -24,6 +24,8 @@ NIGHT=Night.NIGHT
 MODES=('preflight','main','audit','sync')
 SECONDS=dict(preflight=120,main=720,audit=300,sync=180)
 UNITS={m:f'stage-night-t786-{m}.service' for m in MODES}
+SCIENCE_SYNC='stage-night-t786-science-sync.service'
+RECOVERY='stage-night-t786-recovery.service'
 SUPERVISOR='stage-night-t786-supervisor.service'
 LIMIT=15*2**20
 LOCK_PATHS=[HERE.relative_to(ROOT),DOC.relative_to(ROOT),
@@ -167,35 +169,45 @@ def action(mode, hard_stop, require_cpu=True):
     exited(list(UNITS.values()))
     end=time.time()+SECONDS[mode]
     env={'STAGE_NIGHT_ACTION_STOP':end}
+    unit=SCIENCE_SYNC if mode=='sync' and (DOC/'ENGINEERING_RECOVERY.json').exists() else UNITS[mode]
     if mode=='sync':
-        save(DOC/'evidence_sync/AUTHORIZATION.json',dict(transport_stop=end,unit=UNITS[mode]))
+        sync_root=DOC/'science_backup' if unit==SCIENCE_SYNC else DOC
+        save(sync_root/'evidence_sync/AUTHORIZATION.json',dict(transport_stop=end,unit=unit))
         cmd=['/usr/bin/python3',str(HERE/'overnight.py'),'transport']
     else:
         script='preflight.py' if mode=='preflight' else 'run.py'
         cmd=[str(ROOT/'run_stage.sh'),str(HERE/script),'reset' if mode=='preflight' else mode]
-    launch=start(UNITS[mode],end-time.time(),'14' if mode in ('main','audit') else '15',
+    launch=start(unit,end-time.time(),'14' if mode in ('main','audit') else '15',
                  '8-9 14-15' if mode=='main' else '8 14-15' if mode=='preflight'
                  else '14-15' if mode=='audit' else '15',
                  '512M' if mode=='sync' else '6G',cmd,mode,env)
-    wait(UNITS[mode],launch,end,mode)
+    wait(unit,launch,end,mode)
 
 
 def transport():
     import transport as Existing
-    Existing.C.DOC=DOC
-    Existing.C.OUT=OUT
-    Existing.C.IDENTIFIER='t786'
+    recovery=(DOC/'ENGINEERING_RECOVERY.json').exists()
+    Existing.C.DOC=DOC/'science_backup' if recovery else DOC
+    Existing.C.IDENTIFIER='t786-science' if recovery else 't786'
+    if recovery:
+        class NewEvidence:
+            def rglob(self, pattern):
+                yield from (p for p in OUT.rglob(pattern) if not p.relative_to(OUT).parts[0]=='preflight')
+        Existing.C.OUT=NewEvidence()
+    else:
+        Existing.C.OUT=OUT
     Existing.C.exited=exited
     Existing.main()
 
 
 def validate_backup():
-    sync=DOC/'evidence_sync'
+    recovery=(DOC/'ENGINEERING_RECOVERY.json').exists()
+    sync=(DOC/'science_backup' if recovery else DOC)/'evidence_sync'
     assert read(sync/'PROGRESS.json')['state']=='COMPLETE'
     idx=read(sync/'REMOTE_INDEX_RECEIPT.json')
     assert idx['state']=='FULL_REMOTE_INDEX_READBACK_VERIFIED'
     inv=read(sync/'INVENTORY.json')['files']
-    assert {r['path'] for r in inv}=={str(p.relative_to(ROOT)) for p in OUT.rglob('*') if p.is_file()}
+    assert {r['path'] for r in inv}=={str(p.relative_to(ROOT)) for p in OUT.rglob('*') if p.is_file() and (not recovery or p.relative_to(OUT).parts[0]!='preflight')}
     return dict(state='FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED',paths=len(inv),
                 bytes=sum(r['bytes'] for r in inv),index=idx,
                 release=read(sync/'RESTORE_INDEX.json')['release'],originals_deleted=0)
@@ -204,13 +216,15 @@ def validate_backup():
 def supervise():
     from subprocess import check_output
     auth=read(DOC/'AUTHORIZATION.json')
-    assert SUPERVISOR in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
-    head=read(DOC/'SOURCE_REMOTE_RECEIPT.json')['commit']
+    recovery=(DOC/'ENGINEERING_RECOVERY.json').exists()
+    assert (RECOVERY if recovery else SUPERVISOR) in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
+    head=read(DOC/('RECOVERY_SOURCE_REMOTE_RECEIPT.json' if recovery else 'SOURCE_REMOTE_RECEIPT.json'))['commit']
     assert check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==head
     error=None
     try:
-        action('preflight',auth['learning_stop'])
-        receipt=json.loads((DOC/'preflight.log').read_text())
+        if not recovery:
+            action('preflight',auth['learning_stop'])
+        receipt=preflight_receipt()
         assert receipt['reset_checks']==8 and receipt['physics']==receipt['optimizer']==0
         action('main',auth['learning_stop'])
         action('audit',auth['learning_stop'])
@@ -238,7 +252,7 @@ def supervise():
     except Exception:
         save(DOC/'BACKUP_INCOMPLETE.json',dict(error=traceback.format_exc(),originals_deleted=0))
     exited(list(UNITS.values()))
-    save(DOC/'POST_FINALIZER_CHECK.json',dict(phase_units={u:show(u) for u in UNITS.values()},
+    save(DOC/'POST_FINALIZER_CHECK.json',dict(phase_units={u:show(u) for u in [*UNITS.values(), SCIENCE_SYNC]},
          backup_complete=(DOC/'EVIDENCE_REMOTE_RECEIPT.json').exists(),science_complete=audited))
     publish('Publish T786 closed-run and backup verification receipts')
 
@@ -253,5 +267,51 @@ def launch():
         print(json.dumps(state,indent=2))
 
 
+def preflight_receipt():
+    log=(DOC/'preflight.log').read_text()
+    return json.loads(log[log.rfind('{'):])
+
+
+def recover():
+    with (DOC/'launch.lock').open('a+b') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        night=read(NIGHT/'AUTHORIZATION.json')
+        controls()
+        registry=read(NIGHT/'REGISTERED_UNITS.json')
+        exited(registry['units']+[SUPERVISOR,RECOVERY])
+        assert not (DOC/'ENGINEERING_RECOVERY.json').exists()
+        assert not (DOC/'ACTUAL_MAIN_LAUNCH.json').exists() and not (OUT/'main_start.json').exists()
+        assert read(DOC/'ACTUAL_PREFLIGHT_EXIT.json')['Result']=='success'
+        receipt=preflight_receipt()
+        assert receipt['reset_checks']==8 and receipt['physics']==receipt['optimizer']==0
+        assert read(DOC/'evidence_sync/PROGRESS.json')['state']=='COMPLETE'
+        # Keep the prep-only closure, including the successful readback; science is new evidence.
+        prep=DOC/'preflight_only_closure'
+        prep.mkdir()
+        for name in ('RESULTS.json','RESULTS.md','EVIDENCE_REMOTE_RECEIPT.json','POST_FINALIZER_CHECK.json',
+                     'ACTUAL_SYNC_LAUNCH.json','ACTUAL_SYNC_EXIT.json'):
+            (DOC/name).rename(prep/name)
+        ledger=read(NIGHT/'LEDGER.json')
+        ledger['transport_reserved_s']+=180
+        assert ledger['transport_reserved_s']<=night['new_transport_reserve_s']
+        next(r for r in ledger['roots'] if r['id']=='T786')['transport_s']+=180
+        registry['units'].append(SCIENCE_SYNC)
+        registry['owners'][SCIENCE_SYNC]='all'
+        registry['queue_supervisor_units'].append(RECOVERY)
+        save(NIGHT/'LEDGER.json',ledger)
+        save(NIGHT/'REGISTERED_UNITS.json',registry)
+        save(DOC/'ENGINEERING_RECOVERY.json',dict(preflight=receipt,preflight_not_repeated=True,
+             cause='Simulator stdout preceded the engineering preflight JSON footer',
+             original_science_launched=False,prep_bytes_already_verified=True,additional_transport_s=180))
+        auth=read(DOC/'AUTHORIZATION.json')
+        save(DOC/'science_backup/AUTHORIZATION.json',dict(auth,units=dict(UNITS,sync=SCIENCE_SYNC)))
+        head=publish('Reuse passed T786 preflight after receipt parsing error',
+                     LOCK_PATHS+[p.relative_to(ROOT) for p in (NIGHT/'LEDGER.json',NIGHT/'REGISTERED_UNITS.json')])
+        save(DOC/'RECOVERY_SOURCE_REMOTE_RECEIPT.json',dict(commit=head,lsremote_verified=True))
+        state=start(RECOVERY,night['all_stop']-time.time()-10,'15','15','384M',
+                    ['/usr/bin/python3',str(HERE/'overnight.py'),'supervise'],'recovery')
+        print(json.dumps(state,indent=2))
+
+
 if __name__=='__main__':
-    {'launch':launch,'supervise':supervise,'transport':transport}[sys.argv[1]]()
+    {'launch':launch,'recover':recover,'supervise':supervise,'transport':transport}[sys.argv[1]]()
