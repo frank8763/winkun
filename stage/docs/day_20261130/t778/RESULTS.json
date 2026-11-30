@@ -1,0 +1,434 @@
+{
+  "state": "VERIFIED",
+  "science_source": "69ce4d36c52df32901585036986a5794e8f6bf3a",
+  "summary": {
+    "anchor": {
+      "lookup": {
+        "outcome": "安全到达",
+        "safe": true,
+        "physics": 37214
+      }
+    },
+    "A": {
+      "base": {
+        "outcome": "碰撞",
+        "safe": false,
+        "physics": 22531
+      },
+      "lookup": {
+        "outcome": "碰撞",
+        "safe": false,
+        "physics": 22531
+      },
+      "student": {
+        "outcome": "碰撞",
+        "safe": false,
+        "physics": 22531
+      }
+    },
+    "B": {
+      "base": {
+        "outcome": "碰撞",
+        "safe": false,
+        "physics": 21307
+      },
+      "student": {
+        "outcome": "安全到达",
+        "safe": true,
+        "physics": 37987
+      },
+      "lookup": {
+        "outcome": "安全到达",
+        "safe": true,
+        "physics": 37214
+      }
+    }
+  },
+  "preflight": {
+    "state": "PASS",
+    "physics": 0,
+    "commands": 7,
+    "initials": {
+      "anchor": {
+        "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+        "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+        "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "pose": [
+          -0.022999999999999583,
+          6.8,
+          -2.3439771854283844
+        ],
+        "obstacle_x": 0.899999976158142
+      },
+      "A": {
+        "packet_hash": "144f30750808ecbaa85f905f78102fff0252894b8cf8bfc5973b7647bad86fff",
+        "native_hash": "229262f09b2059eb651e800601682c4b95dad9012f12609dbd6ef71c4ea8576f",
+        "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "pose": [
+          -0.022999999999999583,
+          6.8,
+          -2.331759880664424
+        ],
+        "obstacle_x": 0.899999976158142
+      },
+      "B": {
+        "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+        "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+        "scene": "a7201a6a1ea6e8d77235421eddbf16cfe04f281cfeec33de712d14ba4e7bfc74",
+        "pose": [
+          -0.022999999999999583,
+          6.8,
+          -2.3439771854283844
+        ],
+        "obstacle_x": 0.922999976158142
+      }
+    },
+    "record_upper_bytes": 1449140,
+    "safe_reset_cancellations": 3
+  },
+  "main": {
+    "state": "COMPLETE",
+    "records": [
+      {
+        "number": 0,
+        "physics": 37214,
+        "collision": false,
+        "success": true,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 0.19978428916991126,
+        "full_payload_digest": "6fb6753a3719dc6dfc76be715a2be3afc04827c6f66e84f5cbcc9ffe3784c3a3",
+        "array_digest": "530aef97c2093ef729ed2e1658c0ffabc117b76ea05fc94ee7a7d9217ee5f42a",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_00.npz",
+        "sha256": "be5f0f1cac2c41da86129175e3eb16f0bac2676712642db78440456e01bb0460",
+        "case": "anchor",
+        "arm": "lookup",
+        "initial": {
+          "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+          "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+          "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.3439771854283844
+          ],
+          "obstacle_x": 0.899999976158142
+        },
+        "native_seconds": 20.701643684999
+      },
+      {
+        "number": 1,
+        "physics": 21307,
+        "collision": true,
+        "success": false,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 5.558596545043962,
+        "full_payload_digest": "08d596258c2d33c62fa04b6d89596d702bb01f886f812c30505090e2b728e047",
+        "array_digest": "239a065492a368b8e1a2e85300a8e65c6e4f111c0c5a817b10e9837844d0d682",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_01.npz",
+        "sha256": "019e6a5ddea2d7d1f5c975b392bd6922bf1732fbf53275e0a3d382c363543b88",
+        "case": "B",
+        "arm": "base",
+        "initial": {
+          "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+          "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+          "scene": "a7201a6a1ea6e8d77235421eddbf16cfe04f281cfeec33de712d14ba4e7bfc74",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.3439771854283844
+          ],
+          "obstacle_x": 0.922999976158142
+        },
+        "native_seconds": 11.843510235001304
+      },
+      {
+        "number": 2,
+        "physics": 37987,
+        "collision": false,
+        "success": true,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 0.1996732856227383,
+        "full_payload_digest": "0ecbf99a1800f6a920ea554ee374f86286d888cb001708b303afad37df9f36f8",
+        "array_digest": "ebebddde5e3caf4c8f191e9d5c4f6ea8163aa0ef24d4f58e43db0924cc1746a9",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_02.npz",
+        "sha256": "b44a2e03e39dfef670f0a238d28bb6a6796042d7b866051a4e62e7e75d1fb81f",
+        "case": "B",
+        "arm": "student",
+        "initial": {
+          "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+          "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+          "scene": "a7201a6a1ea6e8d77235421eddbf16cfe04f281cfeec33de712d14ba4e7bfc74",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.3439771854283844
+          ],
+          "obstacle_x": 0.922999976158142
+        },
+        "native_seconds": 22.76849926000068
+      },
+      {
+        "number": 3,
+        "physics": 37214,
+        "collision": false,
+        "success": true,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 0.19978428916991126,
+        "full_payload_digest": "efd53f4570b140e50a5e2c5148592a725cf7334fe457a83049fe9787f170fa0d",
+        "array_digest": "f2dac361746253e185542a1a7e52a2ca78d55448ce82dceb43e2114bf2023abc",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_03.npz",
+        "sha256": "4a0c646e70bf5edf1266a1d3455e7c36b2e8b5709838edec6ec1c357b967827d",
+        "case": "B",
+        "arm": "lookup",
+        "initial": {
+          "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+          "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+          "scene": "a7201a6a1ea6e8d77235421eddbf16cfe04f281cfeec33de712d14ba4e7bfc74",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.3439771854283844
+          ],
+          "obstacle_x": 0.922999976158142
+        },
+        "native_seconds": 21.095837403998303
+      },
+      {
+        "number": 4,
+        "physics": 22531,
+        "collision": true,
+        "success": false,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 5.560340087652714,
+        "full_payload_digest": "3a6cf08a0b1cdbfb71bfd22bdc88ee53e8e0cd55a3f5b07d5319111c37671dff",
+        "array_digest": "528476dc8ef130909e541caacca65f758ae5c4e78dce98a6fed1496a5746bd3b",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_04.npz",
+        "sha256": "50e02ae25811d790e0d5b5e7f97c509f944269f03c3c6db8105bc9d133028bf7",
+        "case": "A",
+        "arm": "base",
+        "initial": {
+          "packet_hash": "144f30750808ecbaa85f905f78102fff0252894b8cf8bfc5973b7647bad86fff",
+          "native_hash": "229262f09b2059eb651e800601682c4b95dad9012f12609dbd6ef71c4ea8576f",
+          "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.331759880664424
+          ],
+          "obstacle_x": 0.899999976158142
+        },
+        "native_seconds": 12.959231603999797
+      },
+      {
+        "number": 5,
+        "physics": 22531,
+        "collision": true,
+        "success": false,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 5.560340087652714,
+        "full_payload_digest": "3a6cf08a0b1cdbfb71bfd22bdc88ee53e8e0cd55a3f5b07d5319111c37671dff",
+        "array_digest": "528476dc8ef130909e541caacca65f758ae5c4e78dce98a6fed1496a5746bd3b",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_05.npz",
+        "sha256": "50e02ae25811d790e0d5b5e7f97c509f944269f03c3c6db8105bc9d133028bf7",
+        "case": "A",
+        "arm": "lookup",
+        "initial": {
+          "packet_hash": "144f30750808ecbaa85f905f78102fff0252894b8cf8bfc5973b7647bad86fff",
+          "native_hash": "229262f09b2059eb651e800601682c4b95dad9012f12609dbd6ef71c4ea8576f",
+          "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.331759880664424
+          ],
+          "obstacle_x": 0.899999976158142
+        },
+        "native_seconds": 13.07627838299959
+      },
+      {
+        "number": 6,
+        "physics": 22531,
+        "collision": true,
+        "success": false,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 5.560340087652714,
+        "full_payload_digest": "3a6cf08a0b1cdbfb71bfd22bdc88ee53e8e0cd55a3f5b07d5319111c37671dff",
+        "array_digest": "32d943d0b82afd1c769110cc7b0bb7c65c07f0de0009ab0af47e611111280aa0",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_06.npz",
+        "sha256": "cd4f412ed3e2d84fb52f556c306d51be5d532c0944b65e478cdb7897ebcd7127",
+        "case": "A",
+        "arm": "student",
+        "initial": {
+          "packet_hash": "144f30750808ecbaa85f905f78102fff0252894b8cf8bfc5973b7647bad86fff",
+          "native_hash": "229262f09b2059eb651e800601682c4b95dad9012f12609dbd6ef71c4ea8576f",
+          "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.331759880664424
+          ],
+          "obstacle_x": 0.899999976158142
+        },
+        "native_seconds": 12.699404566999874
+      },
+      {
+        "number": 7,
+        "physics": 37987,
+        "collision": false,
+        "success": true,
+        "timeout": false,
+        "boundary": false,
+        "complete": true,
+        "remaining_m": 0.1996732856227383,
+        "full_payload_digest": "0ecbf99a1800f6a920ea554ee374f86286d888cb001708b303afad37df9f36f8",
+        "array_digest": "ebebddde5e3caf4c8f191e9d5c4f6ea8163aa0ef24d4f58e43db0924cc1746a9",
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t778_a_distillation_transfer/attempt_07.npz",
+        "sha256": "b44a2e03e39dfef670f0a238d28bb6a6796042d7b866051a4e62e7e75d1fb81f",
+        "case": "B",
+        "arm": "student",
+        "initial": {
+          "packet_hash": "7d3ed8baf2ca8af4202a19092ce50ee73c43976e67e6e41f72b46665fa993390",
+          "native_hash": "7fa0bca83a1b3e8b7b3283790e5aa1ff67893d31b6b57578b5a95c29e0608523",
+          "scene": "a7201a6a1ea6e8d77235421eddbf16cfe04f281cfeec33de712d14ba4e7bfc74",
+          "pose": [
+            -0.022999999999999583,
+            6.8,
+            -2.3439771854283844
+          ],
+          "obstacle_x": 0.922999976158142
+        },
+        "native_seconds": 21.551966962000733
+      }
+    ],
+    "repeat_case": "B",
+    "physics": 239302,
+    "commands": 12,
+    "lookup_sha": "c467c1b2d6930be842f00bda02520c65e247b0beb10fe23712a2278f81e6a6cb",
+    "protected": {
+      "rows": 84070,
+      "old_causal_cache_rows": 83693,
+      "recent_shared_rows": 376,
+      "anchor_rows": 1,
+      "exact_zero": true
+    }
+  },
+  "audit": {
+    "state": "PASS",
+    "independent_old_gate": {
+      "rows": 84070,
+      "old_causal_cache_rows": 83693,
+      "recent_shared_rows": 376,
+      "anchor_rows": 1,
+      "exact_zero": true
+    },
+    "replay_decisions": 2398,
+    "records": 8,
+    "physics_added": 0,
+    "exact_repeat_case": "B",
+    "diagnostics": {
+      "A": {
+        "student": {
+          "baseline_gate_open": 0,
+          "baseline_counterfactual_changes": 0,
+          "first": null,
+          "native_effective_changes": 0,
+          "native_nontraining_effective_changes": 0,
+          "native_gate_open": 0
+        },
+        "lookup": {
+          "baseline_gate_open": 0,
+          "baseline_counterfactual_changes": 0,
+          "first": null,
+          "native_effective_changes": 0,
+          "native_nontraining_effective_changes": 0,
+          "native_gate_open": 0
+        }
+      },
+      "B": {
+        "student": {
+          "baseline_gate_open": 1,
+          "baseline_counterfactual_changes": 1,
+          "first": {
+            "decision": 2,
+            "prefix_physics": 100,
+            "gate": 1.0,
+            "nearest_scaled_distance": 0.0,
+            "base": [
+              0.9802279472351074,
+              -0.24031740427017212
+            ],
+            "candidate": [
+              0.9192572236061096,
+              -0.3012881577014923
+            ],
+            "pre_execution_adjustment": [
+              -0.060970723982969675,
+              -0.060970754771967034
+            ]
+          },
+          "native_effective_changes": 35,
+          "native_nontraining_effective_changes": 22,
+          "native_gate_open": 35
+        },
+        "lookup": {
+          "baseline_gate_open": 1,
+          "baseline_counterfactual_changes": 1,
+          "first": {
+            "decision": 2,
+            "prefix_physics": 100,
+            "gate": 1.0,
+            "nearest_scaled_distance": 0.0,
+            "base": [
+              0.9802279472351074,
+              -0.24031740427017212
+            ],
+            "candidate": [
+              0.9192572236061096,
+              -0.3012881577014923
+            ],
+            "pre_execution_adjustment": [
+              -0.0609707236289978,
+              -0.06097075343132019
+            ]
+          },
+          "native_effective_changes": 372,
+          "native_nontraining_effective_changes": 0,
+          "native_gate_open": 372
+        }
+      }
+    }
+  },
+  "student_gain": [
+    "B"
+  ],
+  "student_lost": [],
+  "lookup_anchor_safe": true,
+  "shared_fit_advantage": false,
+  "advantage_cases": [],
+  "B_student_matches_prior_A": {
+    "states": true,
+    "actions": true,
+    "native_xy": true,
+    "native_counts": true,
+    "end_flags": true
+  },
+  "costs_s": {
+    "preflight": 13.046499595999194,
+    "main": 92.37814403700031,
+    "audit": 13.106003739001608
+  }
+}
