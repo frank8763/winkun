@@ -1,7 +1,7 @@
 {
   "state": "REGISTERED_BEFORE_LAUNCH",
-  "authorization_sha256": "10b4a38a9824cd791ed7f6825a77ee915109c7d4ddf83190a0cfcd298a62f77a",
-  "input_manifest_sha256": "83f33739d5af2ccaf111a9c5d6e584a9bd97dcf7fd4e28bcaed5713009df5ecf",
+  "authorization_sha256": "799b81b116f176b867b202b4326519f6f5686f0b6411c504c60f4ba3c1c8752e",
+  "input_manifest_sha256": "c63737a5461c73b0f408f91278cd09a918b1f14767f1fff9aaf1ec950ce7e062",
   "input_count": 747,
   "units": {
     "preflight": "stage-t773-preflight.service",
@@ -10,5 +10,6 @@
     "sync": "stage-t773-sync.service"
   },
   "prior_units_PID0": 131,
-  "engineering_correction": "Legacy fullfield reset ignores obstacle-shift parameter. Apply exactly the registered +0.023m relative to the original actual obstacle in B only, refresh canonical history. Prior preflight 0 native, same deadline and 45s aggregate cap."
+  "engineering_correction": "Legacy fullfield reset ignores obstacle-shift parameter. Apply exactly the registered +0.023m relative to the original actual obstacle in B only, refresh canonical history. Prior preflight 0 native, same deadline and 45s aggregate cap.",
+  "history_refresh": "Refresh lidar sectors for B and retain factory reset witness metadata."
 }

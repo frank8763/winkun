@@ -231,13 +231,13 @@
     "sha256": "58019dd7ce12e1d5aec0f527a8d741e6b1ebb05481f21ef4498541f0721314d3"
   },
   "phase_latest_stop": {
-    "preflight": 1796021384.9254334,
-    "main": 1796021644.9254334,
-    "audit": 1796021709.9254334,
+    "preflight": 1796021498.8498654,
+    "main": 1796021743.8498654,
+    "audit": 1796021793.8498654,
     "sync": 1796021884.9254334
   },
-  "absolute_learning_stop": 1796021644.9254334,
-  "absolute_native_stop": 1796021644.9254334,
+  "absolute_learning_stop": 1796021743.8498654,
+  "absolute_native_stop": 1796021743.8498654,
   "absolute_all_stop": 1796021884.9254334,
   "science_reserved": 855,
   "audit_reserved": 40,
@@ -397,5 +397,7 @@
     "audit": "stage-t773-audit.service",
     "sync": "stage-t773-sync.service"
   },
-  "automatic_successor": false
+  "automatic_successor": false,
+  "schedule_correction_epoch": 1796021438.8498654,
+  "schedule_correction": "Reallocate implementation time that is still within 480 seconds to preflight recovery. Started preflight consumed 12.9065s. Previous retry attempted after local preflight slot expired and never launched. Fixed overall cutoff and science, audit, transfer and probe caps kept."
 }

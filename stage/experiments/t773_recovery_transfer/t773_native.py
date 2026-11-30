@@ -1,4 +1,5 @@
 """Canonical two-worker physics with the frozen observation/carry residual."""
+import collections
 import time
 
 import mujoco
@@ -47,7 +48,18 @@ def episode(p, request, owner, E, native, create, wrapper, guard, counts, index,
         assert np.array_equal(snapshot,runtime.integration(env))
         other = np.arange(env.model.ngeom)!=geom
         assert np.array_equal(original[other],env.model.geom_pos[other])
-        obs = wrapper.alternate(env,np.asarray(job['fullfield_goal_xy']),wrapper.get(env))
+        # Legacy frames provide genuine reset pose and time. Refresh only
+        # their lidar sectors for the actual displaced geometry.
+        poses, goals, times = wrapper.get(env)
+        frame = env._history_frame(env._lidar48(), *env._goal_state()[1:])
+        for history in env.history:
+            history[:8] = frame[:8]
+        wrapper.events[id(env)] = collections.deque(
+            [(history, pose.copy(), goal.copy(), float(stamp))
+             for history, pose, goal, stamp in zip(env.history, poses, goals, times, strict=True)],
+            maxlen=48,
+        )
+        obs = np.asarray(env._observation(update_history=False), np.float32)
         assert np.array_equal(snapshot,runtime.integration(env))
         return env,obs,actual
 
