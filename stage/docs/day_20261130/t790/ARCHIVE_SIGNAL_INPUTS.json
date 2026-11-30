@@ -1,0 +1,266 @@
+{
+  "state": "PROPOSED_METADATA_VERIFIED_NO_FORWARD",
+  "candidate": {
+    "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+    "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c"
+  },
+  "base_actor": {
+    "path": "stage/runs/t501_joint_command_repair/joint/proposal.pt.gz",
+    "sha256": "6c8cf7128cd096801aed3a20c672791bcfa64ca0c50cc7bf1c4e3e77bea18187"
+  },
+  "support_index": {
+    "path": "stage/docs/weekend_20261120_23/t672/SUPPORT_REVIEW.json",
+    "sha256": "c113921ba6c42cf0da417209a9ac12bb2d1a4fc3dd329ecf12c1e89362dcc141",
+    "bytes": 325822
+  },
+  "exclusion_source": {
+    "path": "stage/docs/day_20261130/t789/NEXT_FORGETTING_PANEL.json",
+    "sha256": "190b2323881c665f7565638fe7faccd19fcdf60eef88157334b43c162dcdd87d",
+    "bytes": 6146
+  },
+  "excluded_ids": [
+    "dev_task3_00",
+    "dev_task3_16",
+    "dev_task4_22",
+    "dev_task6_00",
+    "dev_task6_03",
+    "dev_task6_13",
+    "dev_task6_20",
+    "dev_task6_21",
+    "dev_task6_23",
+    "dev_task6_25",
+    "dev_task7_17",
+    "hold_task6_06",
+    "hold_task7_00",
+    "t502_field_sector0_offset1",
+    "t502_field_sector2_offset1",
+    "t502_field_sector3_offset2",
+    "t502_field_sector5_offset1",
+    "t502_field_sector7_offset2",
+    "wide117_80_dev6_RIGHT_00",
+    "wide117_8m_dev6_LEFT_25"
+  ],
+  "eligible_mixed_count": 36,
+  "independent_archived_episodes": 8,
+  "decisions_per_episode": 100,
+  "actor_forwards_per_role": 1600,
+  "native": 0,
+  "optimizer": 0,
+  "tasks": [
+    {
+      "id": "dev_task6_04",
+      "eligible_pool": [
+        "dev_task6_04",
+        "dev_task6_09",
+        "dev_task6_10",
+        "dev_task6_12",
+        "dev_task6_17",
+        "dev_task6_22",
+        "dev_task6_24"
+      ],
+      "nominal_reference": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/ffe24881b2f31c646d814943f9d7a42934db76c0a242efd8a68f30ef0d85983c.npz",
+        "sha256": "ffe24881b2f31c646d814943f9d7a42934db76c0a242efd8a68f30ef0d85983c",
+        "bytes": 220053
+      },
+      "independent_audit": {
+        "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/audit.json",
+        "sha256": "7be3da5a4a92864b3d1e1663fc16049d51a20f845b3c22e515b5b7d0f66f5dee",
+        "bytes": 170
+      },
+      "case_index": {
+        "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/cases.jsonl.gz",
+        "sha256": "2887cba396f87758282511649bfaac3d5bd77fc7beec5212123242e684e4823c",
+        "bytes": 1117321
+      },
+      "samples": [
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/episodes/0104_frozen_fresh.npz",
+            "sha256": "b77c7b593c3266302bbf1796a57d6affbed8c35c2c708c9fcb618be1c3247b32",
+            "bytes": 215722
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/evaluation/0356_frozen_exact.npz",
+            "sha256": "531b13c9f5435c6fb84f3a9a9dedb3f01724070f3b2bacf6c04be67a27919314",
+            "bytes": 2071
+          },
+          "distinct_seed": [
+            67220261120,
+            5,
+            104
+          ],
+          "outcome": "SAFE_GOAL",
+          "decisions": 195,
+          "physics": 19433
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/episodes/0105_frozen_fresh.npz",
+            "sha256": "860266d8cfa0e4fbe23e3864ccf65672b24807966d0534e36b0967c5af986f6d",
+            "bytes": 228925
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/evaluation/0357_frozen_exact.npz",
+            "sha256": "620111256650f9cfde0f12937768f8b5e112a98ea968dcee9402ea5d46477cd3",
+            "bytes": 2167
+          },
+          "distinct_seed": [
+            67220261120,
+            5,
+            105
+          ],
+          "outcome": "SAFE_GOAL",
+          "decisions": 208,
+          "physics": 20731
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/episodes/0106_frozen_fresh.npz",
+            "sha256": "ce49a06ed86366e189badfcdf23ca18fed067dca8babaf394ffa5ed9882aa8ae",
+            "bytes": 156875
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/evaluation/0358_frozen_exact.npz",
+            "sha256": "f44daad1dfe18bfd41e35a7f4847cee20291d231faa1103de1f9f3eacd9a0d4c",
+            "bytes": 1647
+          },
+          "distinct_seed": [
+            67220261120,
+            5,
+            106
+          ],
+          "outcome": "COLLISION",
+          "decisions": 138,
+          "physics": 13749
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/episodes/0107_frozen_fresh.npz",
+            "sha256": "f00260ddd70d4ff3b4ba84132711fb803d2f9dc31d09d6e39728f515b5d04870",
+            "bytes": 158012
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_05/evaluation/0359_frozen_exact.npz",
+            "sha256": "748aec8170381457ee4f8adb54a9d36ce3ec443546453dfe45b34e645276bf66",
+            "bytes": 1675
+          },
+          "distinct_seed": [
+            67220261120,
+            5,
+            107
+          ],
+          "outcome": "COLLISION",
+          "decisions": 139,
+          "physics": 13845
+        }
+      ]
+    },
+    {
+      "id": "dev_task7_14",
+      "eligible_pool": [
+        "dev_task7_14",
+        "dev_task7_23",
+        "dev_task7_25",
+        "dev_task7_26"
+      ],
+      "nominal_reference": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/a99bf9f1af56a80a37af43f2d319f28e8270b279f4839b1c67cdc213802f4ffc.npz",
+        "sha256": "a99bf9f1af56a80a37af43f2d319f28e8270b279f4839b1c67cdc213802f4ffc",
+        "bytes": 217678
+      },
+      "independent_audit": {
+        "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/audit.json",
+        "sha256": "7be3da5a4a92864b3d1e1663fc16049d51a20f845b3c22e515b5b7d0f66f5dee",
+        "bytes": 170
+      },
+      "case_index": {
+        "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/cases.jsonl.gz",
+        "sha256": "0739327700bf7a20f93ce9b60153bcc642da126ece8db772b71f7114b790662f",
+        "bytes": 1133391
+      },
+      "samples": [
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/episodes/0132_frozen_fresh.npz",
+            "sha256": "029f641bee20ea4bc50ca46f152e909defd9dcbe6603f40c0355ebf54836268a",
+            "bytes": 220019
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/evaluation/0388_frozen_exact.npz",
+            "sha256": "dbf2f25acfc999c38d3457fcee3deb69ebb24db0f2001117e137bdb0a7c8dc68",
+            "bytes": 2116
+          },
+          "distinct_seed": [
+            67220261120,
+            0,
+            132
+          ],
+          "outcome": "SAFE_GOAL",
+          "decisions": 210,
+          "physics": 20960
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/episodes/0133_frozen_fresh.npz",
+            "sha256": "db26c85c8d36c8b14543e8f19556487fa097f4c4fba99a880a7abb4132601e68",
+            "bytes": 242469
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/evaluation/0389_frozen_exact.npz",
+            "sha256": "8fdff9066881dd1dac2d4cdb7099b826b0bb90be6317a3905d87d6d76257e724",
+            "bytes": 2283
+          },
+          "distinct_seed": [
+            67220261120,
+            0,
+            133
+          ],
+          "outcome": "TIMEOUT",
+          "decisions": 234,
+          "physics": 23334
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/episodes/0134_frozen_fresh.npz",
+            "sha256": "e2b0511de3ee6f458470e56a9f92b41da6811d4c39d8f1e19c1b2675d8b7ec14",
+            "bytes": 242559
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/evaluation/0390_frozen_exact.npz",
+            "sha256": "55ac910e07bece84970f498ce585f89ecd8603ddd7b2679744878dda0a9c847b",
+            "bytes": 2300
+          },
+          "distinct_seed": [
+            67220261120,
+            0,
+            134
+          ],
+          "outcome": "TIMEOUT",
+          "decisions": 234,
+          "physics": 23334
+        },
+        {
+          "original": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/episodes/0135_frozen_fresh.npz",
+            "sha256": "ce8577a4b2a59b7331eba57a2b6977875b390541dd82163e846784462b075be2",
+            "bytes": 225132
+          },
+          "exact_replay": {
+            "path": "stage/runs/t672_full_suite_onpolicy/nonfield_00/evaluation/0391_frozen_exact.npz",
+            "sha256": "be27dc9b7337a1d74c311dc8c99a1d0fc0094c802ae20e6f880de11e09e8aafe",
+            "bytes": 2163
+          },
+          "distinct_seed": [
+            67220261120,
+            0,
+            135
+          ],
+          "outcome": "SAFE_GOAL",
+          "decisions": 215,
+          "physics": 21406
+        }
+      ]
+    }
+  ]
+}
