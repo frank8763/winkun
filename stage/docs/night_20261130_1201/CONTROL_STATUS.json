@@ -1,6 +1,6 @@
 {
-  "epoch": 1796038122.3497086,
-  "beijing": "2026-11-30T19:28:42.349709+08:00",
+  "epoch": 1796038336.8482823,
+  "beijing": "2026-11-30T19:32:16.848282+08:00",
   "units": {
     "stage-t781-main.service": {
       "MainPID": "0",
@@ -31,12 +31,6 @@
       "ControlGroup": "",
       "ActiveState": "inactive",
       "InvocationID": ""
-    },
-    "stage-night-20261130-queue.service": {
-      "MainPID": "190321",
-      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-night-20261130-queue.service",
-      "ActiveState": "active",
-      "InvocationID": "4f1c73d5647f4edd92ee07a4949f706e"
     },
     "stage-night-t782-main.service": {
       "MainPID": "0",
@@ -73,6 +67,42 @@
       "ControlGroup": "",
       "ActiveState": "inactive",
       "InvocationID": ""
+    },
+    "stage-night-t783-main.service": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-night-t783-shadow.service": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-night-t783-preflight.service": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-night-t783-native.service": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-night-t783-audit.service": {
+      "MainPID": "192570",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-night-t783-audit.service",
+      "ActiveState": "active",
+      "InvocationID": "d382149484214bc9b971a94e9226941a"
+    },
+    "stage-night-t783-sync.service": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
     }
   },
   "resource_state": {
@@ -86,36 +116,7 @@
       14,
       15
     ],
-    "phase_process_metadata_only": [
-      {
-        "pid": 189889,
-        "allowed_cpus": [
-          5
-        ],
-        "stage_physical_overlap": []
-      },
-      {
-        "pid": 189890,
-        "allowed_cpus": [
-          2
-        ],
-        "stage_physical_overlap": []
-      },
-      {
-        "pid": 189891,
-        "allowed_cpus": [
-          2
-        ],
-        "stage_physical_overlap": []
-      },
-      {
-        "pid": 189892,
-        "allowed_cpus": [
-          2
-        ],
-        "stage_physical_overlap": []
-      }
-    ],
+    "phase_process_metadata_only": [],
     "overlap": false
   },
   "paused_stage_units": {},
