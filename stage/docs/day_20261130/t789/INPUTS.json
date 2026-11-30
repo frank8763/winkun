@@ -1,0 +1,72 @@
+{
+  "checkpoint": {
+    "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+    "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c"
+  },
+  "base_actor": {
+    "path": "stage/runs/t501_joint_command_repair/joint/proposal.pt.gz",
+    "sha256": "6c8cf7128cd096801aed3a20c672791bcfa64ca0c50cc7bf1c4e3e77bea18187"
+  },
+  "tasks": [
+    {
+      "id": "dev_task6_20",
+      "job": {
+        "id": "dev_task6_20",
+        "group": "task6",
+        "case": {
+          "id": "5m_2029653601_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 5.0,
+          "step_cap": 23334,
+          "group": "original_5m_primary"
+        },
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "delta_x_m": 0.03,
+        "delta_y_m": -0.03,
+        "delta_yaw_deg": 2.0
+      },
+      "reference": {
+        "task_id": "dev_task6_20",
+        "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t646_offline_night/offline_inputs/c3fbb73cfcc084a7d602ad777b1a6358b5ae7c12d1930d653ea39daef5e84602.npz",
+        "sha256": "c3fbb73cfcc084a7d602ad777b1a6358b5ae7c12d1930d653ea39daef5e84602",
+        "source_policy": "4a6907852b1d6e32f199a3289e42af404062b38f36523beb936aa8b3a9eef6b6",
+        "origin": "T501_original_success",
+        "evidence": "prior_full_history_audit_and_current_byte_hash",
+        "weight": 0.002583979328165375
+      },
+      "reset_sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c"
+    },
+    {
+      "id": "dev_task6_23",
+      "job": {
+        "id": "dev_task6_23",
+        "group": "task6",
+        "case": {
+          "id": "5m_2029653601_LEFT",
+          "seed": 2029653601,
+          "angle_deg": -17.3,
+          "side": "LEFT",
+          "distance_m": 5.0,
+          "step_cap": 23334,
+          "group": "original_5m_primary"
+        },
+        "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "delta_x_m": 0.03,
+        "delta_y_m": 0.0,
+        "delta_yaw_deg": 2.0
+      },
+      "reference": {
+        "task_id": "dev_task6_23",
+        "source_path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t646_offline_night/offline_inputs/009bec3b7c41147b446c642b0d68d676ec3d2b404923580880d69a392f811430.npz",
+        "sha256": "009bec3b7c41147b446c642b0d68d676ec3d2b404923580880d69a392f811430",
+        "source_policy": "4a6907852b1d6e32f199a3289e42af404062b38f36523beb936aa8b3a9eef6b6",
+        "origin": "T501_original_success",
+        "evidence": "prior_full_history_audit_and_current_byte_hash",
+        "weight": 0.002583979328165375
+      },
+      "reset_sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c"
+    }
+  ]
+}
