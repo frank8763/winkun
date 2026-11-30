@@ -91,7 +91,8 @@ class Contract:
         if mode == 'audit':
             previous = service_state(a['units']['main'])
             assert previous['MainPID'] == '0' and previous['ActiveState'] in ('inactive', 'failed')
-            assert read(OUT / 'main_summary.json')['state'] == 'QUALIFIED_PENDING_INDEPENDENT_AUDIT'
+            assert ((OUT / 'main_failure.json').exists() or
+                    read(OUT / 'main_summary.json')['state'] == 'QUALIFIED_PENDING_INDEPENDENT_AUDIT')
         assert a['registered_epoch'] < time.time() < a['absolute_learning_stop'] <= a['absolute_all_stop']
         assert time.time() + expected_time <= a['absolute_learning_stop'], 'Full action must fit before root stop'
         self.deadline = min(time.time() + expected_time, a['absolute_learning_stop']) - 15
@@ -142,6 +143,7 @@ def action(mode, authorization):
     lock = (ROOT / 'stage/runs/.stage_writer.lock').open('a+b')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     started = time.monotonic()
+    expected_failure = read(OUT / 'main_failure.json') if mode == 'audit' and (OUT / 'main_failure.json').exists() else None
     try:
         sys.path.insert(0, str(ROOT / 'stage/experiments/t703_projected_local'))
         import t703_actor as A
@@ -187,6 +189,7 @@ def action(mode, authorization):
             save_new(OUT / f'{role}_construction_started.json', dict(epoch=time.time(), kind='one_general_solve'))
             with torch.no_grad():
                 radii, weights, report = construct(old, centers, residual, contract.guard)
+                save_new(OUT / f'{role}_numerics.json', report)
                 q = A.Actor(p, len(reference.compat_radii), 1737)
                 q.load_state_dict(original)
                 q.projected_radii.copy_(radii)
@@ -204,6 +207,7 @@ def action(mode, authorization):
             reports.append(report); hashes.append(report['state_hash'])
             save_new(OUT / f'{role}_construction.json', report)
         assert len(set(hashes)) == 1
+        assert expected_failure is None, 'Independent reconstruction unexpectedly passed the recorded failed gate'
         if mode == 'main':
             assert reports[0] == reports[1]
             # Full reconstructible retained model, rather than a delta-only backup.
@@ -223,8 +227,16 @@ def action(mode, authorization):
         save_new(OUT / f'{mode}_summary.json', dict(state=state, model=model,
                  construction=reports[0], elapsed_seconds=time.monotonic() - started,
                  qualification_only=True, native_admitted=False))
-    except BaseException:
+    except BaseException as error:
+        if expected_failure is not None and expected_failure.get('exception_type') == type(error).__name__ and expected_failure.get('exception_message') == str(error):
+            contract.guard(full=True)
+            save_new(OUT / 'audit_summary.json', dict(state='PASS_REPRODUCED_REJECTION',
+                     rejected_candidate_not_admitted=True, exception_type=type(error).__name__,
+                     exception_message=str(error), elapsed_seconds=time.monotonic() - started,
+                     new_native=0, new_backward=0, new_optimizer=0))
+            return
         save_new(OUT / f'{mode}_failure.json', dict(state='FAILED_NO_RETRY', error=traceback.format_exc(),
+                 exception_type=type(error).__name__, exception_message=str(error),
                  elapsed_seconds=time.monotonic() - started, epoch=time.time()))
         raise
     finally:
