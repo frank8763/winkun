@@ -27,6 +27,10 @@ def action(mode):
     latest=a['phase_latest_stop'][mode]
     end=min(start+CAPS[mode],latest)
     seconds=CAPS[mode]
+    if mode=='preflight' and (C.DOC/'preflight_attempt_001/ACTUAL_PREFLIGHT_EXIT.json').exists():
+        first=C.read(C.DOC/'preflight_attempt_001/ACTUAL_PREFLIGHT_EXIT.json')
+        seconds-=int(first['wall_launch_to_confirmed_exit_s'])+1
+        end=min(start+seconds,latest)
     assert end-start>=seconds-0.25
     unit=a['units'][mode]
     log=C.DOC/f'{mode}.log'

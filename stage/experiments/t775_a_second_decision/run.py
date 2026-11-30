@@ -33,8 +33,13 @@ def preflight(p):
          fork_witness=np.empty(8192,np.uint8),partial_witness=np.empty(8192,np.uint8))
     size=len(N.Existing.encode(largest))
     assert size<=p['record_bytes']
-    gate=M.qualify(p)
-    C.save(C.OUT/'gate.json',gate)
+    gate_path=C.OUT/'gate.json'
+    if gate_path.exists():
+        assert C.sha(gate_path)==C.read(C.DOC/'REGISTERED.json')['engineering_recovery_gate_sha']
+        gate=C.read(gate_path)
+    else:
+        gate=M.qualify(p)
+        C.save(gate_path,gate)
     active=pool(p,'preflight')
     try:
         rows=active.request([request(p,-1,a,probe=True) for a in ('drive','turn')])

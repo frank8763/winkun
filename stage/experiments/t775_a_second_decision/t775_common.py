@@ -39,7 +39,7 @@ def resources_and_space():
     assert shutil.disk_usage(ROOT).free>40*2**30
 
 
-def guard():
+def guard(mode=None):
     assert time.time()<float(os.environ['T775_ACTION_STOP'])
 
 

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t775_a_second_decision/run.py", line 157, in <module>
+    entry()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t775_a_second_decision/run.py", line 148, in entry
+    dict(preflight=preflight,main=main,audit=audit)[mode](C.protocol())
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t775_a_second_decision/run.py", line 38, in preflight
+    active=pool(p,'preflight')
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t775_a_second_decision/run.py", line 21, in pool
+    return P.Pool(dict(p,out=str(C.OUT),worker_group='workers_'+mode,
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 26, in __init__
+    ready=[self.receive(i) for i in range(2)]
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 26, in <listcomp>
+    ready=[self.receive(i) for i in range(2)]
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/run.py", line 34, in receive
+    C.guard(self.mode)
+TypeError: guard() takes 0 positional arguments but 1 was given
