@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t771_sustained_feedback/t771_run.py", line 166, in <module>
+    C.guard(mode,full=True)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t771_sustained_feedback/t771_common.py", line 31, in guard
+    resources()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t769_overlap_support_native/t769_common.py", line 23, in resources
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m.resources()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t698_cross_representation_success/t698_resources.py", line 24, in resources
+    assert not overlap,('Phase physical CPU overlap; do not launch',proc.name,overlap)
+AssertionError: ('Phase physical CPU overlap; do not launch', '42744', [8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31])

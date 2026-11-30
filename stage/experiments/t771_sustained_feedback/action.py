@@ -8,7 +8,7 @@ from pathlib import Path
 
 import t771_common as C
 
-CAPS={'preflight':28,'main':240,'audit':20,'sync':120}
+CAPS={'preflight':24,'main':240,'audit':20,'sync':120}
 
 
 def show(unit):

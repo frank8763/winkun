@@ -1,17 +1,17 @@
 {
   "state": "REGISTERED_BEFORE_PREFLIGHT",
-  "authorization_sha256": "c6201dd61fb04175f0f05c53e21c64fcadaeb33016159f83185e9807f13788f6",
-  "input_manifest_sha256": "55c5d31bc9b6da2e5648dce71af178dcf5605b0471faac0dfd1d475121c15453",
+  "authorization_sha256": "e040b6a9ba4eda78793cb457576575eb9818020c56e98f355714d7d3f97d4926",
+  "input_manifest_sha256": "e5e41da11fb253659ff9df83b5f5b6c133838cb0b8db3f733b37b63d2c7984a3",
   "input_count": 311,
   "units": {
-    "preflight": "stage-t771-preflight2.service",
+    "preflight": "stage-t771-preflight3.service",
     "main": "stage-t771-main.service",
     "audit": "stage-t771-audit.service",
     "sync": "stage-t771-sync.service"
   },
-  "prior_units_PID0": 121,
+  "prior_units_PID0": 123,
   "epoch": 1796003386.1027877,
   "first_preflight_in_prior_units": true,
-  "amendment": "Use unique Python module names to avoid inherited common import collision; 1.258s spent, remaining preflight hard cap 28s; 0 native and no scientific action or stop changed",
-  "amendment_epoch": 1796003443.013235
+  "amendment": "The second preflight guard rejected a transient Phase CPU overlap before worker creation. The PID exited and the full resource guard passed, no external process modified. Prior preflight launch-confirmed-exit times total under 5s, remaining hard cap 24s under the same 30s, zero native so far.",
+  "amendment_epoch": 1796003500.4843223
 }
