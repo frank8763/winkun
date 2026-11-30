@@ -1,0 +1,69 @@
+{
+  "state": "AUTHORIZED_BOUNDED_OVERNIGHT",
+  "user_source": "可以考虑今天的通宵实验了，老规矩的，多个cpu跑，多支线跑；跑满通宵时间；记住不要与phase抢菜谱资源，分开",
+  "learning_stop": 1796081400.0,
+  "native_stop": 1796084100.0,
+  "all_stop": 1796086800.0,
+  "stage_cpus": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "stage_smt_siblings": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "aggregate_cpu_percent": 800,
+  "aggregate_memory_bytes": 8589934592,
+  "swap_bytes": 0,
+  "nice": 19,
+  "gpu": false,
+  "new_science_reserve_s": 28800,
+  "new_audit_reserve_s": 7200,
+  "new_transport_reserve_s": 3600,
+  "max_runs": 36,
+  "max_commands": 120,
+  "max_physics": 2308032,
+  "max_new_output_bytes": 67108864,
+  "proposed_hard_bytes": 10804527104,
+  "proposed_admission_bytes": 10788588748,
+  "storage_expansion_approved": true,
+  "T781_current_authorized": true,
+  "epoch": 1796037027.4564712,
+  "approval_source": "同意，按这个通宵方案推进",
+  "hard_bytes": 10804527104,
+  "admission_bytes": 10788588748,
+  "original_stage_runs_file_bytes": 10583439959,
+  "scientific_roots_max": 5,
+  "units": [
+    "stage-t781-main.service",
+    "stage-t781-audit.service",
+    "stage-t781-main-repaired.service",
+    "stage-t781-audit-repaired.service",
+    "stage-t781-sync.service"
+  ],
+  "control_units": [
+    "stage-night-20261130-deadline.service",
+    "stage-night-20261130-awake.service"
+  ],
+  "budget_baseline": {
+    "science": 105830,
+    "audit": 32615,
+    "physics": 53709594,
+    "commands": 2163
+  },
+  "closed_form_main_per_role_max": 4,
+  "backward_max": 0,
+  "optimizer_max": 0
+}

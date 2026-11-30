@@ -18,9 +18,9 @@ def main():
     subprocess.run(['systemctl','--user','set-property','stageovernight.slice','AllowedCPUs=8-15','CPUQuota=800%','MemoryMax=8G','MemorySwapMax=0'],check=True)
     receipts={}
     for mode,cpu in [('main',8),('audit',9)]:
-        end=min(time.time()+C.CAPS[mode],a[mode+'_stop'])
-        assert end-time.time()>C.CAPS[mode]-10
-        command=['systemd-run','--user','--quiet','--unit='+a['units'][mode],
+        end=min(time.time()+C.CAPS[mode],C.read(C.DOC/'REPAIR.json')['fixed_pair_stop'])
+        assert end-time.time()>100
+        command=['systemd-run','--user','--quiet','--unit='+a['units'][mode].replace('.service','-repaired.service'),
             '-p','Type=exec','-p','Slice=stageovernight.slice','-p','AllowedCPUs='+str(cpu),
             '-p','CPUAffinity='+str(cpu),'-p','CPUQuota=100%','-p','Nice=19',
             '-p','MemoryMax=4G','-p','MemorySwapMax=0','-p',f'RuntimeMaxSec={end-time.time()}',
@@ -31,7 +31,7 @@ def main():
             str(C.ROOT/'run_stage.sh'),str(C.HERE/'run.py'),mode]
         before=time.time()
         subprocess.run(command,check=True)
-        state=show(a['units'][mode]); pid=state['MainPID']
+        state=show(a['units'][mode].replace('.service','-repaired.service')); pid=state['MainPID']
         assert pid!='0'
         proc=Path('/proc',pid)
         state.update(epoch=before,action_stop=end,startticks=(proc/'stat').read_text().split()[21],cgroup=(proc/'cgroup').read_text())
