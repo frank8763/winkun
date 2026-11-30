@@ -1,6 +1,6 @@
 {
-  "epoch": 1796038100.7542012,
-  "beijing": "2026-11-30T19:28:20.754201+08:00",
+  "epoch": 1796038116.9493778,
+  "beijing": "2026-11-30T19:28:36.949378+08:00",
   "units": {
     "stage-t781-main.service": {
       "MainPID": "0",
@@ -39,16 +39,16 @@
       "InvocationID": "4f1c73d5647f4edd92ee07a4949f706e"
     },
     "stage-night-t782-main.service": {
-      "MainPID": "190428",
-      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-night-t782-main.service",
-      "ActiveState": "active",
-      "InvocationID": "2d0dfed19a93446aa00142f314304846"
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
     },
     "stage-night-t782-shadow.service": {
-      "MainPID": "190434",
-      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-night-t782-shadow.service",
-      "ActiveState": "active",
-      "InvocationID": "2b896b8e353b43948778aa3b76ac37de"
+      "MainPID": "0",
+      "ControlGroup": "",
+      "ActiveState": "inactive",
+      "InvocationID": ""
     },
     "stage-night-t782-preflight.service": {
       "MainPID": "0",
@@ -69,10 +69,10 @@
       "InvocationID": ""
     },
     "stage-night-t782-sync.service": {
-      "MainPID": "0",
-      "ControlGroup": "",
-      "ActiveState": "inactive",
-      "InvocationID": ""
+      "MainPID": "190658",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-night-t782-sync.service",
+      "ActiveState": "active",
+      "InvocationID": "0b704cd33f064a8ca911ff566ff0c1d6"
     }
   },
   "resource_state": {
@@ -110,13 +110,6 @@
       },
       {
         "pid": 189892,
-        "allowed_cpus": [
-          2
-        ],
-        "stage_physical_overlap": []
-      },
-      {
-        "pid": 190472,
         "allowed_cpus": [
           2
         ],
