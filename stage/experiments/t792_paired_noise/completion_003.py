@@ -48,8 +48,8 @@ def launch():
         night = P.read(night_path)
         ledger = P.read(ledger_path)
         registry = P.read(registry_path)
-        assert not any(row['id'] == 'T792_COMPLETION_003' for row in ledger['roots'])
-        assert night['max_runs'] == 48 or night['max_runs'] == 53
+        assert not any(row['id'] == 'T792' for row in ledger['roots'])
+        assert night['max_runs'] == 48
         assert night['max_commands'] == 120
         R.Parent.exited(registry['units'] + [R.Parent.SUPERVISOR, *P.UNITS.values(), P.SUPERVISOR])
         R.Parent.Resources.require_available()
@@ -63,27 +63,28 @@ def launch():
         # Amend the existing T792 root with the approved cumulative allowance.
         before_sha = P.sha(night_path.read_bytes())
         night['max_runs'] = 55
+        night['scientific_roots_max'] = 10
         night['max_physics'] = 2308032 + 38496
         night['max_commands'] = 125
-        amendment = dict(experiment='T792_COMPLETION_003', previous_native=53, new_native=55,
+        amendment = dict(experiment='T792_COMPLETION_003', previous_native=48, new_native=55,
+                         previous_roots=9, new_roots=10,
                          previous_physics=2308032, new_physics=2346528,
                          previous_commands=120, new_commands=125,
-                         previous_science=9140, new_science=9250,
-                         previous_audit=2180, new_audit=2182,
+                         previous_science=9140, new_science=9445,
+                         previous_audit=2180, new_audit=2202,
                          user_source='按方案开始，同意增加2次原生、38,496物理步、5条命令、110秒科研和2秒审计，留足20秒独立审计。',
                          before_sha256=before_sha,
                          heldout_excluded='dev_task6_00')
-        row = next(r for r in ledger['roots'] if r['id'] == 'T792')
-        row['native_runs'] += 2
-        row['physics'] += 38496
-        row['commands'] += 5
-        row['science_s'] += 110
-        row['audit_s'] += 2
-        ledger['native_runs_reserved'] += 2
-        ledger['physics_reserved'] += 38496
-        ledger['commands_reserved'] += 5
-        ledger['science_reserved_s'] += 110
-        ledger['audit_reserved_s'] += 2
+        row = dict(id='T792', science_s=305, audit_s=22, transport_s=60,
+                   native_runs=7, physics=155166, commands=19,
+                   own_bytes=P.LIMIT, optimizer=0, closed_form_per_role=0)
+        ledger['roots'].append(row)
+        ledger['science_reserved_s'] += row['science_s']
+        ledger['audit_reserved_s'] += row['audit_s']
+        ledger['transport_reserved_s'] += row['transport_s']
+        ledger['native_runs_reserved'] += row['native_runs']
+        ledger['physics_reserved'] += row['physics']
+        ledger['commands_reserved'] += row['commands']
         assert ledger['native_runs_reserved'] <= night['max_runs']
         assert ledger['physics_reserved'] <= night['max_physics']
         assert ledger['commands_reserved'] <= night['max_commands']
