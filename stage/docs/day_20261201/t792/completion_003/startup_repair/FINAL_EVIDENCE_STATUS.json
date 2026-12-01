@@ -1,0 +1,119 @@
+{
+  "state": "LOCAL_SHA256_INVENTORY_REMOTE_ASSET_PENDING",
+  "files": [
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/INPUT_CONTRACT.json",
+      "bytes": 1048,
+      "sha256": "47c123519fa51f7e33304573442c63cb5b4150b126e3626b868dbb0dfd946144"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/PREFLIGHT.json",
+      "bytes": 1349,
+      "sha256": "3dda306659200d88116cf1a1ae319c87cd9a857688dee71a54eb83755f37e84c"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/episode_00.npz",
+      "bytes": 382976,
+      "sha256": "9128395abe090f82cfddc009c227d4e3501893446984f638d791d6f0ab91451e"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/failure_01.json",
+      "bytes": 941,
+      "sha256": "707be01c0c5c6dfdbd2659754416ab15ff8341e8cf6171ec7c52eca8a64b7047"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/main_failure.txt",
+      "bytes": 1182,
+      "sha256": "3221951dce97fb8ca009d3ab82720f8937813851bd0c2a40ddab2f1f7454102b"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/main_start.json",
+      "bytes": 74,
+      "sha256": "94c791d8c0e494ebbe48e9bc15c012951ac189ef139be1d44023466b5286089e"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/partial_01.npz",
+      "bytes": 302216,
+      "sha256": "8c7521850e86ce3a43947646741a10f8068e083c0058cd60d8a18cd91dbfb508"
+    },
+    {
+      "path": "stage/runs/t792_paired_noise_completion_003/worker0/setup.log",
+      "bytes": 67,
+      "sha256": "e07bcd2b97fd5f4e0be2dbd3ae4ba19f0e117e66acda47e37298b37758a4cc07"
+    }
+  ],
+  "total_bytes": 689853,
+  "audit": "NOT_LAUNCHED_RESOURCE_OVERLAP",
+  "release": "NOT_LAUNCHED_RESOURCE_OVERLAP",
+  "main_active_s_before_last_pause": 25.01639473598334,
+  "main_cpu_s": 26.257851,
+  "matching_main_journal": [
+    {
+      "monotonic_us": 95015476201,
+      "message": "Starting stage-day-t792-completion-main.service - /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/completion_003.py main..."
+    },
+    {
+      "monotonic_us": 95015476749,
+      "message": "Started stage-day-t792-completion-main.service - /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/completion_003.py main."
+    },
+    {
+      "monotonic_us": 95021756717,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGSTOP to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95061883843,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGCONT to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95105052518,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGSTOP to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95160166409,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGCONT to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95166949116,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGSTOP to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95915033796,
+      "message": "stage-day-t792-completion-main.service: Sent signal SIGCONT to main process 587402 (python) on client request."
+    },
+    {
+      "monotonic_us": 95915036190,
+      "message": "Stopping stage-day-t792-completion-main.service - /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/completion_003.py main..."
+    },
+    {
+      "monotonic_us": 95915517923,
+      "message": "stage-day-t792-completion-main.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+      "monotonic_us": 95915518134,
+      "message": "stage-day-t792-completion-main.service: Failed with result 'exit-code'."
+    },
+    {
+      "monotonic_us": 95915518285,
+      "message": "Stopped stage-day-t792-completion-main.service - /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/run_stage.sh /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/completion_003.py main."
+    },
+    {
+      "monotonic_us": 95915518341,
+      "message": "stage-day-t792-completion-main.service: Consumed 26.257s CPU time, 796.5M memory peak, 0B memory swap peak."
+    }
+  ],
+  "actual_physics_new": 33890,
+  "actual_physics_cumulative": 72386,
+  "loss_count": "NOT_EVALUATED",
+  "complete_seeds": [
+    0
+  ],
+  "censored_seeds": [
+    1
+  ],
+  "unrun_seeds": [
+    2,
+    3
+  ],
+  "seed_replay": null,
+  "originals_deleted": 0
+}
