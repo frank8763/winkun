@@ -18,7 +18,8 @@ LABELS = {
 def branch_label(logic, base, name):
     torch = logic.L.torch
     seed, cut, doc, run = LABELS[name]
-    branch, sha = experiment.check.load_label(logic, seed, cut, base, P.DOC / doc, P.RUNS / run)
+    branch, sha = experiment.check.load_label(
+        logic, seed, cut, base, experiment.check.DOC / doc, P.RUNS / run)
     features, states, noise = projection.read_history(logic, base, name)
     assert logic.same(states[:cut+1], branch['states'][:cut+1])
     assert logic.same(noise[cut].numpy(), branch['innovation'])
