@@ -1,0 +1,46 @@
+{
+  "units": {
+    "main": "stage-t792-multibatch-batch-1-main.service",
+    "audit": "stage-t792-multibatch-batch-1-audit.service",
+    "sync": "stage-t792-multibatch-batch-1-sync.service"
+  },
+  "own_bytes": 15269888,
+  "budget": {
+    "native": 21,
+    "physics": 685200,
+    "commands": 29,
+    "actor_updates": 8,
+    "value_updates": 16,
+    "science_s": 560,
+    "audit_s": 45,
+    "full_backup_s": 120
+  },
+  "transport_recovery_unit": "stage-t792-multibatch-batch-1-sync-recovery.service",
+  "batch": {
+    "id": "batch_1",
+    "rollouts": [
+      [
+        "t502_field_sector0_offset1",
+        2026120201
+      ],
+      [
+        "t502_field_sector0_offset1",
+        2026120202
+      ],
+      [
+        "t502_field_sector7_offset2",
+        2026120203
+      ],
+      [
+        "t502_field_sector7_offset2",
+        2026120204
+      ]
+    ],
+    "arm_eval_order": [
+      "W",
+      "U",
+      "S",
+      "D"
+    ]
+  }
+}
