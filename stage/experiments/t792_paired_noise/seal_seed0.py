@@ -12,7 +12,8 @@ completion.select_repair()
 P = completion.P
 R = completion.R
 ATTEMPT = P.DOC
-DOC = ATTEMPT / 'seed0_evidence'
+FIRST_CLOSEOUT = ATTEMPT / 'seed0_evidence'
+DOC = FIRST_CLOSEOUT / 'isolated' if (FIRST_CLOSEOUT / 'CLOSEOUT.json').exists() else FIRST_CLOSEOUT
 P.DOC = R.Parent.DOC = DOC
 R.ENTRY = Path(__file__).resolve()
 R.LIMITS = dict(audit=20., sync=30.)
@@ -82,8 +83,13 @@ def transport():
 def close():
     exact_inventory()
     R.Parent.exited([P.SUPERVISOR, completion.ORIGINAL_SUPERVISOR, *P.UNITS.values()])
-    if not DOC.exists():
-        DOC.mkdir()
+    if DOC != FIRST_CLOSEOUT:
+        previous = P.read(FIRST_CLOSEOUT / 'CLOSEOUT.json')
+        for mode in ('audit', 'sync'):
+            assert not (FIRST_CLOSEOUT / f'ACTUAL_{mode.upper()}_LAUNCH.json').exists()
+            assert previous['units'][P.UNITS[mode]]['ExecMainStartTimestampMonotonic'] == '0'
+        R.Parent.Resources.require_available()
+    DOC.mkdir(exist_ok=True)
     assert not (DOC / 'AUTHORIZATION.json').exists()
     assert not (ATTEMPT / 'ACTUAL_AUDIT_LAUNCH.json').exists()
     assert not (ATTEMPT / 'ACTUAL_SYNC_LAUNCH.json').exists()
