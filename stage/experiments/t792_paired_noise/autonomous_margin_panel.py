@@ -148,7 +148,7 @@ def restore_record(logic, stored):
     return record
 
 
-def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None):
+def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None, record_slot=None):
     np = logic.np
     worker = logic.Native.worker
     worker['module'].ACTIVE = dict(worker['original'])
@@ -161,6 +161,7 @@ def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None)
     maxima = []
     next_check = time.monotonic()
     check_resources = check_resources or Parent.Resources.require_available
+    record_slot = record_slot or logic.recording.SLOT
     policy = actor.phash()
 
     class Cancel(Exception):
@@ -203,20 +204,21 @@ def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None)
         record = capture()
         assert count == int(record['steps_charged'])
         path = OUT / f'episode_{i:02d}.npz'
-        logic.recording.persist(path, store_record(logic, record))
+        logic.recording.persist(path, store_record(logic, record), limit=record_slot)
         logic.recording.check_capture(record)
     except BaseException as error:
         if not cancel and session is not None and not (OUT / f'episode_{i:02d}.npz').exists():
-            logic.recording.persist(OUT / f'partial_{i:02d}.npz', store_record(logic, capture(error)))
+            logic.recording.persist(OUT / f'partial_{i:02d}.npz',
+                                    store_record(logic, capture(error)), limit=record_slot)
         raise
     finally:
         if session is not None:
             session.close()
 
 
-def read_episode(logic, actor, path, task, job):
+def read_episode(logic, actor, path, task, job, *, record_slot=None, boundary_limit=7.):
     entry = job['initial_contract']
-    assert path.stat().st_size <= logic.recording.SLOT
+    assert path.stat().st_size <= (record_slot or logic.recording.SLOT)
     record = restore_record(logic, logic.load(path))
     assert record['record_origin'].item() == 'LIVE_NATIVE'
     result = logic.record_audit.structure(record, autonomous_task=task, step_cap=job['case']['step_cap'])
@@ -225,7 +227,7 @@ def read_episode(logic, actor, path, task, job):
     assert P.sha(record['initial'].tobytes()) == entry['integration_sha256']
     assert record['scene'].item() == entry['scene_sha256']
     assert logic.np.array_equal(record['goal'], entry['goal_xy'])
-    boundary = bool(record['max_abs_xy'].max() > 7.)
+    boundary = boundary_limit is not None and bool(record['max_abs_xy'].max() > boundary_limit)
     result.update(task=task, boundary=boundary, safe=result['goal'] and not (
         result['collision'] or result['timeout'] or boundary),
         remaining_m=logic.record_audit.read_json(record['terminal_json'])['remaining_m'],

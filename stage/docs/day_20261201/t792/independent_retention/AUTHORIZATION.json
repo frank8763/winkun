@@ -1,0 +1,49 @@
+{
+  "outer_stop": 1796113899.6879077,
+  "native": 4,
+  "physics": 84002,
+  "commands": 8,
+  "science_s": 100,
+  "audit_s": 25,
+  "transport_s": 45,
+  "own_bytes": 2097152,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10740354252,
+  "authorized_increase": 18874368,
+  "policy_sha256": {
+    "W": "efd8471e1213a3a8ac9d8c2f3dbf6fc8d4b4da2ad565c1207f2e8eb4486b99f1",
+    "D": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6"
+  },
+  "units": {
+    "main": "stage-day-t792-independent-retention-main.service",
+    "audit": "stage-day-t792-independent-retention-audit.service",
+    "sync": "stage-day-t792-independent-retention-sync.service"
+  },
+  "supervisor": "stage-day-t792-independent-retention-supervisor.service",
+  "order": [
+    [
+      "W",
+      "dev_task7_17"
+    ],
+    [
+      "D",
+      "dev_task7_17"
+    ],
+    [
+      "D",
+      "dev_task4_22"
+    ],
+    [
+      "W",
+      "dev_task4_22"
+    ]
+  ],
+  "user_source": "同意本轮准入+18 MiB，只跑固定的四次配对闭环，留出 dev_task6_00。",
+  "storage": {
+    "runs_bytes": 10603810862,
+    "own_bytes": 0,
+    "projected_bytes": 10605908014,
+    "admission_remaining_after_margin": 228510,
+    "filesystem_free": 156618915840
+  }
+}

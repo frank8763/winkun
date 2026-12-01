@@ -249,7 +249,7 @@ def supervise():
     try:
         action('main', end, limits)
         result = P.read(OUT / 'main.json')
-        if result['selected'] is None:
+        if result['native'] == 2:
             limits = STOP_LIMITS
         action('audit', end, limits)
         audited = result == P.read(OUT / 'audit.json')
@@ -260,7 +260,7 @@ def supervise():
     P.save(DOC / 'RESULTS.json', dict(result=result, independent_audit=audited, error=error))
     try:
         if OUT.exists():
-            Parent.publish('Record T792 hold06 head-swap outcomes before backup', PATHS)
+            Parent.publish(f'Record {OUT.name} outcomes before backup', PATHS)
             panel.storage()
             action('sync', end, limits)
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
@@ -271,13 +271,13 @@ def supervise():
            backup_complete=(DOC / 'EVIDENCE_REMOTE_RECEIPT.json').is_file(),
            backup_error=backup_error, units={unit: Parent.show(unit) for unit in UNITS.values()},
            originals_deleted=0, heldout_used=False))
-    Parent.publish('Publish T792 hold06 head-swap audit and backup receipts', PATHS)
+    Parent.publish(f'Publish {OUT.name} audit and backup receipts', PATHS)
 
 
 def transport():
     import transport as adapter
     adapter.C.DOC, adapter.C.OUT = DOC, OUT
-    adapter.C.IDENTIFIER = 't792-hold06-head-swap'
+    adapter.C.IDENTIFIER = OUT.name.replace('_', '-')
     adapter.C.exited = Parent.exited
     adapter.main()
 
