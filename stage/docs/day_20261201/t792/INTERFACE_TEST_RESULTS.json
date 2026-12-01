@@ -1,0 +1,70 @@
+{
+  "state": "PASS",
+  "epoch": 1796090614.3441796,
+  "tests": [
+    {
+      "id": "live_session_capture_then_independent_audit",
+      "entry": "stage/experiments/t792_paired_noise/test_record_interface.py",
+      "state": "PASS",
+      "terminal": "COLLISION",
+      "physics": 0,
+      "native": 0,
+      "optimizer": 0,
+      "backward": 0,
+      "independent_process": true,
+      "fields": [
+        "terminal",
+        "poses",
+        "next_poses",
+        "noise",
+        "raw_actions",
+        "actions",
+        "states",
+        "next_states",
+        "hold_sha256",
+        "hidden_before",
+        "last_hidden_after",
+        "initial_native_integration",
+        "final_native_integration"
+      ],
+      "rerun": "PASS"
+    },
+    {
+      "id": "terminal_matrix",
+      "entry": "stage/experiments/t792_paired_noise/test_record_terminal_matrix.py",
+      "state": "PASS",
+      "variants": [
+        {
+          "seed": [
+            66920261120,
+            0
+          ],
+          "terminal": "COLLISION",
+          "physics": 13771
+        },
+        {
+          "seed": [
+            66920261120,
+            1
+          ],
+          "terminal": "SAFE_GOAL",
+          "physics": 18879
+        },
+        {
+          "seed": [
+            66920261120,
+            6
+          ],
+          "terminal": "TIMEOUT",
+          "physics": 23334
+        }
+      ],
+      "native": 0,
+      "optimizer": 0,
+      "independent_process": true,
+      "rerun": "PASS"
+    }
+  ],
+  "heldout_excluded": "dev_task6_00",
+  "scientific_verdict": "NOT_EVALUATED"
+}

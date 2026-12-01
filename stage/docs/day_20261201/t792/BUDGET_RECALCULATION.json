@@ -1,0 +1,56 @@
+{
+  "state": "MINIMUM_INCREASE_RECALCULATED_NO_LAUNCH",
+  "scope": "Complete four fixed-noise pairs and retain one conditional earliest old-success-loss replay; dev_task6_00 excluded.",
+  "current_actual": {
+    "native_episodes": 2,
+    "physics": 38496,
+    "commands": 11,
+    "complete_pairs": 0,
+    "loss_verdict": "NOT_EVALUATED",
+    "source": "stage/docs/day_20261201/t792/partial_review/CLOSURE.json"
+  },
+  "required_from_now": {
+    "reconstruct_seed0": 1,
+    "reconstruct_seed1": 1,
+    "run_seed2": 1,
+    "run_seed3": 1,
+    "conditional_earliest_loss_replay": 1,
+    "new_native_episodes_max": 5,
+    "cumulative_native_episodes_max": 7,
+    "new_physics_worst_case": 116670,
+    "cumulative_physics_worst_case": 155166,
+    "new_clean_worker_commands": 8,
+    "cumulative_commands_worst_case": 19
+  },
+  "minimum_quota_increase": {
+    "native_episodes": 2,
+    "physics_if_cap_is_cumulative_actual_ceiling": 38496,
+    "physics_if_each_new_episode_is_reserved_at_step_cap": 116670,
+    "commands_if_current_cumulative_reservation_is_14": 5,
+    "science_seconds_lower_bound": 97,
+    "audit_seconds_lower_bound": 2,
+    "transport_seconds": 0,
+    "storage_hard_bytes": 0,
+    "storage_admission_bytes": 0
+  },
+  "derivation": {
+    "physical": "Current 38496 actual + four required episodes at 4*23334 + one conditional replay at 23334 = 155166; original T792 ceiling 116670, so cumulative ceiling needs +38496. A conservative fresh reservation charges all five new episodes, +116670 reservation.",
+    "commands": "Actual cumulative 11; a clean persistent-worker run with preflight/start-close plus five episodes is 8 more, total 19. Existing continuation ledger reserved 14, so +5 to 19; global 120 cap remains unchanged.",
+    "science": "Existing three main unit journal lifetimes are 41.133664+46.365255+78.738=166.236919s. T789 measured 4 completed episodes in 88.134781s; five episodes extrapolate 110.168476s plus 15s finalization=125.168476s. Remaining 195-166.236919=28.763081s, so the arithmetic lower bound is 96.405395s, rounded to +97s.",
+    "audit": "Independent partial audit used 1.826643s of the 20s slice, leaving 18.173357s; +2s is the arithmetic minimum to restore a full 20s window. A fresh 20s reservation is safer but not the minimum.",
+    "transport": "Existing readbacks total 27.532522s against 60s; 32.467478s remains, so a 30s clean readback fits without added transport quota if no network retry occurs.",
+    "storage": "Current ordinary hard has 143299360B free and admission with the approved +11MiB has 138895340B free; five 640KiB record slots plus metadata fit the existing 4MiB root allowance. No hard/admission increase is required by this estimate."
+  },
+  "recommended_reviewable_authorization": {
+    "native_episodes": "+2 cumulative cap (5 to 7)",
+    "physics": "+38496 cumulative ceiling (or +116670 conservative fresh reservation)",
+    "commands": "+5 over current 14 reservation, to 19",
+    "science": "+97s arithmetic minimum; recommend +110s for a small timing margin",
+    "audit": "+2s arithmetic minimum; recommend +20s if full independent audit must have its own untouched window",
+    "transport": "+0s arithmetic minimum; keep 30s available",
+    "storage": "+0 bytes"
+  },
+  "no_launch": true,
+  "optimizer": 0,
+  "heldout_excluded": "dev_task6_00"
+}

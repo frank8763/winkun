@@ -13,7 +13,7 @@ MANIFEST = DESIGN.with_name('PAIRED_NOISE_INPUTS.json')
 MANIFEST_SHA = '647b5e1a17a4ab05d3ee2b52b7846f092c9f6bfddfb9ca368fd7048adcdfe681'
 TASK = 'dev_task6_20'
 LIMIT = 4 * 2**20
-SLOT = 512 * 1024
+SLOT = 640 * 1024
 SECONDS = dict(main=150, audit=20, sync=60)
 TOTAL = 275
 UNITS = {m: f'stage-day-t792-{m}.service' for m in SECONDS}

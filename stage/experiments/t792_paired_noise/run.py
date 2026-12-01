@@ -9,6 +9,8 @@ import traceback
 
 import numpy as np
 import contract as P
+import recording
+import record_audit
 
 sys.path.insert(0, str(P.HERE.parent / 't786_ppo_retention_baseline'))
 import t786_contract as C
@@ -36,6 +38,10 @@ def compact(a):
 
 
 def verify(q, a, seed, spec, end):
+    full='record_schema' in a
+    if full:
+        record_audit.structure(a)
+        record_audit.causal(a,q,L.torch)
     n = len(a['counts'])
     assert 0 < n <= 234 and a['states'].shape == (n, 120) and a['states'].dtype == np.float32
     assert a['actions'].shape == a['raw'].shape == a['location'].shape == (n, 2)
@@ -96,31 +102,23 @@ def collect(slot, seed, weights, end):
             current_max = float(np.abs(session.env.data.qpos[:2]).max())
             session.step()
             maxima.append(current_max)
-        a = session.arrays()
-        assert session.result()['complete'] and session.steps == charged == int(a['native_counts'].sum())
-        assert not any(session.owner) and a['stochastic'].all()
-        # Live Session.arrays() omits archive-envelope metadata. Read these
-        # fields from their real Session owners, as t786_native.collect does.
-        data = dict(states=a['states'], raw=a['raw_actions'], location=a['locations'],
-                    actions=a['actions'], flags=a['end_flags'], counts=a['native_counts'],
-                    poses=a['poses'], last_pose=a['next_poses'][-1],
-                    initial=session.initial, final=a['final_native_integration'],
-                    goal=session.goal, scene=np.array(session.scene),
-                    hold_sha256=np.asarray(session.digests), max_abs_xy=np.array(maxima),
-                    seed=np.array(seed), policy=np.array(q.phash()), task=np.array(P.TASK))
-        buf = io.BytesIO()
-        np.savez(buf, **data)
-        assert buf.tell() <= P.SLOT
-        with (P.OUT / f'episode_{slot:02d}.npz').open('xb') as f:
-            f.write(buf.getbuffer())
+        data=recording.capture(session,task=P.TASK,seed=seed,policy=q.phash(),max_abs_xy=maxima)
+        recording.persist(P.OUT/f'episode_{slot:02d}.npz',data,P.SLOT)
+        # Validation is deliberately after durable capture. Failure cannot
+        # discard terminal flags, poses, noise, commands, or any Session array.
+        recording.check_capture(data)
+        record_audit.structure(data)
+        assert session.steps==charged==int(data['native_counts'].sum())
         return data
-    except BaseException:
-        if session is not None:
-            np.savez(P.OUT / f'partial_{slot:02d}.npz', steps=np.int64(charged),
-                     states=np.asarray([r[0] for r in session.rows]),
-                     actions=np.asarray([r[1] for r in session.rows]),
-                     integration=w['owner'].E.N.K.R.integration(session.env),
-                     hold_sha256=np.asarray(session.digests))
+    except BaseException as error:
+        path=P.OUT/f'episode_{slot:02d}.npz'
+        if session is not None and not path.exists():
+            data=recording.capture(session,task=P.TASK,seed=seed,policy=q.phash(),
+                                   max_abs_xy=maxima,error=error)
+            recording.persist(P.OUT/f'partial_{slot:02d}.npz',data,P.SLOT)
+        P.save(P.OUT/f'failure_{slot:02d}.json',dict(steps_charged=charged,
+               error_type=type(error).__name__,error=str(error),traceback=traceback.format_exc(),
+               full_record_already_saved=path.exists()))
         raise
     finally:
         if session is not None:
