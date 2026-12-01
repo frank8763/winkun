@@ -42,9 +42,9 @@ def launch():
         assert not any((P.DOC.parent / name / 'ACTUAL_MAIN_LAUNCH.json').exists()
                        for name in ('completion_003',))
         P.inputs()
-        night_path = P.NIGHT / 'AUTHORIZATION.json'
-        ledger_path = P.NIGHT / 'LEDGER.json'
-        registry_path = P.NIGHT / 'REGISTERED_UNITS.json'
+        night_path = R.Parent.NIGHT / 'AUTHORIZATION.json'
+        ledger_path = R.Parent.NIGHT / 'LEDGER.json'
+        registry_path = R.Parent.NIGHT / 'REGISTERED_UNITS.json'
         night = P.read(night_path)
         ledger = P.read(ledger_path)
         registry = P.read(registry_path)
