@@ -1,0 +1,52 @@
+{
+  "task": "t502_field_sector2_offset3",
+  "units": {
+    "main": "stage-t502-sector2-drive-steer-main.service",
+    "audit": "stage-t502-sector2-drive-steer-audit.service",
+    "sync": "stage-t502-sector2-drive-steer-sync.service"
+  },
+  "supervisor": "stage-t502-sector2-drive-steer-supervisor.service",
+  "limits_seconds": {
+    "main": 300,
+    "audit": 35,
+    "sync": 90
+  },
+  "initial": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "initial120_sha256": "f94dd0232d1cd0f283c8d5550e2854bb8c071f2e7db751309b93bb166ea9dd3a",
+    "integration_sha256": "d63c9d15281673dbdb26f8082ef71d2446851348bded23717dbac77a17d6e63d",
+    "goal_xy": [
+      -4.808326112068524,
+      -4.808326112068523
+    ]
+  },
+  "source_episode_sha256": "5c013dd0695c5dded4b66dcee413776a74d1b17df4d9795a958ba26911ca7f49",
+  "policy": "aaacdfbe8f401f588ba4f6677772e6eec368269b17c8e5f2c5ad60dc3e46b12a",
+  "checkpoint": "bcd6252ae0d140b024a198dadc190629f93c5d00abda065b58480450c9e919ce",
+  "native_stop": 1796170500.0,
+  "all_stop": 1796173200.0,
+  "native_runs": 3,
+  "physics": 251298,
+  "commands": 6,
+  "optimizer": 0,
+  "prefix_physics": 41900,
+  "branches": [
+    "first_hold_auto",
+    "continuous_replay5",
+    "first_hold_replay5"
+  ],
+  "admission_extra_mib": 56,
+  "own_bytes": 5242880,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10780200140,
+  "storage": {
+    "runs_bytes": 10640022759,
+    "own_bytes": 0,
+    "projected_bytes": 10645265639,
+    "admission_remaining_after_margin": 716773,
+    "filesystem_free": 155959537664
+  },
+  "cpu_only": true,
+  "exclude_heldout": true,
+  "approval": "继续；同意按三次对照启动。"
+}
