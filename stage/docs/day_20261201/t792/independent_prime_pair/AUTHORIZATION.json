@@ -1,0 +1,43 @@
+{
+  "outer_stop": 1796126584.1328661,
+  "native": 3,
+  "physics": 70002,
+  "commands": 6,
+  "science_s": 90,
+  "audit_s": 25,
+  "transport_s": 45,
+  "own_bytes": 1638400,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10748742860,
+  "authorized_increase": 27262976,
+  "policy_sha256": {
+    "W": "df1ba72dca500c7065e4abf6dd59f07b097855d5d087bdb0f701a0067c512b99",
+    "D": "aaacdfbe8f401f588ba4f6677772e6eec368269b17c8e5f2c5ad60dc3e46b12a"
+  },
+  "units": {
+    "main": "stage-day-t792-independent-prime-main.service",
+    "audit": "stage-day-t792-independent-prime-audit.service",
+    "sync": "stage-day-t792-independent-prime-sync.service"
+  },
+  "supervisor": "stage-day-t792-independent-prime-supervisor.service",
+  "order": [
+    [
+      "W",
+      "dev_task6_13"
+    ],
+    [
+      "D",
+      "dev_task6_13"
+    ]
+  ],
+  "user_source": "批准本轮准入+26 MiB；只在 dev_task6_13 比较保存的 W′、D′，W′失败且D′成功才复现W′。",
+  "storage": {
+    "runs_bytes": 10612401461,
+    "own_bytes": 0,
+    "projected_bytes": 10614039861,
+    "admission_remaining_after_margin": 485271,
+    "filesystem_free": 156139085824
+  },
+  "conditional_w_replay": "Only if W loses and D reaches safely",
+  "base_pair_science_s": 65
+}

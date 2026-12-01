@@ -24,6 +24,8 @@ PHYSICS = 84002
 ADMISSION_MIB = 18
 OUTER_SECONDS = 235
 HARD_STOP = float('inf')
+CONDITIONAL_W_REPLAY = False
+PAIR_SECONDS = None
 USER_SOURCE = '同意本轮准入+18 MiB，只跑固定的四次配对闭环，留出 dev_task6_00。'
 PREFIX = 'stage-day-t792-independent-retention'
 UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in LIMITS}
@@ -136,36 +138,54 @@ def inputs(logic):
 
 
 def run_pairs(logic, actors, jobs, evidence, end, main):
+    pair_end = end if PAIR_SECONDS is None else end - LIMITS['main'] + PAIR_SECONDS
     if main:
         passed = []
         for task in TASKS:
             job = jobs['tasks'][task]['job']
-            assert panel.collect(logic, actors['W'], task, job, 0, end, cancel=True,
+            assert panel.collect(logic, actors['W'], task, job, 0, pair_end, cancel=True,
                                  check_resources=runner.confirm_threads, record_slot=SLOT) == 'ZERO_STEP_PASS'
             passed.append(task)
         P.save(OUT / 'RESET_PREFLIGHT.json', passed)
     assert P.read(OUT / 'RESET_PREFLIGHT.json') == list(TASKS)
-    rows = []
-    for i, (arm, task) in enumerate(ORDER):
+    def episode(i, arm, task):
         job = jobs['tasks'][task]['job']
         if main:
             runner.confirm_threads()
-            panel.collect(logic, actors[arm], task, job, i, end,
+            panel.collect(logic, actors[arm], task, job, i, pair_end if i < len(ORDER) else end,
                           check_resources=runner.confirm_threads, record_slot=SLOT)
         row = panel.read_episode(logic, actors[arm], OUT / f'episode_{i:02d}.npz', task, job,
                                  record_slot=SLOT, boundary_limit=None)
-        rows.append(dict(row, arm=arm, policy_sha256=actors[arm].phash()))
-    assert len(list(OUT.glob('episode_*.npz'))) == len(ORDER)
-    physics = sum(row['physics'] for row in rows)
-    assert physics <= PHYSICS
+        return dict(row, arm=arm, policy_sha256=actors[arm].phash())
+
+    rows = [episode(i, arm, task) for i, (arm, task) in enumerate(ORDER)]
     lost = {arm: [row['task'] for row in rows if row['arm'] == arm and not row['safe']]
             for arm in ('W', 'D')}
     verdict = ('D_FEWER_LOST' if not lost['D'] and lost['W'] else
                'BOTH_RETAINED_NO_FORGETTING_SIGNAL' if not lost['D'] and not lost['W'] else
                'D_STRICT_GATE_FAILED')
-    return dict(verdict=verdict, rows=rows, lost=lost,
-                archived_d_new=evidence['archived_d_new'], native=len(ORDER), physics=physics,
-                commands=2+len(TASKS)+len(ORDER), optimizer=0, heldout_used=False)
+    replay = None
+    if CONDITIONAL_W_REPLAY and verdict == 'D_FEWER_LOST':
+        assert len(TASKS) == 1 and ORDER == (('W', TASKS[0]), ('D', TASKS[0]))
+        if main:
+            assert time.time() < end, 'Conditional replay work window'
+        replay = episode(2, 'W', TASKS[0])
+        originals = [logic.load(OUT / f'episode_{i:02d}.npz') for i in (0, 2)]
+        first, second = originals
+        exact = first.keys() == second.keys() and all(logic.same(first[key], second[key]) for key in first)
+        replay['exact'] = exact
+        if not exact:
+            verdict = 'W_FAILURE_NOT_EXACT'
+    all_rows = rows if replay is None else rows + [replay]
+    assert len(list(OUT.glob('episode_*.npz'))) == len(all_rows)
+    physics = sum(row['physics'] for row in all_rows)
+    assert physics <= PHYSICS
+    result = dict(verdict=verdict, rows=rows, lost=lost,
+                  archived_d_new=evidence['archived_d_new'], native=len(all_rows), physics=physics,
+                  commands=2+len(TASKS)+len(all_rows), optimizer=0, heldout_used=False)
+    if CONDITIONAL_W_REPLAY:
+        result['conditional_w_replay'] = replay
+    return result
 
 
 def scientific(mode):
@@ -230,8 +250,9 @@ def launch():
                 break
             time.sleep(.5)
         P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(seconds=time.monotonic()-started, **snapshot))
-        auth = dict(outer_stop=min(HARD_STOP, time.time()+OUTER_SECONDS), native=len(ORDER),
-                    physics=PHYSICS, commands=2+len(TASKS)+len(ORDER),
+        native_max = len(ORDER) + int(CONDITIONAL_W_REPLAY)
+        auth = dict(outer_stop=min(HARD_STOP, time.time()+OUTER_SECONDS), native=native_max,
+                    physics=PHYSICS, commands=2+len(TASKS)+native_max,
                     science_s=LIMITS['main'], audit_s=LIMITS['audit'], transport_s=LIMITS['sync'],
                     own_bytes=panel.OWN,
                     hard_bytes=panel.HARD, admission_bytes=panel.ADMISSION,
@@ -241,11 +262,14 @@ def launch():
                     storage=panel.storage())
         if HARD_STOP != float('inf'):
             auth['campaign_hard_stop'] = HARD_STOP
+        if CONDITIONAL_W_REPLAY:
+            auth['conditional_w_replay'] = 'Only if W loses and D reaches safely'
+            auth['base_pair_science_s'] = PAIR_SECONDS
         P.save(DOC / 'AUTHORIZATION.json', auth)
         P.save(DOC / 'INPUT_CONTRACT.json', jobs)
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
         P.save(DOC / 'SOURCE_LOCK.json', panel.source_lock())
-        head = Parent.publish(f'Register {len(ORDER)} fixed T792 D/W retention episodes', PATHS)
+        head = Parent.publish(f'Register the T792 D/W retention order, at most {native_max} episodes', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=head, lsremote_verified=True))
         assert time.time() + sum(LIMITS.values()) + 20 < auth['outer_stop']
         Parent.Resources.require_available()
