@@ -17,11 +17,11 @@ def read_json(a):return json.loads(a.tobytes().decode())
 
 
 def structure(a, *, allow_partial=False, intervention=None, initial_drive_window=None,
-              autonomous_task=None, step_cap=23334):
+              autonomous_task=None, step_cap=23334, policy_seed=None):
     assert REQUIRED<=a.keys(),sorted(REQUIRED-a.keys())
     assert a['record_schema'].item()=='T792_SESSION_FULL_V1'
     task = autonomous_task or ('dev_task6_21' if initial_drive_window is not None else 'dev_task6_20')
-    deterministic = autonomous_task is not None or initial_drive_window is not None
+    deterministic = (autonomous_task is not None and policy_seed is None) or initial_drive_window is not None
     assert a['task'].item()==task and a['seed'].shape==(2,)
     assert a['record_origin'].item() in ('LIVE_NATIVE','ARCHIVED_SESSION_MEMORY_FIXTURE')
     assert ARRAY_FIELDS<=set(a['session_array_keys'].tolist())
@@ -30,7 +30,7 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
     expected = [] if intervention is None else [intervention]
     if autonomous_task is not None:
         assert intervention is None and initial_drive_window is None and step_cap > 0
-        assert a['seed'].tolist() == [-1, -1]
+        assert a['seed'].tolist() == ([-1, -1] if policy_seed is None else [policy_seed, -1])
     if initial_drive_window is not None:
         assert intervention is None and a['seed'].tolist() == [-1, -1]
         expected = list(range(min(initial_drive_window, n)))
@@ -75,8 +75,8 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
     if goal:assert remaining<=.2+1e-12
     assert isinstance(terminal['terminal_contacts'],list)
     assert same(a['sigma'],np.array([.05,.05]))
-    z = (np.zeros((n,2)) if deterministic else
-         np.random.default_rng(a['seed'].tolist()).normal(size=(n,2)))
+    seed = a['seed'].tolist() if policy_seed is None else policy_seed
+    z = np.zeros((n,2)) if deterministic else np.random.default_rng(seed).normal(size=(n,2))
     assert same(z,a['innovations'])
     assert same(a['raw_actions'],a['locations']+.05*z)
     proposals = a['raw_actions'].clip(-1,1).astype('f4')
@@ -104,11 +104,13 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
                 terminal_contacts=len(terminal['terminal_contacts']))
 
 
-def causal(a,q,torch,*,intervention=None, initial_drive_window=None, autonomous=False):
+def causal(a,q,torch,*,intervention=None, initial_drive_window=None, autonomous=False,
+           policy_seed=None):
     assert q.phash()==a['policy'].item()
     q.reset_noise()
-    q.sample = initial_drive_window is None and not autonomous
-    q.rng = np.random.default_rng(a['seed'].tolist()) if q.sample else None
+    q.sample = initial_drive_window is None and (not autonomous or policy_seed is not None)
+    seed = a['seed'].tolist() if policy_seed is None else policy_seed
+    q.rng = np.random.default_rng(seed) if q.sample else None
     h = None
     with torch.no_grad():
         for i,x in enumerate(a['states']):

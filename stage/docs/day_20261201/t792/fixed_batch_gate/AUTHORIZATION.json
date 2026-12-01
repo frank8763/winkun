@@ -1,0 +1,62 @@
+{
+  "outer_stop": 1796125834.1266692,
+  "campaign_hard_stop": 1796126400.0,
+  "own_bytes": 8978432,
+  "native": 13,
+  "physics": 453076,
+  "commands": 21,
+  "units": {
+    "main": "stage-day-t792-fixed-batch-main.service",
+    "audit": "stage-day-t792-fixed-batch-audit.service",
+    "sync": "stage-day-t792-fixed-batch-sync.service"
+  },
+  "supervisor": "stage-day-t792-fixed-batch-supervisor.service",
+  "holds": {
+    "main": 380,
+    "audit": 45,
+    "sync": 60
+  },
+  "train": [
+    [
+      "t502_field_sector0_offset1",
+      2026120101
+    ],
+    [
+      "t502_field_sector0_offset1",
+      2026120102
+    ],
+    [
+      "t502_field_sector7_offset2",
+      2026120103
+    ],
+    [
+      "t502_field_sector7_offset2",
+      2026120104
+    ]
+  ],
+  "old": [
+    "dev_task6_21",
+    "hold_task6_06"
+  ],
+  "new": [
+    "t502_field_sector2_offset1",
+    "t502_field_sector5_offset1"
+  ],
+  "optimizer": {
+    "actor": 4,
+    "value": 16
+  },
+  "user_increase_mib": 28,
+  "initial": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10750840012,
+  "protocol_sha256": "a03c588bc8af9f82509839d298b1f623baca01647e30c522676182a487471ca1",
+  "storage": {
+    "runs_bytes": 10607544544,
+    "own_bytes": 0,
+    "projected_bytes": 10616522976,
+    "admission_remaining_after_margin": 99308,
+    "filesystem_free": 156329037824
+  },
+  "heldout_excluded": true
+}

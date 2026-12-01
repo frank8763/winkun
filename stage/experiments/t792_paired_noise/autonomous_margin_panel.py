@@ -148,14 +148,16 @@ def restore_record(logic, stored):
     return record
 
 
-def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None, record_slot=None):
+def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None, record_slot=None,
+            policy_seed=None):
     np = logic.np
     worker = logic.Native.worker
     worker['module'].ACTIVE = dict(worker['original'])
     worker['module'].ACTIVE['circle_shift_x_m'] = job.get(
         'circle_shift_x_m', worker['original']['circle_shift_x_m'])
     actor.reset_noise()
-    actor.sample, actor.rng = False, None
+    actor.sample = policy_seed is not None
+    actor.rng = np.random.default_rng(policy_seed) if actor.sample else None
     session = None
     count, current_max = 0, 0.
     maxima = []
@@ -184,7 +186,8 @@ def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None,
         current_max = max(current_max, float(np.abs(session.env.data.qpos[:2]).max()))
 
     def capture(error=None):
-        return logic.recording.capture(session, task=task, seed=[-1, -1], policy=policy,
+        seed = [-1 if policy_seed is None else policy_seed, -1]
+        return logic.recording.capture(session, task=task, seed=seed, policy=policy,
                                        max_abs_xy=maxima, error=error)
 
     try:
@@ -216,13 +219,15 @@ def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None,
             session.close()
 
 
-def read_episode(logic, actor, path, task, job, *, record_slot=None, boundary_limit=7.):
+def read_episode(logic, actor, path, task, job, *, record_slot=None, boundary_limit=7.,
+                 policy_seed=None):
     entry = job['initial_contract']
     assert path.stat().st_size <= (record_slot or logic.recording.SLOT)
     record = restore_record(logic, logic.load(path))
     assert record['record_origin'].item() == 'LIVE_NATIVE'
-    result = logic.record_audit.structure(record, autonomous_task=task, step_cap=job['case']['step_cap'])
-    logic.record_audit.causal(record, actor, logic.L.torch, autonomous=True)
+    result = logic.record_audit.structure(record, autonomous_task=task,
+                                          step_cap=job['case']['step_cap'], policy_seed=policy_seed)
+    logic.record_audit.causal(record, actor, logic.L.torch, autonomous=True, policy_seed=policy_seed)
     assert P.sha(record['states'][0].tobytes()) == entry['initial120_sha256']
     assert P.sha(record['initial'].tobytes()) == entry['integration_sha256']
     assert record['scene'].item() == entry['scene_sha256']

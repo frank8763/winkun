@@ -27,6 +27,7 @@ ADMISSION = 10721479884 + 18 * 2**20
 OWN = 3712 * 1024
 LIMITS = dict(main=155, audit=30, sync=50)
 STOP_LIMITS = dict(audit=25, sync=45)
+POST_LIMITS_BY_NATIVE = {}
 PATHS = [path.relative_to(P.ROOT) for path in (ENTRY, Path(panel.__file__), DOC)]
 panel.P.DOC = Parent.DOC = DOC
 panel.OUT = Parent.OUT = OUT
@@ -251,6 +252,7 @@ def supervise():
         result = P.read(OUT / 'main.json')
         if result['native'] == 2:
             limits = STOP_LIMITS
+        limits = POST_LIMITS_BY_NATIVE.get(result['native'], limits)
         action('audit', end, limits)
         audited = result == P.read(OUT / 'audit.json')
         assert audited
