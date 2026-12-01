@@ -1,4 +1,4 @@
-"""One fixed common-history command intervention on the audited T792 seed 3."""
+"""Fixed common-history command interventions on individually scoped T792 seeds."""
 import fcntl
 import importlib.util
 import os
@@ -17,20 +17,25 @@ support_spec.loader.exec_module(R)
 P = R.P
 Parent = R.Parent
 BASE = R.BASE_DOC
-PROPOSAL = BASE / 'SEED3_SINGLE_HOLD_PROPOSAL.md'
+ENTRY_MODE = sys.argv[1] if len(sys.argv) > 1 else ''
+CONTROL = ENTRY_MODE.startswith('seed1-')
+REPAIR = ENTRY_MODE.startswith('repair-') or ENTRY_MODE == 'launch-repair'
+PROPOSAL = BASE / ('OUTCOME_WEIGHTED_REPLAY_MINIMAL_PLAN.md' if CONTROL else 'SEED3_SINGLE_HOLD_PROPOSAL.md')
 PRIOR_DOC = BASE / 'remaining_seeds/runtime_alias_repair'
 PRIOR_OUT = P.RUNS / 't792_paired_noise_remaining_seeds_final'
 STARTUP_DOC = BASE / 'seed3_single_hold'
 STARTUP_OUT = P.RUNS / 't792_seed3_single_hold'
-REPAIR = sys.argv[1:2] in (['launch-repair'], ['repair-supervise'], ['repair-main'],
-                            ['repair-audit'], ['repair-transport'])
-DOC = STARTUP_DOC / 'reset_path_repair' if REPAIR else STARTUP_DOC
-OUT = P.RUNS / 't792_seed3_single_hold_repaired' if REPAIR else STARTUP_OUT
-SEED = [66920261120, 3]
-CUT = 20
+DOC = BASE / 'seed1_control_label' if CONTROL else STARTUP_DOC / 'reset_path_repair' if REPAIR else STARTUP_DOC
+OUT = P.RUNS / 't792_seed1_control_label' if CONTROL else P.RUNS / 't792_seed3_single_hold_repaired' if REPAIR else STARTUP_OUT
+SEED = [66920261120, 1 if CONTROL else 3]
+CUT = 22 if CONTROL else 20
+PREFIX_STEPS = CUT * 100
+REFERENCE_PHYSICS = 18879 if CONTROL else 18704
+PARENT_PHYSICS = 19480 if CONTROL else 15755
 CAP = 23334
-PEAK = 1792 * 1024
-PREFIX = 'stage-day-t792-seed3-repaired' if REPAIR else 'stage-day-t792-seed3'
+PEAK = (1280 if CONTROL else 1792) * 1024
+PREFIX = ('stage-day-t792-seed1-control' if CONTROL else
+          'stage-day-t792-seed3-repaired' if REPAIR else 'stage-day-t792-seed3')
 UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in ('main', 'audit', 'sync')}
 SUPERVISOR = f'{PREFIX}-supervisor.service'
 PATHS = [path.relative_to(P.ROOT) for path in
@@ -39,7 +44,7 @@ P.DOC, Parent.DOC = DOC, DOC
 P.OUT, Parent.OUT = OUT, OUT
 P.UNITS, P.SUPERVISOR = UNITS, SUPERVISOR
 R.ENTRY = Path(__file__).resolve()
-R.LIMITS = dict(main=64., audit=20., sync=20.) if REPAIR else dict(main=70., audit=20., sync=30.)
+R.LIMITS = dict(main=50. if CONTROL else 64. if REPAIR else 70., audit=20., sync=20. if REPAIR else 30.)
 
 
 def locked_inputs():
@@ -49,23 +54,30 @@ def locked_inputs():
     assert design['job']['case']['step_cap'] == CAP and design['sigma'] == [.05, .05]
     for key in ('candidate', 't501_behavior_model', 'reset_snapshot'):
         P.checked(design[key])
-    row = design['seeds'][3]
-    assert row['seed'] == SEED and row['old_terminal'] == 'SAFE_GOAL' and row['physics'] == 18704
+    row = design['seeds'][SEED[1]]
+    assert row['seed'] == SEED and row['old_terminal'] == 'SAFE_GOAL' and row['physics'] == REFERENCE_PHYSICS
     assert P.checked(row['original']).read_bytes() == P.checked(row['audit_exact_replay']).read_bytes()
     previous = P.read(PRIOR_DOC / 'RESULTS.json')
     assert previous['independent_audit'] and previous['result']['loss_indices'] == [3]
-    result = previous['result']['paired'][3]
-    assert result['seed'] == SEED and result['current']['collision'] and result['current']['physics'] == 15755
-    assert previous['result']['replay']['exact']
+    result = previous['result']['paired'][SEED[1]]
+    assert result['seed'] == SEED and result['current']['physics'] == PARENT_PHYSICS
+    assert result['current']['safe' if CONTROL else 'collision']
     receipt = P.read(PRIOR_DOC / 'EVIDENCE_REMOTE_RECEIPT.json')
     assert receipt['state'] == 'FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED'
-    failure = PRIOR_OUT / 'episode_03.npz'
-    replay = PRIOR_OUT / 'episode_04.npz'
-    assert P.sha(failure.read_bytes()) == result['sha256'] == P.sha(replay.read_bytes())
+    parent = PRIOR_OUT / f'episode_{SEED[1]:02d}.npz'
+    assert P.sha(parent.read_bytes()) == result['sha256']
+    if CONTROL:
+        assert result['sha256'] == '53b06f2abb8d4fec1a18ca12cb4037af3bf7246069aa046305069b17073990e1'
+        index = P.read(PRIOR_DOC / 'evidence_sync/INVENTORY.json')['files']
+        assert any(item['path'] == str(parent.relative_to(P.ROOT)) and item['sha256'] == result['sha256']
+                   for item in index)
+    else:
+        assert previous['result']['replay']['exact']
+        assert P.sha((PRIOR_OUT / 'episode_04.npz').read_bytes()) == result['sha256']
     return dict(job=design['job'], initial_contract=design['initial_contract'],
                 candidate=design['candidate'], t501_policy_hash=design['t501_behavior_policy_hash'],
                 reset_snapshot=design['reset_snapshot'],
-                old=row['original'], failure=dict(path=str(failure.relative_to(P.ROOT)), sha256=result['sha256']))
+                old=row['original'], failure=dict(path=str(parent.relative_to(P.ROOT)), sha256=result['sha256']))
 
 
 def source_lock():
@@ -100,14 +112,18 @@ def start():
         Parent.exited([SUPERVISOR, *UNITS.values()])
         inputs = locked_inputs()
         now = time.time()
-        auth = dict(task=P.TASK, seed=SEED, cut_index=CUT, cut_steps=2000, max_native=2,
-                    max_physics=2 * CAP, max_commands=5, optimizer=0, own_bytes=PEAK,
-                    science_s=85, audit_s=20, transport_s=30,
+        max_native = 1 if CONTROL else 2
+        auth = dict(task=P.TASK, seed=SEED, cut_index=CUT, cut_steps=PREFIX_STEPS, max_native=max_native,
+                    max_physics=max_native * CAP, max_commands=3 + max_native, optimizer=0, own_bytes=PEAK,
+                    science_s=65 if CONTROL else 85, audit_s=20, transport_s=30,
                     epoch=now, latest_admission=now + 900, outer_stop=now + 1200,
                     hard_bytes=10 * 2**30, admission_bytes=10721479884 + 11 * 2**20,
                     authorized_admission_increase_bytes=11 * 2**20, units=UNITS,
                     supervisor=SUPERVISOR, heldout_excluded='dev_task6_00',
                     other_task_excluded='dev_task6_23', next_root_automatic=False)
+        if CONTROL:
+            auth.update(scope='One seed-one label check only', require_replay=False,
+                        approval='先只补种子1的对照标签，同意本轮准入+11 MiB。')
         if REPAIR:
             approval = os.environ.get('STAGE_T792_COMMAND_APPROVAL')
             assert approval, 'Explicit authorization for three additional commands is required'
@@ -131,11 +147,14 @@ def start():
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
         P.save(DOC / 'INPUTS.json', inputs)
         P.save(DOC / 'SOURCE_LOCK.json', source_lock())
-        source = Parent.publish('Register T792 seed-three single-hold branch', PATHS)
+        source = Parent.publish(f'Register T792 seed {SEED[1]} single-hold branch', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
         Parent.start(SUPERVISOR, auth['outer_stop'] - time.time(), '15', '15', '384M',
-                     ['/usr/bin/python3', str(R.ENTRY), 'repair-supervise' if REPAIR else 'supervise'],
-                     'supervisor')
+                     ['/usr/bin/python3', str(R.ENTRY), mode_prefix() + 'supervise'], 'supervisor')
+
+
+def mode_prefix():
+    return 'seed1-' if CONTROL else 'repair-' if REPAIR else ''
 
 
 def prepare(logic, inputs):
@@ -150,17 +169,21 @@ def prepare(logic, inputs):
     old, failure = (logic.load(P.checked(inputs[key])) for key in ('old', 'failure'))
     assert failure['seed'].tolist() == SEED and failure['policy'].item() == candidate.phash()
     logic.record_audit.structure(failure)
-    assert failure['end_flags'][-1].tolist() == [1, 0, 0] and int(failure['steps_charged']) == 15755
-    assert old['end_flags'][-1].tolist() == [0, 1, 0] and int(old['native_counts'].sum()) == 18704
-    n = len(failure['poses'])
-    assert logic.same(old['innovations'][:n], failure['innovations'])
-    assert logic.same(old['native_counts'][:n-1], failure['native_counts'][:-1])
+    parent_flags = [0, 1, 0] if CONTROL else [1, 0, 0]
+    assert failure['end_flags'][-1].tolist() == parent_flags
+    assert int(failure['steps_charged']) == PARENT_PHYSICS
+    if CONTROL:
+        assert failure['max_abs_xy'].max() <= 7.
+    assert old['end_flags'][-1].tolist() == [0, 1, 0] and int(old['native_counts'].sum()) == REFERENCE_PHYSICS
+    n = min(len(old['poses']), len(failure['poses']))
+    assert logic.same(old['innovations'][:n], failure['innovations'][:n])
+    assert logic.same(old['native_counts'][:n-1], failure['native_counts'][:n-1])
     assert logic.same(old['initial_native_integration'], failure['initial'])
     assert logic.same(old['task_goal_xy'], failure['goal'])
     assert logic.same(old['scene_sha256'], failure['scene_sha256'])
-    gap = np.linalg.norm(old['poses'][:n, :2] - failure['poses'][:, :2], axis=1)
+    gap = np.linalg.norm(old['poses'][:n, :2] - failure['poses'][:n, :2], axis=1)
     assert int(np.flatnonzero(gap >= .01)[0]) == CUT
-    assert int(failure['native_counts'][:CUT].sum()) == 2000
+    assert int(failure['native_counts'][:CUT].sum()) == PREFIX_STEPS
     commands = same_history(logic, failure, reference, candidate)
     assert logic.same(commands['candidate_command'], failure['actions'][CUT])
     assert logic.same(commands['candidate_hidden_before'], failure['hidden_before'][CUT])
@@ -315,7 +338,7 @@ def independently_check(logic, data, parent, reference, candidate):
     assert logic.same(data['actions'][CUT], data['simulator_command'])
     assert logic.same(data['next_states'][CUT, 117:119], data['simulator_command'])
     assert int(data['intervention_physics']) == int(data['counts'][CUT]) <= 100
-    assert int(data['intervention_index']) == CUT and int(data['counts'][:CUT].sum()) == 2000
+    assert int(data['intervention_index']) == CUT and int(data['counts'][:CUT].sum()) == PREFIX_STEPS
     assert data['fork_integration'].shape == (203,)
     assert logic.same(data['fork_integration'][1:3], data['poses'][CUT, :2])
     logic.record_audit.causal(data, candidate, logic.L.torch, intervention=CUT)
@@ -325,7 +348,7 @@ def independently_check(logic, data, parent, reference, candidate):
     return dict(safe=safe, collision=check['collision'], goal=check['goal'], timeout=check['timeout'],
                 boundary=boundary, physics=check['physics'], remaining_m=terminal['remaining_m'],
                 candidate=data['candidate_command'].tolist(), executed=data['simulator_command'].tolist(),
-                intervention_physics=int(data['intervention_physics']), prefix_physics=2000)
+                intervention_physics=int(data['intervention_physics']), prefix_physics=PREFIX_STEPS)
 
 
 def sizing(logic, record, commands):
@@ -351,8 +374,8 @@ def run_science(logic, mode, clock):
     changed = not logic.np.array_equal(commands['candidate_command'], commands['reference_command'])
     preflight = dict(state='COMMAND_DIFFERENT' if changed else 'NO_EXECUTION_DIFFERENCE',
                      candidate=commands['candidate_command'].tolist(), reference=commands['reference_command'].tolist(),
-                     cut_index=CUT, prefix_physics=2000, max_record_fixture_bytes=size,
-                     old_collision_physics=15755)
+                     cut_index=CUT, prefix_physics=PREFIX_STEPS, max_record_fixture_bytes=size,
+                     archived_t786_physics=PARENT_PHYSICS)
     if mode == 'main':
         P.save(OUT / 'COMMAND_PREFLIGHT.json', preflight)
     else:
@@ -376,7 +399,7 @@ def run_science(logic, mode, clock):
                      if started else logic.load(OUT / 'branch_0.npz'))
             score = independently_check(logic, first, parent, reference, candidate)
             replay = None
-            if score['safe']:
+            if score['safe'] and not CONTROL:
                 second = (collect(logic, 1, reference, weights, parent, commands, clock)
                           if started else logic.load(OUT / 'branch_1.npz'))
                 replay = independently_check(logic, second, parent, reference, candidate)
@@ -387,8 +410,11 @@ def run_science(logic, mode, clock):
             runs = 1 + bool(replay)
             physics = score['physics'] + (replay['physics'] if replay else 0)
             assert runs <= 2 and physics <= 2 * CAP
-            state = ('SINGLE_HOLD_RECOVERY' if replay and replay['exact'] else
-                     'UNCONFIRMED_RECOVERY' if replay else 'SINGLE_HOLD_NO_RECOVERY')
+            if CONTROL:
+                state = 'CONTROL_LABEL_QUALIFIED' if score['safe'] else 'CONTROL_LABEL_NOT_QUALIFIED'
+            else:
+                state = ('SINGLE_HOLD_RECOVERY' if replay and replay['exact'] else
+                         'UNCONFIRMED_RECOVERY' if replay else 'SINGLE_HOLD_NO_RECOVERY')
             result = dict(state=state, runs=runs, physics=physics, commands=3 + runs,
                           branch=score, replay=replay)
         finally:
@@ -396,6 +422,7 @@ def run_science(logic, mode, clock):
                 assert logic.Native.close() == os.getpid()
     result.update(task=P.TASK, seed=SEED, optimizer=0, audit_new_physics=0)
     auth = P.read(DOC / 'AUTHORIZATION.json')
+    assert result['runs'] <= auth['max_native'] and result['physics'] <= auth['max_physics']
     assert result['commands'] + auth.get('prior_commands', 0) <= auth['max_commands']
     if mode == 'audit':
         assert P.read(OUT / 'main.json') == result
@@ -436,7 +463,8 @@ def scientific(mode):
 def transport():
     import transport as adapter
     adapter.C.DOC, adapter.C.OUT = DOC, OUT
-    adapter.C.IDENTIFIER = 't792-seed3-single-hold-repaired' if REPAIR else 't792-seed3-single-hold'
+    adapter.C.IDENTIFIER = ('t792-seed1-control-label' if CONTROL else
+                            't792-seed3-single-hold-repaired' if REPAIR else 't792-seed3-single-hold')
     adapter.C.exited = Parent.exited
     adapter.main()
 
@@ -453,7 +481,7 @@ def supervise():
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(
             stable_s=R.STABLE, resources=Parent.Resources.require_available(),
             outer_stop=auth['outer_stop'], storage=check_space(auth)))
-        prefix = 'repair-' if REPAIR else ''
+        prefix = mode_prefix()
         R.phase('main', dict(auth, outer_stop=auth['outer_stop'] - (70 if REPAIR else 85)), prefix)
         result = P.read(OUT / 'main.json')
         R.phase('audit', dict(auth, outer_stop=auth['outer_stop'] - (30 if REPAIR else 42)), prefix)
@@ -465,11 +493,11 @@ def supervise():
     P.save(DOC / 'RESULTS.json', dict(result=result, independent_audit=audited, error=error))
     try:
         if OUT.exists():
-            Parent.publish('Record T792 seed-three branch results before evidence sync', PATHS)
+            Parent.publish(f'Record T792 seed {SEED[1]} branch results before evidence sync', PATHS)
             check_space(auth)
             while Parent.Resources.snapshot()['overlap'] and time.time() + 30 < auth['outer_stop']:
                 time.sleep(.5)
-            R.phase('sync', auth, 'repair-' if REPAIR else '')
+            R.phase('sync', auth, mode_prefix())
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
             backed = True
     except Exception:
@@ -478,11 +506,11 @@ def supervise():
     P.save(DOC / 'POST_FINALIZER_CHECK.json', dict(independent_audit=audited, backup_complete=backed,
            backup_error=backup_error, actual_units={unit: Parent.show(unit) for unit in UNITS.values()},
            originals_deleted=0, heldout_used=False, next_root_automatic=False))
-    Parent.publish('Publish T792 seed-three branch final evidence receipts', PATHS)
+    Parent.publish(f'Publish T792 seed {SEED[1]} branch final evidence receipts', PATHS)
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1]
+    mode = ENTRY_MODE.removeprefix(mode_prefix()) if mode_prefix() else ENTRY_MODE
     if mode == 'check':
         logic = R.load_logic()
         inputs = locked_inputs()
