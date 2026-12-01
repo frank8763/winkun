@@ -13,10 +13,15 @@ import two_arm_replay as archived
 
 R, P, Parent = archived.R, archived.P, archived.Parent
 BASE = archived.check.DOC
-DOC = BASE / 'old_drive_window'
-OUT = P.RUNS / 't792_old_drive_window'
+MODE = sys.argv[1] if len(sys.argv) > 1 else ''
+RESUME = MODE.startswith('resume-')
+MODE_PREFIX = 'resume-' if RESUME else ''
+PRIOR_DOC = BASE / 'old_drive_window'
+PRIOR_OUT = P.RUNS / 't792_old_drive_window'
+DOC = PRIOR_DOC / 'isolated_resume' if RESUME else PRIOR_DOC
+OUT = P.RUNS / 't792_old_drive_window_resumed' if RESUME else PRIOR_OUT
 TASK, HOLDS, CAP, PEAK = 'dev_task6_21', 25, 23334, 1792*1024
-PREFIX = 'stage-day-t792-old-drive'
+PREFIX = 'stage-day-t792-old-drive-resumed' if RESUME else 'stage-day-t792-old-drive'
 UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in ('main', 'audit', 'sync')}
 SUPERVISOR = f'{PREFIX}-supervisor.service'
 FILES = [Path(__file__), P.HERE / 'record_audit.py', P.HERE / 'align_old_command_prefix.py',
@@ -76,7 +81,7 @@ def check_space(auth):
 
 def launch():
     DOC.mkdir(parents=True, exist_ok=True)
-    with (DOC / 'launch.lock').open('a+b') as lock:
+    with (PRIOR_DOC / 'launch.lock').open('a+b') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert not (DOC / 'AUTHORIZATION.json').exists() and not OUT.exists()
         units = subprocess.check_output(['systemctl', '--user', 'list-units', 'stage-day-t792-*',
@@ -84,6 +89,17 @@ def launch():
         Parent.exited(line.split()[0] for line in units.splitlines() if line.split())
         Parent.exited([SUPERVISOR, *UNITS.values()])
         inputs = locked_inputs()
+        if RESUME:
+            prior = P.read(PRIOR_DOC / 'AUTHORIZATION.json')
+            prior_result = P.read(PRIOR_DOC / 'RESULTS.json')
+            assert prior_result['result'] is None and not PRIOR_OUT.exists()
+            assert 'No stable physically separate CPU admission' in prior_result['error']
+            assert not (PRIOR_DOC / 'ACTUAL_MAIN_LAUNCH.json').exists()
+            assert not (PRIOR_DOC / 'ACTUAL_AUDIT_LAUNCH.json').exists()
+            assert not (PRIOR_DOC / 'ACTUAL_SYNC_LAUNCH.json').exists()
+            assert inputs == P.read(PRIOR_DOC / 'INPUTS.json')
+            check_space(prior)
+            wait_for_isolation(prior)
         now = time.time()
         auth = dict(task=TASK, hold_indices=[0, HOLDS-1], window_physics=[0, HOLDS*100],
                     max_native=2, max_physics=2*CAP, max_commands=5, optimizer=0,
@@ -92,6 +108,14 @@ def launch():
                     hard_bytes=10*2**30, admission_bytes=10721479884+15*2**20,
                     units=UNITS, supervisor=SUPERVISOR, user_source='开始',
                     heldout_excluded='dev_task6_00', next_root_automatic=False)
+        if RESUME:
+            for key in ('task', 'hold_indices', 'window_physics', 'max_native', 'max_physics',
+                        'max_commands', 'optimizer', 'science_s', 'audit_s', 'transport_s',
+                        'own_bytes', 'hard_bytes', 'admission_bytes'):
+                assert auth[key] == prior[key], key
+            auth.update(latest_admission=now+90, outer_stop=now+390,
+                        prior_window_closed=True, prior_native=0, prior_physics=0,
+                        prior_commands=0, user_source='等 Phase 物理核连续30秒无重叠后，重新锁定窗口，沿用原额度继续。')
         P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=check_space(auth)))
         P.save(DOC / 'INPUTS.json', inputs)
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
@@ -99,7 +123,33 @@ def launch():
         source = Parent.publish('Register fixed T792 early drive-only intervention', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
         Parent.start(SUPERVISOR, auth['outer_stop']-time.time(), '15', '15', '384M',
-                     ['/usr/bin/python3', str(R.ENTRY), 'supervise'], 'supervisor')
+                     ['/usr/bin/python3', str(R.ENTRY), MODE_PREFIX + 'supervise'], 'supervisor')
+
+
+def wait_for_isolation(auth):
+    cutoff = time.monotonic()+900
+    clean = None
+    print('Waiting for 30 seconds of Phase/Stage physical-core isolation before locking the run window',
+          flush=True)
+    while time.monotonic() < cutoff:
+        current = time.monotonic()
+        state = Parent.Resources.snapshot()
+        if state['overlap']:
+            clean = None
+        elif clean is None:
+            clean = current
+        elif current-clean >= R.STABLE:
+            P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(
+                resources=state, stable_s=current-clean, storage=check_space(auth),
+                native=0, physics=0, commands=0))
+            print('Physical isolation verified; locking the run window', flush=True)
+            return
+        time.sleep(.5)
+    P.save(DOC / 'PRE_WINDOW_NOT_ADMITTED.json', dict(
+        state='PHYSICAL_ISOLATION_WAIT_EXPIRED', resources=Parent.Resources.snapshot(),
+        native=0, physics=0, commands=0, window_locked=False))
+    Parent.publish('Record T792 drive window isolation wait without a native launch', PATHS)
+    raise TimeoutError('No Phase/Stage physical-core isolation before the fixed metadata wait ended')
 
 
 def prepare(logic, inputs):
@@ -340,7 +390,7 @@ def scientific(mode):
 def transport():
     import transport as adapter
     adapter.C.DOC, adapter.C.OUT = DOC, OUT
-    adapter.C.IDENTIFIER = 't792-old-drive-window'
+    adapter.C.IDENTIFIER = 't792-old-drive-window-resumed' if RESUME else 't792-old-drive-window'
     adapter.C.exited = Parent.exited
     adapter.main()
 
@@ -356,9 +406,9 @@ def supervise():
         auth = dict(auth, outer_stop=min(auth['outer_stop'], time.time()+300))
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(resources=Parent.Resources.require_available(),
                stable_s=R.STABLE, storage=check_space(auth), outer_stop=auth['outer_stop']))
-        R.phase('main', dict(auth, outer_stop=auth['outer_stop']-85))
+        R.phase('main', dict(auth, outer_stop=auth['outer_stop']-85), MODE_PREFIX)
         result = P.read(OUT / 'main.json')
-        R.phase('audit', dict(auth, outer_stop=auth['outer_stop']-42))
+        R.phase('audit', dict(auth, outer_stop=auth['outer_stop']-42), MODE_PREFIX)
         audited = result == P.read(OUT / 'audit.json')
         assert audited
     except Exception:
@@ -371,7 +421,7 @@ def supervise():
             check_space(auth)
             while Parent.Resources.snapshot()['overlap'] and time.time()+30 < auth['outer_stop']:
                 time.sleep(.5)
-            R.phase('sync', auth)
+            R.phase('sync', auth, MODE_PREFIX)
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
             backed = True
     except Exception:
@@ -384,7 +434,7 @@ def supervise():
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1]
+    mode = MODE.removeprefix(MODE_PREFIX)
     if mode == 'check':
         logic = R.load_logic()
         inputs = locked_inputs()
