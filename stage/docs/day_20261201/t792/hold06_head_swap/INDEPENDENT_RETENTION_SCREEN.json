@@ -1,0 +1,120 @@
+{
+  "state": "PROPOSED_ARCHIVE_ONLY_NO_LAUNCH",
+  "native": 0,
+  "physical_steps": 0,
+  "model_forward": 0,
+  "selection_source": {
+    "path": "stage/docs/day_20261130/t786/OLD_RETENTION_PANEL.json",
+    "sha256": "2838b6420157fe22d6801524845cf183537b90f6eda34f659d253d5226504588"
+  },
+  "tasks": [
+    {
+      "task": "dev_task7_17",
+      "stratum": "T671_5m_stress",
+      "reset_family": [
+        "2029654802",
+        "RIGHT"
+      ],
+      "source": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/893975585e63ff24dd1bde1324fa681563c235f8a013d9b31a0a35b727ed9cc5.npz",
+        "sha256": "893975585e63ff24dd1bde1324fa681563c235f8a013d9b31a0a35b727ed9cc5"
+      },
+      "snapshot": {
+        "path": "stage/runs/t207_parameter_pg/tasks/original_5m_2029654802_RIGHT.npz",
+        "sha256": "e58812dad4ab96e64fe0f9aa92ee94d6d79717506c360eae38e2bfe1f04312be"
+      },
+      "parent_t786": {
+        "path": "stage/runs/t787_old_retention/episode_01.npz",
+        "sha256": "780cd78205b6d59906789834c9d13ef6b7d155015a8a19e97a9eaf6f11e12b6a"
+      },
+      "step_cap": 23334,
+      "initial_contract": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "d2986353388e909d90c7dee2b49ea6b4cb0d72d5558f814272839f609c0b84da",
+        "integration_sha256": "44496a6c739afccaa9e39369fdd12707272e8e980dfa2ccb5b9296115ce76d3f",
+        "goal_xy": [
+          5.486694873876159,
+          0.043289980823624674
+        ]
+      }
+    },
+    {
+      "task": "dev_task4_22",
+      "stratum": "development_4m",
+      "reset_family": [
+        "2029653601",
+        "LEFT"
+      ],
+      "source": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/955feb9319a99486e637560b567a55be536fea87ba99bd41c826333d0f2d85b4.npz",
+        "sha256": "955feb9319a99486e637560b567a55be536fea87ba99bd41c826333d0f2d85b4"
+      },
+      "snapshot": {
+        "path": "stage/runs/t207_parameter_pg/tasks/original_4m_2029653601_LEFT.npz",
+        "sha256": "868fb81ad5ef30744abdac3cfbfb1067c04d057f05ac5e4edec842f00b8949fa"
+      },
+      "parent_t786": {
+        "path": "stage/runs/t787_old_retention/episode_03.npz",
+        "sha256": "15f5fd12b0b512f7da7012e19252b2774034f586495bded472327d446595ac9b"
+      },
+      "step_cap": 18667,
+      "initial_contract": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "b23eb38a0b7b9be8c2134ac987e5ff9f977ce8bd635561b93b04339ac160e526",
+        "integration_sha256": "eda5a7150a7c57ec889be6e1549e3a0c8f3e222d6a320cf497b2bfde7450209e",
+        "goal_xy": [
+          0.8600148521561934,
+          -2.2912349187477488
+        ]
+      }
+    }
+  ],
+  "arm_order": [
+    [
+      "W",
+      "D"
+    ],
+    [
+      "D",
+      "W"
+    ]
+  ],
+  "policies": {
+    "D": {
+      "path": "stage/runs/t792_hold06_head_swap/D.pt",
+      "sha256": "04ddf60c28c684b7816e36daa63cb115dd04805ad432af649d9858e7722e63ed"
+    },
+    "W": {
+      "path": "stage/runs/t792_two_arm_replay_resumed/after_W.pt",
+      "sha256": "2b5c7886fdab57ddab6a384ca32d808e061250eed95d0deb3f5752a649c4f1ea"
+    }
+  },
+  "d_policy_sha256": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6",
+  "fixture_shapes": [
+    {
+      "task": "dev_task7_17",
+      "decisions": 234,
+      "tested_upper_bytes": 416366
+    },
+    {
+      "task": "dev_task4_22",
+      "decisions": 187,
+      "tested_upper_bytes": 350754
+    }
+  ],
+  "record_slot_bytes": 458752,
+  "budget": {
+    "native": 4,
+    "physics": 84002,
+    "commands": 8,
+    "science_s": 100,
+    "independent_audit_s": 25,
+    "backup_s": 45,
+    "output_bytes": 2097152,
+    "current_runs_bytes": 10603810862,
+    "minimum_added_admission_bytes": 18645859,
+    "minimum_added_admission_mib": 18,
+    "added_hard_bytes": 0
+  },
+  "dev_task6_00_used": false
+}
