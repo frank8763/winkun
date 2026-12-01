@@ -1,0 +1,112 @@
+{
+  "state": "PROPOSED_ARCHIVE_ONLY_NO_LAUNCH",
+  "native": 0,
+  "physics": 0,
+  "model_forward": 0,
+  "optimizer": 0,
+  "observed_w_lost": [
+    "dev_task6_21"
+  ],
+  "nominal_old_starts_already_measured": [
+    "dev_task4_22",
+    "dev_task6_21",
+    "dev_task7_17",
+    "hold_task6_06",
+    "wide117_80_dev6_RIGHT_00",
+    "wide117_8m_dev6_LEFT_25"
+  ],
+  "historical_loss_origin": "T671",
+  "eligible_before_lexicographic_choice": [
+    "dev_task6_13",
+    "dev_task6_25"
+  ],
+  "task": "dev_task6_13",
+  "order": [
+    "W",
+    "D"
+  ],
+  "step_cap": 23334,
+  "job": {
+    "id": "dev_task6_13",
+    "group": "task6",
+    "case": {
+      "id": "5m_2029653601_LEFT",
+      "seed": 2029653601,
+      "angle_deg": -17.3,
+      "side": "LEFT",
+      "distance_m": 5.0,
+      "step_cap": 23334,
+      "group": "original_5m_primary"
+    },
+    "exact_snapshot": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+    "delta_x_m": 0.0,
+    "delta_y_m": 0.0,
+    "delta_yaw_deg": 0.0,
+    "initial_contract": {
+      "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+      "initial120_sha256": "7a6f49c7937b260495c6b4825b5592cf033272b86d70f706cd64228658c34d44",
+      "integration_sha256": "f76de3e4654e18cdf215e999adf94a8e47ab99137395488651859ea40a4334d2",
+      "goal_xy": [
+        1.5750185651952417,
+        -3.676543648434686
+      ]
+    }
+  },
+  "t501_anchor": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t646_offline_night/offline_inputs/e5802dd7994e2b6eea2f1913e8c66e5dbc1ec6e2663c5692b6c77ad87f987382.npz",
+    "sha256": "e5802dd7994e2b6eea2f1913e8c66e5dbc1ec6e2663c5692b6c77ad87f987382",
+    "safe": true,
+    "physics": 19260
+  },
+  "t786_anchor": {
+    "path": "stage/runs/t786_ppo_retention_baseline/episode_18.npz",
+    "sha256": "0c208ce855adda1c6cc871efb84abe3f20889079e55e4f8fd1c18b1821f824bf",
+    "safe": true,
+    "physics": 19303
+  },
+  "historical_t671": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t671_joint_outcome_feasibility/evaluation/0230_rest407_03.npz",
+    "sha256": "385e3681ed24a571d4e085aeef09a2b06f9e27899334d7ecbfd596f8a913cf7b",
+    "policy_sha256": "027d7d5aca59b8dd37e68d5ef435f30280685e00f4e690ceb47493faeab38375",
+    "physics": 14428,
+    "terminal": "COLLISION",
+    "same_reset_request": true,
+    "has_full_initial_arrays": false,
+    "audit_report": {
+      "path": "stage/docs/weekend_20261120_23/t671/FINAL_REPORT.json",
+      "sha256": "19e028067b78f874cf069a9c29244b157fadc80f376383e83d9a9d03fea0c08c"
+    }
+  },
+  "snapshot": {
+    "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+    "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c"
+  },
+  "policies": {
+    "D": {
+      "path": "stage/runs/t792_hold06_head_swap/D.pt",
+      "sha256": "04ddf60c28c684b7816e36daa63cb115dd04805ad432af649d9858e7722e63ed"
+    },
+    "W": {
+      "path": "stage/runs/t792_two_arm_replay_resumed/after_W.pt",
+      "sha256": "2b5c7886fdab57ddab6a384ca32d808e061250eed95d0deb3f5752a649c4f1ea"
+    }
+  },
+  "d_policy_sha256": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6",
+  "budget": {
+    "new_native_max": 2,
+    "physics_max": 46668,
+    "commands_max": 5,
+    "science_s": 65,
+    "audit_s": 25,
+    "full_backup_readback_s": 45,
+    "output_bytes": 1179648,
+    "record_slot_bytes": 458752,
+    "worst_fixture_bytes": 416366,
+    "runs_logical_bytes": 10606954012,
+    "min_added_admission_bytes": 20871505,
+    "min_added_admission_mib": 20,
+    "admission_remaining_after_margin": 100016,
+    "added_hard_bytes": 0
+  },
+  "heldout_used": false
+}
