@@ -1,0 +1,46 @@
+{
+  "state": "LOCKED_PENDING_APPROVAL_NO_LAUNCH",
+  "family": "t792_fixed_batch_gate",
+  "parent_checkpoint_sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+  "training_rollouts_in_order": [
+    ["t502_field_sector0_offset1", 2026120105],
+    ["t502_field_sector0_offset1", 2026120106],
+    ["t502_field_sector7_offset2", 2026120107],
+    ["t502_field_sector7_offset2", 2026120108]
+  ],
+  "behavior_noise_sigma": 0.05,
+  "updates_once": {"actor": 4, "value": 16, "old_replay_relative_weights": [2, 1]},
+  "conditional_native_order_after_update": [
+    {"arm": "W", "task": "dev_task6_21", "advance_only_if": "COMPLETE_GENUINE_LOSS"},
+    {"arm": "W", "task": "dev_task6_21", "advance_only_if": "SOLE_EXACT_COLD_FAILURE_REPEAT"},
+    {"arm": "W", "task": "hold_task6_06", "advance_only_if": "SAFE_GOAL"},
+    {"arm": "W", "task": "t502_field_sector2_offset1", "advance_only_if": "SAFE_GOAL"},
+    {"arm": "W", "task": "t502_field_sector5_offset1", "advance_only_if": "SAFE_GOAL_AND_D_EFFECTIVE_STEERING_GATE"},
+    {"arm": "D", "task": "dev_task6_21"},
+    {"arm": "D", "task": "hold_task6_06"},
+    {"arm": "D", "task": "t502_field_sector2_offset1"},
+    {"arm": "D", "task": "t502_field_sector5_offset1"}
+  ],
+  "new_task_and_other_old_loss_policy": "W stops at first non-safe result after its one repeat; run all four D rows if admitted to report any trade-off, unless technically stopped",
+  "pass": "W lost exactly one old task, its only repeat is exact, D old 2/2, W and D new 2/2, record and update evidence gates pass",
+  "actor_audit": {
+    "float64_gradient_parameters": 11906,
+    "preclip_gradient_raw_bytes": 380992,
+    "trace_and_gradient_reserve_bytes": 524288,
+    "exact": ["locked inputs and advantage hashes", "PPO objective branch and global clipping status", "four clipped gradients and Adam states given the recorded preclip gradients", "sixteen Value updates", "D rebuilt from the saved W", "executed float32 command streams", "complete terminal and repeat checks"],
+    "independent_backward_max_abs_error_max_scale": 1e-12,
+    "status_if_only_rounding_criteria_pass": "ROUNDOFF_CONSISTENT_ACTOR_NOT_BITWISE",
+    "no_automatic_fallback": true
+  },
+  "budget": {
+    "stop_after_w_first_safe": {"native": 5, "physics": 220952, "commands": 10, "science_s": 210, "audit_s": 30, "backup_s": 45, "own_bytes": 5177344, "admission_delta_mib": 30},
+    "all": {"native": 13, "physics": 453076, "commands": 21, "science_s": 380, "audit_s": 45, "backup_s": 60, "own_bytes": 9502720, "admission_delta_mib": 34},
+    "base_runs_bytes": 10612996324,
+    "base_admission_bytes": 10721479884,
+    "fixed_margin_bytes": 134217728,
+    "full_admission_headroom_bytes": 414695,
+    "hard_delta_bytes": 0
+  },
+  "withheld_task": "dev_task6_00",
+  "native_or_service_launch": false
+}
