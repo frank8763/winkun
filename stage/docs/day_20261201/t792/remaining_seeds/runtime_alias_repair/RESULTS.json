@@ -1,0 +1,119 @@
+{
+  "state": "AUDITED",
+  "result": {
+    "task": "dev_task6_20",
+    "paired": [
+      {
+        "seed": [
+          66920261120,
+          0
+        ],
+        "old_terminal": "COLLISION",
+        "old_safe": false,
+        "current": {
+          "safe": true,
+          "collision": false,
+          "goal": true,
+          "timeout": false,
+          "boundary": false,
+          "physics": 19016,
+          "decisions": 191,
+          "remaining_m": 0.19996294052598979
+        },
+        "sha256": "9128395abe090f82cfddc009c227d4e3501893446984f638d791d6f0ab91451e"
+      },
+      {
+        "seed": [
+          66920261120,
+          1
+        ],
+        "old_terminal": "SAFE_GOAL",
+        "old_safe": true,
+        "current": {
+          "safe": true,
+          "collision": false,
+          "goal": true,
+          "timeout": false,
+          "boundary": false,
+          "physics": 19480,
+          "decisions": 195,
+          "remaining_m": 0.19999126663427585
+        },
+        "sha256": "53b06f2abb8d4fec1a18ca12cb4037af3bf7246069aa046305069b17073990e1"
+      },
+      {
+        "seed": [
+          66920261120,
+          2
+        ],
+        "old_terminal": "COLLISION",
+        "old_safe": false,
+        "current": {
+          "safe": false,
+          "collision": true,
+          "goal": false,
+          "timeout": false,
+          "boundary": false,
+          "physics": 13189,
+          "decisions": 132,
+          "remaining_m": 1.4314518109556384
+        },
+        "sha256": "05bc1ad73e8fb68cb2eb468852dffb97b3759e0968ba736a9cedaae8bae9a2e1"
+      },
+      {
+        "seed": [
+          66920261120,
+          3
+        ],
+        "old_terminal": "SAFE_GOAL",
+        "old_safe": true,
+        "current": {
+          "safe": false,
+          "collision": true,
+          "goal": false,
+          "timeout": false,
+          "boundary": false,
+          "physics": 15755,
+          "decisions": 158,
+          "remaining_m": 0.6997092352523575
+        },
+        "sha256": "15498ca4241f32cb1c96d10b8f6d83f59e3db7e9bf738c6531bb0b1ab41e5104"
+      }
+    ],
+    "loss_indices": [
+      3
+    ],
+    "lost": 1,
+    "gained": 1,
+    "replay": {
+      "source_index": 3,
+      "seed": [
+        66920261120,
+        3
+      ],
+      "exact": true,
+      "safe": false,
+      "collision": true,
+      "goal": false,
+      "timeout": false,
+      "boundary": false,
+      "physics": 15755,
+      "decisions": 158,
+      "remaining_m": 0.6997092352523575
+    },
+    "confirmed_first_loss": [
+      66920261120,
+      3
+    ],
+    "native": 4,
+    "physics": 64179,
+    "commands": 7,
+    "optimizer": 0,
+    "backward": 0,
+    "audit_new_native": 0,
+    "heldout_used": false,
+    "limitation": "Selected fixed-noise conditions at one training start; not a population success-rate estimate."
+  },
+  "independent_audit": true,
+  "error": null
+}
