@@ -1,0 +1,41 @@
+{
+  "units": {
+    "main": "stage-fullfield24-prime-main.service",
+    "audit": "stage-fullfield24-prime-audit.service",
+    "sync": "stage-fullfield24-prime-sync.service"
+  },
+  "supervisor": "stage-fullfield24-prime-supervisor.service",
+  "limits_seconds": {
+    "main": 3000,
+    "audit": 600,
+    "sync": 900
+  },
+  "native_stop": 1796170500.0,
+  "all_stop": 1796173200.0,
+  "worker_cpus": [
+    8,
+    10
+  ],
+  "audit_cpu": 14,
+  "sync_cpu": 15,
+  "admission_extra_mib": 72,
+  "admission_bytes": 10796977356,
+  "hard_bytes": 10737418240,
+  "own_bytes": 46137344,
+  "storage": {
+    "runs_bytes": 10616026421,
+    "own_bytes": 0,
+    "projected_bytes": 10662163765,
+    "admission_remaining_after_margin": 595863,
+    "filesystem_free": 155929579520
+  },
+  "fresh": 44,
+  "physics": 2782412,
+  "commands": 48,
+  "prior_zero_reset_commands": 28,
+  "cumulative_commands": 76,
+  "training_updates": 0,
+  "prior_zero_reset_reserved_within_science_s": 600,
+  "science_total_limit_s": 3600,
+  "user_approval": "仅本轮 +72 MiB，08:15 停原生，09:00 前收尾，按锁定的 44 次闭环执行。"
+}
