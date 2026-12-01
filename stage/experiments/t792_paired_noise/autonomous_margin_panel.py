@@ -148,7 +148,7 @@ def restore_record(logic, stored):
     return record
 
 
-def collect(logic, actor, task, job, i, end, cancel=False):
+def collect(logic, actor, task, job, i, end, cancel=False, check_resources=None):
     np = logic.np
     worker = logic.Native.worker
     worker['module'].ACTIVE = dict(worker['original'])
@@ -160,6 +160,8 @@ def collect(logic, actor, task, job, i, end, cancel=False):
     count, current_max = 0, 0.
     maxima = []
     next_check = time.monotonic()
+    check_resources = check_resources or Parent.Resources.require_available
+    policy = actor.phash()
 
     class Cancel(Exception):
         pass
@@ -169,7 +171,7 @@ def collect(logic, actor, task, job, i, end, cancel=False):
         assert time.time() < end, 'Fixed autonomous main deadline'
         now = time.monotonic()
         if now >= next_check:
-            Parent.Resources.require_available()
+            check_resources()
             next_check = now + .5
         if cancel and physical:
             raise Cancel
@@ -181,7 +183,7 @@ def collect(logic, actor, task, job, i, end, cancel=False):
         current_max = max(current_max, float(np.abs(session.env.data.qpos[:2]).max()))
 
     def capture(error=None):
-        return logic.recording.capture(session, task=task, seed=[-1, -1], policy=EXPECTED,
+        return logic.recording.capture(session, task=task, seed=[-1, -1], policy=policy,
                                        max_abs_xy=maxima, error=error)
 
     try:
@@ -212,27 +214,28 @@ def collect(logic, actor, task, job, i, end, cancel=False):
             session.close()
 
 
+def read_episode(logic, actor, path, task, job):
+    entry = job['initial_contract']
+    assert path.stat().st_size <= logic.recording.SLOT
+    record = restore_record(logic, logic.load(path))
+    assert record['record_origin'].item() == 'LIVE_NATIVE'
+    result = logic.record_audit.structure(record, autonomous_task=task, step_cap=job['case']['step_cap'])
+    logic.record_audit.causal(record, actor, logic.L.torch, autonomous=True)
+    assert P.sha(record['states'][0].tobytes()) == entry['initial120_sha256']
+    assert P.sha(record['initial'].tobytes()) == entry['integration_sha256']
+    assert record['scene'].item() == entry['scene_sha256']
+    assert logic.np.array_equal(record['goal'], entry['goal_xy'])
+    boundary = bool(record['max_abs_xy'].max() > 7.)
+    result.update(task=task, boundary=boundary, safe=result['goal'] and not (
+        result['collision'] or result['timeout'] or boundary),
+        remaining_m=logic.record_audit.read_json(record['terminal_json'])['remaining_m'],
+        raw_sha256=P.sha(path.read_bytes()))
+    return result
+
+
 def read_panel(logic, actor, inputs):
-    np = logic.np
-    rows = []
-    for i, (task, cap) in enumerate(zip(TASKS, CAPS, strict=True)):
-        entry = inputs['tasks'][task]['job']['initial_contract']
-        path = OUT / f'episode_{i:02d}.npz'
-        assert path.stat().st_size <= logic.recording.SLOT
-        record = restore_record(logic, logic.load(path))
-        assert record['record_origin'].item() == 'LIVE_NATIVE'
-        result = logic.record_audit.structure(record, autonomous_task=task, step_cap=cap)
-        logic.record_audit.causal(record, actor, logic.L.torch, autonomous=True)
-        assert P.sha(record['states'][0].tobytes()) == entry['initial120_sha256']
-        assert P.sha(record['initial'].tobytes()) == entry['integration_sha256']
-        assert record['scene'].item() == entry['scene_sha256']
-        assert np.array_equal(record['goal'], entry['goal_xy'])
-        boundary = bool(record['max_abs_xy'].max() > 7.)
-        result.update(task=task, boundary=boundary, safe=result['goal'] and not (
-            result['collision'] or result['timeout'] or boundary),
-            remaining_m=logic.record_audit.read_json(record['terminal_json'])['remaining_m'],
-            raw_sha256=P.sha(path.read_bytes()))
-        rows.append(result)
+    rows = [read_episode(logic, actor, OUT / f'episode_{i:02d}.npz', task,
+                         inputs['tasks'][task]['job']) for i, task in enumerate(TASKS)]
     assert len(list(OUT.glob('episode_*.npz'))) == 4
     old, new = sum(row['safe'] for row in rows[:2]), sum(row['safe'] for row in rows[2:])
     physics = sum(row['physics'] for row in rows)
