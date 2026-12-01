@@ -1,0 +1,41 @@
+{
+  "state": "PRECHECK_WALL_WINDOW_EXHAUSTED_AFTER_RESOURCE_PAUSE",
+  "epoch": 1796086546.5757613,
+  "scientific_verdict": "NOT_EVALUATED",
+  "completed_new_episodes": 0,
+  "planned_new_episodes": 4,
+  "independent_scientific_audit": "NOT_LAUNCHED",
+  "first_physics_step_reached": false,
+  "zero_step_cancel_pass_evidence": "Execution reached run.py line157 after asserting Native.collect(..., cancel=True)==ZERO_STEP_PASS",
+  "resource_pause_monotonic_us": [
+    87882001931,
+    87916645277
+  ],
+  "source": "949b79f96b29432a8c3e6b71105aceb7",
+  "frozen_inputs_rehashed": true,
+  "heldout_used": false,
+  "raw_failure_backup_verified": true,
+  "actual_units": {
+    "stage-day-t792-main.service": {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ActiveState": "failed"
+    },
+    "stage-day-t792-audit.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    },
+    "stage-day-t792-sync.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    },
+    "stage-day-t792-supervisor.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    }
+  },
+  "next_root_automatic": false
+}
