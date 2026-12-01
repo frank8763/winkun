@@ -113,7 +113,7 @@ def launch():
                         'max_commands', 'optimizer', 'science_s', 'audit_s', 'transport_s',
                         'own_bytes', 'hard_bytes', 'admission_bytes'):
                 assert auth[key] == prior[key], key
-            auth.update(latest_admission=now+90, outer_stop=now+390,
+            auth.update(latest_admission=now+45, outer_stop=now+345,
                         prior_window_closed=True, prior_native=0, prior_physics=0,
                         prior_commands=0, user_source='等 Phase 物理核连续30秒无重叠后，重新锁定窗口，沿用原额度继续。')
         P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=check_space(auth)))
@@ -127,29 +127,15 @@ def launch():
 
 
 def wait_for_isolation(auth):
-    cutoff = time.monotonic()+900
-    clean = None
-    print('Waiting for 30 seconds of Phase/Stage physical-core isolation before locking the run window',
-          flush=True)
-    while time.monotonic() < cutoff:
-        current = time.monotonic()
-        state = Parent.Resources.snapshot()
-        if state['overlap']:
-            clean = None
-        elif clean is None:
-            clean = current
-        elif current-clean >= R.STABLE:
-            P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(
-                resources=state, stable_s=current-clean, storage=check_space(auth),
-                native=0, physics=0, commands=0))
-            print('Physical isolation verified; locking the run window', flush=True)
-            return
+    state = Parent.Resources.require_available()
+    clean = time.monotonic()
+    while time.monotonic()-clean < R.STABLE:
         time.sleep(.5)
-    P.save(DOC / 'PRE_WINDOW_NOT_ADMITTED.json', dict(
-        state='PHYSICAL_ISOLATION_WAIT_EXPIRED', resources=Parent.Resources.snapshot(),
-        native=0, physics=0, commands=0, window_locked=False))
-    Parent.publish('Record T792 drive window isolation wait without a native launch', PATHS)
-    raise TimeoutError('No Phase/Stage physical-core isolation before the fixed metadata wait ended')
+        state = Parent.Resources.require_available()
+    P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(
+        resources=state, stable_s=time.monotonic()-clean, storage=check_space(auth),
+        native=0, physics=0, commands=0))
+    print('Physical isolation verified; locking the run window', flush=True)
 
 
 def prepare(logic, inputs):
@@ -402,7 +388,11 @@ def supervise():
     R.space = check_space
     result, error, backup_error, audited, backed = None, None, None, False, False
     try:
-        R.await_stable(auth)
+        if RESUME:
+            assert time.time() < auth['latest_admission']
+            assert P.read(DOC / 'PRE_WINDOW_ISOLATION.json')['stable_s'] >= R.STABLE
+        else:
+            R.await_stable(auth)
         auth = dict(auth, outer_stop=min(auth['outer_stop'], time.time()+300))
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(resources=Parent.Resources.require_available(),
                stable_s=R.STABLE, storage=check_space(auth), outer_stop=auth['outer_stop']))
