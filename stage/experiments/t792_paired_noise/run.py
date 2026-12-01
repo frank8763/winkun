@@ -98,7 +98,7 @@ def collect(slot, seed, weights, end):
             maxima.append(current_max)
         a = session.arrays()
         assert session.result()['complete'] and session.steps == charged == int(a['native_counts'].sum())
-        assert not a['ownership'].any() and a['stochastic'].all()
+        assert not any(session.owner) and a['stochastic'].all()
         data = dict(compact(a), max_abs_xy=np.array(maxima), seed=np.array(seed),
                     policy=np.array(q.phash()), task=np.array(P.TASK))
         buf = io.BytesIO()

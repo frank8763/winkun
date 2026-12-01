@@ -27,6 +27,7 @@ WAIT = 900
 LIMITS = dict(main=120., audit=20., sync=45.)
 TOTAL_WORK = 200.
 STABLE = 30.
+ENTRY = Path(__file__)
 
 
 def locked_sources():
@@ -126,9 +127,9 @@ def phase(mode, auth):
         # pre-admission check; it never borrows the 20s independent-audit slice.
         end = min(time.time() + LIMITS[mode], auth['outer_stop'])
         Parent.save(P.DOC / 'evidence_sync/AUTHORIZATION.json', dict(transport_stop=end, unit=P.UNITS[mode]))
-        args = ['/usr/bin/python3', str(P.HERE / 'recover.py'), 'transport']
+        args = ['/usr/bin/python3', str(ENTRY), 'transport']
     else:
-        args = [str(P.ROOT / 'run_stage.sh'), str(P.HERE / 'recover.py'), mode]
+        args = [str(P.ROOT / 'run_stage.sh'), str(ENTRY), mode]
         end = auth['outer_stop']
     actual = Parent.start(P.UNITS[mode], end - time.time(), '15' if mode == 'sync' else '14',
                           '8 14-15' if mode == 'main' else '14-15' if mode == 'audit' else '15',
