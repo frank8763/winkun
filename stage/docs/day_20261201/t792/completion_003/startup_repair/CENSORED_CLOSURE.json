@@ -1,0 +1,81 @@
+{
+  "state": "ADMINISTRATIVELY_CENSORED",
+  "actual_units": {
+    "stage-day-t792-completion-repaired-supervisor.service": {
+      "MainPID": "0",
+      "Result": "timeout",
+      "ExecMainStartTimestampMonotonic": "94744920073",
+      "ExecMainExitTimestampMonotonic": "95915290574",
+      "MemoryPeak": "11706368",
+      "CPUUsageNSec": "37637660000",
+      "Id": "stage-day-t792-completion-repaired-supervisor.service",
+      "ActiveState": "failed",
+      "InvocationID": "e04b5ed75f0a47cc92b071213d5bf164"
+    },
+    "stage-day-t792-completion-main.service": {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ExecMainStartTimestampMonotonic": "95015476096",
+      "ExecMainExitTimestampMonotonic": "95915517869",
+      "MemoryPeak": "835248128",
+      "CPUUsageNSec": "26257851000",
+      "Id": "stage-day-t792-completion-main.service",
+      "ActiveState": "failed",
+      "InvocationID": "cf184d5d9422401abc7f8920d71f17d5"
+    },
+    "stage-day-t792-completion-audit.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-day-t792-completion-audit.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-day-t792-completion-sync.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-day-t792-completion-sync.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    }
+  },
+  "task": "dev_task6_20",
+  "excluded": "dev_task6_00",
+  "complete_seed_indices": [
+    0
+  ],
+  "censored_seed_indices": [
+    1
+  ],
+  "unrun_seed_indices": [
+    2,
+    3
+  ],
+  "replay_launched": false,
+  "loss_count": "NOT_EVALUATED",
+  "terminal_pair_from_seed0": "COLLISION_TO_SAFE_GOAL",
+  "actual_physics_new": 33890,
+  "actual_native_started_new": 2,
+  "actual_native_completed_new": 1,
+  "actual_physics_cumulative": 72386,
+  "actual_commands_cumulative": 16,
+  "main_exit": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "95015476096",
+    "ExecMainExitTimestampMonotonic": "95915517869",
+    "MemoryPeak": "835248128",
+    "CPUUsageNSec": "26257851000",
+    "Id": "stage-day-t792-completion-main.service",
+    "ActiveState": "failed",
+    "InvocationID": "cf184d5d9422401abc7f8920d71f17d5"
+  },
+  "reason": "Persistent Phase physical CPU overlap exhausted the fixed outer wall."
+}
