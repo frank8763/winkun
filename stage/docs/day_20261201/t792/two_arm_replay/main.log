@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/multiprocessing/spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/multiprocessing/spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/multiprocessing/spawn.py", line 236, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/multiprocessing/spawn.py", line 287, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/two_arm_replay.py", line 17, in <module>
+    import check_replay_adam as check
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/check_replay_adam.py", line 7, in <module>
+    import seed3_branch as branch
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/seed3_branch.py", line 16, in <module>
+    support_spec.loader.exec_module(R)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/recover.py", line 16, in <module>
+    BASE_DOC = P.DOC
+AttributeError: module 'contract' has no attribute 'DOC'
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/two_arm_replay.py", line 448, in <module>
+    scientific(mode)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/two_arm_replay.py", line 385, in scientific
+    with native_worker(end) as pool:
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/two_arm_replay.py", line 145, in native_worker
+    pid = pool.submit(worker_start, end).result()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
