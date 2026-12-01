@@ -1,0 +1,450 @@
+"""One shared PPO batch and one locked comparison of old-task replay weights."""
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
+import copy
+import fcntl
+import io
+import multiprocessing
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import traceback
+
+import check_replay_adam as check
+
+R = check.branch.R
+P, Parent = R.P, R.Parent
+DOC = check.DOC / 'two_arm_replay'
+OUT = P.RUNS / 't792_two_arm_replay'
+T786_DOC = P.ROOT / 'stage/docs/day_20261130/t786'
+TASKS = check.TRAIN_IDS + check.OLD_IDS + check.NEW_IDS
+EVAL_IDS = check.OLD_IDS + check.NEW_IDS
+TRAIN = list(zip((TASKS[0], TASKS[0], TASKS[1], TASKS[1]), check.FIXTURE_SEEDS, strict=True))
+EVAL = [(name, None) for name in EVAL_IDS]
+REQUESTS = TRAIN + EVAL + EVAL + [(name, None) for name in TASKS]
+ARMS = {'U': (1, 1), 'W': (2, 1)}
+RESERVATION = 8781824
+UNITS = {key: f'stage-day-t792-two-arm-{key}.service' for key in ('main', 'audit', 'sync')}
+SUPERVISOR = 'stage-day-t792-two-arm-supervisor.service'
+PATHS = [path.relative_to(P.ROOT) for path in (
+    Path(__file__), Path(check.__file__), DOC, check.DOC / 'TWO_ARM_PREFLIGHT_AND_REMAINING_BUDGET.md')]
+P.DOC = Parent.DOC = DOC
+P.OUT = Parent.OUT = OUT
+P.UNITS, P.SUPERVISOR = UNITS, SUPERVISOR
+R.ENTRY = Path(__file__).resolve()
+R.LIMITS = dict(main=360., audit=45., sync=60.)
+
+
+def source_lock():
+    sources = R.locked_sources()
+    for path in (P.ROOT / 'run_stage.sh', Path(Parent.Resources.__file__),
+                 Parent.Night.HERE / 'transport.py', Parent.Night.HERE / 'stage1130_support.py',
+                 P.ROOT / 'stage/experiments/completed_run_sync/sync.py',
+                 PATHS[-1] if PATHS[-1].is_absolute() else P.ROOT / PATHS[-1]):
+        sources[str(path.relative_to(P.ROOT))] = P.sha(path.read_bytes())
+    return sources
+
+
+def verified_contract():
+    assert P.sha(P.MANIFEST.read_bytes()) == P.MANIFEST_SHA
+    manifest = P.read(P.MANIFEST)
+    assert manifest['id'] == P.TASK and not set(TASKS) & {P.TASK, 'dev_task6_00', 'dev_task6_23'}
+    P.checked(manifest['candidate'])
+    path = T786_DOC / 'INPUT_CONTRACT.json'
+    assert P.sha(path.read_bytes()) == P.read(T786_DOC / 'AUTHORIZATION.json')['input_contract_sha256']
+    archived = P.read(path)['tasks']
+    tasks = {key: archived[key] for key in TASKS}
+    for name, entry in tasks.items():
+        job = entry['job']
+        assert job['id'] == name and entry['job']['initial_contract']
+        reset = Path(job['exact_snapshot'])
+        assert reset.is_absolute() and P.sha(reset.read_bytes()) == entry['reset_snapshot_sha256']
+    caps = {name: item['job']['case']['step_cap'] for name, item in tasks.items()}
+    assert 2 * sum(caps.values()) == 429742
+    assert 2 * sum(caps[name] for name in check.TRAIN_IDS) == 197618
+    result = P.read(T786_DOC / 'RESULTS.json')
+    assert result['independent_audit']
+    assert all(result['baseline']['ordered_outcomes'][i]['safe'] for i in (16, 17, 20, 21))
+    return dict(tasks=tasks)
+
+
+def check_space(auth):
+    own = Parent.Night.used(OUT)
+    projected = Parent.Night.used(P.RUNS) - own + auth['own_bytes']
+    margin = auth['admission_bytes'] - projected - 128*2**20
+    assert own <= auth['own_bytes'] and margin > 0
+    assert projected < auth['hard_bytes'] and shutil.disk_usage(P.ROOT).free > 40*2**30
+    return dict(new_bytes=own, projected_bytes=projected, admission_margin_after_reservation=margin,
+                hard_free_after_reservation=auth['hard_bytes']-projected,
+                filesystem_free=shutil.disk_usage(P.ROOT).free)
+
+
+def launch():
+    DOC.mkdir(parents=True, exist_ok=True)
+    with (DOC / 'launch.lock').open('a+b') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert not (DOC / 'AUTHORIZATION.json').exists() and not OUT.exists()
+        units = subprocess.check_output(['systemctl', '--user', 'list-units', 'stage-day-t792-*',
+                                         '--all', '--no-legend', '--plain'], text=True)
+        Parent.exited(line.split()[0] for line in units.splitlines() if line.split())
+        Parent.exited([SUPERVISOR, *UNITS.values()])
+        contract = verified_contract()
+        now = time.time()
+        auth = dict(epoch=now, latest_admission=now+900, outer_stop=now+1560,
+                    scope='One four-episode shared batch and two locked four-episode final panels',
+                    science_s=390, audit_s=45, transport_s=60, main_active_s=360,
+                    native=12, physics=429742, commands=20, actor_per_role=8, value_per_role=16,
+                    own_bytes=RESERVATION, hard_bytes=10*2**30,
+                    admission_bytes=10721479884+19*2**20, authorized_admission_increase_bytes=19*2**20,
+                    heldout_excluded='dev_task6_00', other_task_excluded='dev_task6_23',
+                    user_source='按方案开始，同意本轮准入+19 MiB。先复测磁盘和Phase物理核隔离，再采4条共享回合，用真实优势确认裁剪和Adam后更新不同才开两臂。',
+                    units=UNITS, supervisor=SUPERVISOR, next_root_automatic=False)
+        P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=check_space(auth)))
+        P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
+        P.save(DOC / 'INPUT_CONTRACT.json', contract)
+        P.save(DOC / 'SCHEDULE.json', dict(train=TRAIN, evaluate=EVAL, arms=ARMS, zero_step_tasks=TASKS))
+        P.save(DOC / 'SOURCE_LOCK.json', source_lock())
+        source = Parent.publish('Register T792 uniform and outcome-weighted single-batch comparison', PATHS)
+        P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
+        Parent.start(SUPERVISOR, auth['outer_stop'] - time.time(), '15', '15', '384M',
+                     ['/usr/bin/python3', str(R.ENTRY), 'supervise'], 'supervisor')
+
+
+def worker_start(end):
+    logic = R.load_logic()
+    logic.C.OUT = OUT
+    logic.C.DOC = DOC
+    logic.C.requests = lambda: REQUESTS
+    logic.Native.time = R.B.WorkClock(DOC / 'main_clock.json', end)
+
+    def preserve(signum, frame):
+        raise TimeoutError(f'Native worker stopped by signal {signum}')
+
+    signal.signal(signal.SIGTERM, preserve)
+    return logic.Native.start(0, R.LIMITS['main'])
+
+
+def worker_request(index, weights, cancel):
+    import t786_native
+    return t786_native.collect(index, weights, cancel)
+
+
+def worker_close():
+    import t786_native
+    return t786_native.close()
+
+
+@contextmanager
+def native_worker(end):
+    context = multiprocessing.get_context('spawn')
+    with ProcessPoolExecutor(max_workers=1, mp_context=context) as pool:
+        pid = pool.submit(worker_start, end).result()
+        P.save(OUT / 'WORKER.json', dict(
+            pid=pid, cpus=sorted(os.sched_getaffinity(pid)),
+            startticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[19]))
+        try:
+            yield pool
+        finally:
+            assert pool.submit(worker_close).result() == pid
+
+
+def load_start(logic):
+    L = logic.L
+    manifest = P.read(P.MANIFEST)
+    candidate = P.checked(manifest['candidate'])
+    checkpoint = L.torch.load(candidate, map_location='cpu', weights_only=False)
+    assert checkpoint['base'] == L.C.LOCK
+    assert L.M.digest(checkpoint) == P.read(T786_DOC / 'RESULTS.json')['baseline']['batch_state_hashes'][-1]
+    assert all(int(state['step']) == 16 for state in checkpoint['actor_opt']['state'].values())
+    assert all(int(state['step']) == 64 for state in checkpoint['value_opt']['state'].values())
+    actor, value, adam, value_adam = L.make()
+    L.set_adapters(actor, checkpoint['adapters'])
+    value.load_state_dict(checkpoint['value'])
+    adam.load_state_dict(copy.deepcopy(checkpoint['actor_opt']))
+    value_adam.load_state_dict(copy.deepcopy(checkpoint['value_opt']))
+    assert L.M.digest(L.checkpoint((actor, value, adam, value_adam))) == L.M.digest(checkpoint)
+    return checkpoint, actor, value, adam, value_adam
+
+
+def read_episode(logic, index, actor, contract, pool=None):
+    name, seed = REQUESTS[index]
+    charged = None
+    if pool is not None:
+        charged = pool.submit(worker_request, index, logic.L.adapters(actor), False).result()
+    path = OUT / f'episode_{index:02d}.npz'
+    assert path.stat().st_size <= logic.C.SLOT
+    record = logic.load(path)
+    outcome = logic.L.verify(actor, record, name, seed, contract)
+    assert not outcome['safe'] or not outcome['timeout']
+    if charged is not None:
+        assert charged == outcome['physics']
+    assert record['max_abs_xy'].shape == record['counts'].shape
+    assert (record['max_abs_xy'] >= logic.np.abs(record['poses'][:, :2]).max(axis=1)).all()
+    assert record['max_abs_xy'][-1] >= logic.np.abs(record['last_pose'][:2]).max()
+    assert abs(record['final'][0] - record['initial'][0] - .002*outcome['physics']) < 1e-8
+    return record, dict(outcome, task=name, seed=seed, raw_sha256=P.sha(path.read_bytes()))
+
+
+def common_batch(L, actor, value, records, outcomes):
+    torch = L.torch
+    groups = []
+    for a, result in zip(records, outcomes, strict=True):
+        features = L.M.features(actor, a, result['task'], result['raw_sha256'])
+        with torch.no_grad():
+            raw = torch.from_numpy(a['raw'])
+            old_density = L.density(torch.from_numpy(a['location']), raw)
+            target = torch.full_like(old_density, float(result['safe']) - float(result['collision']))
+            advantage = target - value(features['f'])
+        groups.append((features, raw, old_density, target, advantage))
+    assert len(groups) == 4
+    return groups
+
+
+def actor_objective(L, actor, groups, replay, weights, initial_step):
+    terms = []
+    for features, raw, old_density, _, advantage in groups:
+        ratio = (L.density(L.M.location(actor, features), raw) - old_density).exp()
+        if initial_step:
+            assert float((ratio.detach()-1).abs().max()) < 1e-10
+        terms.append(L.torch.minimum(ratio*advantage, ratio.clamp(.8, 1.2)*advantage).sum()/512)
+    return -L.torch.stack(terms).mean() + check.replay_penalty(L, actor, replay, weights)
+
+
+def on_policy_gate(L, actor, groups, replay, checkpoint):
+    torch = L.torch
+    parameters = L.M.L.variables(actor)
+    trials = []
+    for weights in (ARMS['U'], ARMS['W'], (2, 2)):
+        loss = actor_objective(L, actor, groups, replay, weights, initial_step=True)
+        gradients = torch.autograd.grad(loss, parameters)
+        clones = [p.detach().clone().requires_grad_(True) for p in parameters]
+        for p, g in zip(clones, gradients, strict=True):
+            p.grad = g.detach().clone()
+        norm = torch.nn.utils.clip_grad_norm_(clones, 1., error_if_nonfinite=True)
+        clipped = [p.grad for p in clones]
+        updated, delta = check.one_adam_step(torch, clones, clipped, checkpoint['actor_opt'])
+        trials.append((updated, delta, float(norm), L.M.digest(clipped)))
+    (u, du, norm_u, gu), (w, dw, norm_w, gw), (same_u, _, _, same_gu) = trials
+    assert gu == same_gu and torch.equal(u, same_u)
+    difference = dw - du
+    different = bool(not torch.equal(u, w) and float(difference.norm()) > 0)
+    result = dict(pass_gate=different, same_weight_bitwise=True, raw_grad_l2_U=norm_u, raw_grad_l2_W=norm_w,
+                  parameter_update_difference_l2=float(difference.norm()),
+                  parameter_update_difference_max_abs=float(difference.abs().max()),
+                  differing_parameters=int((u != w).sum()),
+                  actual_advantage_sha256=L.M.digest([row[-1] for row in groups]),
+                  clipped_gradient_sha256={'U': gu, 'W': gw})
+    return result, dict(U=u, W=w)
+
+
+def update_actor(L, actor, adam, groups, replay, arm, first_step, clock):
+    parameters = L.M.L.variables(actor)
+    fixed = L.M.L.fixed_hash(actor)
+    trace = []
+    for index in range(4):
+        clock.time()
+        adam.zero_grad(set_to_none=True)
+        loss = actor_objective(L, actor, groups, replay, ARMS[arm], initial_step=index == 0)
+        loss.backward()
+        norm = L.torch.nn.utils.clip_grad_norm_(parameters, 1., error_if_nonfinite=True)
+        gradient_sha = L.M.digest([p.grad for p in parameters])
+        adam.step()
+        if index == 0:
+            assert L.torch.equal(L.torch.cat([p.detach().flatten() for p in parameters]), first_step)
+        trace.append(dict(loss=float(loss.detach()), norm=float(norm), gradient_sha256=gradient_sha,
+                          parameters_sha256=L.M.digest(L.adapters(actor)),
+                          optimizer_sha256=L.M.digest(adam.state_dict())))
+    assert fixed == L.M.L.fixed_hash(actor)
+    assert all(int(state['step']) == 20 for state in adam.state.values())
+    return trace
+
+
+def update_value(L, value, adam, groups, clock):
+    trace = []
+    for _ in range(16):
+        clock.time()
+        adam.zero_grad(set_to_none=True)
+        loss = L.torch.stack([(value(features['f'])-target).square().mean()
+                              for features, _, _, target, _ in groups]).mean()
+        loss.backward()
+        norm = L.torch.nn.utils.clip_grad_norm_(value.parameters(), 1., error_if_nonfinite=True)
+        gradient_sha = L.M.digest([p.grad for p in value.parameters()])
+        adam.step()
+        trace.append(dict(loss=float(loss.detach()), norm=float(norm), gradient_sha256=gradient_sha,
+                          parameters_sha256=L.M.digest(value.state_dict()),
+                          optimizer_sha256=L.M.digest(adam.state_dict())))
+    assert all(int(state['step']) == 80 for state in adam.state.values())
+    return trace
+
+
+def checkpoint_arm(L, arm, actor, value, adam, value_adam, main):
+    checkpoint = L.checkpoint((actor, value, adam, value_adam))
+    path = OUT / f'after_{arm}.pt'
+    digest = L.M.digest(checkpoint)
+    if main:
+        buf = io.BytesIO()
+        L.torch.save(checkpoint, buf)
+        assert buf.tell() <= 2**20
+        with path.open('xb') as file:
+            file.write(buf.getbuffer())
+    else:
+        assert L.M.digest(L.torch.load(path, map_location='cpu', weights_only=False)) == digest
+    return dict(state_sha256=digest, file_sha256=P.sha(path.read_bytes()))
+
+
+def verdict(panels):
+    old_loss = {arm: {r['task'] for r in panel[:2] if not r['safe']} for arm, panel in panels.items()}
+    new_safe = {arm: [r['task'] for r in panel[2:] if r['safe']] for arm, panel in panels.items()}
+    incidents = {arm: {part: {key: sum(r[key] for r in group) for key in ('collision', 'boundary')}
+                       for part, group in (('old', panel[:2]), ('new', panel[2:]))}
+                 for arm, panel in panels.items()}
+    safety = all(incidents['W'][part][key] <= incidents['U'][part][key]
+                 for part in ('old', 'new') for key in ('collision', 'boundary'))
+    less = old_loss['W'] < old_loss['U']
+    return dict(state=('PASS' if less and len(new_safe['W']) == 2 and safety else
+                       'NO_ROOM_TO_REDUCE_LOSS' if not old_loss['U'] else 'PASS_CRITERIA_NOT_MET'),
+                old_lost={key: sorted(val) for key, val in old_loss.items()}, new_safe=new_safe,
+                old_loss_reduction=len(old_loss['U'])-len(old_loss['W']),
+                strict_old_subset=less, safety_gate=safety, incidents=incidents)
+
+
+def run_batch(logic, pool, mode, clock):
+    L = logic.L
+    main = mode == 'main'
+    contract = verified_contract()
+    assert contract == P.read(DOC / 'INPUT_CONTRACT.json')
+    checkpoint, uniform, value, adam_u, value_adam = load_start(logic)
+    _, weighted, _, adam_w, _ = load_start(logic)
+    assert uniform.phash() == weighted.phash() == checkpoint['policy_hash']
+    replay = check.replay_features(logic, uniform)
+    if main:
+        weights = L.adapters(uniform)
+        checks = [pool.submit(worker_request, index, weights, True).result() for index in range(12, 18)]
+        assert checks == ['ZERO_STEP_PASS']*6 and clock.time() < 45.
+        P.save(OUT / 'RESET_PREFLIGHT.json', dict(task_ids=list(TASKS), native=0, physics=0))
+    else:
+        assert P.read(OUT / 'RESET_PREFLIGHT.json')['task_ids'] == list(TASKS)
+    batch = [read_episode(logic, index, uniform, contract, pool) for index in range(4)]
+    records, shared = zip(*batch, strict=True)
+    groups = common_batch(L, uniform, value, records, shared)
+    gate, first_steps = on_policy_gate(L, uniform, groups, replay, checkpoint)
+    if main:
+        P.save(OUT / 'REAL_ADVANTAGE_GATE.json', gate)
+    else:
+        assert gate == P.read(OUT / 'REAL_ADVANTAGE_GATE.json')
+    result = dict(gate=gate, shared=list(shared), label_sha256=replay[2])
+    if gate['pass_gate']:
+        actors = {'U': (uniform, adam_u), 'W': (weighted, adam_w)}
+        trace = {arm: update_actor(L, actor, adam, groups, replay, arm, first_steps[arm], clock)
+                 for arm, (actor, adam) in actors.items()}
+        trace['shared_value'] = update_value(L, value, value_adam, groups, clock)
+        paths = {arm: checkpoint_arm(L, arm, actor, value, adam, value_adam, main)
+                 for arm, (actor, adam) in actors.items()}
+        if main:
+            P.save(OUT / 'UPDATE_TRACE.json', trace)
+        else:
+            assert trace == P.read(OUT / 'UPDATE_TRACE.json')
+        panels = {arm: [read_episode(logic, index, actor, contract, pool)[1]
+                        for index in range(start, start+4)]
+                  for (arm, (actor, _)), start in zip(actors.items(), (4, 8), strict=True)}
+        result.update(panels=panels, checkpoints=paths, verdict=verdict(panels),
+                      actors=8, value=16, native=12, commands=20,
+                      physics=sum(r['physics'] for r in (*shared, *panels['U'], *panels['W'])))
+    else:
+        result.update(verdict=dict(state='IDENTICAL_FIRST_UPDATE'), actors=0, value=0,
+                      native=4, commands=12, physics=sum(r['physics'] for r in shared))
+        assert not (OUT / 'after_U.pt').exists() and not (OUT / 'episode_04.npz').exists()
+    auth = P.read(DOC / 'AUTHORIZATION.json')
+    assert result['physics'] <= auth['physics'] and result['native'] <= auth['native']
+    assert result['commands'] <= auth['commands']
+    assert len(list(OUT.glob('episode_*.npz'))) == result['native']
+    if not main:
+        assert result == P.read(OUT / 'main.json')
+    P.save(OUT / f'{mode}.json', result)
+
+
+def scientific(mode):
+    logic = R.load_logic()
+    assert UNITS[mode] in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
+    end = float(os.environ['STAGE_NIGHT_ACTION_STOP'])
+    P.save(DOC / f'{mode}_import_ready.json', dict(pid=os.getpid(), physics=0, models_loaded=False))
+    clock_path = DOC / f'{mode}_clock.json'
+    while P.read(clock_path)['started'] is None:
+        assert time.time() < end
+        time.sleep(.05)
+    clock = R.B.WorkClock(clock_path, end)
+    with (P.RUNS / '.stage_writer.lock').open('a+b') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            if mode == 'main':
+                OUT.mkdir()
+                with native_worker(end) as pool:
+                    run_batch(logic, pool, mode, clock)
+            else:
+                run_batch(logic, None, mode, clock)
+        except BaseException:
+            if OUT.exists():
+                (OUT / f'{mode}_failure.txt').write_text(traceback.format_exc())
+            raise
+
+
+def transport():
+    import transport as adapter
+    adapter.C.DOC, adapter.C.OUT = DOC, OUT
+    adapter.C.IDENTIFIER = 't792-two-arm-replay'
+    adapter.C.exited = Parent.exited
+    adapter.main()
+
+
+def supervise():
+    auth = P.read(DOC / 'AUTHORIZATION.json')
+    assert SUPERVISOR in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
+    assert P.read(DOC / 'SOURCE_LOCK.json') == source_lock()
+    R.space = check_space
+    error, backup_error, result, audited, backed = None, None, None, False, False
+    try:
+        R.await_stable(auth)
+        auth = dict(auth, outer_stop=min(auth['outer_stop'], time.time()+660))
+        P.save(DOC / 'ACTUAL_ADMISSION.json', dict(stable_s=R.STABLE, outer_stop=auth['outer_stop'],
+               resources=Parent.Resources.require_available(), storage=check_space(auth)))
+        R.phase('main', dict(auth, outer_stop=auth['outer_stop']-140))
+        result = P.read(OUT / 'main.json')
+        R.phase('audit', dict(auth, outer_stop=auth['outer_stop']-72))
+        audited = result == P.read(OUT / 'audit.json')
+        assert audited
+    except Exception:
+        error = traceback.format_exc()
+    Parent.exited(UNITS.values())
+    P.save(DOC / 'RESULTS.json', dict(result=result, independent_audit=audited, error=error))
+    try:
+        if OUT.exists():
+            Parent.publish('Record T792 two-arm replay results before evidence sync', PATHS)
+            check_space(auth)
+            while Parent.Resources.snapshot()['overlap'] and time.time()+60 < auth['outer_stop']:
+                time.sleep(.5)
+            R.phase('sync', auth)
+            P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
+            backed = True
+    except Exception:
+        backup_error = traceback.format_exc()
+    Parent.exited(UNITS.values())
+    P.save(DOC / 'POST_FINALIZER_CHECK.json', dict(independent_audit=audited, backup_complete=backed,
+           backup_error=backup_error, actual_units={unit: Parent.show(unit) for unit in UNITS.values()},
+           originals_deleted=0, heldout_used=False, next_root_automatic=False))
+    Parent.publish('Publish T792 two-arm replay final evidence receipts', PATHS)
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1]
+    if mode == 'static':
+        verified_contract()
+        print(check_space(dict(own_bytes=RESERVATION, hard_bytes=10*2**30,
+                               admission_bytes=10721479884+19*2**20)))
+    elif mode in ('main', 'audit'):
+        scientific(mode)
+    else:
+        {'launch': launch, 'supervise': supervise, 'transport': transport}[mode]()
