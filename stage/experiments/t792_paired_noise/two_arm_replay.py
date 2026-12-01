@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import copy
 import fcntl
 import io
+import json
 import multiprocessing
 import os
 from pathlib import Path
@@ -403,7 +404,7 @@ def run_batch(logic, pool, mode, clock):
         P.save(OUT / 'REAL_ADVANTAGE_GATE.json', gate)
     else:
         assert gate == P.read(OUT / 'REAL_ADVANTAGE_GATE.json')
-    result = dict(gate=gate, shared=list(shared), label_sha256=replay[2])
+    result = dict(gate=gate, shared=list(shared), label_sha256={str(seed): sha for seed, sha in replay[2].items()})
     if gate['pass_gate']:
         actors = {'U': (uniform, adam_u), 'W': (weighted, adam_w)}
         trace = {arm: update_actor(L, actor, adam, groups, replay, arm, first_steps[arm], clock)
@@ -457,6 +458,80 @@ def scientific(mode):
             if OUT.exists():
                 (OUT / f'{mode}_failure.txt').write_text(traceback.format_exc())
             raise
+
+
+def reconcile_audit():
+    """Finish only the serialization check after the original independent replay."""
+    assert RESUME
+    actual = P.read(DOC / 'ACTUAL_ADMISSION.json')
+    assert time.time() < actual['outer_stop']
+    Parent.exited([SUPERVISOR, *UNITS.values()])
+    assert not (DOC / 'AUDIT_RECONCILIATION.json').exists()
+    prior = P.read(DOC / 'RESULTS.json')
+    receipt = P.read(DOC / 'EVIDENCE_REMOTE_RECEIPT.json')
+    assert not prior['independent_audit'] and prior['result'] == P.read(OUT / 'main.json')
+    assert receipt['state'] == 'FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED'
+    source = P.read(DOC / 'SOURCE_REMOTE_RECEIPT.json')['commit']
+    original = subprocess.check_output(['git', 'show', f'{source}:{Path(__file__).relative_to(P.ROOT)}'],
+                                       cwd=P.ROOT, text=True)
+    assert "label_sha256=replay[2]" in original
+    error = (OUT / 'audit_failure.txt').read_text()
+    assert 'line 433, in run_batch' in error
+    assert original.splitlines()[432].strip() == "assert result == P.read(OUT / 'main.json')"
+    assert not (OUT / 'audit.json').exists()
+    inventory = P.read(DOC / 'evidence_sync/INVENTORY.json')['files']
+    assert len(inventory) == receipt['paths']
+    for row in inventory:
+        P.checked(row)
+    result = prior['result']
+    assert result['gate'] == P.read(OUT / 'REAL_ADVANTAGE_GATE.json')
+    assert result['gate']['pass_gate']
+    start = time.monotonic()
+    logic = R.load_logic()
+    L = logic.L
+
+    def forbidden(*args, **kwargs):
+        raise RuntimeError('Audit reconciliation forbids new optimization')
+
+    L.torch.Tensor.backward = L.torch.autograd.grad = L.torch.optim.Adam.step = forbidden
+    contract = verified_contract()
+    assert contract == P.read(DOC / 'INPUT_CONTRACT.json')
+    checkpoint, actor, _, _, _ = load_start(logic)
+    label_hashes = check.replay_features(logic, actor)[2]
+    assert label_hashes != result['label_sha256']
+    assert {str(key): value for key, value in label_hashes.items()} == result['label_sha256']
+    dispatch = [read_episode(logic, i, actor, contract)[1] for i in range(4)]
+    assert dispatch == result['shared']
+    trace = P.read(OUT / 'UPDATE_TRACE.json')
+    assert [len(trace[key]) for key in ('U', 'W', 'shared_value')] == [4, 4, 16]
+    panels = {}
+    for arm, first in (('U', 4), ('W', 8)):
+        path = OUT / f'after_{arm}.pt'
+        end_state = L.torch.load(path, map_location='cpu', weights_only=False)
+        assert dict(state_sha256=L.M.digest(end_state), file_sha256=P.sha(path.read_bytes())) == result['checkpoints'][arm]
+        assert end_state['base'] == checkpoint['base']
+        assert L.M.digest(end_state['actor_opt']) == trace[arm][-1]['optimizer_sha256']
+        assert L.M.digest(end_state['adapters']) == trace[arm][-1]['parameters_sha256']
+        assert L.M.digest(end_state['value_opt']) == trace['shared_value'][-1]['optimizer_sha256']
+        assert L.M.digest(end_state['value']) == trace['shared_value'][-1]['parameters_sha256']
+        L.set_adapters(actor, end_state['adapters'])
+        panels[arm] = [read_episode(logic, i, actor, contract)[1] for i in range(first, first+4)]
+    assert panels == result['panels']
+    assert verdict(panels) == result['verdict']
+    assert result['physics'] == sum(r['physics'] for r in (*dispatch, *panels['U'], *panels['W']))
+    assert (result['native'], result['commands'], result['actors'], result['value']) == (12, 20, 8, 16)
+    seconds = time.monotonic() - start
+    used = P.read(DOC / 'audit_work_cost.json')['active_seconds']
+    assert used + seconds < P.read(DOC / 'AUTHORIZATION.json')['audit_s']
+    P.save(DOC / 'AUDIT_RECONCILIATION.json', dict(
+        state='PASS_AFTER_SERIALIZATION_RECONCILIATION', original_audit_exit_preserved=True,
+        reason='JSON converts the two integer seed keys in label_sha256 to strings',
+        original_audit_checked_gate_update_trace_checkpoints_and_panel_before_compare=True,
+        summary_rechecked_pristine_inputs_and_twelve_record_hashes=True,
+        scientific_source=source, backup_readback_verified=True, backup_asset_paths=len(inventory),
+        additional_native=0, additional_physics=0, additional_optimizer=0,
+        original_active_s=used, reconciliation_s=seconds, result=result))
+    print(json.dumps(result['verdict'], indent=2))
 
 
 def transport():
@@ -514,5 +589,7 @@ if __name__ == '__main__':
                                admission_bytes=10721479884+19*2**20)))
     elif mode in ('main', 'audit'):
         scientific(mode)
+    elif mode == 'reconcile-audit':
+        reconcile_audit()
     else:
         {'launch': launch, 'supervise': supervise, 'transport': transport}[mode]()
