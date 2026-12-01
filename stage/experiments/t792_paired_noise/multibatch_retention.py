@@ -4,6 +4,7 @@ from datetime import datetime
 import copy
 import fcntl
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -53,6 +54,15 @@ def units(batch):
 def configure(batch):
     parent.DOC = DOC / batch['id']
     parent.OUT = panel.OUT = OUT / batch['id']
+
+
+def bind_scientific_output(batch):
+    # systemd starts a fresh interpreter that does not inherit these globals.
+    configure(batch)
+    folder = OUT / batch['id']
+    assert panel.collect.__globals__['OUT'] == parent.OUT == folder, 'Wrong batch output route'
+    assert folder != original.OUT and folder.parent == OUT
+    return folder
 
 
 def locked_inputs():
@@ -315,6 +325,8 @@ def evaluate(logic, batch, jobs, chain, replay, end, folder, main):
         clock.time()
         job = jobs['tasks'][task]['job']
         slot = SLOTS[job['case']['step_cap']]
+        if main:
+            assert panel.collect.__globals__['OUT'] == logic.C.OUT == folder
         if task not in checked:
             if main:
                 with L.torch.no_grad():
@@ -424,7 +436,11 @@ def native(logic, folder, document, end):
         assert logic.Native.close()==os.getpid()
 
 
-def scientific(batch, mode):
+def scientific(batch, mode, *, verify_route=False):
+    folder = bind_scientific_output(batch)
+    if verify_route:
+        return dict(batch=batch['id'],mode=mode,collector_output=str(panel.collect.__globals__['OUT']),
+                    expected_episode_zero=str(folder/'episode_00.npz'),native=0,physics=0)
     document = DOC/batch['id']
     assert unit(batch,mode) in Path('/proc/self/cgroup').read_text().strip().split('/')[-1]
     assert source_lock()==read(DOC/'SOURCE_LOCK.json')
@@ -437,7 +453,6 @@ def scientific(batch, mode):
         jobs,chain,replay,evidence = data_inputs(logic)
         assert jobs==read(DOC/'INPUT_CONTRACT.json')
         assert evidence==read(DOC/'PREFLIGHT.json')['evidence']
-        folder = OUT/batch['id']
         if mode=='main':
             storage()
             folder.mkdir(parents=True,exist_ok=False)
@@ -493,10 +508,17 @@ def preflight():
         precheck = read(folder/'audit.json')
     assert all(secs<45 for secs in clocks.values())
     assert precheck['rule']['S']=='MATCHED'
+    routes = []
+    for batch in BATCHES:
+        for mode in ('main','audit'):
+            result = subprocess.run(
+                [sys.executable,str(ENTRY),'check-route',batch['id'],mode],
+                check=True,capture_output=True,text=True,timeout=10)
+            routes.append(json.loads(result.stdout))
     save(DOC/'INPUT_CONTRACT.json',jobs)
     save(DOC/'PREFLIGHT.json',dict(precheck,storage=storage(),cold_wall_s=clocks,
          isolated_process_output=logs,locked_seeds=[b['rollouts'] for b in BATCHES],
-         source_lock=source_lock(),native=0,physics=0,formal_updates=0))
+         scientific_output_routes=routes,source_lock=source_lock(),native=0,physics=0,formal_updates=0))
 
 
 def isolated(deadline):
@@ -655,7 +677,11 @@ if __name__=='__main__':
         archived_cold(mode,Path(sys.argv[2]))
     else:
         batch = next(b for b in BATCHES if b['id']==sys.argv[2])
-        if mode=='sync':
+        if mode=='check-route':
+            wanted = sys.argv[3]
+            assert wanted in ('main','audit')
+            print(json.dumps(scientific(batch,wanted,verify_route=True)))
+        elif mode=='sync':
             sync(batch)
         else:
             scientific(batch,mode)
