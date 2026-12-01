@@ -1,0 +1,160 @@
+{
+  "state": "PROPOSED_NOT_REGISTERED",
+  "id": "dev_task6_20",
+  "candidate": {
+    "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+    "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c"
+  },
+  "t501_behavior_model": {
+    "path": "stage/runs/t669_old_task_onpolicy_signal/initial_sigma.pt.gz",
+    "sha256": "c40ce9f8000ba351b60f30675363bebe6e7bdacf93cc256f7bef957776d0b660",
+    "bytes": 1063881
+  },
+  "t501_behavior_policy_hash": "9c379a6dd734c926e563a144dea3df475ece066aa6e115ae597e9636e419f1c0",
+  "sigma": [
+    0.05,
+    0.05
+  ],
+  "initial_contract": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "8d4a8fa13c9dadba5ba219bdae5c04d9ef1892be74a47b5b033da4e5966133d5",
+    "initial120_sha256": "4652f863b2afc0d487d9e2a7dc5d9cab4a8576fc1e63778e28e25da1aaf2205d",
+    "goal_xy": [
+      1.5750185651952417,
+      -3.676543648434686
+    ]
+  },
+  "job": {
+    "id": "dev_task6_20",
+    "group": "task6",
+    "case": {
+      "id": "5m_2029653601_LEFT",
+      "seed": 2029653601,
+      "angle_deg": -17.3,
+      "side": "LEFT",
+      "distance_m": 5.0,
+      "step_cap": 23334,
+      "group": "original_5m_primary"
+    },
+    "exact_snapshot": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+    "delta_x_m": 0.03,
+    "delta_y_m": -0.03,
+    "delta_yaw_deg": 2.0
+  },
+  "reset_snapshot": {
+    "path": "stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+    "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c",
+    "bytes": 2535
+  },
+  "locked_exclusion_index": {
+    "path": "stage/docs/day_20261130/t786/OLD_RETENTION_PANEL.json",
+    "sha256": "2838b6420157fe22d6801524845cf183537b90f6eda34f659d253d5226504588",
+    "bytes": 23921
+  },
+  "sources": [
+    {
+      "path": "stage/runs/t669_old_task_onpolicy_signal/audit.json",
+      "sha256": "b0c7250676bd6922ab63c614d21db6250984bcc2dc373b0e995ef8485e02232c",
+      "bytes": 224
+    },
+    {
+      "path": "stage/runs/t669_old_task_onpolicy_signal/protocol.json",
+      "sha256": "fe9f966f29dfe245b0782994bfcc14eed65d65d06e666605cfd9ce52d5a5d0cb",
+      "bytes": 1214045
+    },
+    {
+      "path": "stage/runs/t669_old_task_onpolicy_signal/INITIAL_MODEL.json",
+      "sha256": "e76cc28af11aa7339673d1c4c3792562de5892942c4707af0abe1ea350a542cf",
+      "bytes": 402
+    },
+    {
+      "path": "stage/runs/t669_old_task_onpolicy_signal/cases.jsonl.gz",
+      "sha256": "054b311d20893f63c7c4ff43ff299f5e5d55c18f698ce4be9006e3e249bf201d",
+      "bytes": 139322
+    },
+    {
+      "path": "stage/docs/day_20261130/t789/RESULTS.json",
+      "sha256": "58ac689185b5d0268fadcf227f58ef493e43891ce210f3a9d7054a12501f0dca",
+      "bytes": 2433
+    }
+  ],
+  "seeds": [
+    {
+      "seed": [
+        66920261120,
+        0
+      ],
+      "old_terminal": "COLLISION",
+      "physics": 13771,
+      "original": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0000_old_original_start.npz",
+        "sha256": "d57aee996e00252b8348df6e03b84f21abdeda002bd145b64ace9b283208f461",
+        "bytes": 156744
+      },
+      "audit_exact_replay": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0032_exact_old_original_start.npz",
+        "sha256": "d57aee996e00252b8348df6e03b84f21abdeda002bd145b64ace9b283208f461",
+        "bytes": 156744
+      }
+    },
+    {
+      "seed": [
+        66920261120,
+        1
+      ],
+      "old_terminal": "SAFE_GOAL",
+      "physics": 18879,
+      "original": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0001_old_original_start.npz",
+        "sha256": "5abaca6eeff7b593b96cbc4594319d6d94c7dee46d768bb28d8c64c659fed787",
+        "bytes": 209581
+      },
+      "audit_exact_replay": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0033_exact_old_original_start.npz",
+        "sha256": "5abaca6eeff7b593b96cbc4594319d6d94c7dee46d768bb28d8c64c659fed787",
+        "bytes": 209581
+      }
+    },
+    {
+      "seed": [
+        66920261120,
+        2
+      ],
+      "old_terminal": "COLLISION",
+      "physics": 15620,
+      "original": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0002_old_original_start.npz",
+        "sha256": "3a24f275a6fac6d58c4dcd7d30c98f0840d7b32164adb3c9254b3fd1bb28f1e3",
+        "bytes": 176603
+      },
+      "audit_exact_replay": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0034_exact_old_original_start.npz",
+        "sha256": "3a24f275a6fac6d58c4dcd7d30c98f0840d7b32164adb3c9254b3fd1bb28f1e3",
+        "bytes": 176603
+      }
+    },
+    {
+      "seed": [
+        66920261120,
+        3
+      ],
+      "old_terminal": "SAFE_GOAL",
+      "physics": 18704,
+      "original": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0003_old_original_start.npz",
+        "sha256": "55a9e955ac3f14fa842be4345bb9682c5de37e125218ed077c098b377eadbf1c",
+        "bytes": 208317
+      },
+      "audit_exact_replay": {
+        "path": "stage/runs/t669_old_task_onpolicy_signal/episodes/0035_exact_old_original_start.npz",
+        "sha256": "55a9e955ac3f14fa842be4345bb9682c5de37e125218ed077c098b377eadbf1c",
+        "bytes": 208317
+      }
+    }
+  ],
+  "native_max": 5,
+  "physics_max": 116670,
+  "commands_max": 8,
+  "own_bytes": 4194304,
+  "optimizer": 0
+}
