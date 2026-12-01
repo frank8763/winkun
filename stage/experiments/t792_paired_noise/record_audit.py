@@ -16,14 +16,14 @@ def same(a,b):
 def read_json(a):return json.loads(a.tobytes().decode())
 
 
-def structure(a, *, allow_partial=False):
+def structure(a, *, allow_partial=False, intervention=None):
     assert REQUIRED<=a.keys(),sorted(REQUIRED-a.keys())
     assert a['record_schema'].item()=='T792_SESSION_FULL_V1'
     assert a['task'].item()=='dev_task6_20' and a['seed'].shape==(2,)
     assert a['record_origin'].item() in ('LIVE_NATIVE','ARCHIVED_SESSION_MEMORY_FIXTURE')
     assert ARRAY_FIELDS<=set(a['session_array_keys'].tolist())
     assert not any(v.dtype.hasobject for v in a.values())
-    assert not a['ownership'].any()
+    assert np.flatnonzero(a['ownership']).tolist() == ([] if intervention is None else [intervention])
     n=len(a['states']);steps=int(a['steps_charged']);terminal=read_json(a['terminal_json'])
     errors=read_json(a['capture_errors'])
     if not terminal.get('complete'):
@@ -67,7 +67,11 @@ def structure(a, *, allow_partial=False):
     z=np.random.default_rng(a['seed'].tolist()).normal(size=(n,2))
     assert same(z,a['innovations'])
     assert same(a['raw_actions'],a['locations']+.05*z)
-    assert same(a['actions'],a['raw_actions'].clip(-1,1).astype('f4'))
+    proposals = a['raw_actions'].clip(-1,1).astype('f4')
+    if intervention is not None:
+        assert not np.array_equal(proposals[intervention], a['actions'][intervention])
+        proposals[intervention] = a['reference_command']
+    assert same(a['actions'], proposals)
     assert a['max_abs_xy'].shape==(n,)
     endpoints=np.maximum(np.abs(a['poses'][:,:2]).max(1),np.abs(a['next_poses'][:,:2]).max(1))
     assert np.all(a['max_abs_xy']>=endpoints)
@@ -82,7 +86,7 @@ def structure(a, *, allow_partial=False):
                 terminal_contacts=len(terminal['terminal_contacts']))
 
 
-def causal(a,q,torch):
+def causal(a,q,torch,*,intervention=None):
     assert q.phash()==a['policy'].item()
     q.reset_noise();q.sample=True;q.rng=np.random.default_rng(a['seed'].tolist());h=None
     with torch.no_grad():
@@ -90,7 +94,8 @@ def causal(a,q,torch):
             before=np.zeros(64,dtype=np.float64) if h is None else h[0,0].numpy()
             assert same(before,a['hidden_before'][i])
             command,_,h,_=q.step(torch.from_numpy(x[None]),h)
-            assert same(command[0].numpy(),a['actions'][i])
+            expected = a['actions'][i] if i != intervention else a['candidate_command']
+            assert same(command[0].numpy(), expected)
             for key in ('innovations','raw_actions','atom','locations','logp','stochastic'):
                 assert same(np.asarray(q.tape[-1][key]),np.asarray(a[key][i])),(key,i)
     assert same(h[0,0].numpy(),a['last_hidden_after'])
