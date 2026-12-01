@@ -16,15 +16,20 @@ def same(a,b):
 def read_json(a):return json.loads(a.tobytes().decode())
 
 
-def structure(a, *, allow_partial=False, intervention=None):
+def structure(a, *, allow_partial=False, intervention=None, initial_drive_window=None):
     assert REQUIRED<=a.keys(),sorted(REQUIRED-a.keys())
     assert a['record_schema'].item()=='T792_SESSION_FULL_V1'
-    assert a['task'].item()=='dev_task6_20' and a['seed'].shape==(2,)
+    task = 'dev_task6_21' if initial_drive_window is not None else 'dev_task6_20'
+    assert a['task'].item()==task and a['seed'].shape==(2,)
     assert a['record_origin'].item() in ('LIVE_NATIVE','ARCHIVED_SESSION_MEMORY_FIXTURE')
     assert ARRAY_FIELDS<=set(a['session_array_keys'].tolist())
     assert not any(v.dtype.hasobject for v in a.values())
-    assert np.flatnonzero(a['ownership']).tolist() == ([] if intervention is None else [intervention])
     n=len(a['states']);steps=int(a['steps_charged']);terminal=read_json(a['terminal_json'])
+    expected = [] if intervention is None else [intervention]
+    if initial_drive_window is not None:
+        assert intervention is None and a['seed'].tolist() == [-1, -1]
+        expected = list(range(min(initial_drive_window, n)))
+    assert np.flatnonzero(a['ownership']).tolist() == expected
     errors=read_json(a['capture_errors'])
     if not terminal.get('complete'):
         assert allow_partial,'Administrative/failed record cannot count as completed'
@@ -48,7 +53,8 @@ def structure(a, *, allow_partial=False, intervention=None):
     assert terminal['administrative_censor'] is False
     if timeout:assert steps==23334
     assert a['hold_sha256'].shape==(n,32) and a['hold_sha256'].dtype==np.uint8
-    assert a['ownership'].shape==a['stochastic'].shape==(n,) and a['stochastic'].all()
+    assert a['ownership'].shape==a['stochastic'].shape==(n,)
+    assert not a['stochastic'].any() if initial_drive_window is not None else a['stochastic'].all()
     for key in ('raw_actions','locations','innovations'):
         assert a[key].shape==(n,2) and a[key].dtype==np.float64
     assert a['hidden_before'].shape==(n,64) and a['last_hidden_after'].shape==(64,)
@@ -64,13 +70,20 @@ def structure(a, *, allow_partial=False, intervention=None):
     if goal:assert remaining<=.2+1e-12
     assert isinstance(terminal['terminal_contacts'],list)
     assert same(a['sigma'],np.array([.05,.05]))
-    z=np.random.default_rng(a['seed'].tolist()).normal(size=(n,2))
+    z = (np.zeros((n,2)) if initial_drive_window is not None else
+         np.random.default_rng(a['seed'].tolist()).normal(size=(n,2)))
     assert same(z,a['innovations'])
     assert same(a['raw_actions'],a['locations']+.05*z)
     proposals = a['raw_actions'].clip(-1,1).astype('f4')
     if intervention is not None:
         assert not np.array_equal(proposals[intervention], a['actions'][intervention])
         proposals[intervention] = a['reference_command']
+    if initial_drive_window is not None:
+        assert a['reference_commands'].shape == (len(expected), 2)
+        assert a['simulator_commands'].shape == (len(expected), 2)
+        assert proposals[0, 0] != a['actions'][0, 0]
+        proposals[:len(expected), 0] = a['reference_commands'][:, 0]
+        assert same(proposals[:len(expected)], a['simulator_commands'])
     assert same(a['actions'], proposals)
     assert a['max_abs_xy'].shape==(n,)
     endpoints=np.maximum(np.abs(a['poses'][:,:2]).max(1),np.abs(a['next_poses'][:,:2]).max(1))
@@ -86,15 +99,20 @@ def structure(a, *, allow_partial=False, intervention=None):
                 terminal_contacts=len(terminal['terminal_contacts']))
 
 
-def causal(a,q,torch,*,intervention=None):
+def causal(a,q,torch,*,intervention=None, initial_drive_window=None):
     assert q.phash()==a['policy'].item()
-    q.reset_noise();q.sample=True;q.rng=np.random.default_rng(a['seed'].tolist());h=None
+    q.reset_noise()
+    q.sample = initial_drive_window is None
+    q.rng = np.random.default_rng(a['seed'].tolist()) if q.sample else None
+    h = None
     with torch.no_grad():
         for i,x in enumerate(a['states']):
             before=np.zeros(64,dtype=np.float64) if h is None else h[0,0].numpy()
             assert same(before,a['hidden_before'][i])
             command,_,h,_=q.step(torch.from_numpy(x[None]),h)
             expected = a['actions'][i] if i != intervention else a['candidate_command']
+            if initial_drive_window is not None and i < initial_drive_window:
+                expected = a['raw_actions'][i].clip(-1,1).astype('f4')
             assert same(command[0].numpy(), expected)
             for key in ('innovations','raw_actions','atom','locations','logp','stochastic'):
                 assert same(np.asarray(q.tape[-1][key]),np.asarray(a[key][i])),(key,i)
