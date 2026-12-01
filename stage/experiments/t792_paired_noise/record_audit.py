@@ -16,16 +16,21 @@ def same(a,b):
 def read_json(a):return json.loads(a.tobytes().decode())
 
 
-def structure(a, *, allow_partial=False, intervention=None, initial_drive_window=None):
+def structure(a, *, allow_partial=False, intervention=None, initial_drive_window=None,
+              autonomous_task=None, step_cap=23334):
     assert REQUIRED<=a.keys(),sorted(REQUIRED-a.keys())
     assert a['record_schema'].item()=='T792_SESSION_FULL_V1'
-    task = 'dev_task6_21' if initial_drive_window is not None else 'dev_task6_20'
+    task = autonomous_task or ('dev_task6_21' if initial_drive_window is not None else 'dev_task6_20')
+    deterministic = autonomous_task is not None or initial_drive_window is not None
     assert a['task'].item()==task and a['seed'].shape==(2,)
     assert a['record_origin'].item() in ('LIVE_NATIVE','ARCHIVED_SESSION_MEMORY_FIXTURE')
     assert ARRAY_FIELDS<=set(a['session_array_keys'].tolist())
     assert not any(v.dtype.hasobject for v in a.values())
     n=len(a['states']);steps=int(a['steps_charged']);terminal=read_json(a['terminal_json'])
     expected = [] if intervention is None else [intervention]
+    if autonomous_task is not None:
+        assert intervention is None and initial_drive_window is None and step_cap > 0
+        assert a['seed'].tolist() == [-1, -1]
     if initial_drive_window is not None:
         assert intervention is None and a['seed'].tolist() == [-1, -1]
         expected = list(range(min(initial_drive_window, n)))
@@ -37,7 +42,7 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
         return dict(state='PARTIAL_PRESERVED',steps=steps,rows=n,safety='NOT_EVALUATED',capture_errors=errors)
     assert errors==[] and read_json(a['producer_error']) is None
     assert a['states'].shape==a['next_states'].shape==(n,120) and a['states'].dtype==np.float32
-    assert 0<n<=234 and a['actions'].shape==(n,2) and a['actions'].dtype==np.float32
+    assert 0<n<=(step_cap+99)//100 and a['actions'].shape==(n,2) and a['actions'].dtype==np.float32
     assert same(a['states'][1:],a['next_states'][:-1])
     assert same(a['states'][1:,117:119],a['actions'][:-1])
     assert not a['states'][0,117:119].any()
@@ -45,16 +50,16 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
     assert same(a['poses'][1:],a['next_poses'][:-1])
     assert a['native_counts'].shape==(n,) and a['native_counts'].dtype==np.uint8
     assert np.all(a['native_counts'][:-1]==100) and 0<int(a['native_counts'][-1])<=100
-    assert int(a['native_counts'].sum())==steps==int(terminal['physics_steps'])<=int(a['step_cap'])==23334
+    assert int(a['native_counts'].sum())==steps==int(terminal['physics_steps'])<=int(a['step_cap'])==step_cap
     assert a['end_flags'].shape==(n,3) and a['end_flags'].dtype==np.uint8
     assert not a['end_flags'][:-1].any() and a['end_flags'][-1].sum()==1
     collision,goal,timeout=map(bool,a['end_flags'][-1])
     assert [terminal['collision'],terminal['success'],terminal['timeout']]==[collision,goal,timeout]
     assert terminal['administrative_censor'] is False
-    if timeout:assert steps==23334
+    if timeout:assert steps==step_cap
     assert a['hold_sha256'].shape==(n,32) and a['hold_sha256'].dtype==np.uint8
     assert a['ownership'].shape==a['stochastic'].shape==(n,)
-    assert not a['stochastic'].any() if initial_drive_window is not None else a['stochastic'].all()
+    assert not a['stochastic'].any() if deterministic else a['stochastic'].all()
     for key in ('raw_actions','locations','innovations'):
         assert a[key].shape==(n,2) and a[key].dtype==np.float64
     assert a['hidden_before'].shape==(n,64) and a['last_hidden_after'].shape==(64,)
@@ -70,7 +75,7 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
     if goal:assert remaining<=.2+1e-12
     assert isinstance(terminal['terminal_contacts'],list)
     assert same(a['sigma'],np.array([.05,.05]))
-    z = (np.zeros((n,2)) if initial_drive_window is not None else
+    z = (np.zeros((n,2)) if deterministic else
          np.random.default_rng(a['seed'].tolist()).normal(size=(n,2)))
     assert same(z,a['innovations'])
     assert same(a['raw_actions'],a['locations']+.05*z)
@@ -99,10 +104,10 @@ def structure(a, *, allow_partial=False, intervention=None, initial_drive_window
                 terminal_contacts=len(terminal['terminal_contacts']))
 
 
-def causal(a,q,torch,*,intervention=None, initial_drive_window=None):
+def causal(a,q,torch,*,intervention=None, initial_drive_window=None, autonomous=False):
     assert q.phash()==a['policy'].item()
     q.reset_noise()
-    q.sample = initial_drive_window is None
+    q.sample = initial_drive_window is None and not autonomous
     q.rng = np.random.default_rng(a['seed'].tolist()) if q.sample else None
     h = None
     with torch.no_grad():

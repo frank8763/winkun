@@ -90,6 +90,16 @@ def solve(logic, candidate, parameters, origin, direction, radius, label, origin
                 direction_sha256=P.sha(unit.numpy().tobytes()), label=result)
 
 
+def action_gradient(L, weighted, label, parameters):
+    torch = L.torch
+    features, _, noise, cut, _, _, direction, _, _ = label
+    selected = {key: features[key][cut:cut+1] for key in ('f', 'logits')}
+    raw = L.M.location(weighted, selected)[0] + .05 * noise[cut]
+    assert torch.all(raw.abs() < 1.)
+    return torch.nn.utils.parameters_to_vector(
+        torch.autograd.grad(raw @ direction, parameters)).detach()
+
+
 def main(audit):
     start = time.monotonic()
     resources = experiment.Parent.Resources
@@ -117,12 +127,7 @@ def main(audit):
     radius = float((origin - base_vector).norm())
     assert radius > 0
 
-    features, _, noise, cut, _, _, direction, _, _ = label
-    selected = {key: features[key][cut:cut+1] for key in ('f', 'logits')}
-    raw = L.M.location(weighted, selected)[0] + .05 * noise[cut]
-    assert torch.all(raw.abs() < 1.)
-    action_grad = torch.nn.utils.parameters_to_vector(
-        torch.autograd.grad(raw @ direction, parameters)).detach()
+    action_grad = action_gradient(L, weighted, label, parameters)
     pg = ppo_gradient(L, weighted, groups, parameters)
     assert float(pg.norm()) > 0
     ppo_unit = pg / pg.norm()
