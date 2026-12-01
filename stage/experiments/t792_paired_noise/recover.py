@@ -182,7 +182,7 @@ def phase(mode, auth):
     Parent.wait(P.UNITS[mode], actual, end, mode)
 
 
-def scientific(mode):
+def scientific(mode, *, seed_zero=None):
     # Import cost and all resource waiting happen before preflight starts.
     # Other historical directories also contain run.py. Resolve this exact
     # frozen source by path rather than Python's mutable historical sys.path.
@@ -208,7 +208,9 @@ def scientific(mode):
             P.OUT.mkdir()
         P.save(P.OUT / f'{mode}_start.json', dict(epoch=time.time(), pid=os.getpid(), active_limit=LIMITS[mode]))
         try:
-            Logic.run(mode, 150. if mode == 'main' else 20.)
+            end = (150. if mode == 'main' else 20.) if seed_zero is None else LIMITS[mode]
+            Logic.run(mode, end, seed_zero=seed_zero,
+                      preflight_end=30. if seed_zero is not None else None)
         except BaseException:
             (P.OUT / f'{mode}_failure.txt').write_text(traceback.format_exc())
             raise

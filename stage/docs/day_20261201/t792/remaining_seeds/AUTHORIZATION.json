@@ -1,0 +1,75 @@
+{
+  "epoch": 1796096843.6270487,
+  "latest_admission": 1796097743.6270487,
+  "outer_stop": 1796098018.6270487,
+  "scope": "T792 remaining conditions under explicit daytime approval",
+  "task": "dev_task6_20",
+  "units": {
+    "main": "stage-day-t792-remaining-main.service",
+    "audit": "stage-day-t792-remaining-audit.service",
+    "sync": "stage-day-t792-remaining-sync.service"
+  },
+  "supervisor": "stage-day-t792-remaining-supervisor.service",
+  "manifest_sha256": "647b5e1a17a4ab05d3ee2b52b7846f092c9f6bfddfb9ca368fd7048adcdfe681",
+  "seed_zero": {
+    "path": "stage/runs/t792_paired_noise_completion_003/episode_00.npz",
+    "bytes": 382976,
+    "sha256": "9128395abe090f82cfddc009c227d4e3501893446984f638d791d6f0ab91451e"
+  },
+  "scheduled_seeds": [
+    1,
+    2,
+    3
+  ],
+  "replay": "One cold-start repeat of the lowest-index old success that fails",
+  "prior_cost": {
+    "native": 4,
+    "physics": 72386,
+    "commands": 16,
+    "science_s": 192.236919,
+    "audit_s": 2.8667666890029393,
+    "transport_s": 37.01907157897949
+  },
+  "previous_caps": {
+    "native": 7,
+    "physics": 155166,
+    "commands": 19,
+    "science_s": 305,
+    "audit_s": 22,
+    "transport_s": 60
+  },
+  "approved_additions": {
+    "native": 1,
+    "physics": 10556,
+    "commands": 4,
+    "science_s": 0,
+    "audit_s": 1,
+    "transport_s": 8
+  },
+  "cumulative_caps": {
+    "native": 8,
+    "physics": 165722,
+    "commands": 23,
+    "science_s": 305,
+    "audit_s": 23,
+    "transport_s": 68
+  },
+  "action_windows_s": {
+    "science": 110,
+    "audit": 20,
+    "transport": 30
+  },
+  "own_bytes": 3145728,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10733014220,
+  "heldout_excluded": "dev_task6_00",
+  "optimizer": 0,
+  "new_scientific_root": false,
+  "next_root_automatic": false,
+  "storage": {
+    "prior_t792_bytes": 905978,
+    "current_new_bytes": 0,
+    "projected_runs_bytes": 10597954461,
+    "reserved_new_bytes": 3145728
+  }
+}

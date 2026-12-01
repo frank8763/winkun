@@ -18,14 +18,18 @@ def test():
     stopped = B.pause(before, 1.)
     after = B.resume(stopped, 1. + cost['main_paused_s'])
     original_wall = cost['main_full_unit_s']
-    assert not eval(expr, dict(time=SimpleNamespace(time=lambda: original_wall), end=150))
+    assert not eval(expr, dict(time=SimpleNamespace(time=lambda: original_wall), end=150, preflight_end=None))
     work = B.elapsed(after, original_wall)
     assert abs(work - cost['main_outside_pause_s']) < 1e-10
-    assert eval(expr, dict(time=SimpleNamespace(time=lambda: work), end=150))
+    assert eval(expr, dict(time=SimpleNamespace(time=lambda: work), end=150, preflight_end=None))
     assert B.elapsed(dict(started=None, paused_total=0., paused_at=None), 900.) == 0
     assert B.elapsed(stopped, 1e6) == 1.
     # Actual work still exhausts the unchanged 30-second preflight allowance.
-    assert not eval(expr, dict(time=SimpleNamespace(time=lambda: 30.), end=150))
+    for end, preflight_end in ((150, None), (95, 30.)):
+        assert eval(expr, dict(time=SimpleNamespace(time=lambda: 29.99), end=end,
+                               preflight_end=preflight_end))
+        assert not eval(expr, dict(time=SimpleNamespace(time=lambda: 30.), end=end,
+                                   preflight_end=preflight_end))
     assert B.elapsed(after, 120. + cost['main_paused_s']) == 120.
     print('PASS: historical pause no longer consumes preflight; real 30s work still fails; outer stop retained')
 

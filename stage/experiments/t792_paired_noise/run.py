@@ -125,7 +125,7 @@ def collect(slot, seed, weights, end):
             session.close()
 
 
-def run(mode, end):
+def run(mode, end, *, seed_zero=None, preflight_end=None):
     spec = P.inputs()
     old, current = L.make_actor(), L.make_actor()
     assert old.phash() == spec['t501_behavior_policy_hash']
@@ -159,19 +159,24 @@ def run(mode, end):
             Native.start(0, end)
             launched = True
             assert Native.collect(0, weights, True) == 'ZERO_STEP_PASS'
-            assert time.time() < end - 120, 'Preflight exceeded its 30-second slice'
+            assert time.time() < (end - 120 if preflight_end is None else preflight_end), (
+                'Preflight exceeded its 30-second slice')
             P.save(P.OUT / 'PREFLIGHT.json', dict(state='PASS', physics=0, optimizer=0,
                    archived=archived, initial_contract=spec['initial_contract'], excluded='dev_task6_00'))
         else:
             assert P.read(P.OUT / 'PREFLIGHT.json')['state'] == 'PASS'
             assert P.read(P.OUT / 'INPUT_CONTRACT.json') == contract
         for i, row in enumerate(spec['seeds']):
-            data = collect(i, row['seed'], weights, end) if main else load(P.OUT / f'episode_{i:02d}.npz')
+            path = P.OUT / f'episode_{i:02d}.npz'
+            reused = i == 0 and seed_zero is not None
+            if reused:
+                path = P.checked(seed_zero)
+            data = collect(i, row['seed'], weights, end) if main and not reused else load(path)
             assert data['seed'].tolist() == row['seed'] and data['policy'].item() == current.phash()
             records.append(data)
             result = verify(current, data, row['seed'], spec, end)
             rows.append(dict(seed=row['seed'], old_terminal=row['old_terminal'], old_safe=archived[i]['safe'],
-                             current=result, sha256=P.sha((P.OUT / f'episode_{i:02d}.npz').read_bytes())))
+                             current=result, sha256=P.sha(path.read_bytes())))
         authorization = P.DOC / 'AUTHORIZATION.json'
         partial_matches = {}
         if authorization.is_file():
@@ -195,9 +200,11 @@ def run(mode, end):
     finally:
         if launched:
             assert Native.close() == os.getpid()
-    count = 4 + bool(replay)
-    physics = sum(r['current']['physics'] for r in rows) + (replay['physics'] if replay else 0)
-    assert count <= 5 and physics <= 116670 and 3 + count <= 8
+    new_rows = rows if seed_zero is None else rows[1:]
+    count = len(new_rows) + bool(replay)
+    physics = sum(r['current']['physics'] for r in new_rows) + (replay['physics'] if replay else 0)
+    max_count = len(new_rows) + 1
+    assert count <= max_count and physics <= 23334 * max_count
     assert len(list(P.OUT.glob('episode_*.npz'))) == count
     result = dict(task=P.TASK, paired=rows, loss_indices=losses, lost=len(losses),
                   gained=sum(not r['old_safe'] and r['current']['safe'] for r in rows),
