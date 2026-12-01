@@ -1,0 +1,62 @@
+{
+  "units": {
+    "main": "stage-t502-far-steering-main.service",
+    "audit": "stage-t502-far-steering-audit.service",
+    "sync": "stage-t502-far-steering-sync.service"
+  },
+  "supervisor": "stage-t502-far-steering-supervisor.service",
+  "limits_seconds": {
+    "main": 1200,
+    "audit": 120,
+    "sync": 180
+  },
+  "science_s": 1200,
+  "learning_stop": 1796167800.0,
+  "native_stop": 1796170500.0,
+  "all_stop": 1796173200.0,
+  "storage": {
+    "runs_bytes": 10639094907,
+    "own_bytes": 0,
+    "projected_bytes": 10659279995,
+    "admission_remaining_after_margin": 333905,
+    "filesystem_free": 155979083776
+  },
+  "admission_bytes": 10793831628,
+  "admission_extra_mib": 69,
+  "own_bytes": 20185088,
+  "hard_bytes": 10737418240,
+  "fresh_at_most": 17,
+  "physics": 1139369,
+  "commands": 34,
+  "optimizer_per_role": 32,
+  "order": [
+    "t502_field_sector5_offset3",
+    "t502_field_sector2_offset1",
+    "t502_field_sector3_offset1",
+    "t502_field_sector3_offset2",
+    "t502_field_sector4_offset1",
+    "t502_field_sector5_offset1",
+    "t502_field_sector5_offset2",
+    "t502_field_sector6_offset1",
+    "t502_field_sector0_offset3",
+    "t502_field_sector1_offset3",
+    "t502_field_sector2_offset3",
+    "t502_field_sector3_offset3",
+    "t502_field_sector4_offset3",
+    "t502_field_sector6_offset3",
+    "t502_field_sector7_offset3"
+  ],
+  "sign_order": [
+    1,
+    -1
+  ],
+  "steering_offset": 0.25,
+  "first": 67,
+  "exclusive_end": 87,
+  "worker_cpu": 8,
+  "analysis_cpu": 10,
+  "audit_fit_cpu": 14,
+  "upload_cpu": 15,
+  "excluded": "dev_task6_00 and derivatives",
+  "user_approval": "是，你自己考虑安排；沿用完整条件队列，硬上限不增加。"
+}
