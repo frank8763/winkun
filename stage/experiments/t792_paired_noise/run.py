@@ -99,8 +99,15 @@ def collect(slot, seed, weights, end):
         a = session.arrays()
         assert session.result()['complete'] and session.steps == charged == int(a['native_counts'].sum())
         assert not any(session.owner) and a['stochastic'].all()
-        data = dict(compact(a), max_abs_xy=np.array(maxima), seed=np.array(seed),
-                    policy=np.array(q.phash()), task=np.array(P.TASK))
+        # Live Session.arrays() omits archive-envelope metadata. Read these
+        # fields from their real Session owners, as t786_native.collect does.
+        data = dict(states=a['states'], raw=a['raw_actions'], location=a['locations'],
+                    actions=a['actions'], flags=a['end_flags'], counts=a['native_counts'],
+                    poses=a['poses'], last_pose=a['next_poses'][-1],
+                    initial=session.initial, final=a['final_native_integration'],
+                    goal=session.goal, scene=np.array(session.scene),
+                    hold_sha256=np.asarray(session.digests), max_abs_xy=np.array(maxima),
+                    seed=np.array(seed), policy=np.array(q.phash()), task=np.array(P.TASK))
         buf = io.BytesIO()
         np.savez(buf, **data)
         assert buf.tell() <= P.SLOT
