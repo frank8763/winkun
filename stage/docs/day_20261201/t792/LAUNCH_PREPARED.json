@@ -1,0 +1,97 @@
+{
+  "state": "READY_FOR_USER_AUTHORIZED_QUOTA_AMENDMENT_NO_LAUNCH",
+  "epoch": 1796091608.7140374,
+  "scientific_root": "T792",
+  "heldout_excluded": "dev_task6_00",
+  "inputs_manifest_sha256": "647b5e1a17a4ab05d3ee2b52b7846f092c9f6bfddfb9ca368fd7048adcdfe681",
+  "record_schema": "T792_SESSION_FULL_V1",
+  "record_slot_bytes": 655360,
+  "checks": {
+    "inputs": true,
+    "exclusion": true,
+    "record_slot": true,
+    "test_budget_clock.py": true,
+    "test_record_interface.py": true,
+    "test_record_terminal_matrix.py": true,
+    "resources_clear": true
+  },
+  "resource_snapshot": {
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "phase_process_metadata_only": [],
+    "overlap": false
+  },
+  "actual_science_launched": false,
+  "actual_native": 0,
+  "actual_physics": 0,
+  "actual_optimizer": 0,
+  "shared_night_ledger_modified": false,
+  "required_from_now": {
+    "reconstruct_seed0": 1,
+    "reconstruct_seed1": 1,
+    "run_seed2": 1,
+    "run_seed3": 1,
+    "conditional_first_old_success_loss_replay": 1,
+    "native_max_new": 5,
+    "native_cumulative_max": 7,
+    "physics_max_new": 116670,
+    "physics_cumulative_max": 155166,
+    "commands_max_new": 8,
+    "commands_cumulative_max": 19
+  },
+  "minimum_quota_increase": {
+    "native_runs": 2,
+    "physics_cumulative": 38496,
+    "commands_over_current_reservation": 5,
+    "science_seconds": 97,
+    "audit_seconds": 2,
+    "transport_seconds": 0,
+    "hard_bytes": 0,
+    "admission_bytes": 0
+  },
+  "recommended_margin": {
+    "science_seconds": 110,
+    "audit_seconds": 20,
+    "transport_seconds": 0
+  },
+  "launch_sequence": [
+    "stable physical CPU isolation for 30s",
+    "start work clock after import ready",
+    "run five maximum episodes under corrected recorder",
+    "independent complete-record audit",
+    "full member SHA and restore-index readback",
+    "final PID and cost reconciliation"
+  ],
+  "no_automatic_launch": true,
+  "exclusion_evidence": {
+    "selected_task": "dev_task6_20",
+    "selected_seeds": [
+      [
+        66920261120,
+        0
+      ],
+      [
+        66920261120,
+        1
+      ],
+      [
+        66920261120,
+        2
+      ],
+      [
+        66920261120,
+        3
+      ]
+    ],
+    "heldout_id": "dev_task6_00",
+    "heldout_reference_loaded": false
+  }
+}
