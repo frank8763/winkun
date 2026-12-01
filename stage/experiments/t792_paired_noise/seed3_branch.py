@@ -20,21 +20,26 @@ BASE = R.BASE_DOC
 PROPOSAL = BASE / 'SEED3_SINGLE_HOLD_PROPOSAL.md'
 PRIOR_DOC = BASE / 'remaining_seeds/runtime_alias_repair'
 PRIOR_OUT = P.RUNS / 't792_paired_noise_remaining_seeds_final'
-DOC = BASE / 'seed3_single_hold'
-OUT = P.RUNS / 't792_seed3_single_hold'
+STARTUP_DOC = BASE / 'seed3_single_hold'
+STARTUP_OUT = P.RUNS / 't792_seed3_single_hold'
+REPAIR = sys.argv[1:2] in (['launch-repair'], ['repair-supervise'], ['repair-main'],
+                            ['repair-audit'], ['repair-transport'])
+DOC = STARTUP_DOC / 'reset_path_repair' if REPAIR else STARTUP_DOC
+OUT = P.RUNS / 't792_seed3_single_hold_repaired' if REPAIR else STARTUP_OUT
 SEED = [66920261120, 3]
 CUT = 20
 CAP = 23334
 PEAK = 1792 * 1024
-UNITS = {mode: f'stage-day-t792-seed3-{mode}.service' for mode in ('main', 'audit', 'sync')}
-SUPERVISOR = 'stage-day-t792-seed3-supervisor.service'
+PREFIX = 'stage-day-t792-seed3-repaired' if REPAIR else 'stage-day-t792-seed3'
+UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in ('main', 'audit', 'sync')}
+SUPERVISOR = f'{PREFIX}-supervisor.service'
 PATHS = [path.relative_to(P.ROOT) for path in
          (DOC, PROPOSAL, Path(__file__), P.HERE / 'record_audit.py')]
 P.DOC, Parent.DOC = DOC, DOC
 P.OUT, Parent.OUT = OUT, OUT
 P.UNITS, P.SUPERVISOR = UNITS, SUPERVISOR
 R.ENTRY = Path(__file__).resolve()
-R.LIMITS = dict(main=70., audit=20., sync=30.)
+R.LIMITS = dict(main=64., audit=20., sync=20.) if REPAIR else dict(main=70., audit=20., sync=30.)
 
 
 def locked_inputs():
@@ -59,6 +64,7 @@ def locked_inputs():
     assert P.sha(failure.read_bytes()) == result['sha256'] == P.sha(replay.read_bytes())
     return dict(job=design['job'], initial_contract=design['initial_contract'],
                 candidate=design['candidate'], t501_policy_hash=design['t501_behavior_policy_hash'],
+                reset_snapshot=design['reset_snapshot'],
                 old=row['original'], failure=dict(path=str(failure.relative_to(P.ROOT)), sha256=result['sha256']))
 
 
@@ -75,8 +81,9 @@ def source_lock():
 def check_space(auth):
     import shutil
     own = Parent.Night.used(OUT)
-    projected = Parent.Night.used(P.RUNS) - own + PEAK
-    assert own <= PEAK
+    startup_bytes = Parent.Night.used(STARTUP_OUT) if REPAIR else 0
+    projected = Parent.Night.used(P.RUNS) - own - startup_bytes + PEAK
+    assert own + startup_bytes <= PEAK
     assert projected + 128 * 2**20 < auth['admission_bytes']
     assert projected < auth['hard_bytes'] and shutil.disk_usage(P.ROOT).free > 40 * 2**30
     return dict(new_bytes=own, projected_bytes=projected, reservation_bytes=PEAK)
@@ -101,6 +108,25 @@ def start():
                     authorized_admission_increase_bytes=11 * 2**20, units=UNITS,
                     supervisor=SUPERVISOR, heldout_excluded='dev_task6_00',
                     other_task_excluded='dev_task6_23', next_root_automatic=False)
+        if REPAIR:
+            approval = os.environ.get('STAGE_T792_COMMAND_APPROVAL')
+            assert approval, 'Explicit authorization for three additional commands is required'
+            previous = P.read(STARTUP_DOC / 'AUTHORIZATION.json')
+            expired_cutoff = P.read(STARTUP_DOC / 'ACTUAL_ADMISSION.json')['outer_stop']
+            assert previous['max_commands'] == 5
+            assert not (STARTUP_OUT / 'RESET_PREFLIGHT.json').exists()
+            assert not list(STARTUP_OUT.glob('*.npz'))
+            assert 'FileNotFoundError' in (STARTUP_OUT / 'main_failure.txt').read_text()
+            assert P.read(STARTUP_DOC / 'POST_FINALIZER_CHECK.json')['backup_complete']
+            prior_main = P.read(STARTUP_DOC / 'main_work_cost.json')['active_seconds']
+            prior_sync = P.read(STARTUP_DOC / 'ACTUAL_SYNC_EXIT.json')['observed_s']
+            assert prior_main + R.LIMITS['main'] + 15 <= 85
+            assert prior_sync + R.LIMITS['sync'] <= 30
+            auth.update(max_commands=8, prior_commands=3, approval=approval,
+                        prior_science_s=prior_main, prior_transport_s=prior_sync,
+                        prior_action_stop=expired_cutoff,
+                        scope='One newly authorized reset-path recovery window; original run stays closed',
+                        zero_step_preflight_s=30-prior_main)
         P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=check_space(auth)))
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
         P.save(DOC / 'INPUTS.json', inputs)
@@ -108,7 +134,8 @@ def start():
         source = Parent.publish('Register T792 seed-three single-hold branch', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
         Parent.start(SUPERVISOR, auth['outer_stop'] - time.time(), '15', '15', '384M',
-                     ['/usr/bin/python3', str(R.ENTRY), 'supervise'], 'supervisor')
+                     ['/usr/bin/python3', str(R.ENTRY), 'repair-supervise' if REPAIR else 'supervise'],
+                     'supervisor')
 
 
 def prepare(logic, inputs):
@@ -163,7 +190,8 @@ def same_history(logic, record, reference, candidate):
 
 
 def setup_contract(logic, inputs):
-    job = dict(inputs['job'], initial_contract=inputs['initial_contract'])
+    job = dict(inputs['job'], initial_contract=inputs['initial_contract'],
+               exact_snapshot=str(P.checked(inputs['reset_snapshot'])))
     contract = dict(tasks={P.TASK: dict(job=job)})
     logic.C.OUT = logic.C.DOC = OUT
     logic.C.requests = lambda: [(P.TASK, None)]
@@ -339,7 +367,7 @@ def run_science(logic, mode, clock):
                 logic.Native.start(0, R.LIMITS['main'])
                 started = True
                 assert logic.Native.collect(0, weights, True) == 'ZERO_STEP_PASS'
-                assert clock.time() < 30.
+                assert clock.time() < P.read(DOC / 'AUTHORIZATION.json').get('zero_step_preflight_s', 30.)
                 P.save(OUT / 'RESET_PREFLIGHT.json', dict(state='PASS', native=0, physics=0))
             else:
                 assert P.read(OUT / 'RESET_PREFLIGHT.json')['state'] == 'PASS'
@@ -367,6 +395,8 @@ def run_science(logic, mode, clock):
             if started:
                 assert logic.Native.close() == os.getpid()
     result.update(task=P.TASK, seed=SEED, optimizer=0, audit_new_physics=0)
+    auth = P.read(DOC / 'AUTHORIZATION.json')
+    assert result['commands'] + auth.get('prior_commands', 0) <= auth['max_commands']
     if mode == 'audit':
         assert P.read(OUT / 'main.json') == result
     P.save(OUT / (mode + '.json'), result)
@@ -406,7 +436,7 @@ def scientific(mode):
 def transport():
     import transport as adapter
     adapter.C.DOC, adapter.C.OUT = DOC, OUT
-    adapter.C.IDENTIFIER = 't792-seed3-single-hold'
+    adapter.C.IDENTIFIER = 't792-seed3-single-hold-repaired' if REPAIR else 't792-seed3-single-hold'
     adapter.C.exited = Parent.exited
     adapter.main()
 
@@ -423,9 +453,10 @@ def supervise():
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(
             stable_s=R.STABLE, resources=Parent.Resources.require_available(),
             outer_stop=auth['outer_stop'], storage=check_space(auth)))
-        R.phase('main', dict(auth, outer_stop=auth['outer_stop'] - 85))
+        prefix = 'repair-' if REPAIR else ''
+        R.phase('main', dict(auth, outer_stop=auth['outer_stop'] - (70 if REPAIR else 85)), prefix)
         result = P.read(OUT / 'main.json')
-        R.phase('audit', dict(auth, outer_stop=auth['outer_stop'] - 42))
+        R.phase('audit', dict(auth, outer_stop=auth['outer_stop'] - (30 if REPAIR else 42)), prefix)
         audited = result == P.read(OUT / 'audit.json')
         assert audited
     except Exception:
@@ -438,7 +469,7 @@ def supervise():
             check_space(auth)
             while Parent.Resources.snapshot()['overlap'] and time.time() + 30 < auth['outer_stop']:
                 time.sleep(.5)
-            R.phase('sync', auth)
+            R.phase('sync', auth, 'repair-' if REPAIR else '')
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
             backed = True
     except Exception:
@@ -454,10 +485,14 @@ if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'check':
         logic = R.load_logic()
-        _, _, _, parent, commands = prepare(logic, locked_inputs())
+        inputs = locked_inputs()
+        _, _, _, parent, commands = prepare(logic, inputs)
+        reset = Path(setup_contract(logic, inputs)['tasks'][P.TASK]['job']['exact_snapshot'])
+        assert reset.is_absolute() and reset.is_file()
         print({key: commands[key].tolist() for key in ('candidate_command', 'reference_command')},
-              'max_record_fixture_bytes', sizing(logic, parent, commands))
-    elif mode in ('main', 'audit'):
-        scientific(mode)
+              'max_record_fixture_bytes', sizing(logic, parent, commands), 'reset_path', reset)
+    elif mode.removeprefix('repair-') in ('main', 'audit'):
+        scientific(mode.removeprefix('repair-'))
     else:
-        {'launch': start, 'supervise': supervise, 'transport': transport}[mode]()
+        {'launch': start, 'launch-repair': start, 'supervise': supervise,
+         'transport': transport}[mode.removeprefix('repair-')]()
