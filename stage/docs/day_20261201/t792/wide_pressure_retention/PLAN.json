@@ -1,0 +1,96 @@
+{
+  "selection_source": {
+    "path": "stage/docs/day_20261130/t786/OLD_RETENTION_PANEL.json",
+    "sha256": "2838b6420157fe22d6801524845cf183537b90f6eda34f659d253d5226504588"
+  },
+  "ranking_source": {
+    "path": "stage/docs/day_20261201/t792/evening_archive/anchors_main.json",
+    "sha256": "64bca851b12af644e4acb41b1e8a8a7e2b19fff48b7b00e6846e1d456c708721"
+  },
+  "tasks": [
+    {
+      "task": "wide117_8m_dev6_LEFT_25",
+      "step_cap": 53334,
+      "initial_contract": {
+        "scene_sha256": "3bcc0a5d364181aa98caff2e7b8a8a9c19a992c7970a4c006b3f24020c3e411e",
+        "initial120_sha256": "0e33fe55b4bf6899fd0e03fa0018123eca3d7314c664f4a0200df3784be70a04",
+        "integration_sha256": "c9e48ee7d10aa958b503a0ce3ecba03c4c8f6a6c852f0c3e6b0f7cf55032da33",
+        "goal_xy": [
+          2.970029704312387,
+          -6.332469837495497
+        ]
+      },
+      "snapshot": {
+        "path": "stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "sha256": "9ac3746838aff84857e17389d57d253b96c41cd3af5c44f480707cc81ee64603"
+      },
+      "source": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/2740680099767f87395d5f8fb87fd5314d01c261a7f2618258c90c73379872bf.npz",
+        "sha256": "2740680099767f87395d5f8fb87fd5314d01c261a7f2618258c90c73379872bf"
+      },
+      "parent_t786": {
+        "path": "stage/runs/t787_old_retention/episode_06.npz",
+        "sha256": "e685169c762ece0fca872398b25c1cf5f056d5c33c045a851c490873526be3d8"
+      }
+    },
+    {
+      "task": "wide117_80_dev6_RIGHT_00",
+      "step_cap": 40000,
+      "initial_contract": {
+        "scene_sha256": "3bcc0a5d364181aa98caff2e7b8a8a9c19a992c7970a4c006b3f24020c3e411e",
+        "initial120_sha256": "347e0b63c54bc9861630985bc71163a502332b1445aeeaaee4398c65cce45faf",
+        "integration_sha256": "c4fcccb414b02d70b177f5cde27072332ee870f15971f7de28fce347aa149dc7",
+        "goal_xy": [
+          6.384033848651391,
+          -0.3980520230116502
+        ]
+      },
+      "snapshot": {
+        "path": "stage/runs/t256_distance_frontier/tasks/base6_RIGHT.npz",
+        "sha256": "c38abb0265a6b7ffb99e58a27c515acd071c1eb0d1367f338247854c7b6d8fa0"
+      },
+      "source": {
+        "path": "stage/runs/t646_offline_night/offline_inputs/bae75f686bd9e67cb0d808ab00667f5abdd82eb2d419e31089b2a4cf6ae2e1c5.npz",
+        "sha256": "bae75f686bd9e67cb0d808ab00667f5abdd82eb2d419e31089b2a4cf6ae2e1c5"
+      },
+      "parent_t786": {
+        "path": "stage/runs/t787_old_retention/episode_05.npz",
+        "sha256": "f72866f3b6375207fc0bf8520f04da86f4c56c18f580ae49e21ee0fcf9b5e73c"
+      }
+    }
+  ],
+  "arm_order": [
+    [
+      "W",
+      "D"
+    ],
+    [
+      "D",
+      "W"
+    ]
+  ],
+  "record_slot_bytes": 1048576,
+  "fixture_shapes": [
+    {
+      "task": "wide117_8m_dev6_LEFT_25",
+      "decisions": 534,
+      "tested_upper_bytes": 835210
+    },
+    {
+      "task": "wide117_80_dev6_RIGHT_00",
+      "decisions": 400,
+      "tested_upper_bytes": 648150
+    }
+  ],
+  "d_policy_sha256": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6",
+  "policies": {
+    "D": {
+      "path": "stage/runs/t792_hold06_head_swap/D.pt",
+      "sha256": "04ddf60c28c684b7816e36daa63cb115dd04805ad432af649d9858e7722e63ed"
+    },
+    "W": {
+      "path": "stage/runs/t792_two_arm_replay_resumed/after_W.pt",
+      "sha256": "2b5c7886fdab57ddab6a384ca32d808e061250eed95d0deb3f5752a649c4f1ea"
+    }
+  }
+}

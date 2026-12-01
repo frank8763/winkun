@@ -1,0 +1,49 @@
+{
+  "outer_stop": 1796115193.0584362,
+  "native": 4,
+  "physics": 186668,
+  "commands": 8,
+  "science_s": 185,
+  "audit_s": 30,
+  "transport_s": 60,
+  "own_bytes": 4456448,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10744548556,
+  "authorized_increase": 23068672,
+  "policy_sha256": {
+    "W": "efd8471e1213a3a8ac9d8c2f3dbf6fc8d4b4da2ad565c1207f2e8eb4486b99f1",
+    "D": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6"
+  },
+  "units": {
+    "main": "stage-day-t792-wide-pressure-main.service",
+    "audit": "stage-day-t792-wide-pressure-audit.service",
+    "sync": "stage-day-t792-wide-pressure-sync.service"
+  },
+  "supervisor": "stage-day-t792-wide-pressure-supervisor.service",
+  "order": [
+    [
+      "W",
+      "wide117_8m_dev6_LEFT_25"
+    ],
+    [
+      "D",
+      "wide117_8m_dev6_LEFT_25"
+    ],
+    [
+      "D",
+      "wide117_80_dev6_RIGHT_00"
+    ],
+    [
+      "W",
+      "wide117_80_dev6_RIGHT_00"
+    ]
+  ],
+  "user_source": "同意本轮准入+22 MiB。只跑四次宽场压力点配对闭环，留出 dev_task6_00。",
+  "storage": {
+    "runs_bytes": 10604931422,
+    "own_bytes": 0,
+    "projected_bytes": 10609387870,
+    "admission_remaining_after_margin": 942958,
+    "filesystem_free": 156379947008
+  }
+}

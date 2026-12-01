@@ -20,6 +20,10 @@ TASKS = ('dev_task7_17', 'dev_task4_22')
 ORDER = (('W', TASKS[0]), ('D', TASKS[0]), ('D', TASKS[1]), ('W', TASKS[1]))
 LIMITS = dict(main=100, audit=25, sync=45)
 SLOT = 448 * 1024
+PHYSICS = 84002
+ADMISSION_MIB = 18
+OUTER_SECONDS = 235
+USER_SOURCE = '同意本轮准入+18 MiB，只跑固定的四次配对闭环，留出 dev_task6_00。'
 PREFIX = 'stage-day-t792-independent-retention'
 UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in LIMITS}
 SUPERVISOR = f'{PREFIX}-supervisor.service'
@@ -30,7 +34,7 @@ P.DOC = runner.DOC = panel.DOC = Parent.DOC = DOC
 runner.OUT = panel.OUT = Parent.OUT = OUT
 runner.ENTRY, runner.PATHS, runner.LIMITS = ENTRY, PATHS, LIMITS
 runner.UNITS, runner.SUPERVISOR = UNITS, SUPERVISOR
-panel.OWN, panel.ADMISSION = 2**21, 10721479884 + 18 * 2**20
+panel.OWN, panel.ADMISSION = 2**21, 10721479884 + ADMISSION_MIB * 2**20
 
 
 def contract():
@@ -52,7 +56,7 @@ def contract():
         snapshot = P.checked(item['snapshot'])
         assert Path(job['exact_snapshot']) == Path(item['snapshot']['path'])
         jobs[row['id']] = dict(job=dict(job, exact_snapshot=str(snapshot)))
-    assert 2*sum(row['job']['case']['step_cap'] for row in jobs.values()) == 84002
+    assert 2*sum(row['job']['case']['step_cap'] for row in jobs.values()) == PHYSICS
     return proposal, dict(tasks=jobs)
 
 
@@ -152,7 +156,7 @@ def run_pairs(logic, actors, jobs, evidence, end, main):
         rows.append(dict(row, arm=arm, policy_sha256=actors[arm].phash()))
     assert len(list(OUT.glob('episode_*.npz'))) == 4
     physics = sum(row['physics'] for row in rows)
-    assert physics <= 84002
+    assert physics <= PHYSICS
     lost = {arm: [row['task'] for row in rows if row['arm'] == arm and not row['safe']]
             for arm in ('W', 'D')}
     verdict = ('D_FEWER_LOST' if not lost['D'] and lost['W'] else
@@ -225,12 +229,13 @@ def launch():
                 break
             time.sleep(.5)
         P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(seconds=time.monotonic()-started, **snapshot))
-        auth = dict(outer_stop=time.time()+235, native=4, physics=84002, commands=8,
-                    science_s=100, audit_s=25, transport_s=45, own_bytes=panel.OWN,
+        auth = dict(outer_stop=time.time()+OUTER_SECONDS, native=4, physics=PHYSICS, commands=8,
+                    science_s=LIMITS['main'], audit_s=LIMITS['audit'], transport_s=LIMITS['sync'],
+                    own_bytes=panel.OWN,
                     hard_bytes=panel.HARD, admission_bytes=panel.ADMISSION,
-                    authorized_increase=18*2**20, policy_sha256=verified['policy_sha256'],
+                    authorized_increase=ADMISSION_MIB*2**20, policy_sha256=verified['policy_sha256'],
                     units=UNITS, supervisor=SUPERVISOR, order=ORDER,
-                    user_source='同意本轮准入+18 MiB，只跑固定的四次配对闭环，留出 dev_task6_00。',
+                    user_source=USER_SOURCE,
                     storage=panel.storage())
         P.save(DOC / 'AUTHORIZATION.json', auth)
         P.save(DOC / 'INPUT_CONTRACT.json', jobs)
