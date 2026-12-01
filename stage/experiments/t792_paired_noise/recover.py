@@ -116,7 +116,7 @@ def await_stable(auth):
     raise TimeoutError('No stable physically separate CPU admission within fixed wait')
 
 
-def phase(mode, auth):
+def phase(mode, auth, entry_prefix=''):
     Parent.exited(P.UNITS.values())
     clock_path = P.DOC / f'{mode}_clock.json'
     state = dict(started=None, paused_at=None, paused_total=0., limit=LIMITS[mode])
@@ -127,9 +127,9 @@ def phase(mode, auth):
         # pre-admission check; it never borrows the 20s independent-audit slice.
         end = min(time.time() + LIMITS[mode], auth['outer_stop'])
         Parent.save(P.DOC / 'evidence_sync/AUTHORIZATION.json', dict(transport_stop=end, unit=P.UNITS[mode]))
-        args = ['/usr/bin/python3', str(ENTRY), 'transport']
+        args = ['/usr/bin/python3', str(ENTRY), entry_prefix + 'transport']
     else:
-        args = [str(P.ROOT / 'run_stage.sh'), str(ENTRY), mode]
+        args = [str(P.ROOT / 'run_stage.sh'), str(ENTRY), entry_prefix + mode]
         end = auth['outer_stop']
     actual = Parent.start(P.UNITS[mode], end - time.time(), '15' if mode == 'sync' else '14',
                           '8 14-15' if mode == 'main' else '14-15' if mode == 'audit' else '15',
@@ -182,13 +182,18 @@ def phase(mode, auth):
     Parent.wait(P.UNITS[mode], actual, end, mode)
 
 
-def scientific(mode, *, seed_zero=None):
+def load_logic():
     # Import cost and all resource waiting happen before preflight starts.
     # Other historical directories also contain run.py. Resolve this exact
     # frozen source by path rather than Python's mutable historical sys.path.
     spec = importlib.util.spec_from_file_location('t792_frozen_scientific_loop', P.HERE / 'run.py')
     Logic = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(Logic)
+    return Logic
+
+
+def scientific(mode, *, seed_zero=None):
+    Logic = load_logic()
     auth = P.read(P.DOC / 'AUTHORIZATION.json')
     assert P.UNITS[mode] in Path('/proc/self/cgroup').read_text().splitlines()[-1].split('/')
     P.save(P.DOC / f'{mode}_import_ready.json', dict(epoch=time.time(), pid=os.getpid(),

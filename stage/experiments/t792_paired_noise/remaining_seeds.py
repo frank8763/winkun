@@ -14,10 +14,14 @@ import recover as R
 P = R.P
 BASE = R.BASE_DOC
 SEED0_DOC = BASE / 'completion_003/startup_repair/seed0_evidence/isolated'
-DOC = BASE / 'remaining_seeds'
+FIRST_DOC = BASE / 'remaining_seeds'
+REPAIR = sys.argv[1:2] in (['launch-repair'], ['repair-supervise'], ['repair-main'],
+                            ['repair-audit'], ['repair-transport'])
+DOC = FIRST_DOC / 'startup_repair' if REPAIR else FIRST_DOC
 OUT = P.RUNS / 't792_paired_noise_remaining_seeds'
-UNITS = {mode: f'stage-day-t792-remaining-{mode}.service' for mode in ('main', 'audit', 'sync')}
-SUPERVISOR = 'stage-day-t792-remaining-supervisor.service'
+UNIT_PREFIX = 'stage-day-t792-remaining-repaired' if REPAIR else 'stage-day-t792-remaining'
+UNITS = {mode: f'{UNIT_PREFIX}-{mode}.service' for mode in ('main', 'audit', 'sync')}
+SUPERVISOR = f'{UNIT_PREFIX}-supervisor.service'
 PATHS = [DOC.relative_to(P.ROOT)] + [
     (P.HERE / name).relative_to(P.ROOT)
     for name in ('remaining_seeds.py', 'recover.py', 'run.py', 'test_budget_clock.py')
@@ -29,6 +33,7 @@ PREVIOUS_CAPS = dict(native=7, physics=155166, commands=19, science_s=305, audit
 ADDITIONS = dict(native=1, physics=10556, commands=4, science_s=0, audit_s=1, transport_s=8)
 CAPS = {key: value + ADDITIONS[key] for key, value in PREVIOUS_CAPS.items()}
 RESERVATION = 3 * 2**20
+MEMORY_ACTOR = P.HERE.parent / 't255_overnight/mem_actor.py'
 
 P.DOC = R.Parent.DOC = DOC
 P.OUT = R.Parent.OUT = OUT
@@ -41,7 +46,7 @@ def source_lock():
     result = R.locked_sources()
     for path in (P.ROOT / 'run_stage.sh', R.Parent.Night.HERE / 'stage1130_resources.py',
                  R.Parent.Night.HERE / 'transport.py', Path(R.Parent.Resources.__file__),
-                 Path(R.Parent.__file__)):
+                 Path(R.Parent.__file__), MEMORY_ACTOR):
         result[str(path.relative_to(P.ROOT))] = P.sha(path.read_bytes())
     return result
 
@@ -84,16 +89,25 @@ def launch():
         R.Parent.exited([line.split()[0] for line in old_units.splitlines() if line.split()])
         R.Parent.exited([SUPERVISOR, *UNITS.values()])
         assert P.read(SEED0_DOC / 'MEASURED_COST_AND_REMAINING.json')['native']['actual_started'] == PRIOR_COST['native']
-        assert 110 + PRIOR_COST['science_s'] <= CAPS['science_s']
+        prior_cost = dict(PRIOR_COST)
+        previous = None
+        if REPAIR:
+            previous = P.read(FIRST_DOC / 'AUTHORIZATION.json')
+            assert P.read(FIRST_DOC / 'POST_FINALIZER_CHECK.json')['audit_pass'] is False
+            assert not (FIRST_DOC / 'main_import_ready.json').exists()
+            assert "No module named 'mem_actor'" in (FIRST_DOC / 'main.log').read_text()
+            prior_cost['science_s'] += P.read(FIRST_DOC / 'ACTUAL_MAIN_EXIT.json')['observed_s']
+        assert 110 + prior_cost['science_s'] <= CAPS['science_s']
         assert 20 + PRIOR_COST['audit_s'] <= CAPS['audit_s']
         assert 30 + PRIOR_COST['transport_s'] <= CAPS['transport_s']
         now = time.time()
-        auth = dict(epoch=now, latest_admission=now + R.WAIT, outer_stop=now + R.WAIT + 275,
+        auth = dict(epoch=now, latest_admission=previous['latest_admission'] if previous else now + R.WAIT,
+                    outer_stop=previous['outer_stop'] if previous else now + R.WAIT + 275,
                     scope='T792 remaining conditions under explicit daytime approval', task=P.TASK,
                     units=UNITS, supervisor=SUPERVISOR, manifest_sha256=P.MANIFEST_SHA,
                     seed_zero=seed_zero, scheduled_seeds=[1, 2, 3],
                     replay='One cold-start repeat of the lowest-index old success that fails',
-                    prior_cost=PRIOR_COST, previous_caps=PREVIOUS_CAPS, approved_additions=ADDITIONS,
+                    prior_cost=prior_cost, previous_caps=PREVIOUS_CAPS, approved_additions=ADDITIONS,
                     cumulative_caps=CAPS, action_windows_s=dict(science=110, audit=20, transport=30),
                     own_bytes=RESERVATION, hard_bytes=old['hard_bytes'],
                     admission_bytes=old['admission_bytes'],
@@ -103,10 +117,18 @@ def launch():
         P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=storage))
         P.save(DOC / 'SOURCE_LOCK.json', source_lock())
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
+        if REPAIR:
+            log = (FIRST_DOC / 'main.log').relative_to(P.ROOT)
+            subprocess.run(['git', 'add', '-f', '--', log], cwd=P.ROOT, check=True)
+            PATHS.append(log)
+            P.save(DOC / 'STARTUP_REPAIR.json', dict(
+                failure_log=str(log), original_deadline_preserved=True, native=0, physics=0,
+                reason='Resolve the locked Stage mem_actor module before importing the runtime chain.'))
         source = R.Parent.publish('Register T792 remaining seeds and conditional first-loss replay', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
         R.Parent.start(SUPERVISOR, auth['outer_stop'] - time.time(), '15', '15', '384M',
-                       ['/usr/bin/python3', str(R.ENTRY), 'supervise'], 'supervisor')
+                       ['/usr/bin/python3', str(R.ENTRY), 'repair-supervise' if REPAIR else 'supervise'],
+                       'supervisor')
 
 
 def transport():
@@ -129,8 +151,8 @@ def supervise():
         isolation = R.Parent.Resources.require_available()
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(resources=isolation, stable_seconds=R.STABLE,
                storage=check_space(auth)))
-        R.phase('main', auth)
-        R.phase('audit', auth)
+        R.phase('main', auth, 'repair-' if REPAIR else '')
+        R.phase('audit', auth, 'repair-' if REPAIR else '')
         result = P.read(OUT / 'main.json')
         assert result == P.read(OUT / 'audit.json')
         assert result['native'] == 3 + bool(result['replay'])
@@ -155,7 +177,7 @@ def supervise():
         try:
             R.Parent.publish('Record T792 remaining-seed results before evidence sync', PATHS)
             check_space(auth)
-            R.phase('sync', auth)
+            R.phase('sync', auth, 'repair-' if REPAIR else '')
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', R.Parent.validate_backup())
             backed = True
         except Exception:
@@ -169,7 +191,14 @@ def supervise():
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode in ('main', 'audit'):
-        R.scientific(mode, seed_zero=P.read(DOC / 'AUTHORIZATION.json')['seed_zero'])
+    if mode in ('repair-main', 'repair-audit', 'check-runtime'):
+        sys.path.append(str(MEMORY_ACTOR.parent))
+    if mode == 'check-runtime':
+        R.load_logic()
+        assert Path(sys.modules['mem_actor'].__file__) == MEMORY_ACTOR
+        print('T792 runtime imported from the registered Stage modules; no model or native session created')
+    elif mode.removeprefix('repair-') in ('main', 'audit'):
+        R.scientific(mode.removeprefix('repair-'), seed_zero=P.read(DOC / 'AUTHORIZATION.json')['seed_zero'])
     else:
-        {'launch': launch, 'supervise': supervise, 'transport': transport}[mode]()
+        {'launch': launch, 'launch-repair': launch, 'supervise': supervise,
+         'transport': transport}[mode.removeprefix('repair-')]()
