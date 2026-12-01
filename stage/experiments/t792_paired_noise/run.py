@@ -172,6 +172,16 @@ def run(mode, end):
             result = verify(current, data, row['seed'], spec, end)
             rows.append(dict(seed=row['seed'], old_terminal=row['old_terminal'], old_safe=archived[i]['safe'],
                              current=result, sha256=P.sha((P.OUT / f'episode_{i:02d}.npz').read_bytes())))
+        authorization = P.DOC / 'AUTHORIZATION.json'
+        partial_matches = {}
+        if authorization.is_file():
+            for index, witness in P.read(authorization).get('prior_partials', {}).items():
+                earlier = load(P.checked(witness))
+                complete = records[int(index)]
+                comparisons = [('states', 'states'), ('actions', 'actions'),
+                               ('hold_sha256', 'hold_sha256'), ('integration', 'final')]
+                partial_matches[index] = bool(int(earlier['steps']) == int(complete['steps_charged'])
+                    and all(same(earlier[left], complete[right]) for left, right in comparisons))
         losses = P.loss_indices(rows)
         if losses:
             i = losses[0]
@@ -195,6 +205,8 @@ def run(mode, end):
                   native=count, physics=physics, commands=3 + count, optimizer=0, backward=0,
                   audit_new_native=0, heldout_used=False,
                   limitation='Selected fixed-noise conditions at one training start; not a population success-rate estimate.')
+    if partial_matches:
+        result['prior_partial_matches'] = partial_matches
     if not main:
         assert P.read(P.OUT / 'main.json') == result
     P.save(P.OUT / (mode + '.json'), result)
