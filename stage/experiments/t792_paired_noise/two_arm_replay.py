@@ -21,11 +21,14 @@ import check_replay_adam as check
 
 R = check.branch.R
 P, Parent = R.P, R.Parent
-REPAIR = len(sys.argv) > 1 and sys.argv[1].startswith('repair-')
+MODE = sys.argv[1] if len(sys.argv) > 1 else ''
+MODE_PREFIX = next((prefix for prefix in ('repair-', 'resume-') if MODE.startswith(prefix)), '')
+RECOVERY = bool(MODE_PREFIX)
+RESUME = MODE_PREFIX == 'resume-'
 INITIAL_DOC = check.DOC / 'two_arm_replay'
 INITIAL_OUT = P.RUNS / 't792_two_arm_replay'
-DOC = INITIAL_DOC / 'startup_repair' if REPAIR else INITIAL_DOC
-OUT = P.RUNS / 't792_two_arm_replay_repaired' if REPAIR else INITIAL_OUT
+DOC = INITIAL_DOC / 'isolated_resume' if RESUME else INITIAL_DOC / 'startup_repair' if RECOVERY else INITIAL_DOC
+OUT = P.RUNS / 't792_two_arm_replay_resumed' if RESUME else P.RUNS / 't792_two_arm_replay_repaired' if RECOVERY else INITIAL_OUT
 T786_DOC = P.ROOT / 'stage/docs/day_20261130/t786'
 TASKS = check.TRAIN_IDS + check.OLD_IDS + check.NEW_IDS
 EVAL_IDS = check.OLD_IDS + check.NEW_IDS
@@ -34,7 +37,7 @@ EVAL = [(name, None) for name in EVAL_IDS]
 REQUESTS = TRAIN + EVAL + EVAL + [(name, None) for name in TASKS]
 ARMS = {'U': (1, 1), 'W': (2, 1)}
 RESERVATION = 8781824
-UNIT_PREFIX = 'stage-day-t792-two-arm-repaired' if REPAIR else 'stage-day-t792-two-arm'
+UNIT_PREFIX = 'stage-day-t792-two-arm' + ('-resumed' if RESUME else '-repaired' if RECOVERY else '')
 UNITS = {key: f'{UNIT_PREFIX}-{key}.service' for key in ('main', 'audit', 'sync')}
 SUPERVISOR = f'{UNIT_PREFIX}-supervisor.service'
 PATHS = [path.relative_to(P.ROOT) for path in (
@@ -43,7 +46,7 @@ P.DOC = Parent.DOC = DOC
 P.OUT = Parent.OUT = OUT
 P.UNITS, P.SUPERVISOR = UNITS, SUPERVISOR
 R.ENTRY = Path(__file__).resolve()
-R.LIMITS = dict(main=358. if REPAIR else 360., audit=45., sync=50. if REPAIR else 60.)
+R.LIMITS = dict(main=358. if RECOVERY else 360., audit=45., sync=50. if RECOVERY else 60.)
 
 
 def source_lock():
@@ -81,7 +84,7 @@ def verified_contract():
 
 def check_space(auth):
     own = Parent.Night.used(OUT)
-    startup = Parent.Night.used(INITIAL_OUT) if REPAIR else 0
+    startup = Parent.Night.used(INITIAL_OUT) if RECOVERY else 0
     projected = Parent.Night.used(P.RUNS) - own - startup + auth['own_bytes']
     margin = auth['admission_bytes'] - projected - 128*2**20
     assert own + startup <= auth['own_bytes'] and margin > 0
@@ -101,6 +104,7 @@ def launch():
         Parent.exited(line.split()[0] for line in units.splitlines() if line.split())
         Parent.exited([SUPERVISOR, *UNITS.values()])
         contract = verified_contract()
+        probe = probe_worker_import()
         now = time.time()
         auth = dict(epoch=now, latest_admission=now+900, outer_stop=now+1560,
                     scope='One four-episode shared batch and two locked four-episode final panels',
@@ -111,39 +115,73 @@ def launch():
                     heldout_excluded='dev_task6_00', other_task_excluded='dev_task6_23',
                     user_source='按方案开始，同意本轮准入+19 MiB。先复测磁盘和Phase物理核隔离，再采4条共享回合，用真实优势确认裁剪和Adam后更新不同才开两臂。',
                     units=UNITS, supervisor=SUPERVISOR, next_root_automatic=False)
-        if REPAIR:
+        if RECOVERY:
             prior = P.read(INITIAL_DOC / 'POST_FINALIZER_CHECK.json')
             assert prior['backup_complete'] and not prior['independent_audit']
             assert {file.name for file in INITIAL_OUT.iterdir()} == {'main_failure.txt'}
             log = INITIAL_DOC / 'main.log'
             assert "module 'contract' has no attribute 'DOC'" in log.read_text()
             cutoff = P.read(INITIAL_DOC / 'ACTUAL_ADMISSION.json')['outer_stop']
-            assert cutoff - now > 400
             prior_main = P.read(INITIAL_DOC / 'main_work_cost.json')['active_seconds']
             prior_sync = P.read(INITIAL_DOC / 'ACTUAL_SYNC_EXIT.json')['observed_s']
             assert prior_main + R.LIMITS['main'] <= 360
             assert prior_sync + R.LIMITS['sync'] <= 60
-            auth.update(latest_admission=cutoff-370, outer_stop=cutoff, main_active_s=R.LIMITS['main'],
-                        prior_native=0, prior_physics=0, prior_commands=0,
+            auth.update(main_active_s=R.LIMITS['main'], prior_native=0, prior_physics=0, prior_commands=0,
                         prior_main_active_s=prior_main, prior_sync_upper_s=prior_sync,
                         sync_window_s=R.LIMITS['sync'], original_deadline_preserved=True)
-            relative_log = log.relative_to(P.ROOT)
-            subprocess.run(['git', 'add', '-f', '--', relative_log], cwd=P.ROOT, check=True)
-            PATHS.append(relative_log)
+            if RESUME:
+                previous = INITIAL_DOC / 'startup_repair'
+                assert not (previous / 'ACTUAL_MAIN_LAUNCH.json').exists()
+                assert not (P.RUNS / 't792_two_arm_replay_repaired').exists()
+                assert 'No stable physically separate CPU admission' in P.read(previous / 'RESULTS.json')['error']
+                auth.update(prior_action_stop=cutoff, prior_admission_closed=True,
+                            user_resume='先确认子进程导入修复通过，等 Phase 物理核稳定隔离后重新锁定窗口，沿用原额度继续。')
+            else:
+                assert cutoff - now > 400
+                auth.update(latest_admission=cutoff-370, outer_stop=cutoff)
+                relative_log = log.relative_to(P.ROOT)
+                subprocess.run(['git', 'add', '-f', '--', relative_log], cwd=P.ROOT, check=True)
+                PATHS.append(relative_log)
         P.save(DOC / 'AUTHORIZATION.json', dict(auth, storage=check_space(auth)))
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
         P.save(DOC / 'INPUT_CONTRACT.json', contract)
         P.save(DOC / 'SCHEDULE.json', dict(train=TRAIN, evaluate=EVAL, arms=ARMS, zero_step_tasks=TASKS))
+        P.save(DOC / 'SPAWN_IMPORT_CHECK.json', probe)
         P.save(DOC / 'SOURCE_LOCK.json', source_lock())
         source = Parent.publish('Register T792 uniform and outcome-weighted single-batch comparison', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=source, lsremote_verified=True))
         Parent.start(SUPERVISOR, auth['outer_stop'] - time.time(), '15', '15', '384M',
-                     ['/usr/bin/python3', str(R.ENTRY), 'repair-supervise' if REPAIR else 'supervise'],
+                     ['/usr/bin/python3', str(R.ENTRY), MODE_PREFIX + 'supervise'],
                      'supervisor')
 
 
+def worker_import_receipt():
+    import contract
+    path = Path(contract.__file__).resolve()
+    assert path == P.HERE / 'contract.py' and contract is P
+    return dict(state='PASS', child_pid=os.getpid(), contract=str(path.relative_to(P.ROOT)),
+                contract_sha256=P.sha(path.read_bytes()), task=P.TASK, native=0, physics=0, optimizer=0)
+
+
+def probe_worker_import():
+    # Give the child the same kind of conflicting first search path that the
+    # real coordinator's historical runtime imports left behind.
+    collision = P.ROOT / 'stage/experiments/t437_joint_closed_loop_rl'
+    assert (collision / 'contract.py').is_file()
+    sys.path.insert(0, str(collision))
+    try:
+        with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context('spawn')) as pool:
+            receipt = pool.submit(worker_import_receipt).result(timeout=10)
+        assert receipt['child_pid'] != os.getpid()
+        return receipt
+    finally:
+        sys.path.pop(0)
+
+
 def worker_start(end):
+    worker_import_receipt()
     logic = R.load_logic()
+    assert Path(logic.Native.__file__).resolve() == P.HERE.parent / 't786_ppo_retention_baseline/t786_native.py'
     logic.C.OUT = OUT
     logic.C.DOC = DOC
     logic.C.requests = lambda: REQUESTS
@@ -424,7 +462,7 @@ def scientific(mode):
 def transport():
     import transport as adapter
     adapter.C.DOC, adapter.C.OUT = DOC, OUT
-    adapter.C.IDENTIFIER = 't792-two-arm-replay-repaired' if REPAIR else 't792-two-arm-replay'
+    adapter.C.IDENTIFIER = 't792-two-arm-replay' + ('-resumed' if RESUME else '-repaired' if RECOVERY else '')
     adapter.C.exited = Parent.exited
     adapter.main()
 
@@ -435,15 +473,14 @@ def supervise():
     assert P.read(DOC / 'SOURCE_LOCK.json') == source_lock()
     R.space = check_space
     error, backup_error, result, audited, backed = None, None, None, False, False
-    prefix = 'repair-' if REPAIR else ''
     try:
         R.await_stable(auth)
         auth = dict(auth, outer_stop=min(auth['outer_stop'], time.time()+660))
         P.save(DOC / 'ACTUAL_ADMISSION.json', dict(stable_s=R.STABLE, outer_stop=auth['outer_stop'],
                resources=Parent.Resources.require_available(), storage=check_space(auth)))
-        R.phase('main', dict(auth, outer_stop=auth['outer_stop']-(120 if REPAIR else 140)), prefix)
+        R.phase('main', dict(auth, outer_stop=auth['outer_stop']-(120 if RECOVERY else 140)), MODE_PREFIX)
         result = P.read(OUT / 'main.json')
-        R.phase('audit', dict(auth, outer_stop=auth['outer_stop']-(60 if REPAIR else 72)), prefix)
+        R.phase('audit', dict(auth, outer_stop=auth['outer_stop']-(60 if RECOVERY else 72)), MODE_PREFIX)
         audited = result == P.read(OUT / 'audit.json')
         assert audited
     except Exception:
@@ -456,7 +493,7 @@ def supervise():
             check_space(auth)
             while Parent.Resources.snapshot()['overlap'] and time.time()+R.LIMITS['sync'] < auth['outer_stop']:
                 time.sleep(.5)
-            R.phase('sync', auth, prefix)
+            R.phase('sync', auth, MODE_PREFIX)
             P.save(DOC / 'EVIDENCE_REMOTE_RECEIPT.json', Parent.validate_backup())
             backed = True
     except Exception:
@@ -469,9 +506,10 @@ def supervise():
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1].removeprefix('repair-')
+    mode = MODE.removeprefix(MODE_PREFIX)
     if mode == 'static':
         verified_contract()
+        print(probe_worker_import())
         print(check_space(dict(own_bytes=RESERVATION, hard_bytes=10*2**30,
                                admission_bytes=10721479884+19*2**20)))
     elif mode in ('main', 'audit'):
