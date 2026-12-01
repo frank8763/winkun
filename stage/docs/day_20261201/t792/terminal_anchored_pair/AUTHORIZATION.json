@@ -1,0 +1,42 @@
+{
+  "outer_stop": 1796115889.5843017,
+  "native": 2,
+  "physics": 46668,
+  "commands": 5,
+  "science_s": 65,
+  "audit_s": 25,
+  "transport_s": 45,
+  "own_bytes": 1179648,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10742451404,
+  "authorized_increase": 20971520,
+  "policy_sha256": {
+    "W": "efd8471e1213a3a8ac9d8c2f3dbf6fc8d4b4da2ad565c1207f2e8eb4486b99f1",
+    "D": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6"
+  },
+  "units": {
+    "main": "stage-day-t792-terminal-anchored-main.service",
+    "audit": "stage-day-t792-terminal-anchored-audit.service",
+    "sync": "stage-day-t792-terminal-anchored-sync.service"
+  },
+  "supervisor": "stage-day-t792-terminal-anchored-supervisor.service",
+  "order": [
+    [
+      "W",
+      "dev_task6_13"
+    ],
+    [
+      "D",
+      "dev_task6_13"
+    ]
+  ],
+  "user_source": "同意本轮准入+20 MiB，按方案在 dev_task6_13 只跑 W 和 D，留出 dev_task6_00。",
+  "storage": {
+    "runs_bytes": 10606954012,
+    "own_bytes": 0,
+    "projected_bytes": 10608133660,
+    "admission_remaining_after_margin": 100016,
+    "filesystem_free": 156386754560
+  },
+  "campaign_hard_stop": 1796126400.0
+}

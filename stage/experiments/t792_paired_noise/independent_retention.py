@@ -23,6 +23,7 @@ SLOT = 448 * 1024
 PHYSICS = 84002
 ADMISSION_MIB = 18
 OUTER_SECONDS = 235
+HARD_STOP = float('inf')
 USER_SOURCE = '同意本轮准入+18 MiB，只跑固定的四次配对闭环，留出 dev_task6_00。'
 PREFIX = 'stage-day-t792-independent-retention'
 UNITS = {mode: f'{PREFIX}-{mode}.service' for mode in LIMITS}
@@ -154,7 +155,7 @@ def run_pairs(logic, actors, jobs, evidence, end, main):
         row = panel.read_episode(logic, actors[arm], OUT / f'episode_{i:02d}.npz', task, job,
                                  record_slot=SLOT, boundary_limit=None)
         rows.append(dict(row, arm=arm, policy_sha256=actors[arm].phash()))
-    assert len(list(OUT.glob('episode_*.npz'))) == 4
+    assert len(list(OUT.glob('episode_*.npz'))) == len(ORDER)
     physics = sum(row['physics'] for row in rows)
     assert physics <= PHYSICS
     lost = {arm: [row['task'] for row in rows if row['arm'] == arm and not row['safe']]
@@ -163,8 +164,8 @@ def run_pairs(logic, actors, jobs, evidence, end, main):
                'BOTH_RETAINED_NO_FORGETTING_SIGNAL' if not lost['D'] and not lost['W'] else
                'D_STRICT_GATE_FAILED')
     return dict(verdict=verdict, rows=rows, lost=lost,
-                archived_d_new=evidence['archived_d_new'], native=4, physics=physics,
-                commands=8, optimizer=0, heldout_used=False)
+                archived_d_new=evidence['archived_d_new'], native=len(ORDER), physics=physics,
+                commands=2+len(TASKS)+len(ORDER), optimizer=0, heldout_used=False)
 
 
 def scientific(mode):
@@ -229,7 +230,8 @@ def launch():
                 break
             time.sleep(.5)
         P.save(DOC / 'PRE_WINDOW_ISOLATION.json', dict(seconds=time.monotonic()-started, **snapshot))
-        auth = dict(outer_stop=time.time()+OUTER_SECONDS, native=4, physics=PHYSICS, commands=8,
+        auth = dict(outer_stop=min(HARD_STOP, time.time()+OUTER_SECONDS), native=len(ORDER),
+                    physics=PHYSICS, commands=2+len(TASKS)+len(ORDER),
                     science_s=LIMITS['main'], audit_s=LIMITS['audit'], transport_s=LIMITS['sync'],
                     own_bytes=panel.OWN,
                     hard_bytes=panel.HARD, admission_bytes=panel.ADMISSION,
@@ -237,11 +239,13 @@ def launch():
                     units=UNITS, supervisor=SUPERVISOR, order=ORDER,
                     user_source=USER_SOURCE,
                     storage=panel.storage())
+        if HARD_STOP != float('inf'):
+            auth['campaign_hard_stop'] = HARD_STOP
         P.save(DOC / 'AUTHORIZATION.json', auth)
         P.save(DOC / 'INPUT_CONTRACT.json', jobs)
         P.save(DOC / 'REGISTERED_UNITS.json', dict(units=UNITS, supervisor=SUPERVISOR))
         P.save(DOC / 'SOURCE_LOCK.json', panel.source_lock())
-        head = Parent.publish('Register exactly four T792 D/W retention episodes', PATHS)
+        head = Parent.publish(f'Register {len(ORDER)} fixed T792 D/W retention episodes', PATHS)
         P.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=head, lsremote_verified=True))
         assert time.time() + sum(LIMITS.values()) + 20 < auth['outer_stop']
         Parent.Resources.require_available()
