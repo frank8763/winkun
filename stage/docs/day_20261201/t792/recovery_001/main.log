@@ -1,0 +1,38 @@
+FULL_PLANT_PATCH_INSTALLED = True
+FULL_PLANT_NAME = CONDIM3_ACKERMANN_REAR_DIFF_FRONT_FREE_KP_X2
+FULL_PLANT_ACKERMANN = True
+FULL_PLANT_REAR_DIFF = True
+FULL_PLANT_FRONT_FREE = True
+FULL_PLANT_STEER_KP_SCALE = 2.0
+STAGE9_V5_2_RUNTIME_OWNER = Phase10Stage1ADenseEnv.step
+STAGE9_V5_2_RUNTIME_FULLPLANT_FIX_INSTALLED = True
+STAGE9_V5_2_ACKERMANN = True
+STAGE9_V5_2_REAR_DIFF = True
+STAGE9_V5_2_FRONT_FREE = True
+STAGE9_V5_2_STEER_KP_DEFAULT = 2400
+STAGE9_V5_2_STEER_KP_OVERRIDE_SUPPORTED = True
+STAGE9_V5_2_ANGLE_LIMIT_EXPANSION = False
+STAGE9_V5_2_QPOS_QVEL_OVERRIDE = False
+STAGE9_V5_2_ACTION_OVERRIDE = False
+C22_LIDAR_MAX_RANGE_M= 6.0
+C22_TASK_SEARCH_STATS= {"seed": 2029653601, "angle_deg": -17, "tested_starts": 44, "collision_free_starts": 28, "starts_ge_075m": 16, "tested_goals": 16, "collision_free_goals": 11, "accepted_pairs": 8, "max_start_lidar_m": 1.8211328387260437}
+libEGL warning: pci id for fd 4: 10de:2d59, driver (null)
+
+C22_REAL_SHORT_TASK= {"seed": 2029653601, "angle_deg": -17, "actual_bearing_deg": -17.3, "start_xy": [-0.75, 0.75], "goal_xy": [0.6450111391171451, -1.9059261890608115], "distance_m": 3.0, "start_lidar_min_m": 1.1404928863048553, "goal_lidar_min_m": 0.482689306139946, "obstacles_removed": 0, "planner": false, "waypoints": false}
+TD3_T1_GOAL_GATE= {"seed_requested": 2029653601, "seed_actual": 2029653601, "retry": 0, "angle_deg": -17.3, "requested_m": 5.0, "actual_m": 5.0, "observation_dim": 112, "goal_collision": false}
+C22_LIDAR_MAX_RANGE_M= 6.0
+C22_TASK_SEARCH_STATS= {"seed": 2029653601, "angle_deg": -17, "tested_starts": 44, "collision_free_starts": 28, "starts_ge_075m": 16, "tested_goals": 16, "collision_free_goals": 11, "accepted_pairs": 8, "max_start_lidar_m": 1.8211328387260437}
+C22_REAL_SHORT_TASK= {"seed": 2029653601, "angle_deg": -17, "actual_bearing_deg": -17.3, "start_xy": [-0.75, 0.75], "goal_xy": [0.6450111391171451, -1.9059261890608115], "distance_m": 3.0, "start_lidar_min_m": 1.1404928863048553, "goal_lidar_min_m": 0.482689306139946, "obstacles_removed": 0, "planner": false, "waypoints": false}
+TD3_T1_GOAL_GATE= {"seed_requested": 2029653601, "seed_actual": 2029653601, "retry": 0, "angle_deg": -17.3, "requested_m": 5.0, "actual_m": 5.0, "observation_dim": 112, "goal_collision": false}
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/recover.py", line 271, in <module>
+    {'launch':launch, 'supervise':supervise, 'main':lambda:scientific('main'),
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/recover.py", line 271, in <lambda>
+    {'launch':launch, 'supervise':supervise, 'main':lambda:scientific('main'),
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/recover.py", line 210, in scientific
+    Logic.run(mode, 150. if mode == 'main' else 20.)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/run.py", line 164, in run
+    data = collect(i, row['seed'], weights, end) if main else load(P.OUT / f'episode_{i:02d}.npz')
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/run.py", line 101, in collect
+    assert not a['ownership'].any() and a['stochastic'].all()
+KeyError: 'ownership'
