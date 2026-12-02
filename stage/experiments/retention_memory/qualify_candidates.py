@@ -67,7 +67,7 @@ def main(mode):
     for name, expected in json.loads((DOC/'SOURCE_LOCK_V3.json').read_text()).items():
         assert sha(ROOT/name) == expected, name
     pid = os.getpid()
-    save(DOC/f'{mode}_identity.json', dict(pid=pid,
+    save(DOC/f'{mode}_identity_{pid}.json', dict(pid=pid,
         startticks=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19],
         cgroup=Path('/proc/self/cgroup').read_text(),cpus=sorted(os.sched_getaffinity(0))))
     calls = []
