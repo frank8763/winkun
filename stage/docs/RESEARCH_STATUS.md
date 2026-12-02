@@ -1,3 +1,5 @@
+2026-12-02 抗遗忘继续纯阅读复核完成：C标签为dev_task6_20 seed3索引20、仅修steer，跨到dev_task6_21的恢复仍待验；原双臂W的前2500步drive救回不自动解释fixed W′失例。父T786四项均已safe，当前“新2/2”是近期能力保持而非本轮获取。C每步代理增加恰等数值guard1.421e-14，修正/Adam位移比例69.018%、3.590%、2.970%、2.511%，非收益提升证据。新增标准库复算脚本和机制细化，0模型/forward/Adam/native，不启动服务。入口closeout_20261202/RETENTION_MECHANISM_REFINEMENT.md。
+
 2026-12-02 用户要求继续研究创新并优先优化遗忘。已完成只读源码/证据核对与记忆、探索训练决策树设计；当前循环骨干已有carry且冻结，最近仅11906适配参数更新，不把新增记忆模块当成已证创新。下一先验证原C/F/S逐步PPO约束，再分别检验有限后果记忆与探索目标。8个直接锁定输入在本地SHA一致，未模型导入/forward/optimizer/native；传递依赖和新总额度仍需核验。清理后旧+71MiB需求已失效。dev_task6_00及衍生封存，仍无新科研运行/自动排期。入口closeout_20261202/RETENTION_MEMORY_DECISION_PLAN.md及RETENTION_NEXT_STATIC_CHECK.json。
 
 2026-12-02 用户要求停止实验、整线复盘、GitHub上传及本地清理，现已完成数据归档和释放。68新包及恢复索引完整byte/memberSHA读回，2308复用附件现状大小/SHA核对并沿用历史完整回执；154260路径恢复目录补齐旧37502待传路径。两次释放93308文件/8517887390B，runs逻辑2133985414B。旧模型/失败证据部分已远端归档，需按restore.py恢复后使用。所有Stage服务/定时均停止，C/F/S仍未原生，不自动下一轮。入口closeout_20261202/{README.md,WHOLE_LINE_RETROSPECTIVE.md,CLOSURE.json}。

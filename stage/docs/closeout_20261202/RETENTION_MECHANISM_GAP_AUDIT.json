@@ -1,0 +1,80 @@
+{
+  "state": "SAVED_EVIDENCE_ARITHMETIC_ONLY",
+  "model_loads": 0,
+  "forward": 0,
+  "optimizer": 0,
+  "native": 0,
+  "constraint_scope": {
+    "task": "dev_task6_20",
+    "seed": 3,
+    "decision_index": 20,
+    "final_correction_parameters": "steer_adapter only",
+    "test_loss_task": [
+      "dev_task6_21"
+    ],
+    "cross_history_transfer_not_proven": true
+  },
+  "parent_competence": {
+    "old_safe": 2,
+    "recently_learned_safe": 2,
+    "tests_new_acquisition": false
+  },
+  "prior_window_rescue": {
+    "task": "dev_task6_21",
+    "archived_failure_physics": 14195,
+    "intervened_channel": "drive",
+    "intervention_physics": 2500,
+    "safe_exact_repeat": true,
+    "applies_to": "Original W archive only; not a demonstrated cause for fixed-batch W-prime"
+  },
+  "constrained_steps": [
+    {
+      "step": 1,
+      "correction_to_adam_step_ratio": 0.6901826306102666,
+      "ppo_change": 1.4210854715202004e-14,
+      "numeric_ppo_guard": 1.4210854715202004e-14,
+      "command_target_distance": 0.0004998831227447674,
+      "directional_halfspace_pass": true
+    },
+    {
+      "step": 2,
+      "correction_to_adam_step_ratio": 0.03590280999940325,
+      "ppo_change": 1.4210854715202004e-14,
+      "numeric_ppo_guard": 1.4210854715202004e-14,
+      "command_target_distance": 0.00039578867064617374,
+      "directional_halfspace_pass": true
+    },
+    {
+      "step": 3,
+      "correction_to_adam_step_ratio": 0.029695775132614326,
+      "ppo_change": 1.4210854715202004e-14,
+      "numeric_ppo_guard": 1.4210854715202004e-14,
+      "command_target_distance": 0.0002598005672502784,
+      "directional_halfspace_pass": true
+    },
+    {
+      "step": 4,
+      "correction_to_adam_step_ratio": 0.02510628975932432,
+      "ppo_change": 1.4210854715202004e-14,
+      "numeric_ppo_guard": 1.4210854715202004e-14,
+      "command_target_distance": 0.00010597283856585386,
+      "directional_halfspace_pass": true
+    }
+  ],
+  "limitations": [
+    "A successful drive intervention does not establish that steering cannot rescue the task.",
+    "Post-Adam correction ratios measure displacement, not retained learning or closed-loop competence.",
+    "A passed action halfspace is not exact action imitation or a safe-outcome set.",
+    "The existing C/F/S plan tests exposed-panel retention, not new capability acquisition."
+  ],
+  "input_sha256": {
+    "stage/docs/day_20261201/t792/CONSTRAINED_PPO_FIXED_PREFLIGHT.json": "da4d298e1eef9c374f2299c537d16007e38b9a9b046d684487171f9182ed9e72",
+    "stage/docs/day_20261201/t792/CONSTRAINED_PPO_NEXT_LOCK.json": "36d7f63d73a651c85f39020785b6a603579be696942d0bf4ae67111a8c4296ac",
+    "stage/docs/day_20261201/t792/old_drive_window/isolated_resume/RESULTS.json": "6b3f76276e054bfb28172c47a646605b7a365ad947ef2459b36855196933950e",
+    "stage/experiments/t792_paired_noise/constrained_ppo_preflight.py": "0e09b32236996233358e6a36d9cad0cec9d1c8590f946229293bb12f53eab8d0",
+    "stage/experiments/t792_paired_noise/final_head_joint_constraints.py": "ce9abf2d6c54e16aaad9483ea221fb25ae62af998eb7437703c8aeebd1f846ac",
+    "stage/experiments/t792_paired_noise/final_head_constraint.py": "20815493725c36e7e9777f6dc80352b46acd1ddc8568c3389c2357219b0d15bb",
+    "stage/experiments/t792_paired_noise/contract.py": "5df34a42babcfc3918513603b204d2b4b127a760997fc8875c1171b3b7059527",
+    "stage/experiments/t792_paired_noise/outcome_margin.py": "3ab5d74d2959bf4a61d2035be40931cb946f9a42cbb7bd85db43c99e6e747d3a"
+  }
+}
