@@ -83,6 +83,8 @@ def source_files():
         ROOT / "stage/experiments/retention_memory/resource_isolation.py",
         ROOT / "stage/experiments/retention_memory/resource_isolation_evidence.py",
         ROOT / "stage/experiments/retention_memory/frozen_native_setup.py",
+        ROOT / "stage/experiments/retention_memory/cfs_completion_control.py",
+        ROOT / "stage/experiments/retention_memory/backup_cfs_completion.py",
         ROOT / "run_stage.sh",
         LOCK,
         PRIOR / "F.pt",
@@ -92,7 +94,13 @@ def source_files():
 
 
 def source_lock():
-    return {str(path.relative_to(ROOT)): digest(path) for path in source_files()}
+    # Retain the already checked transitive runtime, then bind this action's
+    # entry point and candidates. The historical lock is never rewritten.
+    previous = read(ROOT / "stage/docs/closeout_20261202/cfs_closed_loop/SOURCE_LOCK.json")
+    current = {path: digest(ROOT / path) for path in previous}
+    assert current == previous, "historical runtime/input changed"
+    current.update({str(path.relative_to(ROOT)): digest(path) for path in source_files()})
+    return current
 
 
 def check_source_lock():
@@ -128,12 +136,24 @@ def identity():
                 cpus=sorted(os.sched_getaffinity(0)))
 
 
+def guard_files(event, args):
+    if event != "open" or not isinstance(args[0], (str, bytes)):
+        return
+    path = Path(os.fsdecode(args[0])).absolute()
+    if not path.is_relative_to(ROOT / "stage/runs"):
+        return
+    assert "dev_task6_00" not in str(path) and "dev_task6_23" not in str(path), "sealed task"
+    if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
+        assert path.is_relative_to(OUT) or path == ROOT / "stage/runs/.stage_writer.lock", (
+            "historical write", str(path))
+
+
 def configure_runtime():
     ENGINE.affinity(14)
     original_check = ENGINE.runner.confirm_threads
 
     def check(narrow=False):
-        Resources.require_available()
+        IsolationEvidence.require_available(DOC, context="completion runtime")
         return original_check(narrow=narrow)
 
     ENGINE.runner.confirm_threads = check
@@ -155,6 +175,7 @@ def jobs_and_actors(logic):
         path = PRIOR / f"{arm}.pt"
         assert digest(path) == candidates[arm]["file_sha256"]
         state = logic.L.torch.load(path, map_location="cpu", weights_only=False)
+        assert logic.L.M.digest(state) == candidates[arm]["state_sha256"]
         actor = logic.L.make_actor().requires_grad_(False)
         logic.L.set_adapters(actor, state["adapters"])
         assert actor.phash() == EXPECTED_POLICIES[arm] == candidates[arm]["policy_sha256"]
@@ -170,6 +191,10 @@ def fresh_logic():
     logic.C.DOC = DOC
     ENGINE.panel.OUT = OUT
     ENGINE.panel.DOC = DOC
+    assert ENGINE.panel.collect.__globals__["OUT"] == logic.C.OUT == OUT
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Frozen completion forbids training updates")
+    logic.L.torch.Tensor.backward = logic.L.torch.optim.Adam.step = forbidden
     return logic
 
 
@@ -181,6 +206,12 @@ def revalidate():
     check = ENGINE.runner.confirm_threads
     check()
     jobs, actors, candidates = jobs_and_actors(logic)
+    assert jobs == read(DOC / "INPUT_CONTRACT.json")
+    import frozen_native_setup
+    native_configuration = frozen_native_setup.install(logic)
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Zero-physics preflight forbids native start")
+    logic.Native.start = forbidden
     import tempfile
     with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="cfs-completion-preflight-") as folder:
         path = Path(folder) / "write_probe.npz"
@@ -198,6 +229,7 @@ def revalidate():
     evidence = dict(state="PASS", native=0, physics=0, optimizer=0,
         candidates=candidates, tasks=list(jobs["tasks"]), source_lock_current=True,
         write_probe=receipt, write_probe_bytes=size, identity=identity(),
+        native_configuration=native_configuration,
         storage=storage(), elapsed_s=time.monotonic() - start)
     save(DOC / f"PREFLIGHT_REVALIDATION_{time.time_ns()}.json", evidence)
 
@@ -256,7 +288,10 @@ def main_action(stop):
     check = ENGINE.runner.confirm_threads
     check()
     jobs, actors, candidates = jobs_and_actors(logic)
+    assert jobs == read(DOC / "INPUT_CONTRACT.json")
     assert not list(OUT.glob("episode_*.npz"))
+    assert not list(OUT.glob("partial_*.npz")) and not (OUT / "worker0").exists()
+    storage()
     writer = (ROOT / "stage/runs/.stage_writer.lock").open("a+b")
     fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
     started = False
@@ -267,28 +302,31 @@ def main_action(stop):
         import frozen_native_setup
         native_configuration = frozen_native_setup.install(logic)
         save(OUT / "NATIVE_CONFIGURATION.json", native_configuration)
+        save(OUT / "command_01.json", dict(command="Native.start", epoch=time.time()))
+        calls += 1
         logic.Native.start(0, stop)
         started = True
         check(narrow=True)
         save(OUT / "worker_identity.json", dict(identity(), actual_pid=os.getpid()))
         save(OUT / "POLICY_IDENTITIES.json", dict(stage_cpus=sorted(os.sched_getaffinity(0)),
             policy_hashes={arm: actors[arm].phash() for arm in actors}))
-        save(OUT / "command_01.json", dict(command="Native.start", epoch=time.time()))
-        calls += 1
         for task in TASKS:
             check_deadline(stop)
             check()
+            save(OUT / f"command_{calls + 1:02d}.json",
+                 dict(command="zero_reset", task=task, epoch=time.time()))
+            calls += 1
             result = ENGINE.panel.collect(logic, actors["S"], task,
                                          jobs["tasks"][task]["job"], 0, stop,
                                          cancel=True, check_resources=check,
                                          record_slot=SLOTS[jobs["tasks"][task]["job"]["case"]["step_cap"]])
             assert result == "ZERO_STEP_PASS"
             resets.append(dict(task=task, state=result))
-            calls += 1
         save(OUT / "RESET_PREFLIGHT.json", resets)
         for index, (arm, task) in enumerate(JOBS):
             check_deadline(stop)
             check()
+            storage()
             slot = SLOTS[jobs["tasks"][task]["job"]["case"]["step_cap"]]
             save(OUT / f"command_{calls + 1:02d}.json",
                  dict(command="collect", arm=arm, task=task, index=index, epoch=time.time()))
@@ -301,6 +339,7 @@ def main_action(stop):
             rows.append(row)
             save(OUT / f"progress_{index + 1:02d}.json", dict(row=row, completed=index + 1,
                  epoch=time.time()))
+            print(json.dumps(dict(arm=arm, task=task, safe=row["safe"], physics=row["physics"])), flush=True)
     finally:
         if started:
             save(OUT / f"command_{calls + 1:02d}.json", dict(command="Native.close", epoch=time.time()))
@@ -309,16 +348,18 @@ def main_action(stop):
         writer.close()
     assert calls == 11 and len(rows) == 5
     result = dict(rows=rows, arms={
-        "F": dict(old_losses=[], old_safe=0,
+        "F": dict(scope="Only the previously interrupted recent item; combine with prior audited F rows",
+                   old_measured=0, recent_measured=1,
                    recent_safe=sum(row["safe"] for row in rows if row["arm"] == "F"),
-                   recent_missing=sum(not row["safe"] for row in rows if row["arm"] == "F")),
+                   recent_failed=sum(not row["safe"] for row in rows if row["arm"] == "F")),
         "S": dict(old_losses=[row["task"] for row in rows[1:3] if not row["safe"]],
+                   old_measured=2, recent_measured=2,
                    old_safe=sum(row["safe"] for row in rows[1:3]),
                    recent_safe=sum(row["safe"] for row in rows[3:]),
-                   recent_missing=sum(not row["safe"] for row in rows[3:])),
+                   recent_failed=sum(not row["safe"] for row in rows[3:])),
     }, native=5, physics=sum(row["physics"] for row in rows), commands=calls,
     optimizer=0, candidates={arm: candidates[arm] for arm in candidates},
-    elapsed_s=time.monotonic() - start)
+    storage=storage(), elapsed_s=time.monotonic() - start)
     assert result["physics"] <= 150759
     save(OUT / "main.json", dict(state="PASS", **result))
 
@@ -326,23 +367,74 @@ def main_action(stop):
 def audit_action(stop):
     start = time.monotonic()
     check_source_lock()
-    main = read(OUT / "main.json")
-    assert main["state"] == "PASS"
+    main = read(OUT / "main.json") if (OUT / "main.json").exists() else None
     logic = fresh_logic()
     check = ENGINE.runner.confirm_threads
     check()
     jobs, actors, candidates = jobs_and_actors(logic)
+    assert jobs == read(DOC / "INPUT_CONTRACT.json")
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Independent audit forbids native start")
+    logic.Native.start = forbidden
     rows = []
+    partials = []
     for index, (arm, task) in enumerate(JOBS):
         check_deadline(stop)
         check()
         slot = SLOTS[jobs["tasks"][task]["job"]["case"]["step_cap"]]
-        row = ENGINE.panel.read_episode(logic, actors[arm], OUT / f"episode_{index:02d}.npz",
+        path = OUT / f"episode_{index:02d}.npz"
+        if not path.exists():
+            partial_path = OUT / f"partial_{index:02d}.npz"
+            if partial_path.exists():
+                partials.append(audit_partial(logic, actors[arm], partial_path, arm, task,
+                                             jobs["tasks"][task]["job"], stop))
+            continue
+        row = ENGINE.panel.read_episode(logic, actors[arm], path,
                                         task, jobs["tasks"][task]["job"], record_slot=slot)
-        rows.append(dict(row, arm=arm, policy_sha256=actors[arm].phash()))
-    assert rows == main["rows"]
-    save(OUT / "audit.json", dict(state="PASS", rows=rows, input_identity=identity(),
-        elapsed_s=time.monotonic() - start, native=0, optimizer=0))
+        row = dict(row, arm=arm, policy_sha256=actors[arm].phash())
+        progress = OUT / f"progress_{index + 1:02d}.json"
+        if progress.exists():
+            assert row == read(progress)["row"]
+        rows.append(row)
+    if main:
+        assert main["state"] == "PASS" and rows == main["rows"] and len(rows) == 5 and not partials
+    save(OUT / "audit.json", dict(state="PASS", rows=rows, partials=partials,
+        all_cases_complete=len(rows) == 5, missing_native=5-len(rows),
+        evaluated_physics=sum(r["physics"] for r in rows)+sum(p["charged_steps"] for p in partials),
+        attempted_worker_commands=len(list(OUT.glob("command_*.json"))),
+        input_identity=identity(), elapsed_s=time.monotonic() - start, native=0, optimizer=0))
+
+
+def audit_partial(logic, actor, path, arm, task, job, stop):
+    record = ENGINE.panel.restore_record(logic, logic.load(path))
+    result = logic.record_audit.structure(record, allow_partial=True, autonomous_task=task,
+                                          step_cap=job["case"]["step_cap"])
+    assert result["state"] == "PARTIAL_PRESERVED"
+    assert record["policy"].item() == actor.phash()
+    assert not record["ownership"].any() and not record["stochastic"].any()
+    initial = job["initial_contract"]
+    assert hashlib.sha256(record["initial"].tobytes()).hexdigest() == initial["integration_sha256"]
+    assert record["scene"].item() == initial["scene_sha256"]
+    assert logic.same(record["goal"], logic.np.array(initial["goal_xy"]))
+    if len(record["states"]):
+        assert hashlib.sha256(record["states"][0].tobytes()).hexdigest() == initial["initial120_sha256"]
+    actor.reset_noise(); actor.sample = False; actor.rng = None
+    hidden = None
+    with logic.L.torch.no_grad():
+        for index, state in enumerate(record["states"]):
+            check_deadline(stop)
+            before = logic.np.zeros(64) if hidden is None else hidden[0, 0].numpy()
+            assert logic.same(before, record["hidden_before"][index])
+            command, _, hidden, _ = actor.step(logic.L.torch.from_numpy(state[None]), hidden)
+            assert logic.same(command[0].numpy(), record["actions"][index])
+            for key in ("innovations", "raw_actions", "atom", "locations", "logp", "stochastic"):
+                assert logic.same(logic.np.asarray(actor.tape[-1][key]), logic.np.asarray(record[key][index]))
+    committed, charged = int(record["native_counts"].sum()), int(record["steps_charged"])
+    elapsed = float(record["final_native_integration"][0]-record["initial_native_integration"][0])
+    assert committed <= charged <= committed+100 and abs(elapsed-.002*charged) < 1e-9
+    return dict(result, raw_sha256=digest(path), task=task, arm=arm, charged_steps=charged,
+                committed_steps=committed, causal_committed_prefix="PASS",
+                terminal_safety="MISSING_ADMINISTRATIVE_CENSOR")
 
 
 def register():
@@ -363,10 +455,19 @@ def register():
 
 
 def run_mode(mode):
-    stop = float(os.environ.get("STAGE_ACTION_STOP", time.time() + 180))
+    stop = float(os.environ["STAGE_ACTION_STOP"])
+    def deadline(*args):
+        raise TimeoutError("completion service deadline or interruption")
+    signal.signal(signal.SIGTERM, deadline)
+    signal.signal(signal.SIGINT, deadline)
+    sys.addaudithook(guard_files)
+    if mode != "register":
+        unit = UNITS["preflight" if mode == "revalidate" else mode]
+        assert unit in identity()["cgroup"].split("/"), "actual service cgroup required"
+        assert set(identity()["cpus"]) <= set(range(8, 16))
     DOC.mkdir(parents=True, exist_ok=True)
     save(DOC / f"ACTUAL_{mode.upper()}_LAUNCH_{time.time_ns()}.json",
-         dict(unit=UNITS.get(mode), mode=mode, launch_epoch=time.time(),
+         dict(unit=UNITS.get("preflight" if mode == "revalidate" else mode), mode=mode, launch_epoch=time.time(),
               launch_monotonic=time.monotonic(), identity=identity()))
     if mode == "register":
         register()
