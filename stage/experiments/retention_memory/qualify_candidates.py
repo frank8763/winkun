@@ -64,7 +64,7 @@ def main(mode):
     auth = json.loads((DOC/'AUTHORIZATION.json').read_text())
     stop = float(os.environ['STAGE_PRECHECK_STOP'])
     assert time.time() < stop and mode in ('main', 'audit', 'frozen')
-    for name, expected in json.loads((DOC/'SOURCE_LOCK_V2.json').read_text()).items():
+    for name, expected in json.loads((DOC/'SOURCE_LOCK_V3.json').read_text()).items():
         assert sha(ROOT/name) == expected, name
     pid = os.getpid()
     save(DOC/f'{mode}_identity.json', dict(pid=pid,
@@ -133,8 +133,9 @@ def main(mode):
         row=next(r for r in raw_report['rows'] if r['task']==task and r['stage'].startswith('W'))
         path=E.P.checked(inventory[row['record']])
         record=E.panel.restore_record(logic,logic.load(path))
-        logic.record_audit.structure(record)
-        logic.record_audit.causal(record,weighted,torch)
+        logic.record_audit.structure(record,autonomous_task=task,
+                                     step_cap=lock['task_inputs'][task]['step_cap'])
+        logic.record_audit.causal(record,weighted,torch,autonomous=True)
         assert record['task'].item()==task and not record['stochastic'].any()
         baseline=commands(weighted,record)
         assert logic.same(baseline,record['actions'])
