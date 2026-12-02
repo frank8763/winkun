@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py", line 167, in <module>
+    main(sys.argv[1])
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py", line 61, in main
+    save(DOC/'COLD_IMPORT.json', dict(state='PASS', source_sha256={n:sha(ROOT/n) for n in files},
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py", line 61, in <dictcomp>
+    save(DOC/'COLD_IMPORT.json', dict(state='PASS', source_sha256={n:sha(ROOT/n) for n in files},
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py", line 18, in sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/pathlib.py", line 1126, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/<_remote_module_non_scriptable>.py'
