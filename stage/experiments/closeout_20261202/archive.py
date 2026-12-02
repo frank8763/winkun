@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -30,6 +31,8 @@ GH = str(ROOT.parent / 'outputs/stage_migration/tools/gh')
 CATALOG = DOC / 'RESTORE_CATALOG.json.gz'
 RECEIPTS = DOC / 'packs'
 VALID = 'FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED'
+DOWNLOAD_SLOTS = threading.Semaphore(4)
+DOWNLOAD_ENV = dict(os.environ)
 os.environ.update(NO_PROXY='*', no_proxy='*')
 
 def read(path):
@@ -126,6 +129,26 @@ def release():
 def list_assets(rid):
     return api([f'repos/{REPO}/releases/{rid}/assets?per_page=100','--paginate','--slurp'])
 
+def download_ranges(url, size, out):
+    """Read fixed HTTP ranges and check the full object after ordered assembly."""
+    chunk = 4*2**20
+    def fetch(start):
+        end = min(size,start+chunk)-1
+        with DOWNLOAD_SLOTS:
+            result = subprocess.check_output(['curl','-fsSL','--proto','=https',
+                '--proto-redir','=https','--retry','3','--max-time','90',
+                '--range',f'{start}-{end}',url],timeout=390,env=DOWNLOAD_ENV)
+        assert len(result)==end-start+1
+        return start,result
+    with out.open('wb') as stream:
+        stream.truncate(size)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            futures=[pool.submit(fetch,start) for start in range(0,size,chunk)]
+            for future in concurrent.futures.as_completed(futures):
+                start,data=future.result()
+                stream.seek(start)
+                stream.write(data)
+
 def post_and_readback(rid, path, out):
     sha = digest(path)
     size = path.stat().st_size
@@ -138,8 +161,7 @@ def post_and_readback(rid, path, out):
                 continue
             if asset.get('digest') != 'sha256:'+sha or asset['size'] != size:
                 raise ValueError('Asset digest/size mismatch '+path.name)
-            subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','3',
-                '--max-time','480','-o',str(out),asset['browser_download_url']+'?verify='+str(time.time_ns())],check=True,timeout=550)
+            download_ranges(asset['browser_download_url'],size,out)
             if digest(out)!=sha:
                 raise ValueError('Full readback mismatch '+path.name)
             return dict(asset_id=asset['id'],url=asset['browser_download_url'],sha256=sha,bytes=size)
