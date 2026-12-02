@@ -65,7 +65,7 @@ def solve_steering(logic, weighted, behavior, label, audit):
                       backbone_bitwise=True)
 
 
-def batch(logic, case, behavior, value, audit):
+def load_batch(logic, case, behavior, value):
     name, doc_name, run_name, checkpoint_name = case
     document, folder = BASE / doc_name, P.RUNS / run_name
     inventory = checked_inventory(document, folder)
@@ -92,6 +92,12 @@ def batch(logic, case, behavior, value, audit):
         raw = logic.load(P.checked(record_row))
         records.append(raw if name == 'original' else engine.panel.restore_record(logic, raw))
     groups = engine.E.common_batch(logic.L, behavior, value, records, rows)
+    return weighted, groups, checkpoint_row, rows
+
+
+def batch(logic, case, behavior, value, audit):
+    name = case[0]
+    weighted, groups, checkpoint_row, rows = load_batch(logic, case, behavior, value)
     label = engine.panel.margin.branch_label(logic, behavior, 'seed3')
     old, old_rule = engine.original.make_d(logic, behavior, weighted)
     new, new_rule = solve_steering(logic, weighted, behavior, label, audit)
