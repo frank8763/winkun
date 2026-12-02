@@ -1,1 +1,21 @@
-{"epoch": 1796199069.5796382, "reason": "Whole large-asset downloads measured slower than 4MiB ranges. Resume same assets with ranged readback.", "parent": 77508, "children": [77774, 77800, 77812, 77820, 77833, 77844], "uploaded_assets_preserved": true}
+{
+  "epoch": 1796199069.5796382,
+  "reason": "Whole large-asset downloads measured slower than 4MiB ranges. Resume same assets with ranged readback.",
+  "parent": 77508,
+  "children": [
+    77774,
+    77800,
+    77812,
+    77820,
+    77833,
+    77844
+  ],
+  "uploaded_assets_preserved": true,
+  "resolved_cause": "Forced no_proxy=* bypassed existing local download proxy. GET readback now inherits the original network environment. API/upload retain their verified route.",
+  "download_concurrency": 4,
+  "part_bytes": 4194304,
+  "network_probe_4mib_seconds": [
+    2.43504,
+    3.61298
+  ]
+}
