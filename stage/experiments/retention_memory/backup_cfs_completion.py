@@ -15,6 +15,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT / "stage/docs/closeout_20261202/cfs_completion"
 OUT = ROOT / "stage/runs/t792_cfs_completion"
+RETRY_OUT = ROOT / "stage/runs/t792_cfs_completion_retry"
 sys.path.insert(0, str(ROOT / "stage/experiments/closeout_20261202"))
 import archive as A
 A.TAG = "stage-cfs-completion-2026-12-02"
@@ -30,7 +31,8 @@ def main():
     signal.signal(signal.SIGINT, deadline)
     assert A.read(OUT/"execution/audit.json")["state"] == "PASS"
     assert not (DOC/"EVIDENCE_REMOTE_RECEIPT.json").exists()
-    files = sorted([p for p in OUT.rglob("*") if p.is_file()] + [
+    roots = [OUT, RETRY_OUT]
+    files = sorted([p for root in roots for p in root.rglob("*") if p.is_file()] + [
         p for p in DOC.iterdir() if p.is_file() and p.suffix in (".json", ".txt", ".md", ".log")
         and "SYNC" not in p.name and "sync" not in p.name
         and p.name not in ("EVIDENCE_MANIFEST.json", "RESTORE_INDEX.json", "EVIDENCE_REMOTE_RECEIPT.json")

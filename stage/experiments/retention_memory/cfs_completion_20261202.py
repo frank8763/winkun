@@ -12,8 +12,9 @@ import traceback
 ROOT = Path(__file__).resolve().parents[3]
 T792 = ROOT / "stage/experiments/t792_paired_noise"
 DOC = ROOT / "stage/docs/closeout_20261202/cfs_completion"
-OUT_ROOT = ROOT / "stage/runs/t792_cfs_completion"
+OUT_ROOT = ROOT / "stage/runs/t792_cfs_completion_retry"
 OUT = OUT_ROOT / "execution"
+FAILED_OUT_ROOT = ROOT / "stage/runs/t792_cfs_completion"
 PRIOR = ROOT / "stage/runs/t792_cfs_saved_history_qualification"
 LOCK = ROOT / "stage/docs/day_20261201/t792/CONSTRAINED_PPO_NEXT_LOCK.json"
 TASKS = (
@@ -154,7 +155,10 @@ def configure_runtime():
 
     def check(narrow=False):
         IsolationEvidence.require_available(DOC, context="completion runtime")
-        return original_check(narrow=narrow)
+        # Native initialization creates worker threads after the first check;
+        # keep narrowing every later check so a newly created thread cannot
+        # inherit the process-wide mask and overlap another line.
+        return original_check(narrow=True)
 
     ENGINE.runner.confirm_threads = check
     return check
