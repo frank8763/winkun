@@ -11,7 +11,8 @@ import traceback
 
 ROOT=Path(__file__).resolve().parents[3]
 DOC=ROOT/'stage/docs/closeout_20261202/cfs_closed_loop'
-OUT=ROOT/'stage/runs/t792_cfs_closed_loop'
+OUT_ROOT=ROOT/'stage/runs/t792_cfs_closed_loop'
+OUT=OUT_ROOT/'execution'
 PRIOR=ROOT/'stage/runs/t792_cfs_saved_history_qualification'
 LOCK=ROOT/'stage/docs/day_20261201/t792/CONSTRAINED_PPO_NEXT_LOCK.json'
 TASKS=('dev_task6_21','hold_task6_06','t502_field_sector2_offset1','t502_field_sector5_offset1')
@@ -38,7 +39,7 @@ def guard_files(event,args):
 def storage():
     def size(path):
         return sum(p.stat().st_size for p in path.rglob('*') if p.is_file())
-    ours=size(OUT); total=size(ROOT/'stage/runs'); auth=read(DOC/'AUTHORIZATION.json')
+    ours=size(OUT_ROOT); total=size(ROOT/'stage/runs'); auth=read(DOC/'AUTHORIZATION.json')
     assert ours<=auth['own_bytes'] and total<=10737418240
     assert total+max(0,auth['own_bytes']-ours)+134217728<=10721479884
     free=os.statvfs(ROOT); assert free.f_bavail*free.f_frsize>=40*1024**3
@@ -79,7 +80,7 @@ def main(mode):
         assert item['job']['case']['step_cap']==entry['step_cap']
     identity=dict(pid=os.getpid(),startticks=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],
                   cgroup=Path('/proc/self/cgroup').read_text(),cpus=sorted(os.sched_getaffinity(0)))
-    save(DOC/f'{mode}_identity.json',identity)
+    save(DOC/f'{mode}_recovery_identity.json',identity)
     if mode=='preflight':
         logic.Native.start=forbidden
         capacity=E.original.capacity(logic)
@@ -106,6 +107,8 @@ def main(mode):
         # Exercise the actual persistence route in this fresh native process.
         logic.recording.persist(OUT/'main_write_probe.npz',{'zero_physics_fixture':logic.np.int64(0)},limit=4096)
         save(OUT/'command_01.json',dict(command='Native.start',epoch=time.time())); calls+=1
+        import frozen_native_setup
+        save(OUT/'NATIVE_CONFIGURATION.json',frozen_native_setup.install(logic))
         logic.Native.start(0,stop); started=True
         save(OUT/'worker_identity.json',dict(identity,actual_pid=os.getpid(),threads=E.runner.confirm_threads(narrow=True)))
     try:

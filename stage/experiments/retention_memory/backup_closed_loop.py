@@ -20,11 +20,11 @@ A.TAG='stage-cfs-closed-loop-2026-12-02'
 
 def main():
     begin=time.monotonic()
-    assert A.read(OUT/'audit.json')['state']=='PASS'
+    assert A.read(OUT/'execution/audit.json')['state']=='PASS'
     files=sorted([p for p in OUT.rglob('*') if p.is_file()]+[
         p for p in DOC.iterdir() if p.is_file() and p.suffix in ('.json','.txt','.md','.log')
         and p.name not in ('sync.log','ACTUAL_SYNC_LAUNCH.json','EVIDENCE_REMOTE_RECEIPT.json')]+[
-        Path(__file__),Path(__file__).with_name('cfs_closed_loop.py')])
+        Path(__file__),Path(__file__).with_name('cfs_closed_loop.py'),Path(__file__).with_name('resource_isolation.py'),Path(__file__).with_name('frozen_native_setup.py')])
     rows=[dict(path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=A.digest(p)) for p in files]
     A.save(DOC/'EVIDENCE_MANIFEST.json',dict(files=rows,bytes=sum(r['bytes'] for r in rows)))
     with tempfile.TemporaryDirectory(dir='/dev/shm',prefix='stage-cfs-backup-') as work:
