@@ -1,0 +1,35 @@
+{
+  "approval": "用户同意本轮准入+68 MiB，确认Phase物理核隔离后按锁定方案启动。用户补充不要安排运行时间，由用户现场监督，随后明确继续。",
+  "budget": {
+    "native": 21,
+    "physics": 685200,
+    "commands": 29,
+    "actor_updates": 8,
+    "value_updates": 16,
+    "science_s": 560,
+    "audit_s": 45,
+    "full_backup_s": 120
+  },
+  "own_bytes": 15269888,
+  "hard_bytes": 10737418240,
+  "admission_bytes": 10792783052,
+  "admission_delta_mib": 68,
+  "storage": {
+    "runs_bytes": 10643078333,
+    "own_bytes": 0,
+    "projected_bytes": 10658348221,
+    "admission_remaining_after_margin": 217103,
+    "filesystem_free": 155865370624
+  },
+  "start": 1796173750.6465642,
+  "learning_stop": 1796174565.6465642,
+  "native_stop": 1796174565.6465642,
+  "all_stop": 1796174770.6465642,
+  "supervisor": "stage-t792-fresh-retention-supervisor.service",
+  "units": [
+    "stage-t792-fresh-retention-batch-3-main.service",
+    "stage-t792-fresh-retention-batch-3-audit.service",
+    "stage-t792-fresh-retention-batch-3-sync.service",
+    "stage-t792-fresh-retention-batch-3-sync-recovery.service"
+  ]
+}

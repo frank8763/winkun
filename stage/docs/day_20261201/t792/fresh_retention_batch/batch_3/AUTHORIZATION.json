@@ -1,0 +1,46 @@
+{
+  "units": {
+    "main": "stage-t792-fresh-retention-batch-3-main.service",
+    "audit": "stage-t792-fresh-retention-batch-3-audit.service",
+    "sync": "stage-t792-fresh-retention-batch-3-sync.service"
+  },
+  "transport_recovery_unit": "stage-t792-fresh-retention-batch-3-sync-recovery.service",
+  "batch": {
+    "id": "batch_3",
+    "rollouts": [
+      [
+        "t502_field_sector0_offset1",
+        2026120209
+      ],
+      [
+        "t502_field_sector0_offset1",
+        2026120210
+      ],
+      [
+        "t502_field_sector7_offset2",
+        2026120211
+      ],
+      [
+        "t502_field_sector7_offset2",
+        2026120212
+      ]
+    ],
+    "arm_eval_order": [
+      "W",
+      "U",
+      "S",
+      "D"
+    ]
+  },
+  "own_bytes": 15269888,
+  "budget": {
+    "native": 21,
+    "physics": 685200,
+    "commands": 29,
+    "actor_updates": 8,
+    "value_updates": 16,
+    "science_s": 560,
+    "audit_s": 45,
+    "full_backup_s": 120
+  }
+}
