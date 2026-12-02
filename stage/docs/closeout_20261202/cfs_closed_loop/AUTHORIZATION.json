@@ -1,0 +1,31 @@
+{
+  "id": "CFS_FROZEN_CLOSED_LOOP_20261202",
+  "user_instruction": "下一步开始",
+  "epoch": 1796205123.6729167,
+  "native": 12,
+  "physics": 348186,
+  "commands": 18,
+  "science_s": 300,
+  "preflight_s": 30,
+  "main_s": 270,
+  "audit_s": 45,
+  "backup_s": 120,
+  "actor_updates": 0,
+  "value_updates": 0,
+  "own_bytes": 9043968,
+  "admission_bytes": 10721479884,
+  "hard_bytes": 10737418240,
+  "margin_bytes": 134217728,
+  "extra_admission_bytes": 0,
+  "scope": "Use previously audited frozen candidates; no training, no recurring schedule",
+  "units": {
+    "preflight": "stage-cfs-closed-loop-preflight.service",
+    "main": "stage-cfs-closed-loop-main.service",
+    "audit": "stage-cfs-closed-loop-audit.service",
+    "sync": "stage-cfs-closed-loop-sync.service"
+  },
+  "exclusions": [
+    "dev_task6_00 and all derivatives",
+    "dev_task6_23"
+  ]
+}
