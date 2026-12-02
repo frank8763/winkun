@@ -10,8 +10,23 @@ import final_head_constraint as single
 engine = single.engine
 
 
-def solve(logic, weighted, behavior, groups, label, audit):
-    from scipy.optimize import minimize
+def minimum_norm_halfplanes(np, jacobian, rhs):
+    """Enumerate both single active sets and the two-constraint active set."""
+    candidates = [np.zeros(2)]
+    for row, bound in zip(jacobian, rhs, strict=True):
+        norm_squared = float(row @ row)
+        if norm_squared > 1e-24:
+            candidates.append(row * bound/norm_squared)
+    gram = jacobian @ jacobian.T
+    if np.linalg.matrix_rank(gram, tol=1e-14*max(1.,float(np.linalg.norm(gram)))) == 2:
+        candidates.append(jacobian.T @ np.linalg.solve(gram,rhs))
+    feasible = [x for x in candidates if np.all(jacobian @ x >= rhs-1e-12)]
+    if not feasible:
+        return None
+    return min(feasible,key=lambda x:float(x @ x))
+
+
+def solve(logic, weighted, behavior, groups, label, nominal, audit):
 
     L, torch, np = logic.L, logic.L.torch, logic.np
     margin = engine.panel.margin
@@ -71,17 +86,27 @@ def solve(logic, weighted, behavior, groups, label, audit):
         score = margin.projection.ppo_objective(L,q,groups)
         score_gradient = margin.ppo_gradient(L,q,groups,parameters)
         values = np.array([(float(directional)-rounding_guard)/width,
-                           (score-score_before-score_guard)/score_scale,1-float(x @ x)])
+                           (score-score_before-score_guard)/score_scale])
         jacobian = np.stack(((radius*basis.T @ command_gradient).numpy()/width,
-                             (radius*basis.T @ score_gradient).numpy()/score_scale,-2*x))
+                             (radius*basis.T @ score_gradient).numpy()/score_scale))
         cached[key] = values,jacobian
         return values,jacobian
 
-    result = minimize(lambda x:.5*float(x @ x),initial_x,jac=lambda x:x,
-        constraints={'type':'ineq','fun':lambda x:constraints(x)[0],
-                     'jac':lambda x:constraints(x)[1]},
-        method='SLSQP',bounds=((-1.,1.),(-1.,1.)),options={'maxiter':40,'ftol':1e-12})
-    margin.copy_vector(torch,parameters,origin+radius*basis @ torch.from_numpy(result.x))
+    x = initial_x
+    trace = []
+    status = 'ITERATION_LIMIT'
+    for _ in range(12):
+        values,jacobian = constraints(x)
+        trace.append(dict(x=x.tolist(),constraints=values.tolist()))
+        if np.all(values >= -1e-12):
+            status = 'FINITE_CONSTRAINTS_SATISFIED'
+            break
+        next_x = minimum_norm_halfplanes(np,jacobian,jacobian @ x-values)
+        if next_x is None or float(next_x @ next_x) > 1:
+            status = 'NO_LOCAL_POINT_WITHIN_LOCKED_RADIUS'
+            break
+        x = next_x
+    margin.copy_vector(torch,parameters,origin+radius*basis @ torch.from_numpy(x))
     q.requires_grad_(False)
     final = engine.as_actor(L,L.adapters(q))
     readout = margin.commands(logic,final,label)
@@ -96,17 +121,37 @@ def solve(logic, weighted, behavior, groups, label, audit):
     assert logic.same(commands[0][:,0],commands[1][:,0])
     changed = int((commands[0][:,1]!=commands[1][:,1]).sum())
     changed_at_label = bool(commands[0][cut,1]!=commands[1][cut,1])
-    gate = (bool(result.success) and readout['endpoint_reached'] and changed_at_label
+    gate = (status == 'FINITE_CONSTRAINTS_SATISFIED' and readout['endpoint_reached'] and changed_at_label
             and score >= score_before and float(delta.norm()) <= radius+1e-12)
-    return dict(solver_success=bool(result.success),solver_status=int(result.status),
-                solver_message=str(result.message),iterations=int(result.nit),evaluations=len(cached),
+    control = engine.as_actor(L,L.adapters(weighted))
+    control.steer_adapter.requires_grad_(True)
+    control_parameters = tuple(control.steer_adapter.parameters())
+    imitation = (L.M.location(control,nominal).clamp(-1,1)-nominal['target']).square().mean()/.2**2
+    gradient = -torch.cat([g.detach().flatten() for g in torch.autograd.grad(imitation,control_parameters)])
+    assert float(gradient.norm()) > 0
+    margin.copy_vector(torch,control_parameters,origin+delta.norm()*gradient/gradient.norm())
+    control.requires_grad_(False)
+    control = engine.as_actor(L,L.adapters(control))
+    control_delta = torch.nn.utils.parameters_to_vector(control.steer_adapter.parameters()).detach()-origin
+    relative_norm_error = abs(float(control_delta.norm())-float(delta.norm()))/float(delta.norm())
+    control_commands = margin.projection.single_row_commands(logic,control,states,innovations).numpy()
+    assert logic.same(commands[0][:,0],control_commands[:,0])
+    assert relative_norm_error <= 1e-8
+    control_changed = int((commands[0][:,1]!=control_commands[:,1]).sum())
+    assert control_changed and control.phash()!=final.phash()
+    return dict(solver_success=status == 'FINITE_CONSTRAINTS_SATISFIED',solver_status=status,
+                iterations=len(trace),trace=trace,evaluations=len(cached),
                 initial_ppo_constraint_active=active,command_ppo_gradient_cosine=float(a @ p/(a.norm()*p.norm())),
-                normalized_coordinates=result.x.tolist(),final_command=readout,
+                normalized_coordinates=x.tolist(),final_command=readout,
                 radius=radius,delta_l2=float(delta.norm()),policy_sha256=final.phash(),
                 ppo_before=score_before,ppo_after=score,ppo_change=score-score_before,
                 drive_parameters_bitwise=True,drive_commands_bitwise=True,backbone_bitwise=True,
                 changed_steer=changed,changed_at_label=changed_at_label,
-                round_guard=rounding_guard,ppo_round_guard=score_guard,numerical_gate=gate)
+                round_guard=rounding_guard,ppo_round_guard=score_guard,numerical_gate=gate,
+                matched_imitation_control=dict(policy_sha256=control.phash(),delta_l2=float(control_delta.norm()),
+                    relative_norm_error=relative_norm_error,changed_steer=control_changed,
+                    command=margin.commands(logic,control,label),
+                    ppo_score=margin.projection.ppo_objective(L,control,groups)))
 
 
 def main(audit):
@@ -116,6 +161,7 @@ def main(audit):
     logic = engine.original.R.load_logic()
     engine.affinity(14)
     _,behavior,value,_,_ = engine.E.load_start(logic)
+    nominal = engine.E.check.replay_features(logic,behavior)[0]
     def forbidden(*args,**kwargs):
         raise AssertionError('Qualification cannot use native or Actor Adam steps')
     logic.Native.start = forbidden
@@ -128,7 +174,7 @@ def main(audit):
         label = engine.panel.margin.branch_label(logic,behavior,'seed3')
         cases.append(dict(case=case[0],checkpoint=checkpoint,
             shared_record_sha256=[row['raw_sha256'] for row in rows],
-            solution=solve(logic,weighted,behavior,groups,label,audit)))
+            solution=solve(logic,weighted,behavior,groups,label,nominal,audit)))
     assert time.time() < stop
     print(json.dumps(dict(state='FINAL_HEAD_JOINT_CONSTRAINT_PREFLIGHT',cases=cases,audit=audit,
         native=0,physics=0,formal_ppo_updates=0,actor_adam_steps=0,persisted_candidates=0,
