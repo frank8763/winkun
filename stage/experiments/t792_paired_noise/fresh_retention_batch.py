@@ -1,5 +1,4 @@
 """Prepare and run one prospectively locked retention batch."""
-from datetime import datetime
 import fcntl
 from pathlib import Path
 import subprocess
@@ -17,8 +16,6 @@ DOC = BASE / 'fresh_retention_batch'
 OUT = engine.P.RUNS / 't792_fresh_retention_batch'
 SPEC = engine.read(LOCK)
 BATCH = {key: SPEC[key] for key in ('id', 'rollouts', 'arm_eval_order')}
-OPEN, LEARNING, NATIVE, ALL = (datetime.fromisoformat(SPEC[key]).timestamp() for key in (
-    'open_beijing', 'learning_stop_beijing', 'native_stop_beijing', 'all_stop_beijing'))
 OLD_LOCKED_INPUTS = engine.locked_inputs
 
 
@@ -26,7 +23,8 @@ def locked_inputs():
     history = engine.read(BASE / 'multibatch_retention/CLOSURE.json')
     assert history['state'] == 'CLOSED_BOTH_BATCHES_TECHNICALLY_MISSING'
     assert history['no_restart'] and history['backup_all_failure_evidence']
-    assert OPEN < LEARNING < NATIVE < ALL
+    assert SPEC['execution_mode'] == 'immediate_user_supervised'
+    assert SPEC['supervisor_s'] == 1020
     assert BATCH['id'] == 'batch_3' and BATCH['arm_eval_order'] == ['W', 'U', 'S', 'D']
     tasks = ['t502_field_sector0_offset1'] * 2 + ['t502_field_sector7_offset2'] * 2
     assert BATCH['rollouts'] == [[task, seed] for task, seed in zip(
@@ -37,14 +35,17 @@ def locked_inputs():
 def configure():
     engine.DOC, engine.OUT = DOC, OUT
     engine.ENTRY = Path(__file__).resolve()
-    engine.ENGINE = engine.ENTRY
+    engine.ENGINE = Path(engine.__file__).resolve()
     engine.EXTRA_SOURCE = (PLAN, LOCK, BASE / 'multibatch_retention/CLOSURE.json')
     engine.BATCHES = [BATCH]
     engine.PREFIX = 'stage-t792-fresh-retention'
     engine.EVIDENCE_PREFIX = 't792-fresh-retention-2026-12-02'
     engine.SUPERVISOR = engine.PREFIX + '-supervisor.service'
     engine.ADMISSION = engine.SPEC['budget']['admission_base_bytes'] + SPEC['admission_delta_mib'] * 2**20
-    engine.LEARN_STOP, engine.ALL_STOP = LEARNING, ALL
+    authorization = DOC / 'AUTHORIZATION.json'
+    if authorization.exists():
+        current = engine.read(authorization)
+        engine.LEARN_STOP, engine.ALL_STOP = current['learning_stop'], current['all_stop']
     engine.PATHS = [p.relative_to(engine.P.ROOT) for p in (
         engine.ENTRY, engine.ENGINE, PLAN, LOCK, DOC)]
     engine.locked_inputs = locked_inputs
@@ -64,7 +65,7 @@ def prepare():
 
 
 def register(approval):
-    assert approval.strip() and OPEN <= time.time() and time.time()+900 < LEARNING
+    assert approval.strip()
     assert not OUT.exists() and not (DOC / 'AUTHORIZATION.json').exists()
     with (DOC / 'launch.lock').open('a+b') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -79,11 +80,14 @@ def register(approval):
         assert source == pre['source_lock'] == qualification['source_lock']
         assert qualification['status'] == 'ZERO_PHYSICS_QUALIFIED_PENDING_ADMISSION'
         assert locked_inputs() == engine.read(DOC / 'INPUT_CONTRACT.json')
+        begin = time.time()
+        stop = begin + SPEC['supervisor_s']
+        learning = stop - engine.LIMITS['audit'] - engine.LIMITS['sync'] - 40
         engine.save(DOC / 'SOURCE_LOCK.json', source)
         engine.save(DOC / 'AUTHORIZATION.json', dict(
             approval=approval, budget=engine.COST, own_bytes=engine.OWN, hard_bytes=engine.panel.HARD,
             admission_bytes=engine.ADMISSION, admission_delta_mib=SPEC['admission_delta_mib'],
-            storage=engine.storage(), open=OPEN, learning_stop=LEARNING, native_stop=NATIVE, all_stop=ALL,
+            storage=engine.storage(), start=begin, learning_stop=learning, native_stop=learning, all_stop=stop,
             supervisor=engine.SUPERVISOR, units=[*units.values(), recovery]))
         engine.save(DOC / BATCH['id'] / 'AUTHORIZATION.json', dict(
             units=units, transport_recovery_unit=recovery, batch=BATCH,
@@ -91,8 +95,7 @@ def register(approval):
         engine.parent.DOC = DOC
         head = engine.parent.publish('Register fresh single-batch retention comparison', engine.PATHS)
         engine.save(DOC / 'SOURCE_REMOTE_RECEIPT.json', dict(commit=head, lsremote_verified=True))
-        assert time.time()+800 < LEARNING
-        stop = min(ALL, time.time()+1020)
+        assert time.time()+800 < stop
         engine.parent.start(engine.SUPERVISOR, stop-time.time(), '15', '15', '384M',
             ['/usr/bin/python3', str(engine.ENTRY), 'supervise'], 'supervisor',
             {'STAGE_MULTIBATCH_STOP':stop})
