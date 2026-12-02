@@ -35,3 +35,7 @@
 代码、论文入口和 SHA 回执通过 main 分支保存。大体积原始内容通过 Release 保存。恢复目录同时通过 Git 与 Release 发布。
 
 恢复工具包 stage-recovery-kit-20261202.tar.zst 位于同一 Release，包含恢复目录、所有引用回执、工具源代码和清理清单。下载后在空目录解压即可使用；工具依赖 Python 3.11+、curl 和 zstd。工具包的完整读回回执另存 METADATA_REMOTE_RECEIPT.json。
+
+## 清理后的机制研究
+
+用户随后要求继续推进抗遗忘及记忆/探索决策树。新的[机制与验证顺序](RETENTION_MEMORY_DECISION_PLAN.md)和[直接输入静态核验](RETENTION_NEXT_STATIC_CHECK.json)仅完成设计与只读检查，未启动新科研。归档和清理完成状态不变。
