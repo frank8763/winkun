@@ -1,0 +1,13 @@
+{
+  "state": "FAILED",
+  "mode": "main",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 491, in <module>\n    run_mode(mode)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 481, in run_mode\n    main_action(stop)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 319, in main_action\n    result = ENGINE.panel.collect(logic, actors[\"S\"], task,\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/autonomous_margin_panel.py\", line 198, in collect\n    session.step()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t381_native_mppi_teacher/run.py\", line 118, in step\n    self.guard();assert not self.done() and self.steps<self.cap\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/autonomous_margin_panel.py\", line 177, in guard\n    check_resources()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 157, in check\n    return original_check(narrow=narrow)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/hold06_panel.py\", line 126, in confirm_threads\n    assert mask and not mask - {8, 14}, (tid, mask)\nAssertionError: (191321, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31})\n",
+  "identity": {
+    "pid": 191268,
+    "startticks": "4597227",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-cfs-completion-main.service",
+    "cpus": [
+      8
+    ]
+  }
+}
