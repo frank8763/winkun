@@ -1,3 +1,5 @@
+2026-12-02 T792抗遗忘机制改进零原生预检完成。确认原D联合求解后恢复drive使最终动作半空间失效；最终steer双约束在三份已审W上动作与同批PPO代理均通过。已将修正接入每次PPO Adam，锁定已逐位复现旧失例的fixed批，C四次均保约束、S等幅四次仅一次，主/独立冷启5.987/3.324s全轨迹哈希一致。两套预检合计32丢弃Actor Adam及functional核对，0新增native/正式保留更新/模型导出，闭环少忘仍未验证。下一C/F/S三臂12native/348186physics/18cmd、Actor8各主审/Value0、300science/45audit/120备份、own8.625MiB，需独立+71MiB准入，尚未登记启动。入口day_20261201/t792/CONSTRAINED_PPO_IMPROVEMENT.md及CONSTRAINED_PPO_NEXT_LOCK.json，dev_task6_00继续封存。
+
 2026-12-02 T792新锁定单批四组完成，独立审计与完整备份读回通过。旧成功W/U/S/D均丢0项；新任务W/U/D为2/2、S为1/2（sector2_offset1超时）。W无旧失例，抗遗忘优势门未通过，D相对三组少丢均0。20native/436355physics/28commands，Actor8/Value16；主262.749s、audit7.590s、备份103.059s。Actor独立反向舍入容差通过，保存梯度Adam逐位重放通过。38原件8794471B及恢复索引全读回，本批全部服务退，dev_task6_00保持封存。入口day_20261201/t792/fresh_retention_batch/RESULTS.md与POST_FINALIZER_CHECK.json。
 
 2026-11-30 T781两CPU独立零物理复核完成，84451保护命令逐位保持，410历史carry精确、拟合与报告逐项一致。T769两预锁异历史139/642步均新门0开/0命令变化，异历史门FAIL，11原生未准入。T780同拟合函数，未更换阈值/语料。主内部81.754s/独立80.885s，完整成本见journal匹配。新夜多支线计划待64MiB存储扩展确认，T781原件备份收尾中。入口day_20261130/t781/RESULTS.md。

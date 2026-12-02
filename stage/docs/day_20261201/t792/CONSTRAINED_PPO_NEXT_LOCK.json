@@ -1,0 +1,279 @@
+{
+  "state": "PROPOSED_NOT_REGISTERED_NOT_LAUNCHED",
+  "execution_mode": "immediate_user_supervised_after_budget_approval",
+  "reason_for_batch": "First archived T792 fixed batch with exact old-loss cold repeat and new tasks 2/2",
+  "common_checkpoint": {
+    "path": "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt",
+    "sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+    "bytes": 585491,
+    "internal_state_sha256": "9a47b2f100a1e64e291f82c2cdd3c175c0c2af7ee2b985dc1e90b37252a0cec2",
+    "actor_adam_step": 16,
+    "value_adam_step": 64,
+    "archived_deterministic_evaluation": {
+      "dev_task6_21": {
+        "path": "stage/runs/t786_ppo_retention_baseline/episode_16.npz",
+        "sha256": "395c8565ed9c0ffae4e828accb2f1b2d662ba7d55f0e7f466f070789482fe03b",
+        "safe": true,
+        "collision": false,
+        "boundary": false,
+        "timeout": false,
+        "physics": 18776
+      },
+      "hold_task6_06": {
+        "path": "stage/runs/t786_ppo_retention_baseline/episode_17.npz",
+        "sha256": "a1817e9958ca232f7b1c697e659d3f467d825b740b561ae5a685d28259571fee",
+        "safe": true,
+        "collision": false,
+        "boundary": false,
+        "timeout": false,
+        "physics": 19676
+      },
+      "t502_field_sector2_offset1": {
+        "path": "stage/runs/t786_ppo_retention_baseline/episode_20.npz",
+        "sha256": "aa0374b970f5504a488d3b6a21978d666ac623382c7c6796d0c7151c6b054550",
+        "safe": true,
+        "collision": false,
+        "boundary": false,
+        "timeout": false,
+        "physics": 15837
+      },
+      "t502_field_sector5_offset1": {
+        "path": "stage/runs/t786_ppo_retention_baseline/episode_21.npz",
+        "sha256": "85ef989e8ca10286aa7d0e7c04241e715f37fd982ad289849731214f9efe64a2",
+        "safe": true,
+        "collision": false,
+        "boundary": false,
+        "timeout": false,
+        "physics": 16618
+      }
+    }
+  },
+  "shared_records": [
+    {
+      "state": "FULL_STRUCTURE_PASS",
+      "decisions": 203,
+      "physics": 20230,
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "terminal_contacts": 10,
+      "task": "t502_field_sector0_offset1",
+      "boundary": false,
+      "safe": true,
+      "remaining_m": 0.19991467606066635,
+      "raw_sha256": "3f128f208a757d27f6570422f52b9de439a71ae99bb8587fc4f6b979ccd891e6",
+      "stage": "shared",
+      "seed": 2026120101,
+      "record": "episode_00.npz"
+    },
+    {
+      "state": "FULL_STRUCTURE_PASS",
+      "decisions": 213,
+      "physics": 21204,
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "terminal_contacts": 12,
+      "task": "t502_field_sector0_offset1",
+      "boundary": false,
+      "safe": true,
+      "remaining_m": 0.19981346945406167,
+      "raw_sha256": "c1a92309d95778cef1c82ac5ba8d01a4d9220ceab6fcc1cc11c2c107dbe28a82",
+      "stage": "shared",
+      "seed": 2026120102,
+      "record": "episode_01.npz"
+    },
+    {
+      "state": "FULL_STRUCTURE_PASS",
+      "decisions": 372,
+      "physics": 37156,
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "terminal_contacts": 10,
+      "task": "t502_field_sector7_offset2",
+      "boundary": false,
+      "safe": true,
+      "remaining_m": 0.19985945281077583,
+      "raw_sha256": "cc7132315b519ec71114b01fc4a1c351f7b785d80beb3ca349ac47229deb708a",
+      "stage": "shared",
+      "seed": 2026120103,
+      "record": "episode_02.npz"
+    },
+    {
+      "state": "FULL_STRUCTURE_PASS",
+      "decisions": 377,
+      "physics": 37609,
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "terminal_contacts": 10,
+      "task": "t502_field_sector7_offset2",
+      "boundary": false,
+      "safe": true,
+      "remaining_m": 0.1999294409453513,
+      "raw_sha256": "ee00ffbdf504331dd7dac0086dd0613390a83525a8bd7c0857d81c2c1c76d6c2",
+      "stage": "shared",
+      "seed": 2026120104,
+      "record": "episode_03.npz"
+    }
+  ],
+  "evaluations": [
+    "dev_task6_21",
+    "hold_task6_06",
+    "t502_field_sector2_offset1",
+    "t502_field_sector5_offset1"
+  ],
+  "task_inputs": {
+    "dev_task6_21": {
+      "step_cap": 23334,
+      "snapshot": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c",
+        "bytes": 2535
+      },
+      "initial": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "10813818c848ce70dd203fd5a61985aba70368a5535b8c258f5a53e11081f54f",
+        "integration_sha256": "e2a170a7720bc27580f5585695d17c33a61777ea49767074d5d4ecb7ec1edc7b",
+        "goal_xy": [
+          1.5750185651952417,
+          -3.676543648434686
+        ]
+      }
+    },
+    "hold_task6_06": {
+      "step_cap": 23334,
+      "snapshot": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t207_parameter_pg/tasks/original_5m_2029653601_LEFT.npz",
+        "sha256": "f120ea666a45905881074d0a2d47c512d08a8032b953739514d5867a1dbf1f1c",
+        "bytes": 2535
+      },
+      "initial": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "001eb9e84121b256dcd6e599e6b9c370cf53a6a86da04c1b9aaf89a979ad162c",
+        "integration_sha256": "25c666e8ac75d3783f3a203202574f9aa0568933df8f877596e90e241fc88121",
+        "goal_xy": [
+          1.5750185651952417,
+          -3.676543648434686
+        ]
+      }
+    },
+    "t502_field_sector2_offset1": {
+      "step_cap": 34697,
+      "snapshot": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "sha256": "9ac3746838aff84857e17389d57d253b96c41cd3af5c44f480707cc81ee64603",
+        "bytes": 2539
+      },
+      "initial": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "45f4b85eead2bdc051b98d84550d2a623580a26b92a316736ce6cb3e68032a37",
+        "integration_sha256": "0510d9ed2251252d884687e1c10f2854bd16e5e39e3953c735018874d4e17e13",
+        "goal_xy": [
+          -4.808326112068523,
+          4.8083261120685235
+        ]
+      }
+    },
+    "t502_field_sector5_offset1": {
+      "step_cap": 34697,
+      "snapshot": {
+        "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/t256_distance_frontier/tasks/base6_LEFT.npz",
+        "sha256": "9ac3746838aff84857e17389d57d253b96c41cd3af5c44f480707cc81ee64603",
+        "bytes": 2539
+      },
+      "initial": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "initial120_sha256": "7b19d638e8146f4e38483d1602c82637388f128b5f3964192761bd01d7136854",
+        "integration_sha256": "0e916b8906e90e163c27a794da44a8383c3f7abca374b30a69054407c26d0e3d",
+        "goal_xy": [
+          -1.2491397351303002e-15,
+          -6.8
+        ]
+      }
+    }
+  },
+  "arm_order": [
+    "C",
+    "F",
+    "S"
+  ],
+  "policies": {
+    "C": {
+      "method": "After each of four weighted PPO Adam proposals, repair final steer subject to actual command direction, finite same-batch PPO objective, and proposal step norm",
+      "expected_policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104"
+    },
+    "F": {
+      "method": "Original saved W, one final steering command-and-PPO repair",
+      "expected_policy_sha256": "37921f059b729d38a6ee1b6e81930805fddcf6729e821cb964b4a80dc67da749"
+    },
+    "S": {
+      "method": "Weighted PPO with nominal imitation corrections matched to C correction norm at each step",
+      "expected_policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429"
+    }
+  },
+  "archived_W": {
+    "checkpoint": {
+      "path": "stage/runs/t792_fixed_batch_gate/after_W_prime.pt",
+      "bytes": 585491,
+      "mtime_ns": 1796125342747086652,
+      "sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+      "prior_verified": false
+    },
+    "old_losses": [
+      "dev_task6_21"
+    ],
+    "new_safe": 2,
+    "loss_repeat_exact": true
+  },
+  "update_contract": {
+    "actor_main": 8,
+    "actor_independent": 8,
+    "value": 0,
+    "ppo_epochs_per_arm": 4,
+    "weights": [
+      2,
+      1
+    ],
+    "learning_rate": 3e-05,
+    "gradient_clip_l2": 1.0,
+    "adam_moments": "Keep moments from original gradient, recheck deployed constraints after every new proposal",
+    "failure": "Retain evidence and stop, no adaptive seed, radius, epoch, task or threshold changes"
+  },
+  "verdict": {
+    "retention": "C old-loss set is a strict subset of archived W and S, C new safe 2/2, no added collisions or boundaries",
+    "per_step_ablation": "Report C and F on all four starts. A tie supplies no closed-loop gain for per-step timing. Any difference applies to these defined update rules with their documented radius definitions.",
+    "scope": "Fixed exposed panel and known informative archived batch"
+  },
+  "budgets": {
+    "native": 12,
+    "physics": 348186,
+    "commands": 18,
+    "science_s": 300,
+    "audit_s": 45,
+    "full_backup_s": 120,
+    "continuous_isolation_s": 30,
+    "own_bytes": 9043968,
+    "record_slots_kib": 6144,
+    "full_checkpoint_slots_kib": 1280,
+    "final_only_checkpoint_kib": 128,
+    "gradient_trace_slots_kib": 1024,
+    "work_kib": 256,
+    "runs_bytes": 10651872804,
+    "admission_base_bytes": 10721479884,
+    "margin_bytes": 134217728,
+    "minimum_increment_mib": 71,
+    "required_increment_bytes": 73654616,
+    "projected_bytes": 10660916772,
+    "admission_remaining_after_margin": 794280,
+    "hard_bytes": 10737418240,
+    "hard_increment_bytes": 0
+  },
+  "exclusions": [
+    "dev_task6_00",
+    "dev_task6_23"
+  ],
+  "native_calls_launched": 0,
+  "created_epoch": 1796175872.661883
+}

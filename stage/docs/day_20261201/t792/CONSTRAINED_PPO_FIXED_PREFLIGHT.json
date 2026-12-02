@@ -1,0 +1,1231 @@
+{
+  "state": "DISPOSABLE_PER_ADAM_PPO_FIXED_QUALIFICATION_COMPLETE",
+  "source_sha256": {
+    "stage/experiments/t792_paired_noise/constrained_ppo_preflight.py": "0e09b32236996233358e6a36d9cad0cec9d1c8590f946229293bb12f53eab8d0",
+    "stage/experiments/t792_paired_noise/final_head_joint_constraints.py": "ce9abf2d6c54e16aaad9483ea221fb25ae62af998eb7437703c8aeebd1f846ac",
+    "stage/experiments/t792_paired_noise/final_head_constraint.py": "20815493725c36e7e9777f6dc80352b46acd1ddc8568c3389c2357219b0d15bb"
+  },
+  "epoch": 1796175742.650322,
+  "phase_resources": {
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "phase_process_metadata_only": [
+      {
+        "pid": 20880,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 20882,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24636,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24648,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24649,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24650,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24833,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24834,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24835,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 25901,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 26139,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 26142,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      }
+    ],
+    "overlap": false
+  },
+  "main": {
+    "state": "PER_ADAM_CONSTRAINED_PPO_PREFLIGHT",
+    "audit": false,
+    "case": "fixed",
+    "archived_W": {
+      "path": "stage/runs/t792_fixed_batch_gate/after_W_prime.pt",
+      "bytes": 585491,
+      "mtime_ns": 1796125342747086652,
+      "sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+      "prior_verified": false
+    },
+    "shared_record_sha256": [
+      "3f128f208a757d27f6570422f52b9de439a71ae99bb8587fc4f6b979ccd891e6",
+      "c1a92309d95778cef1c82ac5ba8d01a4d9220ceab6fcc1cc11c2c107dbe28a82",
+      "cc7132315b519ec71114b01fc4a1c351f7b785d80beb3ca349ac47229deb708a",
+      "ee00ffbdf504331dd7dac0086dd0613390a83525a8bd7c0857d81c2c1c76d6c2"
+    ],
+    "policies": {
+      "C": {
+        "policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+        "trace": [
+          {
+            "step": 1,
+            "loss": -0.07115607166527363,
+            "raw_gradient_l2": 0.180747807982904,
+            "clipped_gradient_sha256": "1cdfbf3d2106cc3279fb248ffcaf69947604953181abc1866c92a44c3e76a58e",
+            "proposal_sha256": "9d017f13f21b8ba4ea715f0f3cf93727922c75f1050866a2c6de6870ae594079",
+            "corrected_policy_sha256": "e6e6cc7124f34c33a4cc190b9e7c3059d687d6351616a7dbb2b760d2e3fac5bd",
+            "adam_sha256": "ad73b05ca4b7a4799b6075ca8f406676725a3362e0186209a808e57364f0b738",
+            "proposal_ppo": 0.07129984962796893,
+            "corrected_ppo": 0.07129984962798314,
+            "command": {
+              "executed": [
+                0.9155833721160889,
+                -0.3508780896663666
+              ],
+              "signed_progress": 0.0009675650635436406,
+              "target_distance": 0.0004998831227447674,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 3,
+              "trace": [
+                {
+                  "x": [
+                    0.5624491636870251,
+                    0.39957834651900764
+                  ],
+                  "constraints": [
+                    -0.00022519930299120858,
+                    -0.0001422253761919824
+                  ]
+                },
+                {
+                  "x": [
+                    0.5625678063761289,
+                    0.39983687513805416
+                  ],
+                  "constraints": [
+                    3.434176373714508e-13,
+                    -1.0765499052311415e-10
+                  ]
+                },
+                {
+                  "x": [
+                    0.5625678063759345,
+                    0.39983687526975015
+                  ],
+                  "constraints": [
+                    4.496914132734157e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 3,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5791526299182533,
+              "normalized_coordinates": [
+                0.5625678063759345,
+                0.39983687526975015
+              ],
+              "final_command": {
+                "executed": [
+                  0.9155833721160889,
+                  -0.3508780896663666
+                ],
+                "signed_progress": 0.0009675650635436406,
+                "target_distance": 0.0004998831227447674,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0015145727414256442,
+              "delta_l2": 0.0010453317989277543,
+              "policy_sha256": "e6e6cc7124f34c33a4cc190b9e7c3059d687d6351616a7dbb2b760d2e3fac5bd",
+              "ppo_before": 0.07129984962796893,
+              "ppo_after": 0.07129984962798314,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "ec0ee3259bf5a0fdd6d151f0acf429585493b13c6ba4a46e1c7e61b42e619f15",
+                "delta_l2": 0.001045331798927755,
+                "relative_norm_error": 6.223108338984548e-16,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9155833721160889,
+                    -0.3508923351764679
+                  ],
+                  "signed_progress": 0.000979914301571956,
+                  "target_distance": 0.0005071386689982464,
+                  "endpoint_reached": true,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07123980535833135
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 2,
+            "loss": -0.07122324882825543,
+            "raw_gradient_l2": 0.15501358578975205,
+            "clipped_gradient_sha256": "5aec68be6042b8c7fd3f8204d201ea0fe0c3550ac95933ae8c64b30a0e03f3fc",
+            "proposal_sha256": "56667a0fcd98fdf1c39f2e75219f0dcb541fbfc574599951b8c90ea85eb0f2c9",
+            "corrected_policy_sha256": "3349e83e2ab6faba6280e35be63315950673b4948810ce1c318540369872b2d6",
+            "adam_sha256": "3bc2da64a1a1853eb3b160ed3318b9f19197c193b1232771a1359dd21f363045",
+            "proposal_ppo": 0.07131422418879757,
+            "corrected_ppo": 0.07131422418881178,
+            "command": {
+              "executed": [
+                0.9154931306838989,
+                -0.3508262038230896
+              ],
+              "signed_progress": 0.0009675718170590087,
+              "target_distance": 0.00039578867064617374,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.02926313413712349,
+                    0.020799858349310016
+                  ],
+                  "constraints": [
+                    -5.956434285251749e-07,
+                    -3.5882810028371637e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.029263455675747136,
+                    0.020800527103099643
+                  ],
+                  "constraints": [
+                    5.141329773835782e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5793483755090043,
+              "normalized_coordinates": [
+                0.029263455675747136,
+                0.020800527103099643
+              ],
+              "final_command": {
+                "executed": [
+                  0.9154931306838989,
+                  -0.3508262038230896
+                ],
+                "signed_progress": 0.0009675718170590087,
+                "target_distance": 0.00039578867064617374,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0014784031812262496,
+              "delta_l2": 5.307882851807937e-05,
+              "policy_sha256": "3349e83e2ab6faba6280e35be63315950673b4948810ce1c318540369872b2d6",
+              "ppo_before": 0.07131422418879757,
+              "ppo_after": 0.07131422418881178,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "61ce71073120e060c0f6d99bbd6385ba60ad8c5049a5a7ef5b20a68854261003",
+                "delta_l2": 5.307882851807783e-05,
+                "relative_norm_error": 2.89797622735753e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9154931306838989,
+                    -0.35073330998420715
+                  ],
+                  "signed_progress": 0.0008870434176149526,
+                  "target_distance": 0.00035860276955980577,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07131401345422372
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 3,
+            "loss": -0.07124902246008066,
+            "raw_gradient_l2": 0.13970218977860768,
+            "clipped_gradient_sha256": "cf6a078095090c29f0efd7743323cf9bc2faa7563aec432d2c4c73cd32e96a75",
+            "proposal_sha256": "a3796d397e4b8e15f53d9bd367f17af5fb80a79790f45c5818716b554ece1d42",
+            "corrected_policy_sha256": "c637aed35c53c29d9b333a5c10440c2edc54a2582c18437a7d0cf268b55af98b",
+            "adam_sha256": "501f35501f79cd1afb9896a24576f4bb4f25ebe14a18137b31644f38aa72167f",
+            "proposal_ppo": 0.07132952564163032,
+            "corrected_ppo": 0.07132952564164453,
+            "command": {
+              "executed": [
+                0.9153752326965332,
+                -0.35075843334198
+              ],
+              "signed_progress": 0.000967595349699835,
+              "target_distance": 0.0002598005672502784,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.024203828564332383,
+                    0.017204286447520072
+                  ],
+                  "constraints": [
+                    -3.992537434075709e-07,
+                    -2.474328883178806e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.024204045761827137,
+                    0.017204744388864324
+                  ],
+                  "constraints": [
+                    -1.473736872429162e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5793599475996324,
+              "normalized_coordinates": [
+                0.024204045761827137,
+                0.017204744388864324
+              ],
+              "final_command": {
+                "executed": [
+                  0.9153752326965332,
+                  -0.35075843334198
+                ],
+                "signed_progress": 0.000967595349699835,
+                "target_distance": 0.0002598005672502784,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.001466955392168943,
+              "delta_l2": 4.3562377455424996e-05,
+              "policy_sha256": "c637aed35c53c29d9b333a5c10440c2edc54a2582c18437a7d0cf268b55af98b",
+              "ppo_before": 0.07132952564163032,
+              "ppo_after": 0.07132952564164453,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "86c487a7c52eb446e442f411d3a4eaedcce81f15d48dcf4776e15f9f7629f0fc",
+                "delta_l2": 4.3562377455426555e-05,
+                "relative_norm_error": 3.5777216809222184e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9153752326965332,
+                    -0.35068419575691223
+                  ],
+                  "signed_progress": 0.0009032398017321917,
+                  "target_distance": 0.00023185079818097574,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07132923652622672
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 4,
+            "loss": -0.0712766083942384,
+            "raw_gradient_l2": 0.12050770639917487,
+            "clipped_gradient_sha256": "d9bfcd21695a167d883ca25b56e8ce82ab3544df97d2d80a7310b70216a55ada",
+            "proposal_sha256": "d69899339ded16b4aebc2168abd995a9731a27523df54a152fc079e50c69d69e",
+            "corrected_policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+            "adam_sha256": "16f5b754971521174add6dfc4f522de1c5a79bd71651ffab4ac545a271fae252",
+            "proposal_ppo": 0.07134558369508211,
+            "corrected_ppo": 0.07134558369509632,
+            "command": {
+              "executed": [
+                0.9152418971061707,
+                -0.35068172216415405
+              ],
+              "signed_progress": 0.0009675640499654777,
+              "target_distance": 0.00010597283856585386,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.02046237339225716,
+                    0.014546520663647021
+                  ],
+                  "constraints": [
+                    -2.792440952436742e-07,
+                    -1.78241682949639e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.0204625265411211,
+                    0.014546848216472116
+                  ],
+                  "constraints": [
+                    -2.7674713171190554e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5794047264204724,
+              "normalized_coordinates": [
+                0.0204625265411211,
+                0.014546848216472116
+              ],
+              "final_command": {
+                "executed": [
+                  0.9152418971061707,
+                  -0.35068172216415405
+                ],
+                "signed_progress": 0.0009675640499654777,
+                "target_distance": 0.00010597283856585386,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0014550388079197266,
+              "delta_l2": 3.65306259226945e-05,
+              "policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+              "ppo_before": 0.07134558369508211,
+              "ppo_after": 0.07134558369509632,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "b6fcaa59ce1cdc9a222346a2e938b7016d994bcf2f119c78e3d9068d5516bdc0",
+                "delta_l2": 3.6530625922693915e-05,
+                "relative_norm_error": 1.5952605601233957e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9152418971061707,
+                    -0.3506219983100891
+                  ],
+                  "signed_progress": 0.0009157902570601557,
+                  "target_distance": 9.204011465894638e-05,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07134521787679443
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          }
+        ],
+        "checkpoint_bytes": 585491,
+        "final_state_sha256": "00c205f996cee876bd4dfccb6be06209b09b097fdb7c8d40f7a6d97d9cf430f9",
+        "actor_adam_steps": 4,
+        "value_adam_steps": 0
+      },
+      "S": {
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429",
+        "trace": [
+          {
+            "step": 1,
+            "loss": -0.07115607166527363,
+            "raw_gradient_l2": 0.180747807982904,
+            "clipped_gradient_sha256": "1cdfbf3d2106cc3279fb248ffcaf69947604953181abc1866c92a44c3e76a58e",
+            "proposal_sha256": "9d017f13f21b8ba4ea715f0f3cf93727922c75f1050866a2c6de6870ae594079",
+            "corrected_policy_sha256": "ec0ee3259bf5a0fdd6d151f0acf429585493b13c6ba4a46e1c7e61b42e619f15",
+            "adam_sha256": "ad73b05ca4b7a4799b6075ca8f406676725a3362e0186209a808e57364f0b738",
+            "proposal_ppo": 0.07129984962796893,
+            "corrected_ppo": 0.07123980535833135,
+            "command": {
+              "executed": [
+                0.9155833721160889,
+                -0.3508923351764679
+              ],
+              "signed_progress": 0.000979914301571956,
+              "target_distance": 0.0005071386689982464,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 6.223108338984548e-16,
+              "delta_l2": 0.0010453317989277543
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 2,
+            "loss": -0.07117584264384182,
+            "raw_gradient_l2": 0.15629783914307038,
+            "clipped_gradient_sha256": "57d4a28016f03d07fc5044fae5d9d1f27b266609d80c163978f0fbb804bdc154",
+            "proposal_sha256": "5b58421c3eae45044d5b1dd455b698f8ef8dbabfe8f58aaa291089bc1b2905db",
+            "corrected_policy_sha256": "132418ae101fc34ab391d052a166d1c3f703ad29a18613e3e41cc6ecb53196d2",
+            "adam_sha256": "43df8037c1596bddeab9bb636adf847feb167200af9b9e04c21a2d705116c259",
+            "proposal_ppo": 0.07125436799558524,
+            "corrected_ppo": 0.07125465468098217,
+            "command": {
+              "executed": [
+                0.9154931902885437,
+                -0.35074320435523987
+              ],
+              "signed_progress": 0.0008955909993829824,
+              "target_distance": 0.0003616677824363146,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 1.0723788682732712e-14,
+              "delta_l2": 5.307882851807937e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 3,
+            "loss": -0.07120463513779186,
+            "raw_gradient_l2": 0.13102318224998494,
+            "clipped_gradient_sha256": "6ff6cbdf2f04c49a31561fa79a2de14dace88d6e40f517f40effd86b6d9ff05f",
+            "proposal_sha256": "79da67037bc8e4510b7b50345c67344dd67f8ac9e08213e65b7e0f9afd0cdc5c",
+            "corrected_policy_sha256": "e3d47f0336e98967c71754fd0a54ca76838abb3d36cce36a05b49c0bf102c353",
+            "adam_sha256": "95778f31dea11f6997080a1a62cd09f2dda39861f84cb6ec81444ca63a0b1b6f",
+            "proposal_ppo": 0.07127018278366772,
+            "corrected_ppo": 0.07126990150063844,
+            "command": {
+              "executed": [
+                0.9153753519058228,
+                -0.35060954093933105
+              ],
+              "signed_progress": 0.0008384631340721608,
+              "target_distance": 0.00022606468895546418,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 2.177743631865698e-15,
+              "delta_l2": 4.3562377455424996e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 4,
+            "loss": -0.07123134804599564,
+            "raw_gradient_l2": 0.10793477361524752,
+            "clipped_gradient_sha256": "83a78a61f276dcb2b9dc99475dfeb4fec5ee14f41b7153c861de18ee38824f0f",
+            "proposal_sha256": "072fd78a6cb14e8f611a89310cf544cabb1ba3aa23382453a782ce0116010478",
+            "corrected_policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429",
+            "adam_sha256": "7a9a0921b5a6028f2133663c671b0634a5a6157744fa9958f431a3a3ca333b96",
+            "proposal_ppo": 0.07128616843616359,
+            "corrected_ppo": 0.07128532684181013,
+            "command": {
+              "executed": [
+                0.915242075920105,
+                -0.3505018353462219
+              ],
+              "signed_progress": 0.0008115334860329282,
+              "target_distance": 0.00015674570203629527,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 3.450214699801763e-14,
+              "delta_l2": 3.65306259226945e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          }
+        ],
+        "checkpoint_bytes": 585491,
+        "final_state_sha256": "95aedd05dc868442d756b19780bc16b3c77a5f994fee448e06cb6da74852cb8c",
+        "actor_adam_steps": 4,
+        "value_adam_steps": 0
+      }
+    },
+    "matched_correction_norms": [
+      0.0010453317989277543,
+      5.307882851807937e-05,
+      4.3562377455424996e-05,
+      3.65306259226945e-05
+    ],
+    "actor_adam_steps_discarded": 8,
+    "value_adam_steps": 0,
+    "native": 0,
+    "physics": 0,
+    "persisted_candidates": 0,
+    "elapsed_s": 5.431216865999886,
+    "cold_wall_s": 5.987408257000425
+  },
+  "independent": {
+    "state": "PER_ADAM_CONSTRAINED_PPO_PREFLIGHT",
+    "audit": true,
+    "case": "fixed",
+    "archived_W": {
+      "path": "stage/runs/t792_fixed_batch_gate/after_W_prime.pt",
+      "bytes": 585491,
+      "mtime_ns": 1796125342747086652,
+      "sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+      "prior_verified": false
+    },
+    "shared_record_sha256": [
+      "3f128f208a757d27f6570422f52b9de439a71ae99bb8587fc4f6b979ccd891e6",
+      "c1a92309d95778cef1c82ac5ba8d01a4d9220ceab6fcc1cc11c2c107dbe28a82",
+      "cc7132315b519ec71114b01fc4a1c351f7b785d80beb3ca349ac47229deb708a",
+      "ee00ffbdf504331dd7dac0086dd0613390a83525a8bd7c0857d81c2c1c76d6c2"
+    ],
+    "policies": {
+      "C": {
+        "policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+        "trace": [
+          {
+            "step": 1,
+            "loss": -0.07115607166527363,
+            "raw_gradient_l2": 0.180747807982904,
+            "clipped_gradient_sha256": "1cdfbf3d2106cc3279fb248ffcaf69947604953181abc1866c92a44c3e76a58e",
+            "proposal_sha256": "9d017f13f21b8ba4ea715f0f3cf93727922c75f1050866a2c6de6870ae594079",
+            "corrected_policy_sha256": "e6e6cc7124f34c33a4cc190b9e7c3059d687d6351616a7dbb2b760d2e3fac5bd",
+            "adam_sha256": "ad73b05ca4b7a4799b6075ca8f406676725a3362e0186209a808e57364f0b738",
+            "proposal_ppo": 0.07129984962796893,
+            "corrected_ppo": 0.07129984962798314,
+            "command": {
+              "executed": [
+                0.9155833721160889,
+                -0.3508780896663666
+              ],
+              "signed_progress": 0.0009675650635436406,
+              "target_distance": 0.0004998831227447674,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 3,
+              "trace": [
+                {
+                  "x": [
+                    0.5624491636870251,
+                    0.39957834651900764
+                  ],
+                  "constraints": [
+                    -0.00022519930299120858,
+                    -0.0001422253761919824
+                  ]
+                },
+                {
+                  "x": [
+                    0.5625678063761289,
+                    0.39983687513805416
+                  ],
+                  "constraints": [
+                    3.434176373714508e-13,
+                    -1.0765499052311415e-10
+                  ]
+                },
+                {
+                  "x": [
+                    0.5625678063759345,
+                    0.39983687526975015
+                  ],
+                  "constraints": [
+                    4.496914132734157e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 3,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5791526299182533,
+              "normalized_coordinates": [
+                0.5625678063759345,
+                0.39983687526975015
+              ],
+              "final_command": {
+                "executed": [
+                  0.9155833721160889,
+                  -0.3508780896663666
+                ],
+                "signed_progress": 0.0009675650635436406,
+                "target_distance": 0.0004998831227447674,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0015145727414256442,
+              "delta_l2": 0.0010453317989277543,
+              "policy_sha256": "e6e6cc7124f34c33a4cc190b9e7c3059d687d6351616a7dbb2b760d2e3fac5bd",
+              "ppo_before": 0.07129984962796893,
+              "ppo_after": 0.07129984962798314,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "ec0ee3259bf5a0fdd6d151f0acf429585493b13c6ba4a46e1c7e61b42e619f15",
+                "delta_l2": 0.001045331798927755,
+                "relative_norm_error": 6.223108338984548e-16,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9155833721160889,
+                    -0.3508923351764679
+                  ],
+                  "signed_progress": 0.000979914301571956,
+                  "target_distance": 0.0005071386689982464,
+                  "endpoint_reached": true,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07123980535833135
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 2,
+            "loss": -0.07122324882825543,
+            "raw_gradient_l2": 0.15501358578975205,
+            "clipped_gradient_sha256": "5aec68be6042b8c7fd3f8204d201ea0fe0c3550ac95933ae8c64b30a0e03f3fc",
+            "proposal_sha256": "56667a0fcd98fdf1c39f2e75219f0dcb541fbfc574599951b8c90ea85eb0f2c9",
+            "corrected_policy_sha256": "3349e83e2ab6faba6280e35be63315950673b4948810ce1c318540369872b2d6",
+            "adam_sha256": "3bc2da64a1a1853eb3b160ed3318b9f19197c193b1232771a1359dd21f363045",
+            "proposal_ppo": 0.07131422418879757,
+            "corrected_ppo": 0.07131422418881178,
+            "command": {
+              "executed": [
+                0.9154931306838989,
+                -0.3508262038230896
+              ],
+              "signed_progress": 0.0009675718170590087,
+              "target_distance": 0.00039578867064617374,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.02926313413712349,
+                    0.020799858349310016
+                  ],
+                  "constraints": [
+                    -5.956434285251749e-07,
+                    -3.5882810028371637e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.029263455675747136,
+                    0.020800527103099643
+                  ],
+                  "constraints": [
+                    5.141329773835782e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5793483755090043,
+              "normalized_coordinates": [
+                0.029263455675747136,
+                0.020800527103099643
+              ],
+              "final_command": {
+                "executed": [
+                  0.9154931306838989,
+                  -0.3508262038230896
+                ],
+                "signed_progress": 0.0009675718170590087,
+                "target_distance": 0.00039578867064617374,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0014784031812262496,
+              "delta_l2": 5.307882851807937e-05,
+              "policy_sha256": "3349e83e2ab6faba6280e35be63315950673b4948810ce1c318540369872b2d6",
+              "ppo_before": 0.07131422418879757,
+              "ppo_after": 0.07131422418881178,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "61ce71073120e060c0f6d99bbd6385ba60ad8c5049a5a7ef5b20a68854261003",
+                "delta_l2": 5.307882851807783e-05,
+                "relative_norm_error": 2.89797622735753e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9154931306838989,
+                    -0.35073330998420715
+                  ],
+                  "signed_progress": 0.0008870434176149526,
+                  "target_distance": 0.00035860276955980577,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07131401345422372
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 3,
+            "loss": -0.07124902246008066,
+            "raw_gradient_l2": 0.13970218977860768,
+            "clipped_gradient_sha256": "cf6a078095090c29f0efd7743323cf9bc2faa7563aec432d2c4c73cd32e96a75",
+            "proposal_sha256": "a3796d397e4b8e15f53d9bd367f17af5fb80a79790f45c5818716b554ece1d42",
+            "corrected_policy_sha256": "c637aed35c53c29d9b333a5c10440c2edc54a2582c18437a7d0cf268b55af98b",
+            "adam_sha256": "501f35501f79cd1afb9896a24576f4bb4f25ebe14a18137b31644f38aa72167f",
+            "proposal_ppo": 0.07132952564163032,
+            "corrected_ppo": 0.07132952564164453,
+            "command": {
+              "executed": [
+                0.9153752326965332,
+                -0.35075843334198
+              ],
+              "signed_progress": 0.000967595349699835,
+              "target_distance": 0.0002598005672502784,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.024203828564332383,
+                    0.017204286447520072
+                  ],
+                  "constraints": [
+                    -3.992537434075709e-07,
+                    -2.474328883178806e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.024204045761827137,
+                    0.017204744388864324
+                  ],
+                  "constraints": [
+                    -1.473736872429162e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5793599475996324,
+              "normalized_coordinates": [
+                0.024204045761827137,
+                0.017204744388864324
+              ],
+              "final_command": {
+                "executed": [
+                  0.9153752326965332,
+                  -0.35075843334198
+                ],
+                "signed_progress": 0.000967595349699835,
+                "target_distance": 0.0002598005672502784,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.001466955392168943,
+              "delta_l2": 4.3562377455424996e-05,
+              "policy_sha256": "c637aed35c53c29d9b333a5c10440c2edc54a2582c18437a7d0cf268b55af98b",
+              "ppo_before": 0.07132952564163032,
+              "ppo_after": 0.07132952564164453,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "86c487a7c52eb446e442f411d3a4eaedcce81f15d48dcf4776e15f9f7629f0fc",
+                "delta_l2": 4.3562377455426555e-05,
+                "relative_norm_error": 3.5777216809222184e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9153752326965332,
+                    -0.35068419575691223
+                  ],
+                  "signed_progress": 0.0009032398017321917,
+                  "target_distance": 0.00023185079818097574,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07132923652622672
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 4,
+            "loss": -0.0712766083942384,
+            "raw_gradient_l2": 0.12050770639917487,
+            "clipped_gradient_sha256": "d9bfcd21695a167d883ca25b56e8ce82ab3544df97d2d80a7310b70216a55ada",
+            "proposal_sha256": "d69899339ded16b4aebc2168abd995a9731a27523df54a152fc079e50c69d69e",
+            "corrected_policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+            "adam_sha256": "16f5b754971521174add6dfc4f522de1c5a79bd71651ffab4ac545a271fae252",
+            "proposal_ppo": 0.07134558369508211,
+            "corrected_ppo": 0.07134558369509632,
+            "command": {
+              "executed": [
+                0.9152418971061707,
+                -0.35068172216415405
+              ],
+              "signed_progress": 0.0009675640499654777,
+              "target_distance": 0.00010597283856585386,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "solver_success": true,
+              "solver_status": "FINITE_CONSTRAINTS_SATISFIED",
+              "iterations": 2,
+              "trace": [
+                {
+                  "x": [
+                    0.02046237339225716,
+                    0.014546520663647021
+                  ],
+                  "constraints": [
+                    -2.792440952436742e-07,
+                    -1.78241682949639e-07
+                  ]
+                },
+                {
+                  "x": [
+                    0.0204625265411211,
+                    0.014546848216472116
+                  ],
+                  "constraints": [
+                    -2.7674713171190554e-14,
+                    0.0
+                  ]
+                }
+              ],
+              "evaluations": 2,
+              "initial_ppo_constraint_active": true,
+              "command_ppo_gradient_cosine": -0.5794047264204724,
+              "normalized_coordinates": [
+                0.0204625265411211,
+                0.014546848216472116
+              ],
+              "final_command": {
+                "executed": [
+                  0.9152418971061707,
+                  -0.35068172216415405
+                ],
+                "signed_progress": 0.0009675640499654777,
+                "target_distance": 0.00010597283856585386,
+                "endpoint_reached": true,
+                "target_progress": 0.0009674132802137425
+              },
+              "radius": 0.0014550388079197266,
+              "delta_l2": 3.65306259226945e-05,
+              "policy_sha256": "936cff8d1e82110e7ae0d41e8a88186b5b589d893c0be9416af44f3b148b7104",
+              "ppo_before": 0.07134558369508211,
+              "ppo_after": 0.07134558369509632,
+              "ppo_change": 1.4210854715202004e-14,
+              "drive_parameters_bitwise": true,
+              "drive_commands_bitwise": true,
+              "backbone_bitwise": true,
+              "changed_steer": 25,
+              "changed_at_label": true,
+              "round_guard": 1.6276743238112824e-07,
+              "ppo_round_guard": 1.4210854715202004e-14,
+              "numerical_gate": true,
+              "matched_imitation_control": {
+                "policy_sha256": "b6fcaa59ce1cdc9a222346a2e938b7016d994bcf2f119c78e3d9068d5516bdc0",
+                "delta_l2": 3.6530625922693915e-05,
+                "relative_norm_error": 1.5952605601233957e-14,
+                "changed_steer": 25,
+                "command": {
+                  "executed": [
+                    0.9152418971061707,
+                    -0.3506219983100891
+                  ],
+                  "signed_progress": 0.0009157902570601557,
+                  "target_distance": 9.204011465894638e-05,
+                  "endpoint_reached": false,
+                  "target_progress": 0.0009674132802137425
+                },
+                "ppo_score": 0.07134521787679443
+              }
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          }
+        ],
+        "checkpoint_bytes": 585491,
+        "final_state_sha256": "00c205f996cee876bd4dfccb6be06209b09b097fdb7c8d40f7a6d97d9cf430f9",
+        "actor_adam_steps": 4,
+        "value_adam_steps": 0
+      },
+      "S": {
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429",
+        "trace": [
+          {
+            "step": 1,
+            "loss": -0.07115607166527363,
+            "raw_gradient_l2": 0.180747807982904,
+            "clipped_gradient_sha256": "1cdfbf3d2106cc3279fb248ffcaf69947604953181abc1866c92a44c3e76a58e",
+            "proposal_sha256": "9d017f13f21b8ba4ea715f0f3cf93727922c75f1050866a2c6de6870ae594079",
+            "corrected_policy_sha256": "ec0ee3259bf5a0fdd6d151f0acf429585493b13c6ba4a46e1c7e61b42e619f15",
+            "adam_sha256": "ad73b05ca4b7a4799b6075ca8f406676725a3362e0186209a808e57364f0b738",
+            "proposal_ppo": 0.07129984962796893,
+            "corrected_ppo": 0.07123980535833135,
+            "command": {
+              "executed": [
+                0.9155833721160889,
+                -0.3508923351764679
+              ],
+              "signed_progress": 0.000979914301571956,
+              "target_distance": 0.0005071386689982464,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 6.223108338984548e-16,
+              "delta_l2": 0.0010453317989277543
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 2,
+            "loss": -0.07117584264384182,
+            "raw_gradient_l2": 0.15629783914307038,
+            "clipped_gradient_sha256": "57d4a28016f03d07fc5044fae5d9d1f27b266609d80c163978f0fbb804bdc154",
+            "proposal_sha256": "5b58421c3eae45044d5b1dd455b698f8ef8dbabfe8f58aaa291089bc1b2905db",
+            "corrected_policy_sha256": "132418ae101fc34ab391d052a166d1c3f703ad29a18613e3e41cc6ecb53196d2",
+            "adam_sha256": "43df8037c1596bddeab9bb636adf847feb167200af9b9e04c21a2d705116c259",
+            "proposal_ppo": 0.07125436799558524,
+            "corrected_ppo": 0.07125465468098217,
+            "command": {
+              "executed": [
+                0.9154931902885437,
+                -0.35074320435523987
+              ],
+              "signed_progress": 0.0008955909993829824,
+              "target_distance": 0.0003616677824363146,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 1.0723788682732712e-14,
+              "delta_l2": 5.307882851807937e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 3,
+            "loss": -0.07120463513779186,
+            "raw_gradient_l2": 0.13102318224998494,
+            "clipped_gradient_sha256": "6ff6cbdf2f04c49a31561fa79a2de14dace88d6e40f517f40effd86b6d9ff05f",
+            "proposal_sha256": "79da67037bc8e4510b7b50345c67344dd67f8ac9e08213e65b7e0f9afd0cdc5c",
+            "corrected_policy_sha256": "e3d47f0336e98967c71754fd0a54ca76838abb3d36cce36a05b49c0bf102c353",
+            "adam_sha256": "95778f31dea11f6997080a1a62cd09f2dda39861f84cb6ec81444ca63a0b1b6f",
+            "proposal_ppo": 0.07127018278366772,
+            "corrected_ppo": 0.07126990150063844,
+            "command": {
+              "executed": [
+                0.9153753519058228,
+                -0.35060954093933105
+              ],
+              "signed_progress": 0.0008384631340721608,
+              "target_distance": 0.00022606468895546418,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 2.177743631865698e-15,
+              "delta_l2": 4.3562377455424996e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          },
+          {
+            "step": 4,
+            "loss": -0.07123134804599564,
+            "raw_gradient_l2": 0.10793477361524752,
+            "clipped_gradient_sha256": "83a78a61f276dcb2b9dc99475dfeb4fec5ee14f41b7153c861de18ee38824f0f",
+            "proposal_sha256": "072fd78a6cb14e8f611a89310cf544cabb1ba3aa23382453a782ce0116010478",
+            "corrected_policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429",
+            "adam_sha256": "7a9a0921b5a6028f2133663c671b0634a5a6157744fa9958f431a3a3ca333b96",
+            "proposal_ppo": 0.07128616843616359,
+            "corrected_ppo": 0.07128532684181013,
+            "command": {
+              "executed": [
+                0.915242075920105,
+                -0.3505018353462219
+              ],
+              "signed_progress": 0.0008115334860329282,
+              "target_distance": 0.00015674570203629527,
+              "endpoint_reached": false,
+              "target_progress": 0.0009674132802137425
+            },
+            "correction": {
+              "state": "MATCHED_IMITATION",
+              "relative_norm_error": 3.450214699801763e-14,
+              "delta_l2": 3.65306259226945e-05
+            },
+            "optimizer_moments_unchanged_by_correction": true
+          }
+        ],
+        "checkpoint_bytes": 585491,
+        "final_state_sha256": "95aedd05dc868442d756b19780bc16b3c77a5f994fee448e06cb6da74852cb8c",
+        "actor_adam_steps": 4,
+        "value_adam_steps": 0
+      }
+    },
+    "matched_correction_norms": [
+      0.0010453317989277543,
+      5.307882851807937e-05,
+      4.3562377455424996e-05,
+      3.65306259226945e-05
+    ],
+    "actor_adam_steps_discarded": 8,
+    "value_adam_steps": 0,
+    "native": 0,
+    "physics": 0,
+    "persisted_candidates": 0,
+    "elapsed_s": 2.6769654589998026,
+    "cold_wall_s": 3.3235984930006452
+  },
+  "independent_results_exact": true,
+  "native": 0,
+  "physics": 0,
+  "discarded_actor_adam_steps_main": 8,
+  "discarded_actor_adam_steps_independent": 8,
+  "formal_ppo_updates": 0,
+  "persisted_candidates": 0,
+  "archived_W_loss_repeat_exact": true,
+  "archived_W_new_safe": 2
+}

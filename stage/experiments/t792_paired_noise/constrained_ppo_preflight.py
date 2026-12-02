@@ -72,7 +72,7 @@ def train(logic, arm, chain, replay, groups, label, distances, audit, stop):
                 final_state_sha256=L.M.digest(state),actor_adam_steps=4,value_adam_steps=0)
 
 
-def main(audit):
+def main(audit, case_name):
     start = time.monotonic()
     stop = float(os.environ['STAGE_PRECHECK_STOP'])
     engine.parent.Resources.require_available()
@@ -80,7 +80,7 @@ def main(audit):
     engine.affinity(14)
     chain = engine.E.load_start(logic)
     _,behavior,value,_,_ = chain
-    case = single.CASES[0]
+    case = next(case for case in single.CASES if case[0] == case_name)
     _,groups,checkpoint,rows = single.load_batch(logic,case,behavior,value)
     replay = engine.E.check.replay_features(logic,behavior)
     label = engine.panel.margin.branch_label(logic,behavior,'seed3')
@@ -103,4 +103,6 @@ def main(audit):
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--audit',action='store_true')
-    main(parser.parse_args().audit)
+    parser.add_argument('--case',choices=[case[0] for case in single.CASES],default='fixed')
+    args = parser.parse_args()
+    main(args.audit,args.case)
