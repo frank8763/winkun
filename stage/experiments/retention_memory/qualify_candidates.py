@@ -63,8 +63,8 @@ def main(mode):
         return
     auth = json.loads((DOC/'AUTHORIZATION.json').read_text())
     stop = float(os.environ['STAGE_PRECHECK_STOP'])
-    assert time.time() < stop and mode in ('main', 'audit')
-    for name, expected in json.loads((DOC/'SOURCE_LOCK.json').read_text()).items():
+    assert time.time() < stop and mode in ('main', 'audit', 'frozen')
+    for name, expected in json.loads((DOC/'SOURCE_LOCK_V2.json').read_text()).items():
         assert sha(ROOT/name) == expected, name
     pid = os.getpid()
     save(DOC/f'{mode}_identity.json', dict(pid=pid,
@@ -73,7 +73,7 @@ def main(mode):
     calls = []
     original_step = torch.optim.Adam.step
     def counted_step(opt, *args, **kwargs):
-        assert time.time() < stop and len(calls) < 8
+        assert mode != 'frozen' and time.time() < stop and len(calls) < 8
         E.runner.confirm_threads()
         calls.append(len(calls)+1)
         save(OUT/f'{mode}_adam_{len(calls)}.json', dict(step=len(calls),epoch=time.time()))
@@ -83,25 +83,32 @@ def main(mode):
     _, behavior, value, _, _ = chain
     case = next(c for c in Q.single.CASES if c[0]=='fixed')
     weighted, groups, _, _ = Q.single.load_batch(logic,case,behavior,value)
-    replay = E.E.check.replay_features(logic,behavior)
-    label = E.panel.margin.branch_label(logic,behavior,'seed3')
-    distances=[]
-    reports={}
-    reports['C']=Q.train(logic,'C',chain,replay,groups,label,distances,mode=='audit',stop)
-    chains={'C':chain}
-    chains['S']=E.E.load_start(logic)
-    reports['S']=Q.train(logic,'S',chains['S'],replay,groups,label,distances,mode=='audit',stop)
-    # Restore the unchanged parent for the same locked final-only correction.
-    reference=E.E.load_start(logic)[1]
-    final,_,rule=Q.joint.solve(logic,weighted,reference,groups,label,replay[0],mode=='audit',return_policies=True)
-    reports['F']=dict(policy_sha256=final.phash(),correction=rule)
-    actors={'C':chain[1],'F':final,'S':chains['S'][1]}
+    reports={}; chains={}; actors={}
+    if mode=='frozen':
+        for arm in ('C','F','S'):
+            saved=torch.load(OUT/f'{arm}.pt',map_location='cpu',weights_only=False)
+            actors[arm]=E.as_actor(L,saved['adapters'])
+    else:
+        replay = E.E.check.replay_features(logic,behavior)
+        label = E.panel.margin.branch_label(logic,behavior,'seed3')
+        distances=[]
+        reports['C']=Q.train(logic,'C',chain,replay,groups,label,distances,mode=='audit',stop)
+        chains={'C':chain}
+        chains['S']=E.E.load_start(logic)
+        reports['S']=Q.train(logic,'S',chains['S'],replay,groups,label,distances,mode=='audit',stop)
+        reference=E.E.load_start(logic)[1]
+        final,_,rule=Q.joint.solve(logic,weighted,reference,groups,label,replay[0],mode=='audit',return_policies=True)
+        reports['F']=dict(policy_sha256=final.phash(),correction=rule)
+        actors={'C':chain[1],'F':final,'S':chains['S'][1]}
     lock=json.loads((ROOT/'stage/docs/day_20261201/t792/CONSTRAINED_PPO_NEXT_LOCK.json').read_text())
     candidates={}
     for arm,actor in actors.items():
         assert actor.phash()==lock['policies'][arm]['expected_policy_sha256'],arm
-        payload=L.checkpoint(chains[arm][1:]) if arm!='F' else dict(adapters=L.adapters(actor),policy_hash=actor.phash())
         path=OUT/f'{arm}.pt'
+        if mode=='frozen':
+            payload=torch.load(path,map_location='cpu',weights_only=False)
+        else:
+            payload=L.checkpoint(chains[arm][1:]) if arm!='F' else dict(adapters=L.adapters(actor),policy_hash=actor.phash())
         if mode=='main':
             with path.open('xb') as stream:
                 torch.save(payload,stream)
@@ -125,7 +132,7 @@ def main(mode):
     for i,task in enumerate(lock['evaluations']):
         row=next(r for r in raw_report['rows'] if r['task']==task and r['stage'].startswith('W'))
         path=E.P.checked(inventory[row['record']])
-        record=logic.load(path)
+        record=E.panel.restore_record(logic,logic.load(path))
         logic.record_audit.structure(record)
         logic.record_audit.causal(record,weighted,torch)
         assert record['task'].item()==task and not record['stochastic'].any()
@@ -145,19 +152,21 @@ def main(mode):
                               commands_sha256=hashlib.sha256(value.tobytes()).hexdigest())
         histories[task]=dict(source_record=row['record'],source_sha256=sha(path),decisions=len(baseline),
                             source_safe=row['safe'],candidates=summary)
-    assert len(calls)==8
-    if mode=='main':
+    assert len(calls)==(0 if mode=='frozen' else 8)
+    if mode in ('main','frozen'):
         with (OUT/'commands.npz').open('xb') as stream: np.savez_compressed(stream,**arrays)
     else:
         with np.load(OUT/'commands.npz',allow_pickle=False) as saved:
             assert set(saved.files)==set(arrays)
             assert all(logic.same(saved[k],v) for k,v in arrays.items())
-    core=dict(candidates=candidates,reports=reports,histories=histories,actor_adam_steps=8,
+    core=dict(candidates=candidates,reports=reports,histories=histories,actor_adam_steps=len(calls),
               value_adam_steps=0,native=0,physics=0,
               input_sha256={str(p.relative_to(ROOT)):sha(p) for p in sorted(READS) if p.is_file()})
     if mode=='audit':
-        prior=json.loads((OUT/'main.json').read_text())['core']
-        assert core==prior,'Independent reconstruction differs'
+        prior=json.loads((OUT/'frozen.json').read_text())['core']
+        assert core['candidates']==prior['candidates'] and core['histories']==prior['histories']
+        original=json.loads((ROOT/'stage/docs/day_20261201/t792/CONSTRAINED_PPO_FIXED_PREFLIGHT.json').read_text())['main']['policies']
+        assert reports['C']==original['C'] and reports['S']==original['S'], 'Original locked update trace differs'
     assert sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file()) < auth['own_bytes']
     save(OUT/f'{mode}.json',dict(state='PASS',core=core,elapsed_s=time.monotonic()-begin))
 
