@@ -330,7 +330,9 @@ def register():
 def run_mode(mode):
     stop = float(os.environ.get("STAGE_ACTION_STOP", time.time() + 180))
     DOC.mkdir(parents=True, exist_ok=True)
-    if mode == "preflight":
+    if mode == "register":
+        register()
+    elif mode == "preflight":
         preflight()
     elif mode == "isolation":
         isolation()
