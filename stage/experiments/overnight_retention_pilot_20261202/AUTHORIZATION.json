@@ -1,0 +1,37 @@
+{
+  "id": "OVERNIGHT_RETENTION_MEMORY_PILOT_20261202",
+  "state": "REGISTERED_NOT_LAUNCHED",
+  "authorized_action": "prepare protocol and preflight only",
+  "native_launch": false,
+  "model_forward": false,
+  "backward": false,
+  "optimizer_update": false,
+  "user_launch_required": true,
+  "absolute_stop": "PENDING_EXPLICIT_USER_WINDOW",
+  "source_lock_required": true,
+  "output_root": "stage/runs/overnight_retention_pilot_20261202",
+  "doc_root": "stage/docs/closeout_20261202/overnight_retention_pilot",
+  "sealed_inputs": ["dev_task6_00", "dev_task6_23"],
+  "phase_isolation": {
+    "stage_cpus": "8-15",
+    "continuous_preflight_seconds": 30,
+    "runtime_poll_seconds": 0.5
+  },
+  "budget": {
+    "native_runs": 18,
+    "physics_steps": 450000,
+    "commands": 54,
+    "science_seconds": 1200,
+    "audit_seconds": 180,
+    "backup_readback_seconds": 180,
+    "output_bytes": 25165824,
+    "quota_increase": 0
+  },
+  "prohibitions": [
+    "no outcome-dependent task replacement",
+    "no heldout label or replay insertion",
+    "no seed, PPO, replay-size, or threshold sweep",
+    "no automatic five-seed continuation",
+    "no modification of Phase processes or files"
+  ]
+}

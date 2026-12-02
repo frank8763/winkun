@@ -1,0 +1,66 @@
+{
+  "id": "OVERNIGHT_RETENTION_MEMORY_PILOT_20261202",
+  "state": "REGISTERED_NOT_LAUNCHED",
+  "purpose": "Identify whether consequence-aware finite history selection reduces old-task forgetting under matched PPO resources.",
+  "launch_required": "Explicit user launch instruction after preflight review",
+  "arms": {
+    "W": "uniform sequence replay",
+    "C": "closed-loop-consequence replay",
+    "G": "gradient-conflict-stratified replay without outcome labels"
+  },
+  "common_update": {
+    "model_capacity": "identical",
+    "ppo_update_count": "identical",
+    "adam_initial_state": "identical",
+    "new_task_sampling": "identical",
+    "replay_bytes": 8388608,
+    "replay_steps": "identical",
+    "post_adam_executed_action_check": true,
+    "value_updates": 0,
+    "optimizer_state": "one matched Adam state per arm and seed"
+  },
+  "design": {
+    "seeds": [0, 1],
+    "training_starts_per_seed": 2,
+    "heldout_acceptance_starts_per_seed": 1,
+    "native_upper_bound": 18,
+    "native_formula": "3 arms * 2 seeds * (2 training starts + 1 heldout acceptance start)",
+    "heldout_labels_allowed": false,
+    "task_selection": "freeze once before updates, stratified by failure cause, never changed after observing outcomes",
+    "task_manifest": "created and SHA-locked by preflight; no task IDs are accepted from an outcome-dependent selector"
+  },
+  "acceptance": {
+    "old_forget_count": "count of pre-registered old tasks that cease to satisfy the original safe-arrival definition",
+    "new_task_requirement": "success count is not lower than W for the same seed",
+    "pilot_gate": "C forgets at least one fewer old task than W in both seeds and does not lose a new task to W",
+    "inconsistency_rule": "opposite seed directions or all arms retaining the full old set means no detectable pilot signal",
+    "heldout_rule": "heldout results are evaluation only and cannot be used to relabel, replay, or tune",
+    "top_journal_claim": "not supported by two seeds; a separate five-seed replication with task-level paired inference is required"
+  },
+  "budget": {
+    "native_runs": 18,
+    "physics_steps_upper_bound": 450000,
+    "worker_commands_upper_bound": 54,
+    "science_seconds_upper_bound": 1200,
+    "independent_audit_seconds_upper_bound": 180,
+    "full_backup_readback_seconds_upper_bound": 180,
+    "new_output_bytes_upper_bound": 25165824,
+    "hard_disk_bytes": 10737418240,
+    "admission_policy": "recheck current runs usage immediately before launch; no implicit quota increase"
+  },
+  "isolation": {
+    "stage_cpus": "8-15",
+    "phase_cpus": "must be physically disjoint",
+    "preflight_isolation_seconds": 30,
+    "runtime_isolation_poll_seconds": 0.5,
+    "memory": "Stage total 8 GiB, CPU-only, no swap",
+    "sealed_tasks": ["dev_task6_00", "dev_task6_23"]
+  },
+  "evidence": {
+    "per_arm": ["source_sha", "task_manifest_sha", "model_sha", "adam_state_sha", "trajectory_records", "terminal_state", "action_trace"],
+    "audit": "independent cold reload of observations, noise, hidden/carry, pose, commands, terminal state and step count",
+    "backup": "RAM-bounded archive, member SHA256 readback, restore index, receipt committed and pushed after completion",
+    "failure_policy": "retain failure and partial files; never rewrite them as success or silently add runs"
+  },
+  "next_step": "preflight only; no native launch is authorized by this file"
+}
