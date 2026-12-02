@@ -1,0 +1,42 @@
+{
+  "unit": "stage-cfs-qualification-cold.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "31633492103",
+    "ExecMainExitTimestampMonotonic": "31635657486",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "2062873000",
+    "ActiveState": "failed",
+    "InvocationID": "e6b4fdd38399490d8d1f1b64a3341c2c",
+    "elapsed_s": 2.165383,
+    "cost_source": "systemctl monotonic"
+  },
+  "journal": [
+    {
+      "monotonic_us": 31633492197,
+      "message": "Starting stage-cfs-qualification-cold.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 stage/experiments/retention_memory/qualify_candidates.py cold...",
+      "invocation": "e6b4fdd38399490d8d1f1b64a3341c2c"
+    },
+    {
+      "monotonic_us": 31633492717,
+      "message": "Started stage-cfs-qualification-cold.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 stage/experiments/retention_memory/qualify_candidates.py cold.",
+      "invocation": "e6b4fdd38399490d8d1f1b64a3341c2c"
+    },
+    {
+      "monotonic_us": 31635657547,
+      "message": "stage-cfs-qualification-cold.service: Main process exited, code=exited, status=1/FAILURE",
+      "invocation": "e6b4fdd38399490d8d1f1b64a3341c2c"
+    },
+    {
+      "monotonic_us": 31635657929,
+      "message": "stage-cfs-qualification-cold.service: Failed with result 'exit-code'.",
+      "invocation": "e6b4fdd38399490d8d1f1b64a3341c2c"
+    },
+    {
+      "monotonic_us": 31635658041,
+      "message": "stage-cfs-qualification-cold.service: Consumed 2.062s CPU time.",
+      "invocation": "e6b4fdd38399490d8d1f1b64a3341c2c"
+    }
+  ]
+}

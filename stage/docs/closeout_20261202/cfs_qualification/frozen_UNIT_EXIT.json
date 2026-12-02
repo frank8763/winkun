@@ -1,0 +1,42 @@
+{
+  "unit": "stage-cfs-qualification-frozen.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "31953788077",
+    "ExecMainExitTimestampMonotonic": "31955703957",
+    "MemoryPeak": "2355200",
+    "CPUUsageNSec": "1914493000",
+    "ActiveState": "failed",
+    "InvocationID": "07668012c3a34b05ac2c01478bfb6f7b",
+    "elapsed_s": 1.91588,
+    "cost_source": "systemctl monotonic"
+  },
+  "journal": [
+    {
+      "monotonic_us": 31953788238,
+      "message": "Starting stage-cfs-qualification-frozen.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py frozen...",
+      "invocation": "07668012c3a34b05ac2c01478bfb6f7b"
+    },
+    {
+      "monotonic_us": 31953788774,
+      "message": "Started stage-cfs-qualification-frozen.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py frozen.",
+      "invocation": "07668012c3a34b05ac2c01478bfb6f7b"
+    },
+    {
+      "monotonic_us": 31955704028,
+      "message": "stage-cfs-qualification-frozen.service: Main process exited, code=exited, status=1/FAILURE",
+      "invocation": "07668012c3a34b05ac2c01478bfb6f7b"
+    },
+    {
+      "monotonic_us": 31955704588,
+      "message": "stage-cfs-qualification-frozen.service: Failed with result 'exit-code'.",
+      "invocation": "07668012c3a34b05ac2c01478bfb6f7b"
+    },
+    {
+      "monotonic_us": 31955704666,
+      "message": "stage-cfs-qualification-frozen.service: Consumed 1.914s CPU time, 2.2M memory peak, 0B memory swap peak.",
+      "invocation": "07668012c3a34b05ac2c01478bfb6f7b"
+    }
+  ]
+}

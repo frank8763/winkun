@@ -1,0 +1,42 @@
+{
+  "unit": "stage-cfs-qualification-main.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "31773720064",
+    "ExecMainExitTimestampMonotonic": "31779703364",
+    "MemoryPeak": "2355200",
+    "CPUUsageNSec": "5398978000",
+    "ActiveState": "failed",
+    "InvocationID": "0e986e629d6f46c59f507b86a5f649e9",
+    "elapsed_s": 5.9833,
+    "cost_source": "systemctl monotonic"
+  },
+  "journal": [
+    {
+      "monotonic_us": 31773720168,
+      "message": "Starting stage-cfs-qualification-main.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py main...",
+      "invocation": "0e986e629d6f46c59f507b86a5f649e9"
+    },
+    {
+      "monotonic_us": 31773720797,
+      "message": "Started stage-cfs-qualification-main.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/qualify_candidates.py main.",
+      "invocation": "0e986e629d6f46c59f507b86a5f649e9"
+    },
+    {
+      "monotonic_us": 31779703434,
+      "message": "stage-cfs-qualification-main.service: Main process exited, code=exited, status=1/FAILURE",
+      "invocation": "0e986e629d6f46c59f507b86a5f649e9"
+    },
+    {
+      "monotonic_us": 31779704199,
+      "message": "stage-cfs-qualification-main.service: Failed with result 'exit-code'.",
+      "invocation": "0e986e629d6f46c59f507b86a5f649e9"
+    },
+    {
+      "monotonic_us": 31779704272,
+      "message": "stage-cfs-qualification-main.service: Consumed 5.398s CPU time, 2.2M memory peak, 0B memory swap peak.",
+      "invocation": "0e986e629d6f46c59f507b86a5f649e9"
+    }
+  ]
+}
