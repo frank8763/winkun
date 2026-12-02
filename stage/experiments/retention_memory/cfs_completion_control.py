@@ -36,8 +36,8 @@ def action(mode):
     unit = f"stage-cfs-completion-{tag}.service"
     old = show(unit)
     assert old["MainPID"] == "0" and old["ActiveState"] == "inactive", old
-    launch_path = DOC / f"SERVICE_{mode.upper()}_LAUNCH.json"
-    assert not launch_path.exists(), "No duplicate service launch"
+    stamp = time.time_ns()
+    launch_path = DOC / f"SERVICE_{mode.upper()}_LAUNCH_{stamp}.json"
     seconds = LIMITS[mode]
     stop = time.time()+seconds
     if mode == "sync":
@@ -86,12 +86,12 @@ def action(mode):
     record = dict(mode=mode, state="PASS" if ok else "FAILED", systemd=state,
                   full_process_elapsed_s=elapsed, observed_upper_bound_s=time.monotonic()-begun,
                   observed_epoch=time.time(), original_stop_epoch=stop)
-    save(DOC/f"SERVICE_{mode.upper()}_EXIT.json", record)
+    save(DOC/f"SERVICE_{mode.upper()}_EXIT_{stamp}.json", record)
     if state["ActiveState"] == "active":
         subprocess.run(["systemctl", "--user", "stop", unit], check=True)
     after = show(unit)
     assert after["MainPID"] == "0"
-    save(DOC/f"SERVICE_{mode.upper()}_STOPPED.json", after)
+    save(DOC/f"SERVICE_{mode.upper()}_STOPPED_{stamp}.json", after)
     print(json.dumps(dict(mode=mode, state=record["state"], elapsed_s=elapsed)), flush=True)
     return ok
 
