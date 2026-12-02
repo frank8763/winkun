@@ -29,7 +29,9 @@ def main():
             raise TimeoutError("Fixed backup deadline")
     signal.signal(signal.SIGTERM, deadline)
     signal.signal(signal.SIGINT, deadline)
-    assert A.read(OUT/"execution/audit.json")["state"] == "PASS"
+    audit_candidates = [OUT/"execution/audit.json", RETRY_OUT/"execution/audit.json"]
+    audits = [p for p in audit_candidates if p.exists()]
+    assert audits and all(A.read(p)["state"] == "PASS" for p in audits)
     assert not (DOC/"EVIDENCE_REMOTE_RECEIPT.json").exists()
     roots = [OUT, RETRY_OUT]
     files = sorted([p for root in roots for p in root.rglob("*") if p.is_file()] + [
