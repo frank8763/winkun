@@ -16,3 +16,5 @@ CPU仅Stage 8/14，Nice19、CPU-only、3GiB子服务/8GiB总slice、无swap。�
 独立审计7完整记录的命令/噪声/循环状态/位姿/终态全部通过；第8条保留13608物理步，136个完整决策的因果命令通过，最后8步为未完成hold，终态不计成功/失败。合计8次原生尝试、7完整、1中断、4未启动，141298物理步；14个ready-worker命令及1次失败初始化，共15尝试。Actor/Value更新0。所有科学/审计unit PID0。
 
 成本见COSTS.json，systemd GC后的零时间使用匹配invocation journal单调时间纠正。原300秒科研、45秒独审、120秒备份及磁盘上限保持；备份回执见EVIDENCE_REMOTE_RECEIPT.json。下一工作先稳定其他线启动层的物理核隔离并保留触发PID快照，再单独登记缺失对照；本轮不自动重跑或扩任务。dev_task6_00及衍生、dev_task6_23未使用。
+
+最终收尾：原始记录、失败和相关元数据共79路径/3,995,001B已Release完整byte/member SHA及restore-index读回；备份内部19.624s，完整unit 0.001s。科研实测107.850s（含初次工程失败）、独审2.726s；5个登记unit均PID0。最终回执随Git main上传。

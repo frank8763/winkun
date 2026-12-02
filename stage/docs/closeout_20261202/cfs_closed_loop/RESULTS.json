@@ -1,5 +1,5 @@
 {
-  "state": "PARTIAL_CLOSED_LOOP_AUDITED_BACKUP_PENDING",
+  "state": "PARTIAL_SCIENTIFIC_RESULT_AUDIT_AND_BACKUP_COMPLETE",
   "epoch": 1796206696.4438891,
   "source_commit": "fd958375",
   "audit": {
@@ -186,29 +186,26 @@
     "preflight": {
       "MainPID": "0",
       "Result": "success",
-      "ExecMainStartTimestampMonotonic": "0",
-      "ExecMainExitTimestampMonotonic": "0",
       "ActiveState": "inactive"
     },
     "main": {
       "MainPID": "0",
       "Result": "exit-code",
-      "ExecMainStartTimestampMonotonic": "34219818131",
-      "ExecMainExitTimestampMonotonic": "34222241412",
       "ActiveState": "failed"
     },
     "recovery": {
       "MainPID": "0",
       "Result": "exit-code",
-      "ExecMainStartTimestampMonotonic": "34937415070",
-      "ExecMainExitTimestampMonotonic": "35039656769",
       "ActiveState": "failed"
     },
     "audit": {
       "MainPID": "0",
       "Result": "success",
-      "ExecMainStartTimestampMonotonic": "0",
-      "ExecMainExitTimestampMonotonic": "0",
+      "ActiveState": "inactive"
+    },
+    "sync": {
+      "MainPID": "0",
+      "Result": "success",
       "ActiveState": "inactive"
     }
   },
@@ -229,5 +226,25 @@
   "audit_observed_s": 2.726264,
   "sealed_task_used": false,
   "originals_deleted": 0,
-  "no_automatic_rerun": true
+  "no_automatic_rerun": true,
+  "backup": {
+    "state": "FULL_REMOTE_READBACK_AND_EVERY_MEMBER_SHA_VERIFIED",
+    "archive": {
+      "asset_id": 821701326,
+      "url": "https://github.com/frank8763/winkun/releases/download/stage-cfs-closed-loop-2026-12-02/cfs-closed-loop.tar.gz",
+      "sha256": "c8bf8bd59a0a1c6960cb56e7497989d42f2e6c044c8aa7a8f49612efae29288d",
+      "bytes": 1872646
+    },
+    "restore_index": {
+      "asset_id": 821702094,
+      "url": "https://github.com/frank8763/winkun/releases/download/stage-cfs-closed-loop-2026-12-02/RESTORE_INDEX.json",
+      "sha256": "3102db34633a27bfa5a7f3f1f148f9868afe1fbab08101a4c219824eaabbbfd0",
+      "bytes": 15774
+    },
+    "paths": 79,
+    "source_bytes": 3995001,
+    "elapsed_s": 19.6241705249995,
+    "originals_deleted": 0
+  },
+  "backup_observed_unit_s": 0.000837
 }
