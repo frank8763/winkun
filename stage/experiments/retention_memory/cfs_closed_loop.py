@@ -18,6 +18,7 @@ TASKS=('dev_task6_21','hold_task6_06','t502_field_sector2_offset1','t502_field_s
 ARMS=('C','F','S')
 SLOTS={23334:448*1024,34697:576*1024}
 READS=set()
+import resource_isolation as Resources
 
 def read(p): return json.loads(Path(p).read_text())
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -52,7 +53,13 @@ def main(mode):
     sys.path.insert(0,str(ROOT/'stage/experiments/t792_paired_noise'))
     import constrained_ppo_preflight as Q
     E=Q.engine; logic=E.original.R.load_logic(); L=logic.L
-    E.affinity(14); E.runner.confirm_threads()
+    E.affinity(14)
+    original_check=E.runner.confirm_threads
+    def check(narrow=False):
+        Resources.require_available()
+        return original_check(narrow=narrow)
+    E.runner.confirm_threads=check
+    check()
     E.panel.OUT=OUT; logic.C.OUT=OUT; logic.C.DOC=DOC
     assert E.panel.collect.__globals__['OUT']==logic.C.OUT==OUT
     def forbidden(*a,**k): raise AssertionError('Frozen evaluation forbids updates')
