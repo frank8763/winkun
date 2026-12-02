@@ -1,4 +1,4 @@
-2026-12-02 用户要求停止实验并清理上传。Stage科研任务当前全部停止。旧原件已有73680路径按远端完整回执及本地SHA核对后转为远端归档，逻辑释放3148572203B。恢复索引和补传正在closeout_20261202完成，运行历史实验前先按恢复工具补齐依赖。C/F/S三臂未登记未原生，不自动启动。入口closeout_20261202/README.md。
+2026-12-02 用户要求停止实验、整线复盘、GitHub上传及本地清理，现已完成数据归档和释放。68新包及恢复索引完整byte/memberSHA读回，2308复用附件现状大小/SHA核对并沿用历史完整回执；154260路径恢复目录补齐旧37502待传路径。两次释放93308文件/8517887390B，runs逻辑2133985414B。旧模型/失败证据部分已远端归档，需按restore.py恢复后使用。所有Stage服务/定时均停止，C/F/S仍未原生，不自动下一轮。入口closeout_20261202/{README.md,WHOLE_LINE_RETROSPECTIVE.md,CLOSURE.json}。
 
 2026-12-02 T792抗遗忘机制改进零原生预检完成。确认原D联合求解后恢复drive使最终动作半空间失效；最终steer双约束在三份已审W上动作与同批PPO代理均通过。已将修正接入每次PPO Adam，锁定已逐位复现旧失例的fixed批，C四次均保约束、S等幅四次仅一次，主/独立冷启5.987/3.324s全轨迹哈希一致。两套预检合计32丢弃Actor Adam及functional核对，0新增native/正式保留更新/模型导出，闭环少忘仍未验证。下一C/F/S三臂12native/348186physics/18cmd、Actor8各主审/Value0、300science/45audit/120备份、own8.625MiB，需独立+71MiB准入，尚未登记启动。入口day_20261201/t792/CONSTRAINED_PPO_IMPROVEMENT.md及CONSTRAINED_PPO_NEXT_LOCK.json，dev_task6_00继续封存。
 
