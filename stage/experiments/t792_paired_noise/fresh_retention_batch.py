@@ -37,6 +37,7 @@ def locked_inputs():
 def configure():
     engine.DOC, engine.OUT = DOC, OUT
     engine.ENTRY = Path(__file__).resolve()
+    engine.ENGINE = engine.ENTRY
     engine.EXTRA_SOURCE = (PLAN, LOCK, BASE / 'multibatch_retention/CLOSURE.json')
     engine.BATCHES = [BATCH]
     engine.PREFIX = 'stage-t792-fresh-retention'
