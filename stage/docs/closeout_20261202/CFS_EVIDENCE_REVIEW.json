@@ -1,0 +1,189 @@
+{
+  "state": "SAVED_EVIDENCE_REVIEW_AND_PROPOSED_COMPLETION_ONLY",
+  "epoch": 1796208777.0323372,
+  "model_loads": 0,
+  "forward": 0,
+  "optimizer": 0,
+  "native": 0,
+  "historical_arms": [
+    {
+      "arm": "W_prime",
+      "old_losses": 1,
+      "recent_safe": 2,
+      "scientific_records_independently_checked": true,
+      "original_actor_trace_bitwise": false
+    },
+    {
+      "arm": "D_prime",
+      "old_losses": 0,
+      "recent_safe": 2,
+      "scientific_records_independently_checked": true,
+      "original_actor_trace_bitwise": false
+    }
+  ],
+  "current_arms": {
+    "C": {
+      "old_losses": 0,
+      "old_safe": 2,
+      "recent_safe": 2,
+      "recent_missing": 0
+    },
+    "F": {
+      "old_losses": 0,
+      "old_safe": 2,
+      "recent_safe": 1,
+      "recent_missing": 1
+    },
+    "S": {
+      "old_losses": null,
+      "old_safe": null,
+      "recent_safe": null,
+      "recent_missing": 2,
+      "old_missing": 2
+    }
+  },
+  "parent_recent_tasks_already_safe": true,
+  "new_acquisition_tested": false,
+  "C_advantage_over_historical_D_old_count": 0,
+  "C_advantage_over_F_old_count": 0,
+  "C_advantage_over_S_old_count": null,
+  "completion": {
+    "state": "PROPOSED_NOT_REGISTERED_NOT_LAUNCHED",
+    "order": [
+      {
+        "arm": "F",
+        "task": "t502_field_sector5_offset1",
+        "step_cap": 34697,
+        "record_slot_bytes": 589824
+      },
+      {
+        "arm": "S",
+        "task": "dev_task6_21",
+        "step_cap": 23334,
+        "record_slot_bytes": 458752
+      },
+      {
+        "arm": "S",
+        "task": "hold_task6_06",
+        "step_cap": 23334,
+        "record_slot_bytes": 458752
+      },
+      {
+        "arm": "S",
+        "task": "t502_field_sector2_offset1",
+        "step_cap": 34697,
+        "record_slot_bytes": 589824
+      },
+      {
+        "arm": "S",
+        "task": "t502_field_sector5_offset1",
+        "step_cap": 34697,
+        "record_slot_bytes": 589824
+      }
+    ],
+    "native": 5,
+    "physics": 150759,
+    "commands": 11,
+    "command_breakdown": {
+      "start": 1,
+      "zero_resets": 4,
+      "collect": 5,
+      "close": 1
+    },
+    "actor_updates": 0,
+    "value_updates": 0,
+    "science_s": 180,
+    "preflight_s": 20,
+    "main_s": 160,
+    "audit_s": 15,
+    "full_backup_s": 120,
+    "continuous_isolation_s": 30,
+    "time_bounds_measured_for_new_entry": false,
+    "own_bytes": 3145728,
+    "record_slots_bytes": 2686976,
+    "metadata_bytes": 458752,
+    "cumulative_native_attempts": 13,
+    "cumulative_physics_upper": 292057,
+    "cumulative_command_attempts": 26,
+    "increments_over_original_count_caps": {
+      "native": 1,
+      "commands": 8,
+      "physics": 0
+    },
+    "renewal_of_expired_action": false,
+    "parallel_workers": 1,
+    "resume_partial_simulator_state": false
+  },
+  "storage": {
+    "runs_logical_bytes": 2138931040,
+    "free_bytes": 159657312256,
+    "admission_bytes": 10721479884,
+    "hard_bytes": 10737418240,
+    "margin_bytes": 134217728,
+    "headroom_after_proposal_bytes": 8445185388,
+    "extra_admission_bytes": 0
+  },
+  "backup_cost_reconciliation": {
+    "state": "CORRECTED_UNIT_TIME_BOUNDED_NOT_EXACT",
+    "original_cost": {
+      "observed_unit_s": 0.000837,
+      "internal_s": 19.6241705249995,
+      "invocation": "cb676c7ad36c4005a3240068e93b9692",
+      "method": "Matching invocation journal monotonic interval"
+    },
+    "original_cost_file_preserved": true,
+    "invocation": "cb676c7ad36c4005a3240068e93b9692",
+    "matching_journal": [
+      {
+        "__MONOTONIC_TIMESTAMP": "35304525269",
+        "__REALTIME_TIMESTAMP": "1796206735333022",
+        "_BOOT_ID": "8550b484268f46c1b09217070406f61d",
+        "MESSAGE": "Starting stage-cfs-closed-loop-sync.service - /usr/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/backup_closed_loop.py...",
+        "USER_UNIT": "stage-cfs-closed-loop-sync.service",
+        "USER_INVOCATION_ID": "cb676c7ad36c4005a3240068e93b9692"
+      },
+      {
+        "__MONOTONIC_TIMESTAMP": "35304525917",
+        "__REALTIME_TIMESTAMP": "1796206735333671",
+        "_BOOT_ID": "8550b484268f46c1b09217070406f61d",
+        "MESSAGE": "Started stage-cfs-closed-loop-sync.service - /usr/bin/python3 /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/backup_closed_loop.py.",
+        "USER_UNIT": "stage-cfs-closed-loop-sync.service",
+        "USER_INVOCATION_ID": "cb676c7ad36c4005a3240068e93b9692"
+      }
+    ],
+    "internal_s": 19.6241705249995,
+    "observed_unit_s": null,
+    "unit_elapsed_lower_bound_s": 19.6241705249995,
+    "unit_elapsed_upper_bound_s": 86.02199101448059,
+    "upper_bound_basis": "Authorization start precedes process start; finalizer observes PID 0",
+    "reason": "0.000837s measured launch-to-Started notification, not execution duration; no matching terminal journal event survives in the inspected action interval",
+    "backup_readback_unchanged": true
+  },
+  "input_sha256": {
+    "stage/docs/closeout_20261202/cfs_closed_loop/RESULTS.before_cost_reconciliation.json": "1b2fcccbcd41ff9a6b2701cd4213bd24ed4df3f286c193e50a3bb8081ff3a54d",
+    "stage/docs/day_20261201/t792/fixed_batch_gate/RESULTS.json": "ccaf4ecab99311147b94e8df9362f5d3ea700c226acdb8c21ba19bdd8f6e662e",
+    "stage/docs/day_20261201/t792/fixed_batch_gate/INDEPENDENT_RECORD_CHECK.json": "5b6193e1108413ae6f84035ef0bcf04b4962b01228930c7d0bd86267f24ea7a3",
+    "stage/docs/day_20261201/t792/CONSTRAINED_PPO_NEXT_LOCK.json": "36d7f63d73a651c85f39020785b6a603579be696942d0bf4ae67111a8c4296ac",
+    "stage/runs/t792_cfs_saved_history_qualification/frozen.json": "ac5023a06d88f4eba0e75e5d99b76d74cba2939b52865a15b5702cba675161cc",
+    "stage/runs/t792_cfs_saved_history_qualification/C.pt": "0e1261075d2b31745f38059d5ff7ad2337977a8463ee80589953b71f4c03a6b6",
+    "stage/runs/t792_cfs_saved_history_qualification/F.pt": "c9944f54ba5cff71e30c3abc99676b9b995ad04b6ec196bf2813871a3db84063",
+    "stage/runs/t792_cfs_saved_history_qualification/S.pt": "9a153df841113859a80e86af834f20d4d087b4c7e96cf75a81db4c49b2b729b0",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_00.npz": "fffca14812f6c4d4860c5219443b6fac11934c7264620894a28dafc954cb2994",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_01.npz": "8571ffc9e12461fb81305dadd01818c36ce313d4310d5a31104c5adb0804e595",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_02.npz": "152485a246e8de642b61390da832e907c7f72bb5c0a4d07ad2432b92939b0327",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_03.npz": "730549af6389daba718453a6a7193217323d339e56f1dfd454c91cecbea09790",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_04.npz": "1eea986a14f069559a03f0ba9192db22338b41b8d0cd0fc4c701fbb7b9e54ff2",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_05.npz": "57269f75c4617789e840b42459bb7735b9c44663b399a8d20a24bfb9a850cbd3",
+    "stage/runs/t792_cfs_closed_loop/execution/episode_06.npz": "c95e77e7d819649eb645eedadde2bde5229d43685c235b1b8cd45413f52eb2cb",
+    "stage/runs/t792_cfs_closed_loop/execution/partial_07.npz": "f8ddb2b7ebbe85ba41bf59036d4b55bf3b89817e76cc8d354c093258885d7e8a",
+    "stage/docs/closeout_20261202/cfs_closed_loop/ACTUAL_SYNC_LAUNCH.json": "7c8ac097205d1f32000f9728eef279e28a841dcdae63a614b328c9bfd19afda4",
+    "stage/docs/closeout_20261202/cfs_closed_loop/TRANSPORT_AUTHORIZATION.json": "fb32d0bca9ab333a8596c808dfe96c17446cb57494798fc5df4644d2244b5ad3",
+    "stage/docs/closeout_20261202/cfs_closed_loop/EVIDENCE_REMOTE_RECEIPT.json": "ffe45ed91a62dd51171034877b2024d2486ba2f29904cae667cf6caafa3a862a",
+    "stage/docs/closeout_20261202/cfs_closed_loop/POST_FINALIZER_CHECK.json": "1bbc73fb37876daf784356d5b5c2181b4b35e0027359f5cbfcb943d637edf868",
+    "stage/docs/closeout_20261202/cfs_closed_loop/SYNC_COST.json": "cf603bd7cae056a752cd29a9db8e4b06520cd58bce058b4bbced95ad044e5887",
+    "stage/experiments/retention_memory/review_cfs_evidence.py": "79296ae431cad35eff633197cfa010e7c3bdb6b1d01b6e9d4c0a4e3cecbfb984",
+    "stage/experiments/retention_memory/resource_isolation_evidence.py": "76a122b283911f7e61d160d6820a25b68740776788d6763503f24631c3d0e340",
+    "stage/experiments/retention_memory/test_resource_isolation_evidence.py": "3c709ce1a98b5f06fe5ba85350ce456327336b721d806f23c767e119389a48b9"
+  },
+  "elapsed_s": 0.5790665910026291
+}

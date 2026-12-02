@@ -1,0 +1,43 @@
+{
+  "state": "PASS_METADATA_AND_GUARD_PREPARATION_ONLY",
+  "epoch": 1796208935.9717677,
+  "saved_input_sha_checks": 24,
+  "original_reports_preserved_exact": true,
+  "completed_round_source_files_unchanged": true,
+  "guard_regression_tests": {
+    "count": 3,
+    "passed": 3,
+    "native": 0,
+    "scope": "transient triggering scan preserved; no-overlap pass; write failure still stops",
+    "command": "taskset -c 15 nice -n 19 /usr/bin/python3 stage/experiments/retention_memory/test_resource_isolation_evidence.py"
+  },
+  "units": {
+    "stage-cfs-closed-loop-preflight.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    },
+    "stage-cfs-closed-loop-main.service": {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ActiveState": "failed"
+    },
+    "stage-cfs-closed-loop-recovery.service": {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ActiveState": "failed"
+    },
+    "stage-cfs-closed-loop-audit.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    },
+    "stage-cfs-closed-loop-sync.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ActiveState": "inactive"
+    }
+  },
+  "new_science_started": false,
+  "publication_receipt": "CFS_REVIEW_REMOTE_RECEIPT.json will identify the containing source commit and verified remote head"
+}

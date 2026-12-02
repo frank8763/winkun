@@ -17,4 +17,4 @@ CPU仅Stage 8/14，Nice19、CPU-only、3GiB子服务/8GiB总slice、无swap。�
 
 成本见COSTS.json，systemd GC后的零时间使用匹配invocation journal单调时间纠正。原300秒科研、45秒独审、120秒备份及磁盘上限保持；备份回执见EVIDENCE_REMOTE_RECEIPT.json。下一工作先稳定其他线启动层的物理核隔离并保留触发PID快照，再单独登记缺失对照；本轮不自动重跑或扩任务。dev_task6_00及衍生、dev_task6_23未使用。
 
-最终收尾：原始记录、失败和相关元数据共79路径/3,995,001B已Release完整byte/member SHA及restore-index读回；备份内部19.624s，完整unit 0.001s。科研实测107.850s（含初次工程失败）、独审2.726s；5个登记unit均PID0。最终回执随Git main上传。
+最终收尾：原始记录、失败和相关元数据共79路径/3,995,001B已Release完整byte/member SHA及restore-index读回；备份内部19.624s；完整unit精确耗时缺证，可核区间为19.624–86.022s。原0.001s只是启动通知区间，已纠正并保留原报告及SYNC_COST.json，详见SYNC_COST_RECONCILIATION.json。科研实测107.850s（含初次工程失败）、独审2.726s；5个登记unit均PID0。最终回执随Git main上传。
