@@ -1,0 +1,156 @@
+{
+  "epoch": 1796206317.2866006,
+  "snapshot": {
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stage_physical_cores": [
+      [
+        "0",
+        "10"
+      ],
+      [
+        "0",
+        "11"
+      ],
+      [
+        "0",
+        "12"
+      ],
+      [
+        "0",
+        "13"
+      ],
+      [
+        "0",
+        "14"
+      ],
+      [
+        "0",
+        "15"
+      ],
+      [
+        "0",
+        "8"
+      ],
+      [
+        "0",
+        "9"
+      ]
+    ],
+    "other_compute_metadata": [
+      {
+        "pid": 94863,
+        "startticks": "3095119",
+        "executable": "bwrap",
+        "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/phase-dec02-batch.service",
+        "threads": [
+          {
+            "tid": 94863,
+            "cpus": [
+              5
+            ]
+          }
+        ],
+        "physical_overlap_cpus": []
+      },
+      {
+        "pid": 94865,
+        "startticks": "3095122",
+        "executable": "python",
+        "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/phase-dec02-batch.service",
+        "threads": [
+          {
+            "tid": 94865,
+            "cpus": [
+              5
+            ]
+          }
+        ],
+        "physical_overlap_cpus": []
+      },
+      {
+        "pid": 96955,
+        "startticks": "3167830",
+        "executable": "bwrap",
+        "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/phase-dec02-four-handoff.service",
+        "threads": [
+          {
+            "tid": 96955,
+            "cpus": [
+              5
+            ]
+          }
+        ],
+        "physical_overlap_cpus": []
+      },
+      {
+        "pid": 96956,
+        "startticks": "3167832",
+        "executable": "python",
+        "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/phase-dec02-four-handoff.service",
+        "threads": [
+          {
+            "tid": 96956,
+            "cpus": [
+              5
+            ]
+          }
+        ],
+        "physical_overlap_cpus": []
+      }
+    ],
+    "phase_snapshot": {
+      "stage_cpus": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "phase_process_metadata_only": [
+        {
+          "pid": 94863,
+          "allowed_cpus": [
+            5
+          ],
+          "stage_physical_overlap": []
+        },
+        {
+          "pid": 94865,
+          "allowed_cpus": [
+            5
+          ],
+          "stage_physical_overlap": []
+        },
+        {
+          "pid": 96955,
+          "allowed_cpus": [
+            5
+          ],
+          "stage_physical_overlap": []
+        },
+        {
+          "pid": 96956,
+          "allowed_cpus": [
+            5
+          ],
+          "stage_physical_overlap": []
+        }
+      ],
+      "overlap": false
+    },
+    "overlap": false,
+    "scope": "Workspace compute processes and research services; no research content; UI applications excluded"
+  }
+}
