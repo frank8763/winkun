@@ -1,0 +1,704 @@
+{
+  "state": "DISPOSABLE_TENSOR_QUALIFICATION_COMPLETE",
+  "source": "stage/experiments/t792_paired_noise/final_head_constraint.py",
+  "source_sha256": "74b09104f0fb7b9185495eed5ec530bc9b3b502e97f69841fb0ff109d972574a",
+  "epoch": 1796174898.3766594,
+  "isolation": {
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "phase_process_metadata_only": [
+      {
+        "pid": 20880,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 20882,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 23152,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24636,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24648,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24649,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 24650,
+        "allowed_cpus": [
+          0
+        ],
+        "stage_physical_overlap": []
+      }
+    ],
+    "overlap": false,
+    "seconds": 30.05735753099998,
+    "observations": 74,
+    "epoch": 1796174888.781799
+  },
+  "main": {
+    "state": "FINAL_HEAD_CONSTRAINT_PREFLIGHT",
+    "cases": [
+      {
+        "case": "original",
+        "checkpoint": {
+          "path": "stage/runs/t792_two_arm_replay_resumed/after_W.pt",
+          "bytes": 585683,
+          "mtime_ns": 1796102653836254896,
+          "sha256": "2b5c7886fdab57ddab6a384ca32d808e061250eed95d0deb3f5752a649c4f1ea",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "965b6e0a9b8d7c6841e344842ff45613dd35ac292254103bc759cfadc2d980b6",
+          "b236754066c7ea8bf9c5c131aa1bdff7947be77ba9fbf771e5c07cfce76ca1ad",
+          "d2214a1809e9a3f60b4c6cd18ec6360d7e3ad30de10ebf04054368bed8f34bab",
+          "cfd11dbd848888457a717b8d0b27fb09bcbf4211be7987672e4968df9d3b40c2"
+        ],
+        "before": {
+          "executed": [
+            0.915206253528595,
+            -0.34984272718429565
+          ],
+          "signed_progress": 0.00025801929958007544,
+          "target_distance": 0.0007880390480252755,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0005595901710323979,
+          "direction_sha256": "fb4652cfeaf4898fad435a448487fc80238b3fb098922abd83ca01f69e6dfe35",
+          "label": {
+            "executed": [
+              0.9150853753089905,
+              -0.3505915403366089
+            ],
+            "signed_progress": 0.0009674136878484384,
+            "target_distance": 7.467004436072882e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6"
+        },
+        "existing_final": {
+          "executed": [
+            0.915206253528595,
+            -0.3505915403366089
+          ],
+          "signed_progress": 0.00090715518807265,
+          "target_distance": 6.73654914907161e-05,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0005850206922851578,
+            "direction_sha256": "112795e79f6e789b1a081b0b9f7919c4425ff5557ccb1753595cf468b2aee97b",
+            "label": {
+              "executed": [
+                0.915206253528595,
+                -0.3506610691547394
+              ],
+              "signed_progress": 0.0009674287703321889,
+              "target_distance": 6.477815682785578e-05,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.915206253528595,
+              -0.3506610691547394
+            ],
+            "signed_progress": 0.0009674287703321889,
+            "target_distance": 6.477815682785578e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005736391476236676,
+          "steering_delta_l2": 0.0005850206922851578,
+          "policy_sha256": "1d6475388352b3f2e659bdbea9658dbe751c0a4be5279e19abc0811da356e3fb",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": 0.07338666733770097,
+          "C": 0.07341496198562306,
+          "D_existing": 0.07341256918503611
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": true,
+        "failure_reasons": []
+      },
+      {
+        "case": "fixed",
+        "checkpoint": {
+          "path": "stage/runs/t792_fixed_batch_gate/after_W_prime.pt",
+          "bytes": 585491,
+          "mtime_ns": 1796125342747086652,
+          "sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "3f128f208a757d27f6570422f52b9de439a71ae99bb8587fc4f6b979ccd891e6",
+          "c1a92309d95778cef1c82ac5ba8d01a4d9220ceab6fcc1cc11c2c107dbe28a82",
+          "cc7132315b519ec71114b01fc4a1c351f7b785d80beb3ca349ac47229deb708a",
+          "ee00ffbdf504331dd7dac0086dd0613390a83525a8bd7c0857d81c2c1c76d6c2"
+        ],
+        "before": {
+          "executed": [
+            0.9152417778968811,
+            -0.34970623254776
+          ],
+          "signed_progress": 0.00012198485904026433,
+          "target_distance": 0.0009270744238503149,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0006668934316648328,
+          "direction_sha256": "355dd22c8af10a740435c6e4061554a2066593a81f08415f1f7a6c56e32d523d",
+          "label": {
+            "executed": [
+              0.915097713470459,
+              -0.35059866309165955
+            ],
+            "signed_progress": 0.0009674376611754224,
+            "target_distance": 6.0423530643601055e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "aaacdfbe8f401f588ba4f6677772e6eec368269b17c8e5f2c5ad60dc3e46b12a"
+        },
+        "existing_final": {
+          "executed": [
+            0.9152417778968811,
+            -0.35059866309165955
+          ],
+          "signed_progress": 0.0008956207016300177,
+          "target_distance": 9.648718081264822e-05,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0006971775188081051,
+            "direction_sha256": "75e15476fa9d5e8c3628903a57db648856043a4608206e9da50ce94983c53386",
+            "label": {
+              "executed": [
+                0.9152417778968811,
+                -0.35068148374557495
+              ],
+              "signed_progress": 0.0009674167946858509,
+              "target_distance": 0.00010575053741181543,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.9152417778968811,
+              -0.35068148374557495
+            ],
+            "signed_progress": 0.0009674167946858509,
+            "target_distance": 0.00010575053741181543,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005817493663849762,
+          "steering_delta_l2": 0.0006971775188081051,
+          "policy_sha256": "ec3ac2562b2eacdad61a52067da4c83169012ac9b6f1d1b0f90f4af79aa189dd",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": 0.07133882774944367,
+          "C": 0.0713014176265363,
+          "D_existing": 0.07130460630570092
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": false,
+        "failure_reasons": [
+          "PPO_PROXY_BELOW_W"
+        ]
+      },
+      {
+        "case": "fresh",
+        "checkpoint": {
+          "path": "stage/runs/t792_fresh_retention_batch/batch_3/after_W.pt",
+          "bytes": 585491,
+          "mtime_ns": 1796173903804854248,
+          "sha256": "728aae7699cc5d3902eaef40a9876093382bf24221bc2a6f6152a61c039a06ad",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "a61b6e81840e490c8cc5e905b3026edc36f95e7341deb67f394a1fae31aafe94",
+          "6ccad3542e119f21acb2e605016684f9918e188b388153d6848a3cff4f813197",
+          "0c9b6db21dfd8d0c401857a03b65bedd7ae8ba3c8091df0fc4fd52a43f34ef4e",
+          "9e0876c6f795fba2a0595408dbef8a5611f0418cc1b80831b1ba0ff4a5254fe1"
+        ],
+        "before": {
+          "executed": [
+            0.9154228568077087,
+            -0.3495399057865143
+          ],
+          "signed_progress": -0.00011247043387634295,
+          "target_distance": 0.0011224990032235726,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0008518796154796398,
+          "direction_sha256": "ef62422a51f299da8b6b78820cca1637577a74c53613006bd27527ec7cd781f5",
+          "label": {
+            "executed": [
+              0.9152390956878662,
+              -0.3506799638271332
+            ],
+            "signed_progress": 0.0009674362950483333,
+            "target_distance": 0.00010266768135612867,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "b6433e9cfa4680ef3f3bd5f49cbf38d91cb54ffccdfa72990b761314c547c4c9"
+        },
+        "existing_final": {
+          "executed": [
+            0.9154228568077087,
+            -0.3506799638271332
+          ],
+          "signed_progress": 0.0008758303015528916,
+          "target_distance": 0.0002775148798681711,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0008905071180943772,
+            "direction_sha256": "f41e20d961ef435fd5848e139bffa0934d2266688d194a83f10ea0af4e665133",
+            "label": {
+              "executed": [
+                0.9154228568077087,
+                -0.35078561305999756
+              ],
+              "signed_progress": 0.00096741617772523,
+              "target_distance": 0.00031463444308537665,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.9154228568077087,
+              -0.35078561305999756
+            ],
+            "signed_progress": 0.00096741617772523,
+            "target_distance": 0.00031463444308537665,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005813237616864303,
+          "steering_delta_l2": 0.0008905071180943772,
+          "policy_sha256": "9817dc4126fb0cc1ac7cbaa2133e47e5ae312ff1fd4b1a893aa2e609a41db2b3",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": -0.05548392894937172,
+          "C": -0.0555959345044542,
+          "D_existing": -0.055586551397913145
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": false,
+        "failure_reasons": [
+          "PPO_PROXY_BELOW_W"
+        ]
+      }
+    ],
+    "audit": false,
+    "native": 0,
+    "physics": 0,
+    "optimizer_steps": 0,
+    "persisted_candidates": 0,
+    "elapsed_s": 5.499262972999986,
+    "cold_wall_s": 6.097830099000021
+  },
+  "independent": {
+    "state": "FINAL_HEAD_CONSTRAINT_PREFLIGHT",
+    "cases": [
+      {
+        "case": "original",
+        "checkpoint": {
+          "path": "stage/runs/t792_two_arm_replay_resumed/after_W.pt",
+          "bytes": 585683,
+          "mtime_ns": 1796102653836254896,
+          "sha256": "2b5c7886fdab57ddab6a384ca32d808e061250eed95d0deb3f5752a649c4f1ea",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "965b6e0a9b8d7c6841e344842ff45613dd35ac292254103bc759cfadc2d980b6",
+          "b236754066c7ea8bf9c5c131aa1bdff7947be77ba9fbf771e5c07cfce76ca1ad",
+          "d2214a1809e9a3f60b4c6cd18ec6360d7e3ad30de10ebf04054368bed8f34bab",
+          "cfd11dbd848888457a717b8d0b27fb09bcbf4211be7987672e4968df9d3b40c2"
+        ],
+        "before": {
+          "executed": [
+            0.915206253528595,
+            -0.34984272718429565
+          ],
+          "signed_progress": 0.00025801929958007544,
+          "target_distance": 0.0007880390480252755,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0005595901710323979,
+          "direction_sha256": "fb4652cfeaf4898fad435a448487fc80238b3fb098922abd83ca01f69e6dfe35",
+          "label": {
+            "executed": [
+              0.9150853753089905,
+              -0.3505915403366089
+            ],
+            "signed_progress": 0.0009674136878484384,
+            "target_distance": 7.467004436072882e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "aa0b5932cea0a67fc149cc4d6b405e4929a490b620825279e882c76033d19fd6"
+        },
+        "existing_final": {
+          "executed": [
+            0.915206253528595,
+            -0.3505915403366089
+          ],
+          "signed_progress": 0.00090715518807265,
+          "target_distance": 6.73654914907161e-05,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0005850206922851578,
+            "direction_sha256": "112795e79f6e789b1a081b0b9f7919c4425ff5557ccb1753595cf468b2aee97b",
+            "label": {
+              "executed": [
+                0.915206253528595,
+                -0.3506610691547394
+              ],
+              "signed_progress": 0.0009674287703321889,
+              "target_distance": 6.477815682785578e-05,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.915206253528595,
+              -0.3506610691547394
+            ],
+            "signed_progress": 0.0009674287703321889,
+            "target_distance": 6.477815682785578e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005736391476236676,
+          "steering_delta_l2": 0.0005850206922851578,
+          "policy_sha256": "1d6475388352b3f2e659bdbea9658dbe751c0a4be5279e19abc0811da356e3fb",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": 0.07338666733770097,
+          "C": 0.07341496198562306,
+          "D_existing": 0.07341256918503611
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": true,
+        "failure_reasons": []
+      },
+      {
+        "case": "fixed",
+        "checkpoint": {
+          "path": "stage/runs/t792_fixed_batch_gate/after_W_prime.pt",
+          "bytes": 585491,
+          "mtime_ns": 1796125342747086652,
+          "sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "3f128f208a757d27f6570422f52b9de439a71ae99bb8587fc4f6b979ccd891e6",
+          "c1a92309d95778cef1c82ac5ba8d01a4d9220ceab6fcc1cc11c2c107dbe28a82",
+          "cc7132315b519ec71114b01fc4a1c351f7b785d80beb3ca349ac47229deb708a",
+          "ee00ffbdf504331dd7dac0086dd0613390a83525a8bd7c0857d81c2c1c76d6c2"
+        ],
+        "before": {
+          "executed": [
+            0.9152417778968811,
+            -0.34970623254776
+          ],
+          "signed_progress": 0.00012198485904026433,
+          "target_distance": 0.0009270744238503149,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0006668934316648328,
+          "direction_sha256": "355dd22c8af10a740435c6e4061554a2066593a81f08415f1f7a6c56e32d523d",
+          "label": {
+            "executed": [
+              0.915097713470459,
+              -0.35059866309165955
+            ],
+            "signed_progress": 0.0009674376611754224,
+            "target_distance": 6.0423530643601055e-05,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "aaacdfbe8f401f588ba4f6677772e6eec368269b17c8e5f2c5ad60dc3e46b12a"
+        },
+        "existing_final": {
+          "executed": [
+            0.9152417778968811,
+            -0.35059866309165955
+          ],
+          "signed_progress": 0.0008956207016300177,
+          "target_distance": 9.648718081264822e-05,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0006971775188081051,
+            "direction_sha256": "75e15476fa9d5e8c3628903a57db648856043a4608206e9da50ce94983c53386",
+            "label": {
+              "executed": [
+                0.9152417778968811,
+                -0.35068148374557495
+              ],
+              "signed_progress": 0.0009674167946858509,
+              "target_distance": 0.00010575053741181543,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.9152417778968811,
+              -0.35068148374557495
+            ],
+            "signed_progress": 0.0009674167946858509,
+            "target_distance": 0.00010575053741181543,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005817493663849762,
+          "steering_delta_l2": 0.0006971775188081051,
+          "policy_sha256": "ec3ac2562b2eacdad61a52067da4c83169012ac9b6f1d1b0f90f4af79aa189dd",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": 0.07133882774944367,
+          "C": 0.0713014176265363,
+          "D_existing": 0.07130460630570092
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": false,
+        "failure_reasons": [
+          "PPO_PROXY_BELOW_W"
+        ]
+      },
+      {
+        "case": "fresh",
+        "checkpoint": {
+          "path": "stage/runs/t792_fresh_retention_batch/batch_3/after_W.pt",
+          "bytes": 585491,
+          "mtime_ns": 1796173903804854248,
+          "sha256": "728aae7699cc5d3902eaef40a9876093382bf24221bc2a6f6152a61c039a06ad",
+          "prior_verified": false
+        },
+        "shared_record_sha256": [
+          "a61b6e81840e490c8cc5e905b3026edc36f95e7341deb67f394a1fae31aafe94",
+          "6ccad3542e119f21acb2e605016684f9918e188b388153d6848a3cff4f813197",
+          "0c9b6db21dfd8d0c401857a03b65bedd7ae8ba3c8091df0fc4fd52a43f34ef4e",
+          "9e0876c6f795fba2a0595408dbef8a5611f0418cc1b80831b1ba0ff4a5254fe1"
+        ],
+        "before": {
+          "executed": [
+            0.9154228568077087,
+            -0.3495399057865143
+          ],
+          "signed_progress": -0.00011247043387634295,
+          "target_distance": 0.0011224990032235726,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "existing_rule": {
+          "state": "ENDPOINT_REACHED",
+          "distance": 0.0008518796154796398,
+          "direction_sha256": "ef62422a51f299da8b6b78820cca1637577a74c53613006bd27527ec7cd781f5",
+          "label": {
+            "executed": [
+              0.9152390956878662,
+              -0.3506799638271332
+            ],
+            "signed_progress": 0.0009674362950483333,
+            "target_distance": 0.00010266768135612867,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "steer_changed_holds": 25,
+          "steering_command_changed_at_label": true,
+          "policy_sha256": "b6433e9cfa4680ef3f3bd5f49cbf38d91cb54ffccdfa72990b761314c547c4c9"
+        },
+        "existing_final": {
+          "executed": [
+            0.9154228568077087,
+            -0.3506799638271332
+          ],
+          "signed_progress": 0.0008758303015528916,
+          "target_distance": 0.0002775148798681711,
+          "endpoint_reached": false,
+          "target_progress": 0.0009674132802137425
+        },
+        "final_head": {
+          "rule": {
+            "state": "ENDPOINT_REACHED",
+            "distance": 0.0008905071180943772,
+            "direction_sha256": "f41e20d961ef435fd5848e139bffa0934d2266688d194a83f10ea0af4e665133",
+            "label": {
+              "executed": [
+                0.9154228568077087,
+                -0.35078561305999756
+              ],
+              "signed_progress": 0.00096741617772523,
+              "target_distance": 0.00031463444308537665,
+              "endpoint_reached": true,
+              "target_progress": 0.0009674132802137425
+            }
+          },
+          "final_readout": {
+            "executed": [
+              0.9154228568077087,
+              -0.35078561305999756
+            ],
+            "signed_progress": 0.00096741617772523,
+            "target_distance": 0.00031463444308537665,
+            "endpoint_reached": true,
+            "target_progress": 0.0009674132802137425
+          },
+          "radius": 0.005813237616864303,
+          "steering_delta_l2": 0.0008905071180943772,
+          "policy_sha256": "9817dc4126fb0cc1ac7cbaa2133e47e5ae312ff1fd4b1a893aa2e609a41db2b3",
+          "drive_parameters_bitwise": true,
+          "backbone_bitwise": true
+        },
+        "ppo_scores": {
+          "W": -0.05548392894937172,
+          "C": -0.0555959345044542,
+          "D_existing": -0.055586551397913145
+        },
+        "changed_steer": {
+          "W": 0,
+          "C": 25,
+          "D_existing": 25
+        },
+        "changed_at_label": true,
+        "numerical_gate": false,
+        "failure_reasons": [
+          "PPO_PROXY_BELOW_W"
+        ]
+      }
+    ],
+    "audit": true,
+    "native": 0,
+    "physics": 0,
+    "optimizer_steps": 0,
+    "persisted_candidates": 0,
+    "elapsed_s": 2.845880821999799,
+    "cold_wall_s": 3.4964139069998055
+  },
+  "independent_results_exact": true,
+  "native": 0,
+  "physics": 0,
+  "formal_optimizer_steps": 0,
+  "persisted_candidates": 0
+}
