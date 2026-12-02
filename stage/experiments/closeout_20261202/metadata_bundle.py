@@ -16,7 +16,7 @@ def main():
     catalog=json.loads(gzip.decompress(A.CATALOG.read_bytes()))
     paths=set(catalog['receipt_paths'])
     paths.update(str(p) for p in A.DOC.rglob('*') if p.is_file()
-                 and p.suffix not in ('.log','.writing')
+                 and p.suffix != '.writing'
                  and p.name not in ('METADATA_REMOTE_RECEIPT.json',))
     paths.update(str(p) for p in Path(__file__).parent.glob('*.py'))
     paths.add('stage/docs/RESEARCH_STATUS.md')
