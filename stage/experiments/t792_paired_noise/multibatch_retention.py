@@ -21,6 +21,8 @@ from third_batch_archive_audit import check_recorded_gradients
 
 P, E, panel, runner, parent = original.P, original.E, original.panel, original.runner, original.Parent
 ENTRY = Path(__file__).resolve()
+ENGINE = ENTRY
+EXTRA_SOURCE = ()
 PLAN = panel.BASE / 'MULTIBATCH_RETENTION_PROTOCOL.md'
 LOCK = panel.BASE / 'MULTIBATCH_RETENTION_LOCK.json'
 DOC = panel.BASE / 'multibatch_retention'
@@ -31,6 +33,7 @@ COST = SPEC['budget']['per_batch']
 OWN = SPEC['budget']['one_batch']['own_bytes']
 ADMISSION = SPEC['budget']['admission_base_bytes'] + 83 * 2**20
 PREFIX = 'stage-t792-multibatch'
+EVIDENCE_PREFIX = 't792-multibatch-retention'
 SUPERVISOR = PREFIX + '-supervisor.service'
 OLD, NEW = tuple(SPEC['old_eval_order']), tuple(SPEC['new_eval_order'])
 NAMES = OLD + NEW
@@ -70,14 +73,14 @@ def locked_inputs():
     assert sha(PLAN) == 'd14dc2ee6afb7ff221b37947fed18545125d213c0ecc6a2cc0d2df98a7b18161'
     train = ('t502_field_sector0_offset1', 't502_field_sector7_offset2')
     schedule = []
-    for index, batch in enumerate(BATCHES):
+    for index, batch in enumerate(SPEC['batches']):
         assert batch['id'] == f'batch_{index+1}'
         assert batch['arm_eval_order'] == (['W', 'U', 'S', 'D'] if index == 0 else ['W', 'U', 'D', 'S'])
         rows = [(task, 2026120201 + 4*index + i) for i, task in
                 enumerate((train[0], train[0], train[1], train[1]))]
         assert batch['rollouts'] == [list(row) for row in rows]
         schedule.extend(rows)
-    assert len(BATCHES) == 2 and len({seed for _, seed in schedule}) == 8
+    assert len(SPEC['batches']) == 2 and len({seed for _, seed in schedule}) == 8
     assert OLD == original.OLD and NEW == original.NEW
     assert set(SPEC['task_inputs']) == set(train + NAMES)
     assert not set(SPEC['task_inputs']).intersection(SPEC['excluded'])
@@ -103,17 +106,18 @@ def locked_inputs():
 
 
 def source_lock():
-    files = (ENTRY, PLAN, LOCK, Path(parent.__file__), Path(parent.Night.__file__))
+    files = (ENTRY, ENGINE, PLAN, LOCK, Path(parent.__file__), Path(parent.Night.__file__), *EXTRA_SOURCE)
     return {**panel.source_lock(), **{str(p.relative_to(P.ROOT)): sha(p) for p in files}}
 
 
 def storage():
     used = parent.Night.used(P.RUNS)
     own = parent.Night.used(OUT)
-    projected = used - own + 2*OWN
+    capacity = len(BATCHES)*OWN
+    projected = used - own + capacity
     free = shutil.disk_usage(P.RUNS).free
     margin = ADMISSION - projected - SPEC['budget']['margin_bytes']
-    assert own <= 2*OWN and all(parent.Night.used(OUT / b['id']) <= OWN for b in BATCHES)
+    assert own <= capacity and all(parent.Night.used(OUT / b['id']) <= OWN for b in BATCHES)
     assert margin > 0 and projected < panel.HARD and free > 40*2**30
     return dict(runs_bytes=used, own_bytes=own, projected_bytes=projected,
                 admission_remaining_after_margin=margin, filesystem_free=free)
@@ -436,6 +440,21 @@ def native(logic, folder, document, end):
         assert logic.Native.close()==os.getpid()
 
 
+def write_probe(record_path, recording, np):
+    fixture = {'kind': np.asarray('zero_physics_write_probe'), 'physics': np.asarray(0)}
+    receipt = recording.persist(record_path, fixture, limit=4096)
+    assert receipt['sha256'] == sha(record_path)
+    with np.load(record_path, allow_pickle=False) as restored:
+        assert all(np.array_equal(restored[key], value) for key, value in fixture.items())
+    try:
+        recording.persist(record_path, fixture, limit=4096)
+    except FileExistsError:
+        assert receipt['sha256'] == sha(record_path)
+    else:
+        raise AssertionError('Record writer allowed an overwrite')
+    return receipt
+
+
 def scientific(batch, mode, *, verify_route=False):
     folder = bind_scientific_output(batch)
     if verify_route:
@@ -457,6 +476,7 @@ def scientific(batch, mode, *, verify_route=False):
             storage()
             folder.mkdir(parents=True,exist_ok=False)
             try:
+                write_probe(folder/'ZERO_PHYSICS_WRITE_PROBE.npz', logic.recording, logic.np)
                 with native(logic,folder,DOC,end):
                     evaluate(logic,batch,jobs,chain,replay,end,folder,True)
                 storage()
@@ -620,7 +640,7 @@ def supervise():
          experiment_pass=all(row['verdict'] and row['verdict']['batch_pass'] for row in outcomes),
          independent_audit_all=all(row['audit_pass'] for row in outcomes),
          backup_all=all(row['backup_complete'] for row in outcomes)))
-    parent.publish('Publish two-batch retention experiment closure',PATHS)
+    parent.publish(f'Publish retention experiment closure for {PREFIX}',PATHS)
 
 
 def register():
@@ -661,7 +681,7 @@ def sync(batch):
     assert any(unit(batch,s) in group for s in ('sync','sync-recovery'))
     assert source_lock()==read(DOC/'SOURCE_LOCK.json')
     transport.C.DOC,transport.C.OUT = parent.DOC,parent.OUT
-    transport.C.IDENTIFIER = f't792-multibatch-retention-{batch["id"].replace("_","-")}'
+    transport.C.IDENTIFIER = f'{EVIDENCE_PREFIX}-{batch["id"].replace("_","-")}'
     def guard(units):
         parent.Resources.require_available()
         parent.exited(units)
@@ -669,7 +689,7 @@ def sync(batch):
     transport.main()
 
 
-if __name__=='__main__':
+def dispatch():
     mode = sys.argv[1]
     if mode in ('preflight','register','supervise'):
         {'preflight':preflight,'register':register,'supervise':supervise}[mode]()
@@ -685,3 +705,7 @@ if __name__=='__main__':
             sync(batch)
         else:
             scientific(batch,mode)
+
+
+if __name__=='__main__':
+    dispatch()
