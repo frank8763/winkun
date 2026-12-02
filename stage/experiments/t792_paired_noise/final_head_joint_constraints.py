@@ -26,7 +26,27 @@ def minimum_norm_halfplanes(np, jacobian, rhs):
     return min(feasible,key=lambda x:float(x @ x))
 
 
-def solve(logic, weighted, behavior, groups, label, nominal, audit):
+def nominal_control(logic, weighted, nominal, distance):
+    L, torch = logic.L, logic.L.torch
+    control = engine.as_actor(L,L.adapters(weighted))
+    if distance == 0:
+        return control,0.
+    control.steer_adapter.requires_grad_(True)
+    parameters = tuple(control.steer_adapter.parameters())
+    origin = torch.nn.utils.parameters_to_vector(parameters).detach().clone()
+    imitation = (L.M.location(control,nominal).clamp(-1,1)-nominal['target']).square().mean()/.2**2
+    gradient = -torch.cat([g.detach().flatten() for g in torch.autograd.grad(imitation,parameters)])
+    assert float(gradient.norm()) > 0
+    engine.panel.margin.copy_vector(torch,parameters,origin+distance*gradient/gradient.norm())
+    control.requires_grad_(False)
+    control = engine.as_actor(L,L.adapters(control))
+    actual = torch.nn.utils.parameters_to_vector(control.steer_adapter.parameters()).detach()-origin
+    relative = abs(float(actual.norm())-distance)/distance
+    assert relative <= 1e-8
+    return control,relative
+
+
+def solve(logic, weighted, behavior, groups, label, nominal, audit, *, return_policies=False):
 
     L, torch, np = logic.L, logic.L.torch, logic.np
     margin = engine.panel.margin
@@ -123,23 +143,14 @@ def solve(logic, weighted, behavior, groups, label, nominal, audit):
     changed_at_label = bool(commands[0][cut,1]!=commands[1][cut,1])
     gate = (status == 'FINITE_CONSTRAINTS_SATISFIED' and readout['endpoint_reached'] and changed_at_label
             and score >= score_before and float(delta.norm()) <= radius+1e-12)
-    control = engine.as_actor(L,L.adapters(weighted))
-    control.steer_adapter.requires_grad_(True)
-    control_parameters = tuple(control.steer_adapter.parameters())
-    imitation = (L.M.location(control,nominal).clamp(-1,1)-nominal['target']).square().mean()/.2**2
-    gradient = -torch.cat([g.detach().flatten() for g in torch.autograd.grad(imitation,control_parameters)])
-    assert float(gradient.norm()) > 0
-    margin.copy_vector(torch,control_parameters,origin+delta.norm()*gradient/gradient.norm())
-    control.requires_grad_(False)
-    control = engine.as_actor(L,L.adapters(control))
+    control,relative_norm_error = nominal_control(logic,weighted,nominal,float(delta.norm()))
     control_delta = torch.nn.utils.parameters_to_vector(control.steer_adapter.parameters()).detach()-origin
-    relative_norm_error = abs(float(control_delta.norm())-float(delta.norm()))/float(delta.norm())
     control_commands = margin.projection.single_row_commands(logic,control,states,innovations).numpy()
     assert logic.same(commands[0][:,0],control_commands[:,0])
     assert relative_norm_error <= 1e-8
     control_changed = int((commands[0][:,1]!=control_commands[:,1]).sum())
     assert control_changed and control.phash()!=final.phash()
-    return dict(solver_success=status == 'FINITE_CONSTRAINTS_SATISFIED',solver_status=status,
+    result = dict(solver_success=status == 'FINITE_CONSTRAINTS_SATISFIED',solver_status=status,
                 iterations=len(trace),trace=trace,evaluations=len(cached),
                 initial_ppo_constraint_active=active,command_ppo_gradient_cosine=float(a @ p/(a.norm()*p.norm())),
                 normalized_coordinates=x.tolist(),final_command=readout,
@@ -152,6 +163,7 @@ def solve(logic, weighted, behavior, groups, label, nominal, audit):
                     relative_norm_error=relative_norm_error,changed_steer=control_changed,
                     command=margin.commands(logic,control,label),
                     ppo_score=margin.projection.ppo_objective(L,control,groups)))
+    return (final,control,result) if return_policies else result
 
 
 def main(audit):
