@@ -35,7 +35,9 @@ def action(mode):
     tag = "preflight" if mode == "revalidate" else mode
     unit = f"stage-cfs-completion-{tag}.service"
     old = show(unit)
-    assert old["MainPID"] == "0" and old["ActiveState"] == "inactive", old
+    assert old["MainPID"] == "0" and old["ActiveState"] in ("inactive", "failed"), old
+    if old["ActiveState"] == "failed":
+        subprocess.run(["systemctl", "--user", "reset-failed", unit], check=True)
     stamp = time.time_ns()
     launch_path = DOC / f"SERVICE_{mode.upper()}_LAUNCH_{stamp}.json"
     seconds = LIMITS[mode]
