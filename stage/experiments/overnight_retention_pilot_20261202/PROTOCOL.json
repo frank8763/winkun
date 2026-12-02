@@ -21,10 +21,13 @@
   },
   "design": {
     "seeds": [0, 1],
-    "training_starts_per_seed": 2,
+    "training_starts_per_seed": {
+      "old_probe": 1,
+      "recent_probe": 1
+    },
     "heldout_acceptance_starts_per_seed": 1,
     "native_upper_bound": 18,
-    "native_formula": "3 arms * 2 seeds * (2 training starts + 1 heldout acceptance start)",
+    "native_formula": "3 arms * 2 seeds * (1 old probe + 1 recent probe + 1 heldout probe)",
     "heldout_labels_allowed": false,
     "task_selection": "freeze once before updates, stratified by failure cause, never changed after observing outcomes",
     "task_manifest": "created and SHA-locked by preflight; no task IDs are accepted from an outcome-dependent selector"

@@ -19,8 +19,8 @@ The only intended arm difference is which old histories enter the fixed-size
 replay store. The post-Adam action check is shared by all arms so it cannot be
 mistaken for evidence that consequence memory alone is superior.
 
-Each seed has two pre-registered training starts and one held-out acceptance
-start. The task IDs and their SHA256 contracts must be frozen by preflight
+Each seed has one old-task training probe, one recent-task training probe, and
+one held-out acceptance probe. The task IDs and their SHA256 contracts must be frozen by preflight
 before any PPO update; the held-out start can never generate a label or replay
 entry. `dev_task6_00` and all derivatives remain sealed, and `dev_task6_23` is
 excluded.
