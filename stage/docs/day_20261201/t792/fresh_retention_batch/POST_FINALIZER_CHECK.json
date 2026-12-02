@@ -1,0 +1,173 @@
+{
+  "state": "VERIFIED_COMPLETE_SINGLE_BATCH",
+  "epoch": 1796174294.0065494,
+  "units": {
+    "stage-t792-fresh-retention-supervisor.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-t792-fresh-retention-supervisor.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-t792-fresh-retention-batch-3-main.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-t792-fresh-retention-batch-3-main.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-t792-fresh-retention-batch-3-audit.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-t792-fresh-retention-batch-3-audit.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-t792-fresh-retention-batch-3-sync.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-t792-fresh-retention-batch-3-sync.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    },
+    "stage-t792-fresh-retention-batch-3-sync-recovery.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ExecMainExitTimestampMonotonic": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "Id": "stage-t792-fresh-retention-batch-3-sync-recovery.service",
+      "ActiveState": "inactive",
+      "InvocationID": ""
+    }
+  },
+  "source_lock_exact": true,
+  "audit_pass": true,
+  "actor_independent_backward_bitwise": false,
+  "saved_gradient_adam_replay_bitwise": true,
+  "verdict": {
+    "old_losses": {
+      "W": [],
+      "U": [],
+      "S": [],
+      "D": []
+    },
+    "new_safe": {
+      "W": 2,
+      "U": 2,
+      "S": 1,
+      "D": 2
+    },
+    "D_fewer_losses": {
+      "W": 0,
+      "S": 0,
+      "U": 0
+    },
+    "W_informative": false,
+    "batch_pass": false,
+    "D_strict_subset_of_U": false
+  },
+  "native": 20,
+  "physics": 436355,
+  "commands": 28,
+  "formal_updates": {
+    "actor": 8,
+    "value": 16
+  },
+  "actual_unit_s": {
+    "main": 262.748781,
+    "audit": 7.589827,
+    "sync": 103.058639
+  },
+  "backup": {
+    "state": "FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED",
+    "paths": 38,
+    "bytes": 8794471,
+    "index": {
+      "state": "FULL_REMOTE_INDEX_READBACK_VERIFIED",
+      "url": "https://github.com/frank8763/winkun/releases/download/stage-t792-fresh-retention-2026-12-02-batch-3-unattended-2026-11-30/restore-metadata-ba05f79b7b4ad516.tar.gz",
+      "bytes": 4539,
+      "sha256": "ba05f79b7b4ad5162b8567a4d66617c84ee972da93861810cbb8af7ac9ab081c",
+      "epoch": 1796174199.2160747
+    },
+    "release": "https://github.com/frank8763/winkun/releases/tag/stage-t792-fresh-retention-2026-12-02-batch-3-unattended-2026-11-30",
+    "originals_deleted": 0
+  },
+  "local_member_hashes_after_readback_exact": true,
+  "storage": {
+    "runs_bytes": 10651872804,
+    "own_bytes": 8794471,
+    "projected_bytes": 10658348221,
+    "admission_remaining_after_margin": 217103,
+    "filesystem_free": 155771416576
+  },
+  "phase_resources_metadata": {
+    "stage_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "phase_process_metadata_only": [
+      {
+        "pid": 20880,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 20882,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 21679,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 22084,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      },
+      {
+        "pid": 22222,
+        "allowed_cpus": [
+          5
+        ],
+        "stage_physical_overlap": []
+      }
+    ],
+    "overlap": false
+  },
+  "heldout_used": false,
+  "originals_deleted": 0
+}
