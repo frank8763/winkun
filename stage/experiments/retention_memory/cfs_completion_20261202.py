@@ -330,6 +330,9 @@ def register():
 def run_mode(mode):
     stop = float(os.environ.get("STAGE_ACTION_STOP", time.time() + 180))
     DOC.mkdir(parents=True, exist_ok=True)
+    save(DOC / f"ACTUAL_{mode.upper()}_LAUNCH.json",
+         dict(unit=UNITS.get(mode), mode=mode, launch_epoch=time.time(),
+              launch_monotonic=time.monotonic(), identity=identity()))
     if mode == "register":
         register()
     elif mode == "preflight":
