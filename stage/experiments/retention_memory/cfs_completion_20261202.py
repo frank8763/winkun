@@ -82,6 +82,7 @@ def source_files():
         T792 / "contract.py",
         ROOT / "stage/experiments/retention_memory/resource_isolation.py",
         ROOT / "stage/experiments/retention_memory/resource_isolation_evidence.py",
+        ROOT / "stage/experiments/retention_memory/frozen_native_setup.py",
         ROOT / "run_stage.sh",
         LOCK,
         PRIOR / "F.pt",
@@ -172,6 +173,35 @@ def fresh_logic():
     return logic
 
 
+def revalidate():
+    """Recheck the frozen contract without touching the native simulator."""
+    start = time.monotonic()
+    check_source_lock()
+    logic = fresh_logic()
+    check = ENGINE.runner.confirm_threads
+    check()
+    jobs, actors, candidates = jobs_and_actors(logic)
+    import tempfile
+    with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="cfs-completion-preflight-") as folder:
+        path = Path(folder) / "write_probe.npz"
+        fixture = {"fixture": logic.np.asarray([0], dtype="i8"),
+                   "record_origin": logic.np.asarray("ZERO_PHYSICS_REVALIDATION")}
+        receipt = logic.recording.persist(path, fixture, limit=4096)
+        size = path.stat().st_size
+        assert logic.same(logic.load(path)["fixture"], fixture["fixture"])
+        try:
+            logic.recording.persist(path, fixture, limit=4096)
+        except FileExistsError:
+            pass
+        else:
+            raise AssertionError("exclusive write guard failed")
+    evidence = dict(state="PASS", native=0, physics=0, optimizer=0,
+        candidates=candidates, tasks=list(jobs["tasks"]), source_lock_current=True,
+        write_probe=receipt, write_probe_bytes=size, identity=identity(),
+        storage=storage(), elapsed_s=time.monotonic() - start)
+    save(DOC / f"PREFLIGHT_REVALIDATION_{time.time_ns()}.json", evidence)
+
+
 def check_deadline(stop):
     if time.time() >= stop:
         raise TimeoutError("fixed completion action deadline")
@@ -209,7 +239,7 @@ def isolation():
         value = IsolationEvidence.require_available(DOC, context="completion admission")
         checks.append(value)
         time.sleep(1)
-    save(DOC / "ISOLATION.json", dict(state="PASS", required_seconds=30,
+    save(DOC / f"ISOLATION_{time.time_ns()}.json", dict(state="PASS", required_seconds=30,
         elapsed_s=time.monotonic() - start, completed_epoch=time.time(), checks=checks))
 
 
@@ -217,7 +247,9 @@ def main_action(stop):
     start = time.monotonic()
     assert read(DOC / "PREFLIGHT.json")["state"] == "PASS"
     check_source_lock()
-    isolation_state = read(DOC / "ISOLATION.json")
+    isolation_files = sorted(DOC.glob("ISOLATION_*.json"))
+    assert isolation_files
+    isolation_state = read(isolation_files[-1])
     assert isolation_state["state"] == "PASS"
     assert time.time() - isolation_state["completed_epoch"] < 60
     logic = fresh_logic()
@@ -232,11 +264,14 @@ def main_action(stop):
     resets = []
     rows = []
     try:
+        import frozen_native_setup
+        native_configuration = frozen_native_setup.install(logic)
+        save(OUT / "NATIVE_CONFIGURATION.json", native_configuration)
         logic.Native.start(0, stop)
         started = True
         check(narrow=True)
         save(OUT / "worker_identity.json", dict(identity(), actual_pid=os.getpid()))
-        save(OUT / "NATIVE_CONFIGURATION.json", dict(stage_cpus=sorted(os.sched_getaffinity(0)),
+        save(OUT / "POLICY_IDENTITIES.json", dict(stage_cpus=sorted(os.sched_getaffinity(0)),
             policy_hashes={arm: actors[arm].phash() for arm in actors}))
         save(OUT / "command_01.json", dict(command="Native.start", epoch=time.time()))
         calls += 1
@@ -330,11 +365,13 @@ def register():
 def run_mode(mode):
     stop = float(os.environ.get("STAGE_ACTION_STOP", time.time() + 180))
     DOC.mkdir(parents=True, exist_ok=True)
-    save(DOC / f"ACTUAL_{mode.upper()}_LAUNCH.json",
+    save(DOC / f"ACTUAL_{mode.upper()}_LAUNCH_{time.time_ns()}.json",
          dict(unit=UNITS.get(mode), mode=mode, launch_epoch=time.time(),
               launch_monotonic=time.monotonic(), identity=identity()))
     if mode == "register":
         register()
+    elif mode == "revalidate":
+        revalidate()
     elif mode == "preflight":
         preflight()
     elif mode == "isolation":
