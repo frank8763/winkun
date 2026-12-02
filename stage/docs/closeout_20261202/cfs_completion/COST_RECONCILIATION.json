@@ -1,0 +1,31 @@
+{
+  "state": "FINAL_RECONCILIATION",
+  "complete_native_sessions": 5,
+  "attempted_native_sessions": 6,
+  "zero_physics_engineering_abort": 1,
+  "physics_steps": 89187,
+  "worker_commands": 11,
+  "actor_updates": 0,
+  "value_updates": 0,
+  "optimizer_updates": 0,
+  "service_elapsed_seconds": {
+    "revalidate": 3.033373,
+    "isolation": 30.879580,
+    "main": 67.614170,
+    "audit": 2.426495,
+    "backup_readback": 17.531017
+  },
+  "science_elapsed_seconds": 101.527123,
+  "audit_elapsed_seconds": 2.426495,
+  "backup_elapsed_seconds": 17.531017,
+  "backup_paths": 116,
+  "backup_source_bytes": 2240482,
+  "backup_asset_bytes": 1046279,
+  "restore_index_bytes": 24446,
+  "originals_deleted": 0,
+  "failed_attempts_preserved": [
+    "main source-lock rejection before native",
+    "zero-physics native thread-affinity rejection before first reset"
+  ],
+  "interpretation": "The extra native attempt consumed no physics and produced no scientific record; it remains reported and archived rather than hidden in the successful five-session count."
+}

@@ -2231,3 +2231,4 @@ T165–T172阶段的327个原始输出已在[前一阶段Release](https://github
 T203/T204原始数据/失败/模型已Release核验备份：https://github.com/frank8763/winkun/releases/tag/stage-native-course-2026-10-31；本地逐成员哈希与远端附件SHA256/字节数相符，未完整读回远端二进制。临时包核验后删除；剩余全部runs 1000635409字节。
 
 T207已Release核验备份：https://github.com/frank8763/winkun/releases/tag/stage-parameter-pg-2026-10-31；本地逐成员哈希/远端SHA256及大小一致，未完整读回远端二进制；临时包已删除。
+2026-12-02 C/F/S缺失对照已完成并收尾。重试主服务5/5完整安全到达：F补项1/1，S四项4/4，共89187物理步、11命令、0 Actor/Value/optimizer更新；首轮源锁与线程亲和性工程中断均0物理并保留。独立审计PASS，完整远端备份116路径/2240482B逐成员SHA与restore index读回PASS。合并前批后C、F、S均旧2/2和近期2/2，C相对W′的少忘优势未被F/S/D′对照支持；近期2/2属于父模型已有能力保持。下一通宵只保留预注册三臂新训练侧遗忘探针草案，未启动、无自动排期；dev_task6_00及衍生封存、dev_task6_23排除。
