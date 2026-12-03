@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 330, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 322, in main
+    native_setup_preflight(); return
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 286, in native_setup_preflight
+    Native.start(0, end)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t786_ppo_retention_baseline/t786_native.py", line 26, in start
+    folder.mkdir()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/overnight_retention_pilot_20261202/native_setup_preflight/worker0'

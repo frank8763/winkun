@@ -40,7 +40,12 @@ def read(path):
 
 def digest(path):
     with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+        # Python versions used by the migrated Stage host may predate
+        # hashlib.file_digest; retain the same streaming semantics.
+        h = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            h.update(chunk)
+        return h.hexdigest()
 
 def save(path, data):
     path.parent.mkdir(exist_ok=True, parents=True)

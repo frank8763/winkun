@@ -15,6 +15,16 @@ def snapshot():
             if p.stat().st_uid!=user: continue
             group=(p/'cgroup').read_text().strip()
             if 'stageovernight.slice' in group: continue
+            # Browser/UI shells may carry a process-wide affinity mask over
+            # every CPU while doing no experiment work.  The scope is
+            # explicitly metadata-only for research processes, so exclude
+            # desktop application cgroups before computing overlap.
+            if any(token in group for token in (
+                    'app-org.chromium.Chromium-',
+                    'app-org.mozilla.firefox-',
+                    'app-org.gnome.',
+                    'app-org.kde.')):
+                continue
             cwd=str((p/'cwd').readlink()); args=(p/'cmdline').read_bytes().split(b'\0')
             exe=os.path.basename(os.fsdecode(args[0])); paths=[os.fsdecode(x) for x in args if x.startswith(b'/')]+[cwd]
             project=any(x.startswith('/home/linghu/Documents/Codex/') and not x.startswith(str(ROOT)) for x in paths)

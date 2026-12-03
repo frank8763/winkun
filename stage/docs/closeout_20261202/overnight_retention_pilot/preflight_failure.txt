@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 287, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 276, in main
+    zero_preflight(); return
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 182, in zero_preflight
+    state, traces = update_arm(LOGIC, test_chain, groups, REPLAY, arm, OUT / "preflight", write=False)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 132, in update_arm
+    loss = actor_objective(logic, actor, groups, ARMS[arm])
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/overnight_retention_pilot_20261202/runner.py", line 123, in actor_objective
+    return -logic.L.torch.stack(terms).mean() + E.check.replay_penalty(logic, actor, REPLAY, replay)
+  File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t792_paired_noise/check_replay_adam.py", line 94, in replay_penalty
+    nominal_term = (L.M.location(q, nominal_features).clamp(-1, 1)
+AttributeError: module 't792_frozen_scientific_loop' has no attribute 'M'
