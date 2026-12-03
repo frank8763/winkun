@@ -1,5 +1,5 @@
 {
-  "state": "REGISTERED_NOT_LAUNCHED",
+  "state": "COMPLETE",
   "experiment": "cfs_completion_20261203",
   "units": {
     "preflight": "stage-cfs-20261203-preflight.service",
@@ -8,11 +8,36 @@
     "audit": "stage-cfs-20261203-audit.service",
     "sync": "stage-cfs-20261203-sync.service"
   },
-  "actual_units_pending": true,
-  "native_launched": 0,
-  "physics": 0,
+  "actual_units_pending": false,
+  "native_launched": 5,
+  "physics": 89187,
   "optimizer": 0,
   "auth_sha256": "fdc0b5607720f69922be52c9c7289720b219e2c05987ad274f34ec3a1db1c9f5",
   "source_lock_sha256": "fb2b57499a49d57ae131a26145e5166f3964a360dabe80597b232d191e15b0bc",
-  "registered_epoch": 1796305867.54626
+  "registered_epoch": 1796305867.54626,
+  "audit": "PASS",
+  "backup": "FULL_MEMBER_SHA_READBACK_VERIFIED",
+  "actual_exit_status": {
+    "stage-cfs-20261203-preflight.service": {
+      "MainPID": 0,
+      "Result": "success"
+    },
+    "stage-cfs-20261203-isolation.service": {
+      "MainPID": 0,
+      "Result": "success"
+    },
+    "stage-cfs-20261203-main.service": {
+      "MainPID": 0,
+      "Result": "success"
+    },
+    "stage-cfs-20261203-audit.service": {
+      "MainPID": 0,
+      "Result": "success"
+    },
+    "stage-cfs-20261203-sync.service": {
+      "MainPID": 0,
+      "Result": "success"
+    }
+  },
+  "completed_epoch": 1796317719.047478
 }

@@ -1,0 +1,158 @@
+{
+  "state": "COMPLETE_NATIVE_AUDIT_BACKUP_VERIFIED",
+  "experiment": "cfs_completion_20261203",
+  "scope": "Fixed exposed C/F/S completion panel; no training updates and no held-out/sealed task access.",
+  "epoch": 1796317719.0469213,
+  "current_action": {
+    "native": 5,
+    "physics": 89187,
+    "commands": 11,
+    "optimizer": 0,
+    "actor_updates": 0,
+    "value_updates": 0,
+    "elapsed_s": 65.92600344699895,
+    "rows": [
+      {
+        "arm": "F",
+        "task": "t502_field_sector5_offset1",
+        "safe": true,
+        "collision": false,
+        "goal": true,
+        "timeout": false,
+        "boundary": false,
+        "physics": 16503,
+        "decisions": 166,
+        "raw_sha256": "4fda9c281836fb6fcdabecf5503d0bd45efb013c6dfb8318e4bfeb180c632eb1",
+        "policy_sha256": "37921f059b729d38a6ee1b6e81930805fddcf6729e821cb964b4a80dc67da749"
+      },
+      {
+        "arm": "S",
+        "task": "dev_task6_21",
+        "safe": true,
+        "collision": false,
+        "goal": true,
+        "timeout": false,
+        "boundary": false,
+        "physics": 19165,
+        "decisions": 192,
+        "raw_sha256": "4b40e311dc6d00a5cc3b05c9bec91a34e497b61bb174b20cc2725bd8d9a8d0b4",
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429"
+      },
+      {
+        "arm": "S",
+        "task": "hold_task6_06",
+        "safe": true,
+        "collision": false,
+        "goal": true,
+        "timeout": false,
+        "boundary": false,
+        "physics": 21039,
+        "decisions": 211,
+        "raw_sha256": "25fbebb904682be7a99c1e0969fb8a165ba3267af1598e1c069ea17b20bb3889",
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429"
+      },
+      {
+        "arm": "S",
+        "task": "t502_field_sector2_offset1",
+        "safe": true,
+        "collision": false,
+        "goal": true,
+        "timeout": false,
+        "boundary": false,
+        "physics": 15844,
+        "decisions": 159,
+        "raw_sha256": "9c95ea427534340941e998e7276dd003e37bdedb820177279bc2986753fe97b2",
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429"
+      },
+      {
+        "arm": "S",
+        "task": "t502_field_sector5_offset1",
+        "safe": true,
+        "collision": false,
+        "goal": true,
+        "timeout": false,
+        "boundary": false,
+        "physics": 16636,
+        "decisions": 167,
+        "raw_sha256": "258b45cc63761b0eb2f462865f97c8e30276349f92f3b8de5a6a174078a3ffee",
+        "policy_sha256": "a320f815ed0de7868ac7064e4f3d2708313394dcd04dabf03344a6e206497429"
+      }
+    ],
+    "audit": {
+      "state": "PASS",
+      "native": 0,
+      "physics": 89187,
+      "optimizer": 0,
+      "elapsed_s": 1.863501930001803,
+      "all_cases_complete": true,
+      "partials": []
+    },
+    "initialization_failures_preserved": 2,
+    "sealed_tasks_used": false
+  },
+  "combined_panel": {
+    "W_archived": {
+      "old_safe": "1/2",
+      "old_losses": 1,
+      "recent_safe": "2/2",
+      "source": "stage/docs/day_20261201/t792/fixed_batch_gate/RESULTS.json"
+    },
+    "C": {
+      "old_safe": "2/2",
+      "old_losses": 0,
+      "recent_safe": "2/2",
+      "source": "stage/docs/closeout_20261202/cfs_closed_loop/RESULTS.json"
+    },
+    "F": {
+      "old_safe": "2/2",
+      "old_losses": 0,
+      "recent_safe": "2/2",
+      "source": "prior audited 3 rows plus current completion row"
+    },
+    "S": {
+      "old_safe": "2/2",
+      "old_losses": 0,
+      "recent_safe": "2/2",
+      "source": "current completion rows"
+    },
+    "old_tasks": [
+      "dev_task6_21",
+      "hold_task6_06"
+    ],
+    "recent_tasks": [
+      "t502_field_sector2_offset1",
+      "t502_field_sector5_offset1"
+    ],
+    "held_out_excluded": [
+      "dev_task6_00",
+      "dev_task6_23"
+    ]
+  },
+  "verdict": {
+    "forgetting_signal": "W archived baseline has one old-task loss; C, F, and S have zero losses on this fixed exposed batch.",
+    "method_comparison": "C/F/S tie at 2/2 old and 2/2 recent in the measured panel; this completion does not establish that C, F, or S is superior to the others.",
+    "new_task_claim": "No new task learning claim; recent tasks were already represented by the parent checkpoint and were evaluated only for retention.",
+    "generalization": "Not tested; no claim beyond the fixed exposed panel.",
+    "primary_claim": "Completion closes the missing F and S measurements and confirms retention on the selected 2-old/2-recent panel for all three constrained candidates.",
+    "limitations": [
+      "small fixed panel",
+      "W is archived rather than rerun in this action",
+      "no held-out generalization",
+      "no optimizer or policy update in this action"
+    ]
+  },
+  "backup": {
+    "state": "FULL_MEMBER_SHA_READBACK_VERIFIED",
+    "tag": "stage-cfs-completion-2026-12-03",
+    "receipt_path": "stage/docs/closeout_20261203/cfs_completion/BACKUP_REMOTE_RECEIPT_20261203.json",
+    "restore_index_path": "stage/docs/closeout_20261203/cfs_completion/BACKUP_RESTORE_INDEX_20261203.json",
+    "readback_receipt_path": "stage/docs/closeout_20261203/cfs_completion/BACKUP_READBACK_RECEIPT_20261203.json",
+    "originals_deleted": 0
+  },
+  "source_lock": "stage/docs/closeout_20261203/cfs_completion/SOURCE_LOCK.json",
+  "exclusions": [
+    "dev_task6_00 and derivatives",
+    "dev_task6_23"
+  ],
+  "backup_note": "The canonical receipt and restore index are content-addressed sidecars; the archive contains this result document and all experiment records."
+}

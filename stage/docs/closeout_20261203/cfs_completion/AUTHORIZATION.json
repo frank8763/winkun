@@ -1,6 +1,6 @@
 {
   "id": "CFS_COMPLETION_FROZEN_FS_20261203",
-  "state": "REGISTERED_NOT_LAUNCHED",
+  "state": "COMPLETE_NATIVE_AUDIT_AND_BACKUP_VERIFIED",
   "epoch": 1796305126.1467757,
   "native": 5,
   "physics": 150759,
@@ -66,7 +66,7 @@
     "filesystem_free": 159387144192,
     "reserved_bytes": 3145728
   },
-  "registration_state": "REGISTERED_NOT_LAUNCHED",
+  "registration_state": "COMPLETE",
   "source_lock": "SOURCE_LOCK.json",
   "runner": "stage/experiments/retention_memory/cfs_completion_20261203.py",
   "worker_cpu": 14,
@@ -84,5 +84,31 @@
     "dev_task6_00",
     "dev_task6_23"
   ],
-  "registration_epoch": 1796305867.5456774
+  "registration_epoch": 1796305867.5456774,
+  "completion_epoch": 1796317719.0472538,
+  "native_launched": 5,
+  "physics_actual": 89187,
+  "commands_actual": 11,
+  "optimizer_actual": 0,
+  "actor_updates_actual": 0,
+  "value_updates_actual": 0,
+  "audit_state": "PASS",
+  "backup_state": "FULL_MEMBER_SHA_READBACK_VERIFIED",
+  "backup_tag": "stage-cfs-completion-2026-12-03",
+  "backup_asset": {
+    "asset_id": 828069909,
+    "asset_name": "cfs-completion-20261203-eed030056178.tar.zst",
+    "url": "https://github.com/frank8763/winkun/releases/download/stage-cfs-completion-2026-12-03/cfs-completion-20261203-eed030056178.tar.zst",
+    "sha256": "e0d226b2fa2fe1e06ad65a58e8d93ca088f17094e24c580a9e57ea3e411f6904",
+    "bytes": 1016834
+  },
+  "sealed_tasks_used": false,
+  "originals_deleted": 0,
+  "actual_units": {
+    "preflight": "PID0",
+    "isolation": "PID0",
+    "main": "PID0",
+    "audit": "PID0",
+    "sync": "PID0"
+  }
 }
