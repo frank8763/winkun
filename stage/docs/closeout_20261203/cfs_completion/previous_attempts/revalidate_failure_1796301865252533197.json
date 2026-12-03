@@ -1,0 +1,13 @@
+{
+  "state": "FAILED",
+  "mode": "revalidate",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 495, in <module>\n    run_mode(mode)\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 479, in run_mode\n    revalidate()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 208, in revalidate\n    check_source_lock()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 109, in check_source_lock\n    assert locked == source_lock()\n  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/retention_memory/cfs_completion_20261202.py\", line 102, in source_lock\n    assert current == previous, \"historical runtime/input changed\"\nAssertionError: historical runtime/input changed\n",
+  "identity": {
+    "pid": 43859,
+    "startticks": "790572",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/stageovernight.slice/stage-cfs-completion-preflight.service",
+    "cpus": [
+      14
+    ]
+  }
+}
