@@ -28,3 +28,20 @@ A separately corrected continuation fixed the held-out contract and entered nati
 ## Corrected continuation
 
 A separate corrected action repaired the held-out `initial_contract` and entered native execution. It produced one complete U/seed0 record for `dev_task6_21` with collision and one partial record for `t502_field_sector2_offset1` before the physical resource guard detected a Phase overlap. This continuation is also incomplete and is kept separate from the earlier partial action.
+
+## Round2 completion
+
+The new `native_round2` panel and its controlled tail are complete and are audited separately in `AUDIT_ROUND2.json`. The panel contains two seeds, three arms, and one old, one recent, and one held-out evaluation per arm. The two archived training records per seed are `dev_task6_04` and `dev_task7_14`; held-out tasks were evaluation-only.
+
+| seed | arm | old | recent | heldout |
+|---:|:---:|:---:|:---:|:---:|
+| 0 | U | collision | safe | safe |
+| 0 | G | safe | safe | safe |
+| 0 | C | safe | safe | safe |
+| 1 | U | safe | safe | safe |
+| 1 | G | safe | safe | safe |
+| 1 | C | safe | safe | safe |
+
+All 18 records are complete: 291,621 physics steps and 20 commands. The selected batch contains one U seed0 old-task collision and no G/C loss. This is a low-power mixed pilot: it gives a reproducible stress signal for U on one fixed old task, but it does not establish a statistically supported retention advantage for G or C. The correct claim is “no arm-level forgetting advantage was established in this batch.”
+
+The cold-load audit passed, the Phase/Stage isolation witness recorded 30/30 checks with no overlap, and the round2 archive was uploaded and read back with member SHA verification under `stage-retention-memory-round2-2026-12-04`.

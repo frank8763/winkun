@@ -40,6 +40,16 @@ The phrase **post-Adam executable-action audit** means an acceptance check on th
 
 **Concrete gap for the proposed method.** The proposed controller must show a gain over a replay-plus-distillation baseline under equal memory bytes and optimizer state. Otherwise, an observed retention improvement could be ordinary distillation or target normalization rather than consequence-conditioned replay.
 
+### Experience Replay for Continual Learning (CLEAR)
+
+**Source:** Rolnick et al., *Experience Replay for Continual Learning*, NeurIPS 2019, [NeurIPS primary paper](https://proceedings.neurips.cc/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html).
+
+**What it establishes.** CLEAR mixes on-policy learning from new experience with off-policy learning and behavioral cloning from replay. It targets the stability-plasticity trade-off without requiring task identities or explicit task boundaries, and reports reduced catastrophic forgetting in multi-task reinforcement-learning settings.
+
+**Relevance and boundary.** CLEAR is a foundational replay-plus-policy-matching baseline. It uses replay and behavioral cloning to stabilize learning, but its replay selection is not based on a verified closed-loop consequence of a retained prefix. It does not use a current-task gradient-conflict gate or a post-Adam executable-command acceptance rule.
+
+**Concrete gap for the proposed method.** The proposed controller should compare against replay with behavioral cloning or an equivalent policy-distillation baseline under equal data and optimizer budgets. A result against uniform replay alone would not separate consequence conditioning from the established stability effect of replayed policy targets.
+
 ### The Effectiveness of World Models for Continual Reinforcement Learning (Continual-Dreamer)
 
 **Source:** Kessler et al., *The Effectiveness of World Models for Continual Reinforcement Learning*, CoLLAs 2023, [PMLR paper and PDF](https://proceedings.mlr.press/v232/kessler23a.html).
@@ -156,6 +166,7 @@ This is a scoped literature gap, not a novelty guarantee. A credible originality
 
 - [Policy Consolidation, PMLR](https://proceedings.mlr.press/v97/kaplanis19a.html)
 - [RECALL, OpenReview](https://openreview.net/forum?id=91hfMEUukm)
+- [CLEAR, NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html)
 - [Continual-Dreamer, PMLR](https://proceedings.mlr.press/v232/kessler23a.html)
 - [Multi-Timescale Replay, arXiv](https://arxiv.org/abs/2004.07530)
 - [Generalizable Episodic Memory, PMLR](https://proceedings.mlr.press/v139/hu21d.html)

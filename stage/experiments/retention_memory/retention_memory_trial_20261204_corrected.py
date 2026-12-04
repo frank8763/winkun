@@ -2,7 +2,7 @@ from pathlib import Path
 import json, time, sys, hashlib, copy
 ROOT=Path(__file__).resolve().parents[3]
 DOC=ROOT/'stage/docs/day_20261204/retention_memory_trial'
-OUT=ROOT/'stage/runs/retention_memory_trial_20261204/native_corrected'
+OUT=ROOT/'stage/runs/retention_memory_trial_20261204/native_round2'
 DERIVED=ROOT/'stage/experiments/overnight_retention_pilot_20261202/derived_protocol/t665_dependency_repaired.json'
 T786_DOC=ROOT/'stage/docs/day_20261130/t786'
 sys.path.insert(0,str(ROOT/'stage/experiments/overnight_retention_pilot_20261202'))
@@ -29,7 +29,9 @@ def task_contract():
  c={}; t786=read(T786_DOC/'INPUT_CONTRACT.json')['tasks']; t672=read(ROOT/'stage/experiments/t672_full_suite_onpolicy/protocol.json')['evaluation_jobs']
  for n in ('dev_task6_21','hold_task6_06','t502_field_sector2_offset1','t502_field_sector5_offset1'):c[n]=copy.deepcopy(t786[n])
  for row in t672:
-  if row['id'] in ('dev_task3_16','dev_task4_22'):c[row['id']]={'job':copy.deepcopy(row)}
+  if row['id'] in ('dev_task3_16','dev_task4_22'):
+   panel_row=next(r for r in read(ROOT/'stage/docs/day_20261130/t786/OLD_RETENTION_PANEL.json')['rows'] if r['id']==row['id'])
+   fixed=copy.deepcopy(row);fixed['initial_contract']=copy.deepcopy(panel_row['job']['initial_contract']);c[row['id']]={'job':fixed}
  return c
 def chain(logic):
  ck=logic.L.torch.load(ROOT/'stage/runs/t786_ppo_retention_baseline/after_batch_4.pt',map_location='cpu',weights_only=False);q,v,a,va=L.make();L.set_adapters(q,ck['adapters']);v.load_state_dict(ck['value']);a.load_state_dict(copy.deepcopy(ck['actor_opt']));va.load_state_dict(copy.deepcopy(ck['value_opt']));return ck,q,v,a,va
