@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT / "stage/docs/day_20261204/retention_memory_cstar_20261204"
-OUT = ROOT / "stage/runs/retention_memory_cstar_native_20261204"
+OUT = ROOT / "stage/runs/retention_memory_cstar_native_20261204_retry"
 DERIVED = ROOT / "stage/experiments/overnight_retention_pilot_20261202/derived_protocol/t665_dependency_repaired.json"
 T786_DOC = ROOT / "stage/docs/day_20261130/t786"
 sys.path.insert(0, str(ROOT / "stage/experiments/retention_memory"))
