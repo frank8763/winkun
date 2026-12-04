@@ -1,0 +1,65 @@
+{
+  "state": "PASS_PARTIAL_RECORDS_ONLY",
+  "native_records": 4,
+  "native": 4,
+  "physics": 62764,
+  "optimizer": 0,
+  "rows": [
+    {
+      "record": "episode_00.npz",
+      "task": "dev_task6_21",
+      "policy_sha256": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+      "collision": true,
+      "goal": false,
+      "timeout": false,
+      "safe": false,
+      "physics": 14279,
+      "bytes": 224858,
+      "sha256": "af7476a6325031b9620841c2ce32b026d03a1e2821ced2f67aeb45fde3752f5c"
+    },
+    {
+      "record": "episode_01.npz",
+      "task": "hold_task6_06",
+      "policy_sha256": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "safe": true,
+      "physics": 20555,
+      "bytes": 312730,
+      "sha256": "52e00f8ceb7c4eb59895d3a26f3bf40dd6d7da41b33be00f064d651614f11013"
+    },
+    {
+      "record": "episode_02.npz",
+      "task": "t502_field_sector2_offset1",
+      "policy_sha256": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "safe": true,
+      "physics": 16021,
+      "bytes": 250111,
+      "sha256": "c644e1d5515c21b9ce21569906a980de72f30ce3d5a1391dfdf234d3cd486810"
+    },
+    {
+      "record": "episode_03.npz",
+      "task": "dev_task3_16",
+      "policy_sha256": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+      "collision": false,
+      "goal": true,
+      "timeout": false,
+      "safe": true,
+      "physics": 11909,
+      "bytes": 193121,
+      "sha256": "8ce2c36e75b525b38443824ead44bd4a3e520244fdc0cf530951e8010252e641"
+    }
+  ],
+  "heldout_used_for_training": false,
+  "excluded_tasks": [
+    "dev_task6_00",
+    "dev_task6_23"
+  ],
+  "source": "native_retry4 after contract failure on the next held-out read",
+  "complete_scientific_panel": false,
+  "reason": "The first arm and first seed produced four records. The fixed task contract lacked initial_contract for held-out evaluation and stopped before the remaining arm/seed combinations."
+}

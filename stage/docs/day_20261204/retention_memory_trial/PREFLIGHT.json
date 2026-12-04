@@ -1,0 +1,354 @@
+{
+  "state": "PASS_ZERO_PHYSICS_THREE_ARM",
+  "native": 0,
+  "physics": 0,
+  "forward": 0,
+  "backward": 120,
+  "optimizer_steps": 120,
+  "actor_updates": 8,
+  "value_updates": 32,
+  "arms": [
+    "U",
+    "G",
+    "C"
+  ],
+  "seed_count": 2,
+  "policy_hashes": {
+    "0": {
+      "U": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+      "G": "84310b4c9fdbde94579d74205334c43a823d81d7a671a570517e8f850a4a778a",
+      "C": "b1ca10e0207c4d740449a02f17fe94a14ea60e33aa76a386b17ae1544d7c4ed9"
+    },
+    "1": {
+      "U": "05bf0c2d5219094c005b240b3cca6e513459b0d35acc08b680a7a59847449888",
+      "G": "548a108224bfe48535ecc1e29f16ba795cf05a40c0061832bc0383ea911503ed",
+      "C": "f539eec12bb82b029d2e2c7f8e28d17d2dc13d7fac4581325041a7edd9994952"
+    }
+  },
+  "heldout_tasks": [
+    "dev_task3_16",
+    "dev_task4_22"
+  ],
+  "heldout_used_for_training": false,
+  "excluded_tasks": [
+    "dev_task6_00",
+    "dev_task6_23"
+  ],
+  "parent_sha256": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+  "source_contract_sha256": "bca83c9c445783d3437baee9560ef35edae638939d139eae9f5648b79da21d4a",
+  "seed_details": {
+    "0": {
+      "weights": {
+        "U": [
+          1,
+          1
+        ],
+        "G": [
+          1,
+          2
+        ],
+        "C": [
+          2,
+          1
+        ]
+      },
+      "gradient_scores": [
+        {
+          "cosine": -0.2371713629188787,
+          "conflict": 1.2371713629188787,
+          "norm": 0.1330978262913913
+        },
+        {
+          "cosine": -0.6559607002454956,
+          "conflict": 1.6559607002454957,
+          "norm": 0.11270132493785776
+        }
+      ],
+      "updates": {
+        "U": {
+          "policy_sha256": "d3ab47234cd8fad5ff520118447d7314bc8a9fef4a566d2202e3ff64d3d256bf",
+          "state_sha256": "875d911cfcaa2880dad9d556f9315f2c70de7bb5d0a624f829efea1cd115bf56",
+          "trace": [
+            {
+              "loss": 0.9418432691420817,
+              "norm": 0.40477978470777487,
+              "gradient_sha256": "b8c0f20abd9a36e000e3f5aa8d883d743cf5628ee567a8417fb71ea736068e51",
+              "parameters_sha256": "8dbb50ddeec2c06abd81fe5750794cc45fc1bccd2f7325a222908bb706bc5c24",
+              "optimizer_sha256": "a05e315324494020ba946c536f6baed4e172a8f5e786e126196919e91366289e"
+            },
+            {
+              "loss": 0.9417714616958195,
+              "norm": 0.4157050537337569,
+              "gradient_sha256": "b15488254d3ef705c262fea63d8b2e689c93e0f7b8b6e8f4d69c1ca6f3aa5300",
+              "parameters_sha256": "7984814395c11cccdcec8ba2252c36eac49ac7af158f30b8ff2195affe7e4965",
+              "optimizer_sha256": "a4e9c2b03ad84f8e56fcb8f04c9ad76884f3dedc66d8416340d9f8d2c58f74db"
+            },
+            {
+              "loss": 0.94163867128532,
+              "norm": 0.40993423798158307,
+              "gradient_sha256": "34ef2c36473fd2acebc0b31cc72ef4a62f67d1d016942dfa6a9ac7b3d812f558",
+              "parameters_sha256": "8b02cb2fad0a26bdea51a06d83e6f5f21ea6ba5c13f8dc74f77cd7daa667b590",
+              "optimizer_sha256": "d4061f4084c62f4a08637633c9d82d420087425ecc88a210959c11b12c0385a3"
+            },
+            {
+              "loss": 0.941464055997658,
+              "norm": 0.4006591699915625,
+              "gradient_sha256": "b890bdd51d5031bc2837ee4e91e21bce1217b14ee5e17a967a45e5e9ff044895",
+              "parameters_sha256": "f0cd6372879d4322cf4f7821d1f186254991ea41de983baa40910d2aec10e293",
+              "optimizer_sha256": "1e072c03050186067371f9239d99498c2f53b15feccc1f24e89a50f587819a1a"
+            }
+          ],
+          "weights": [
+            1,
+            1
+          ]
+        },
+        "G": {
+          "policy_sha256": "84310b4c9fdbde94579d74205334c43a823d81d7a671a570517e8f850a4a778a",
+          "state_sha256": "e152fe6a141b19fa76b91a9ac6c00b07c74a0b46d5a3c1e7e8b6188d416339b1",
+          "trace": [
+            {
+              "loss": 0.9389423337575733,
+              "norm": 0.3820066525157918,
+              "gradient_sha256": "88d8630dc8d1750a409294fcbb9fb663a8341f208b6f06d052add99f3f506f48",
+              "parameters_sha256": "8add0654a6a23ebcc9bcf5b8efbfd31b39da1317ac8c2ced69584fccbe276af7",
+              "optimizer_sha256": "cea6a9ff9f7bb2c8569a821d2443f9453d05f1ebcfa7a3f29c02c4654316a535"
+            },
+            {
+              "loss": 0.9388859477568152,
+              "norm": 0.41629334671121176,
+              "gradient_sha256": "2486f1f886bbc5b3514d04708ee5fc8257cdd6136c4c9bf1852557b0ea833192",
+              "parameters_sha256": "af2a0b2d517f0feb0d1ea6bfbfd57cceca6cc9dcff14620fc1fc73a270e57b23",
+              "optimizer_sha256": "6aa74a31a5fcd03f96c98e53e1269f1c553c0153f27755ad200aff58a4cf24bd"
+            },
+            {
+              "loss": 0.9387766333980561,
+              "norm": 0.40952043612986083,
+              "gradient_sha256": "aad3b2fcc1d2d8117769f040fae11bfd4daf1ff7bb8ddae65a64e8ddf1f54f12",
+              "parameters_sha256": "021f598380605ac1ac964692ff1707b295e1685802ebf9838f998003c71a00ad",
+              "optimizer_sha256": "6e03303100811d993d66c69e94362eeeba0159c0d4033052b4f693f3cc3c8373"
+            },
+            {
+              "loss": 0.9386310197070099,
+              "norm": 0.3993534956175786,
+              "gradient_sha256": "cbcb3a6d36d89c5be0e9d9c02059fd188485c6ace2435de1a7cde5cc5a77aed1",
+              "parameters_sha256": "4e164d39fde371d558a2a9fc8b210a18ec7021db041afa41e028ffcae418d27d",
+              "optimizer_sha256": "ffc4e7cdff558209653dc5da17a69a5c9108b5f3327face4bfdfa3ad56d8696e"
+            }
+          ],
+          "weights": [
+            1,
+            2
+          ]
+        },
+        "C": {
+          "policy_sha256": "b1ca10e0207c4d740449a02f17fe94a14ea60e33aa76a386b17ae1544d7c4ed9",
+          "state_sha256": "af4174ae4b9f80731f0cf9c6e5e719e9a28512d84101c4bd1d9f041b30cf518b",
+          "trace": [
+            {
+              "loss": 0.9447442045265901,
+              "norm": 0.6521132618275335,
+              "gradient_sha256": "d881c96500e0d8e81842e5f72eb86fe889124397ed90b39596d8f58f37a2f49b",
+              "parameters_sha256": "54488a70228a4a56a7a46986d8a899515bcf2a91f6468f1136dbfa5389e18aec",
+              "optimizer_sha256": "a65a477b67f8ad327ace0e22dc47ddceb6b70bba6b861bf26f71d2a5ea824f1f"
+            },
+            {
+              "loss": 0.9445916377494454,
+              "norm": 0.644676381162117,
+              "gradient_sha256": "10d1e8912a9c71fb20357675c4b1a09e60811033c60d524c4ef78ff33e0a7a3e",
+              "parameters_sha256": "3f384d2685ba27c620fc17942f490f9fd16ec4bbacde36d3aa26470348e65bf9",
+              "optimizer_sha256": "9c49308119c3395c03b728aedf5f0c8a903eeace9ed43701d1866125ddb895e5"
+            },
+            {
+              "loss": 0.9443419906024919,
+              "norm": 0.6296942165000983,
+              "gradient_sha256": "a83ca34553cbd0cdea263d782735816dcf94e136201265f019e2224793be7c46",
+              "parameters_sha256": "801edf7cc352b210ba38ff3bc482ac344d9bc9ca62701f43abc04cce69b72fa3",
+              "optimizer_sha256": "c14d284dd204666584a20ef58da774125a3e959f0e81a0077ab0d05850fc50bf"
+            },
+            {
+              "loss": 0.9440296068812213,
+              "norm": 0.6094413187350076,
+              "gradient_sha256": "fe1985a7fd6cf7f8aed829e287085f98c2b82693e83bf8c13cf62ad531680ecf",
+              "parameters_sha256": "10f591aac7f9c9714f053cee1c05fd95c71722a28a1a04e671cbe54ed057e978",
+              "optimizer_sha256": "a993e46ff5cd7478f041e64b6ff8e165cabbdbbdc3dfc512bee2f284dd122c4e"
+            }
+          ],
+          "weights": [
+            2,
+            1
+          ]
+        }
+      },
+      "training_sources": [
+        {
+          "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_0.npz",
+          "sha256": "ce49a06ed86366e189badfcdf23ca18fed067dca8babaf394ffa5ed9882aa8ae",
+          "task": "dev_task6_04"
+        },
+        {
+          "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_0.npz",
+          "sha256": "db26c85c8d36c8b14543e8f19556487fa097f4c4fba99a880a7abb4132601e68",
+          "task": "dev_task7_14"
+        }
+      ]
+    },
+    "1": {
+      "weights": {
+        "U": [
+          1,
+          1
+        ],
+        "G": [
+          1,
+          2
+        ],
+        "C": [
+          2,
+          1
+        ]
+      },
+      "gradient_scores": [
+        {
+          "cosine": -0.2318390428035241,
+          "conflict": 1.2318390428035242,
+          "norm": 0.0945530673137346
+        },
+        {
+          "cosine": -0.9490397750477542,
+          "conflict": 1.9490397750477542,
+          "norm": 0.16945535272003592
+        }
+      ],
+      "updates": {
+        "U": {
+          "policy_sha256": "05bf0c2d5219094c005b240b3cca6e513459b0d35acc08b680a7a59847449888",
+          "state_sha256": "cbaafd970dd5ef8da6016e268cf66300396d5116418e77703912e776de703d6d",
+          "trace": [
+            {
+              "loss": 0.9846957531098357,
+              "norm": 0.3347544784181449,
+              "gradient_sha256": "0c963eec822fb9934684cd403e1e224e2b2b06bd7714b0d0ce95ad5e27c11a25",
+              "parameters_sha256": "1ff38922077e60ff440f4b8554e501597009e08e149ce0936a4909abd26084df",
+              "optimizer_sha256": "0a2a7d38a1ff44750693f88a03a57f783c85241b03d3349e20b3955142a2adf7"
+            },
+            {
+              "loss": 0.9846673574205081,
+              "norm": 0.3347471952498275,
+              "gradient_sha256": "9a366e67912b069fd9e57d20d150e23c755b38cb8447df3148154087ae1adfb3",
+              "parameters_sha256": "71be250c28e08098eccae4ccaad1c86af04a51038e09c1cfad020dbc0a5ce3bd",
+              "optimizer_sha256": "106dae4fba2a4a49ad454a4431a7cc135222b3f359516ed481f6f614f2f5a2c4"
+            },
+            {
+              "loss": 0.984601023642194,
+              "norm": 0.3296453692734918,
+              "gradient_sha256": "b082c8fdd1b54e8a3410807ea470d04229f2b906ad9236ab58f0c4e20c94b091",
+              "parameters_sha256": "0f96a371012ed67e5334e52a4de8a11ec6df80d40b57ba3d3f28f88efd962b22",
+              "optimizer_sha256": "c5772819f5566b1b25cf858410bc23d9422b175874dc95a5f1490a283d60947d"
+            },
+            {
+              "loss": 0.9845069931668013,
+              "norm": 0.32064704571346153,
+              "gradient_sha256": "06e9f62405caefd0ae4c33a3be937faf14b5433d44f845524cb40504889076ff",
+              "parameters_sha256": "dc44267b48800b5d5a8f062d185b4904383d35d38937916165da6c12c4650334",
+              "optimizer_sha256": "b2914eac23d65f616dde06c59bca6a227c339b7b688779d069c631f2f410207c"
+            }
+          ],
+          "weights": [
+            1,
+            1
+          ]
+        },
+        "G": {
+          "policy_sha256": "548a108224bfe48535ecc1e29f16ba795cf05a40c0061832bc0383ea911503ed",
+          "state_sha256": "16041182f4124895b11c5cd4973dab0e19ff681d56cd45f69a46904d1cc67af5",
+          "trace": [
+            {
+              "loss": 0.9859021269893269,
+              "norm": 0.4154657736105887,
+              "gradient_sha256": "84e63342766844dab3304767a03b1ba322a06d752c91d4c59c118d6cd3a52f78",
+              "parameters_sha256": "aab926827c591e39c0a225da8c38d312e3b76bd6ad74da98d76cc09e1ae3f890",
+              "optimizer_sha256": "282440bcda20e1878cd2070f12f4f6faf9321ac3a0578e9500acc99f4a8d7e4c"
+            },
+            {
+              "loss": 0.9858499602509547,
+              "norm": 0.40546084940042254,
+              "gradient_sha256": "bee0804687eb263f6ea441477ff01db341b6113a7b596c0f3e5bb984d299871b",
+              "parameters_sha256": "3f7a648134bc1d0d3dfc543aa98064559f6ba3acf381fd78c28338e22e6c5303",
+              "optimizer_sha256": "a497fea86fb183cefff7381e4005345dec6816c216820baa669cbdd718cc1e7e"
+            },
+            {
+              "loss": 0.9857603387914338,
+              "norm": 0.3894431462746722,
+              "gradient_sha256": "9b739f3862482f6f88d113fd79f16753f24f5688734f89051c9763277d9cb7ae",
+              "parameters_sha256": "91709a968afa62a56699f4886b38dde37582d74ac2f56b908665ef0a58da923f",
+              "optimizer_sha256": "8966b4412ed9c51501f196ed7116fa51b074e9757aa330b4f7261fb6e2d7a1f6"
+            },
+            {
+              "loss": 0.9856465902450157,
+              "norm": 0.36958237363435836,
+              "gradient_sha256": "1bbb32abb05e1b268edf1b21dc2f4ecb19d9be5d4f8c4f62c4f17955969f30fa",
+              "parameters_sha256": "617b802366df506c006a1157ecdde2c93bd8ba0b813f16504f1a65a82f0e2e39",
+              "optimizer_sha256": "ef4837f6d887246ad6eb82cdcc11674fccd21aaa98fedf18ef03d996e6a967c3"
+            }
+          ],
+          "weights": [
+            1,
+            2
+          ]
+        },
+        "C": {
+          "policy_sha256": "f539eec12bb82b029d2e2c7f8e28d17d2dc13d7fac4581325041a7edd9994952",
+          "state_sha256": "5b1342fe29d9f3c52188b66b2b6cb4d78e3caf5e3379acf5a731e5663935e666",
+          "trace": [
+            {
+              "loss": 0.9834893792303445,
+              "norm": 0.5118054310554474,
+              "gradient_sha256": "9d7e87781d2f92fa19ec34abb5b29fb6d5c3fd2a03fa46510501cccfe7d1aaec",
+              "parameters_sha256": "dafb8c5d367e2b4e5ca67f3e45389c6d7ff2a77c191dddb7203174e3458bb6b5",
+              "optimizer_sha256": "28b78d0eb2bc5b5a1ed45fb52abe72833c43ef34d580b831efd2260bbab5eeab"
+            },
+            {
+              "loss": 0.9834206844557504,
+              "norm": 0.5106832146462227,
+              "gradient_sha256": "0c23d7d4eb2005b1cb091450d96c25271a4cae91e5609d41cca05740c61ae6f8",
+              "parameters_sha256": "c2ccdd417f66e6d44abfc48003127c3254e381e447bedc3daf628d88d5147ef7",
+              "optimizer_sha256": "3062e2fad84e5e9c8e16df411720baacb79baea7c22d2d629d264194d566fe71"
+            },
+            {
+              "loss": 0.9832839017614211,
+              "norm": 0.5022124700071345,
+              "gradient_sha256": "cacdb95bce5a78c8c557348aa8bd087ffdf9ec23d98dcb09bb99930b15296f3c",
+              "parameters_sha256": "647dd63e89543b4f4b74ac8e7668cc84b819f8daf8ec4d604eeebdcacae0e725",
+              "optimizer_sha256": "daff64978e35291612d6c17d654531b01a0ba8ced7a85056a25edcce9f8c464f"
+            },
+            {
+              "loss": 0.9830999269690341,
+              "norm": 0.48837231214607235,
+              "gradient_sha256": "76e1a4fc8031c2861ba80e8b52f9a42880d8c0954044263076b65c4d09444897",
+              "parameters_sha256": "966699d545dcff822b799d8bd32d29bc645222d961d0edf3d9d49810d9582866",
+              "optimizer_sha256": "eae3e6c9801c23d24739d46e9cf5449f0bffdfec0c6b619476c3ef47a3c0a8b5"
+            }
+          ],
+          "weights": [
+            2,
+            1
+          ]
+        }
+      },
+      "training_sources": [
+        {
+          "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_1.npz",
+          "sha256": "f00260ddd70d4ff3b4ba84132711fb803d2f9dc31d09d6e39728f515b5d04870",
+          "task": "dev_task6_04"
+        },
+        {
+          "path": "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_1.npz",
+          "sha256": "e2b0511de3ee6f458470e56a9f92b41da6811d4c39d8f1e19c1b2675d8b7ec14",
+          "task": "dev_task7_14"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 3.0216260349998265
+}
