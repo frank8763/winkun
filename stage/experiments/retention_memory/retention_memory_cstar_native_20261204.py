@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT / "stage/docs/day_20261204/retention_memory_cstar_20261204"
-OUT = ROOT / "stage/runs/retention_memory_cstar_native_20261204_retry"
+OUT = ROOT / "stage/runs/retention_memory_cstar_native_20261204_retry2"
 DERIVED = ROOT / "stage/experiments/overnight_retention_pilot_20261202/derived_protocol/t665_dependency_repaired.json"
 T786_DOC = ROOT / "stage/docs/day_20261130/t786"
 sys.path.insert(0, str(ROOT / "stage/experiments/retention_memory"))
@@ -86,8 +86,20 @@ def base_actor(logic):
 
 def run_episode(logic, jobs, actor, task, index, end, stage, rows):
     job = jobs[task]["job"]
+    def check_resources():
+        import time
+        deadline = time.time() + 180.0
+        while True:
+            try:
+                snapshot = R.B.Parent.Resources.require_available()
+                assert not snapshot.get("overlap"), snapshot
+                return snapshot
+            except RuntimeError:
+                if time.time() >= deadline:
+                    raise
+                time.sleep(1.0)
     R.B.panel.collect(logic, actor, task, job, index, end, cancel=False,
-                      check_resources=lambda: R.B.Parent.Resources.require_available(),
+                      check_resources=check_resources,
                       record_slot=2 ** 20)
     path = OUT / f"episode_{index:02d}.npz"
     row = R.B.panel.read_episode(logic, actor, path, task, job, record_slot=2 ** 20)
