@@ -1,0 +1,129 @@
+{
+  "state": "PASS_ZERO_PHYSICS_CSTAR",
+  "native_physics_steps": 0,
+  "optimizer_updates": 40,
+  "dynamic_consequence_nonconstant": true,
+  "interaction_active": true,
+  "rollback_gate_pass": true,
+  "heldout_used_for_training": false,
+  "source_manifest": [
+    {
+      "seed": 0,
+      "task": "dev_task6_04",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_0.npz",
+      "sha256": "ce49a06ed86366e189badfcdf23ca18fed067dca8babaf394ffa5ed9882aa8ae"
+    },
+    {
+      "seed": 0,
+      "task": "dev_task7_14",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_0.npz",
+      "sha256": "db26c85c8d36c8b14543e8f19556487fa097f4c4fba99a880a7abb4132601e68"
+    },
+    {
+      "seed": 1,
+      "task": "dev_task6_04",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_1.npz",
+      "sha256": "f00260ddd70d4ff3b4ba84132711fb803d2f9dc31d09d6e39728f515b5d04870"
+    },
+    {
+      "seed": 1,
+      "task": "dev_task7_14",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_1.npz",
+      "sha256": "e2b0511de3ee6f458470e56a9f92b41da6811d4c39d8f1e19c1b2675d8b7ec14"
+    }
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "weights": [
+        1.892230371222428,
+        1.6142995688959882
+      ],
+      "conflicts": [
+        0.4461024641017206,
+        0.30712340892343903
+      ],
+      "dynamic_consequence": [
+        1.759420208350332e-05,
+        4.0356594297076216e-05
+      ],
+      "interaction": [
+        7.848816903354457e-06,
+        1.2394454813058267e-05
+      ],
+      "baseline_proxy": [
+        0.14844803504586912,
+        0.060025853358923416
+      ],
+      "candidate_proxy": [
+        0.14845199948923024,
+        0.06002956929967749
+      ],
+      "policy_sha256": "18f61b9182e453d4f3a14fec5527337db5fffa268840b6fa87d8eb39d07ffb5f",
+      "parameter_delta_l2": 0.007553762524297863,
+      "gate": {
+        "threshold": 0.25,
+        "learned_delta": 0.0018151332981147794,
+        "learned_accept": true,
+        "unsafe_delta": 1.7789873086284254,
+        "unsafe_reject": true,
+        "rollback_parameter_error": 0.0,
+        "rollback_exact": true
+      }
+    },
+    {
+      "seed": 1,
+      "weights": [
+        2.0205926279739566,
+        1.6385304018468534
+      ],
+      "conflicts": [
+        0.5102913525518662,
+        0.3192448219861677
+      ],
+      "dynamic_consequence": [
+        6.570169529089409e-06,
+        3.0894852751252186e-05
+      ],
+      "interaction": [
+        3.3527006954940923e-06,
+        9.863021766862367e-06
+      ],
+      "baseline_proxy": [
+        0.1522930128393633,
+        0.05817688932184671
+      ],
+      "candidate_proxy": [
+        0.15229441801278112,
+        0.05817963168748733
+      ],
+      "policy_sha256": "f891d8203cd181ae11b01673be4cdfc4d60abadc980b2c65cbae2c429e1bb7c5",
+      "parameter_delta_l2": 0.007526300381481016,
+      "gate": {
+        "threshold": 0.25,
+        "learned_delta": 0.0018639307581857223,
+        "learned_accept": true,
+        "unsafe_delta": 1.8016945710449723,
+        "unsafe_reject": true,
+        "rollback_parameter_error": 0.0,
+        "rollback_exact": true
+      }
+    }
+  ],
+  "next_native_budget": {
+    "arms": [
+      "G",
+      "O",
+      "Cstar"
+    ],
+    "seeds": 2,
+    "records": 18,
+    "physics_cap": 330000,
+    "commands_cap": 28,
+    "science_seconds": 480,
+    "audit_seconds": 90,
+    "backup_seconds": 120,
+    "output_mib": 12,
+    "admission_mib": 16
+  }
+}
