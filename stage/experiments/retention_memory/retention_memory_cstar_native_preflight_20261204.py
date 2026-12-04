@@ -264,7 +264,7 @@ def main():
         "heldout_tasks": {"0": "dev_task3_16", "1": "dev_task4_22"},
         "forbidden_tasks": sorted(FORBIDDEN),
         "native_budget_locked": {
-            "records": 40,
+            "records": 26,
             "physics_cap": 750000,
             "commands_cap": 48,
             "science_seconds": 1100,

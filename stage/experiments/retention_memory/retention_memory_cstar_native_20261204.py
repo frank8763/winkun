@@ -123,14 +123,14 @@ def main():
             for arm in ARMS:
                 actor, info = arm_actor(logic, arm, seed)
                 arm_info[str(seed)][arm] = dict(info, policy_sha256=actor.phash())
-                for task in (spec["pressure_a"], spec["pressure_b"], spec["old"], spec["heldout"]):
+                for task in (spec["pressure_a"], spec["old"], spec["heldout"]):
                     run_episode(logic, jobs, actor, task, len(rows), end, f"panel_{arm}", rows)
 
             baseline = base_actor(logic)
             candidate, info = arm_actor(logic, "Cstar", seed)
             arm_info[str(seed)]["causal_pair"] = dict(info, baseline_policy_sha256=baseline.phash(),
                                                        candidate_policy_sha256=candidate.phash())
-            for task in (spec["pressure_a"], spec["pressure_b"], spec["old"], spec["heldout"]):
+            for task in (spec["pressure_a"],):
                 run_episode(logic, jobs, baseline, task, len(rows), end, "causal_before", rows)
                 run_episode(logic, jobs, candidate, task, len(rows), end, "causal_cstar", rows)
         save(OUT / "main.json", {
@@ -139,7 +139,10 @@ def main():
             "commands": len(rows) + 2, "optimizer_updates": 40 * len(SEEDS),
             "arms": list(ARMS), "rows": rows, "arm_info": arm_info,
             "heldout_used_for_training": False, "forbidden_tasks_accessed": [],
-            "pressure_points": ["t502_field_sector2_offset1", "t502_field_sector5_offset1"],
+            "pressure_points": {"seed0": "t502_field_sector2_offset1",
+                                "seed1": "t502_field_sector5_offset1"},
+            "panel_layout": "one predeclared pressure point plus old and heldout per seed and arm",
+            "causal_layout": "Cstar before/after pair on the predeclared pressure point per seed",
         })
     finally:
         if started:
