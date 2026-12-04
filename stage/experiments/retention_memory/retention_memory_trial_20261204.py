@@ -72,6 +72,8 @@ def make_contract():
         contract['tasks'][name] = {'job': row}
     for name in ('dev_task3_16','dev_task4_22'):
         row = copy.deepcopy(t672_jobs[name])
+        panel_row = next(r for r in read(OLD_PANEL)['rows'] if r['id'] == name)
+        row['initial_contract'] = copy.deepcopy(panel_row['job']['initial_contract'])
         contract['tasks'][name] = {'job': row}
     old_panel = read(OLD_PANEL)
     for row in old_panel['rows']:
