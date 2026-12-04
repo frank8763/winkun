@@ -1,0 +1,55 @@
+{
+  "state": "PASS_ZERO_PHYSICS_CLIVE_RUNNER",
+  "native_physics_steps": 0,
+  "native_simulator_started": false,
+  "arms": [
+    "G",
+    "C_offline",
+    "C_live"
+  ],
+  "seed": 1,
+  "policy_hashes": {
+    "G": "c72738c7262ef70fe1a9653ebe68607a085e90f512d65eab4d57431920c1265a",
+    "C_offline": "f891d8203cd181ae11b01673be4cdfc4d60abadc980b2c65cbae2c429e1bb7c5",
+    "C_live": "b0a2e061c34ab0e747ab6aa5663753d892a4627c7cb2ae6c178a0329ec2a2926"
+  },
+  "G_weights": [
+    2.0205827028945507,
+    1.6384896461185754
+  ],
+  "C_offline_weights": [
+    2.0205926279739566,
+    1.6385304018468534
+  ],
+  "C_offline_dynamic": [
+    6.570169529089409e-06,
+    3.0894852751252186e-05
+  ],
+  "C_live": {
+    "risks": [
+      1.0,
+      0.75
+    ],
+    "conflicts": [
+      0.5136435525413588,
+      0.3226958245749625
+    ],
+    "weights": [
+      3.0205657641094135,
+      2.38850642468817
+    ]
+  },
+  "live_inputs": "synthetic terminal labels only for preflight, no archived consequence fields",
+  "heldout_used_for_training": false,
+  "forbidden_tasks_accessed": [],
+  "budget": {
+    "records": 11,
+    "physics_cap": 360000,
+    "commands_cap": 14,
+    "science_seconds": 600,
+    "audit_seconds": 90,
+    "backup_seconds": 180,
+    "output_mib": 10,
+    "admission_mib": 14
+  }
+}
