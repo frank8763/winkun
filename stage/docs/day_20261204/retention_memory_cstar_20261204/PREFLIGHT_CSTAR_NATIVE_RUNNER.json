@@ -1,0 +1,265 @@
+{
+  "state": "PASS_ZERO_PHYSICS_CSTAR_NATIVE_RUNNER",
+  "native_physics_steps": 0,
+  "native_simulator_started": false,
+  "optimizer_updates": 40,
+  "source_manifest": [
+    {
+      "seed": 0,
+      "task": "dev_task6_04",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_0.npz",
+      "sha256": "ce49a06ed86366e189badfcdf23ca18fed067dca8babaf394ffa5ed9882aa8ae"
+    },
+    {
+      "seed": 0,
+      "task": "dev_task7_14",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_0.npz",
+      "sha256": "db26c85c8d36c8b14543e8f19556487fa097f4c4fba99a880a7abb4132601e68"
+    },
+    {
+      "seed": 1,
+      "task": "dev_task6_04",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task6_04/collision_1.npz",
+      "sha256": "f00260ddd70d4ff3b4ba84132711fb803d2f9dc31d09d6e39728f515b5d04870"
+    },
+    {
+      "seed": 1,
+      "task": "dev_task7_14",
+      "path": "stage/runs/retention_memory_trial_20261204/training_sources/dev_task7_14/timeout_1.npz",
+      "sha256": "e2b0511de3ee6f458470e56a9f92b41da6811d4c39d8f1e19c1b2675d8b7ec14"
+    }
+  ],
+  "archive_contract_checks": {
+    "selected_tasks": [
+      "dev_task3_16",
+      "dev_task4_22",
+      "dev_task6_21",
+      "t502_field_sector2_offset1",
+      "t502_field_sector5_offset1"
+    ],
+    "forbidden_tasks": [
+      "dev_task6_00",
+      "dev_task6_23"
+    ],
+    "heldout_used_for_training": false,
+    "archived_control_rows": 12
+  },
+  "seed_summaries": [
+    {
+      "seed": 0,
+      "G_policy_sha256": "65616266c5aec7f33df6500b269bc2b5fe4fd646c68869bb06f1d6353ea6f446",
+      "O_policy_sha256": "b4f8749bee5ec024452358e81b05b1123d6ff0b28c6585f9b3e7f9a8bfcce607",
+      "Cstar_policy_sha256": "18f61b9182e453d4f3a14fec5527337db5fffa268840b6fa87d8eb39d07ffb5f",
+      "distinct_from_G_and_O": true,
+      "G_weights": [
+        1.892204938911418,
+        1.614246824598013
+      ],
+      "O_weights": [
+        2.0,
+        1.75
+      ],
+      "Cstar_weights": [
+        1.892230371222428,
+        1.6142995688959882
+      ],
+      "Cstar_conflicts": [
+        0.4461024641017206,
+        0.30712340892343903
+      ],
+      "Cstar_dynamic": [
+        1.759420208350332e-05,
+        4.0356594297076216e-05
+      ],
+      "Cstar_interaction": [
+        7.848816903354457e-06,
+        1.2394454813058267e-05
+      ],
+      "Cstar_interaction_active": true,
+      "baseline_proxy": [
+        0.14844803504586912,
+        0.060025853358923416
+      ],
+      "Cstar_parameter_delta_l2": 0.007553762524297863
+    },
+    {
+      "seed": 1,
+      "G_policy_sha256": "c72738c7262ef70fe1a9653ebe68607a085e90f512d65eab4d57431920c1265a",
+      "O_policy_sha256": "440b88266128addd44e79e6ccd2c97bbb3cf4a98ecf720654a323d03078cd879",
+      "Cstar_policy_sha256": "f891d8203cd181ae11b01673be4cdfc4d60abadc980b2c65cbae2c429e1bb7c5",
+      "distinct_from_G_and_O": true,
+      "G_weights": [
+        2.0205827028945507,
+        1.6384896461185754
+      ],
+      "O_weights": [
+        2.0,
+        1.75
+      ],
+      "Cstar_weights": [
+        2.0205926279739566,
+        1.6385304018468534
+      ],
+      "Cstar_conflicts": [
+        0.5102913525518662,
+        0.3192448219861677
+      ],
+      "Cstar_dynamic": [
+        6.570169529089409e-06,
+        3.0894852751252186e-05
+      ],
+      "Cstar_interaction": [
+        3.3527006954940923e-06,
+        9.863021766862367e-06
+      ],
+      "Cstar_interaction_active": true,
+      "baseline_proxy": [
+        0.1522930128393633,
+        0.05817688932184671
+      ],
+      "Cstar_parameter_delta_l2": 0.007526300381481016
+    }
+  ],
+  "fork_results": [
+    {
+      "task": "t502_field_sector2_offset1",
+      "prefix_decisions": 256,
+      "prefix_sha256": "7f78177ab557e9a4312604af6f438a1c5bb17bf10d9fbefc1f5f914cf0a0410a",
+      "prefix_equal": true,
+      "max_command_delta": 0.0006298818056999569,
+      "changed_command_count": 168,
+      "actual_command_changed": true
+    },
+    {
+      "task": "t502_field_sector2_offset1",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "7f78177ab557e9a4312604af6f438a1c5bb17bf10d9fbefc1f5f914cf0a0410a",
+      "prefix_equal": true,
+      "max_command_delta": 0.0006298818056999569,
+      "changed_command_count": 168,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task6_21",
+      "prefix_decisions": 256,
+      "prefix_sha256": "78d489d2ac71f60a7263ff2e58e1db926b09f6392be6253b4192bf8d8281b202",
+      "prefix_equal": true,
+      "max_command_delta": 0.001452630105256758,
+      "changed_command_count": 383,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task6_21",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "78d489d2ac71f60a7263ff2e58e1db926b09f6392be6253b4192bf8d8281b202",
+      "prefix_equal": true,
+      "max_command_delta": 0.001452630105256758,
+      "changed_command_count": 383,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task3_16",
+      "prefix_decisions": 256,
+      "prefix_sha256": "3623c67f70d0a1d79e5c752cddf946c2ab0c0db54545fb10b77c7c65b95c9c75",
+      "prefix_equal": true,
+      "max_command_delta": 0.0011140448704139716,
+      "changed_command_count": 241,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task3_16",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "3623c67f70d0a1d79e5c752cddf946c2ab0c0db54545fb10b77c7c65b95c9c75",
+      "prefix_equal": true,
+      "max_command_delta": 0.0011140448704139716,
+      "changed_command_count": 241,
+      "actual_command_changed": true
+    },
+    {
+      "task": "t502_field_sector5_offset1",
+      "prefix_decisions": 256,
+      "prefix_sha256": "6ba78301595a92db2af4971fc30a9e4c85ac6eaf53c7309b78be916c8132231b",
+      "prefix_equal": true,
+      "max_command_delta": 0.0007691787558235588,
+      "changed_command_count": 195,
+      "actual_command_changed": true
+    },
+    {
+      "task": "t502_field_sector5_offset1",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "6ba78301595a92db2af4971fc30a9e4c85ac6eaf53c7309b78be916c8132231b",
+      "prefix_equal": true,
+      "max_command_delta": 0.0007691787558235588,
+      "changed_command_count": 195,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task6_21",
+      "prefix_decisions": 256,
+      "prefix_sha256": "31d54aa3eb7085684c8111a7e407d74a07c058e43710ba904068b690547d4d5b",
+      "prefix_equal": true,
+      "max_command_delta": 0.0014238717474152063,
+      "changed_command_count": 384,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task6_21",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "31d54aa3eb7085684c8111a7e407d74a07c058e43710ba904068b690547d4d5b",
+      "prefix_equal": true,
+      "max_command_delta": 0.0014238717474152063,
+      "changed_command_count": 384,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task4_22",
+      "prefix_decisions": 256,
+      "prefix_sha256": "a2aea53b5b61b69e7eebb5d700ce8d24ea5951aac5eaecc8e79cbca9c474363d",
+      "prefix_equal": true,
+      "max_command_delta": 0.0011144777434702532,
+      "changed_command_count": 208,
+      "actual_command_changed": true
+    },
+    {
+      "task": "dev_task4_22",
+      "prefix_decisions": 1024,
+      "prefix_sha256": "a2aea53b5b61b69e7eebb5d700ce8d24ea5951aac5eaecc8e79cbca9c474363d",
+      "prefix_equal": true,
+      "max_command_delta": 0.0011144777434702532,
+      "changed_command_count": 208,
+      "actual_command_changed": true
+    }
+  ],
+  "actor_adam_restore": {
+    "actor_restore_exact": true,
+    "adam_restore_exact": true,
+    "actor_state_sha256": "4490a5740f1bc0ecf2a2f898475d93d4c27030a6086208025ced48e8b9eafc3c",
+    "adam_state_sha256": "590212213e58f6ee8f67215511711bd122abe7159cd4eff4f5e103d5e2df8476"
+  },
+  "pressure_points": {
+    "0": "t502_field_sector2_offset1",
+    "1": "t502_field_sector5_offset1"
+  },
+  "old_tasks": {
+    "0": "dev_task6_21",
+    "1": "dev_task6_21"
+  },
+  "heldout_tasks": {
+    "0": "dev_task3_16",
+    "1": "dev_task4_22"
+  },
+  "forbidden_tasks": [
+    "dev_task6_00",
+    "dev_task6_23"
+  ],
+  "native_budget_locked": {
+    "records": 40,
+    "physics_cap": 750000,
+    "commands_cap": 48,
+    "science_seconds": 1100,
+    "audit_seconds": 240,
+    "backup_seconds": 300,
+    "output_mib": 16,
+    "admission_mib": 20
+  }
+}
