@@ -1,0 +1,155 @@
+{
+  "state": "PASS_CMINUS_INDEPENDENT_AUDIT",
+  "records": 9,
+  "physics": 169712,
+  "commands": 12,
+  "files": [
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_00.npz",
+      "sha256": "300c9f0ebca5fded5cd0c01e4eb7e5fa31668af60f72efab114bef9abafa2319",
+      "bytes": 294501
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_01.npz",
+      "sha256": "637c381d7f1f51c8636b78a7f33d82c254580c7d5d812f12de075d7b018689e9",
+      "bytes": 255397
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_02.npz",
+      "sha256": "393cdbf3a5479ec30dcbd60d6b4b9015790d814307d9f67ecc5299d09677471a",
+      "bytes": 234927
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_03.npz",
+      "sha256": "43308a875d40ae46531d5574d4442208cfbd3add7440fe1d22f55383912074d8",
+      "bytes": 294573
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_04.npz",
+      "sha256": "b2d4ee4c756cbf618128068888d2bf8125ebb60a95d21ca6e2ab5804471ce581",
+      "bytes": 509692
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_05.npz",
+      "sha256": "35a5ea33af728a394be3da84c0004e3e7baf39e0eebb7116d6078e5ab6c4335f",
+      "bytes": 226554
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_06.npz",
+      "sha256": "300c9f0ebca5fded5cd0c01e4eb7e5fa31668af60f72efab114bef9abafa2319",
+      "bytes": 294501
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_07.npz",
+      "sha256": "637c381d7f1f51c8636b78a7f33d82c254580c7d5d812f12de075d7b018689e9",
+      "bytes": 255397
+    },
+    {
+      "path": "stage/runs/retention_memory_cminus_20261204/episode_08.npz",
+      "sha256": "393cdbf3a5479ec30dcbd60d6b4b9015790d814307d9f67ecc5299d09677471a",
+      "bytes": 234927
+    }
+  ],
+  "outcomes": [
+    {
+      "arm": "G",
+      "task": "dev_task6_21",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 19256
+    },
+    {
+      "arm": "G",
+      "task": "t502_field_sector5_offset1",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 16489
+    },
+    {
+      "arm": "G",
+      "task": "dev_task4_22",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 14915
+    },
+    {
+      "arm": "Cstar",
+      "task": "dev_task6_21",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 19297
+    },
+    {
+      "arm": "Cstar",
+      "task": "t502_field_sector5_offset1",
+      "safe": false,
+      "collision": false,
+      "timeout": true,
+      "physics": 34697
+    },
+    {
+      "arm": "Cstar",
+      "task": "dev_task4_22",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 14398
+    },
+    {
+      "arm": "Cminus",
+      "task": "dev_task6_21",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 19256
+    },
+    {
+      "arm": "Cminus",
+      "task": "t502_field_sector5_offset1",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 16489
+    },
+    {
+      "arm": "Cminus",
+      "task": "dev_task4_22",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 14915
+    }
+  ],
+  "by_arm": {
+    "G": {
+      "safe": 3,
+      "total": 3,
+      "failures": []
+    },
+    "Cstar": {
+      "safe": 2,
+      "total": 3,
+      "failures": [
+        {
+          "arm": "Cstar",
+          "task": "t502_field_sector5_offset1",
+          "safe": false,
+          "collision": false,
+          "timeout": true,
+          "physics": 34697
+        }
+      ]
+    },
+    "Cminus": {
+      "safe": 3,
+      "total": 3,
+      "failures": []
+    }
+  },
+  "heldout_used_for_training": false,
+  "forbidden_tasks_accessed": []
+}
