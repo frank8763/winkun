@@ -20,3 +20,11 @@ Total recorded native physics was 62,764. Optimizer updates were completed in th
 ## Interpretation
 
 The single U/seed0 collision is an observed partial record. It cannot establish forgetting, an arm ranking, or an advantage for C. The action is closed as a partial engineering/scientific result. A future continuation needs a new registration with a corrected held-out contract and a recalculated native budget.
+
+## Corrected continuation
+
+A separately corrected continuation fixed the held-out contract and entered native execution. It produced one complete U/seed0 record for `dev_task6_21` with collision and one administratively censored partial record before the resource guard detected a Phase overlap. This continuation also remains incomplete and is not merged with the earlier partial action.
+
+## Corrected continuation
+
+A separate corrected action repaired the held-out `initial_contract` and entered native execution. It produced one complete U/seed0 record for `dev_task6_21` with collision and one partial record for `t502_field_sector2_offset1` before the physical resource guard detected a Phase overlap. This continuation is also incomplete and is kept separate from the earlier partial action.
