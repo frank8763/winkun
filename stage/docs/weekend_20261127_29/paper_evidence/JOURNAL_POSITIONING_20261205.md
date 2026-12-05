@@ -31,6 +31,8 @@ The sensible present claim is “Q2-targetable after narrowing the contribution 
 4. Add an action-conditioned recovery acquisition experiment with a held-out validation set. Existing replay and projection results constrain drift but do not demonstrate a newly learned recovery skill.
 5. Keep the simulator scope explicit and add physical or benchmark transfer evidence before targeting robotics or transportation Q1 venues.
 
+The full prospective gate is recorded in `Q1_READINESS_PLAN_20261205.md`. It requires five independent seeds, three task families, four frozen arms, matched interaction and compute, per-seed effect sizes, and a nonzero update acceptance rate. The plan is not an experiment registration and does not launch native work.
+
 ## Sources
 
 - Clarivate, Journal Citation Reports quartile definitions. https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US
