@@ -70,7 +70,7 @@ def scout():
         time.sleep(min(0.5, 30 - elapsed))
 
 
-def run_once(role, progress, deadline, work_limit=45):
+def run_once(role, progress, deadline, work_limit=45, result_file=None):
     started = time.monotonic()
     outer_limit = 30 + work_limit
     argv = [sys.executable, str(ENTRY), *ENTRY_ARGS]
@@ -105,7 +105,7 @@ def run_once(role, progress, deadline, work_limit=45):
                 save("PROGRESS.json", progress)
     if row["returncode"]:
         raise RuntimeError(f"{role.upper()}_EXIT_{row['returncode']}")
-    return json.loads((RUN / f"{role}.json").read_text())
+    return json.loads((RUN / (result_file or f"{role}.json")).read_text())
 
 
 def on_stop(signum, _frame):
@@ -124,6 +124,7 @@ def main():
             main_limit = auth.get("main_limit_s", 45)
             audit_limit = auth.get("audit_limit_s", 45)
             native_limit = auth.get("max_physics", 0)
+            result_files = auth.get("result_files", {})
             if native_limit:
                 progress["native_physics_steps"] = None
             file_limit = auth.get("max_file_bytes", 128 * 1024)
@@ -131,10 +132,10 @@ def main():
             progress["runs_bytes_before"] = verify_admission(auth)
             save("PROGRESS.json", progress)
             progress["scout_seconds"] = scout()
-            original = run_once("main", progress, auth["stop_epoch"], main_limit)
+            original = run_once("main", progress, auth["stop_epoch"], main_limit, result_files.get("main"))
             progress["native_physics_steps"] = original["native_physics_steps"]
             save("PROGRESS.json", progress)
-            audited = run_once("audit", progress, auth["stop_epoch"], audit_limit)
+            audited = run_once("audit", progress, auth["stop_epoch"], audit_limit, result_files.get("audit"))
             timing = {"elapsed_seconds", "isolation_sampled_seconds"}
             assert {k: v for k, v in original.items() if k not in timing} == {
                 k: v for k, v in audited.items() if k not in timing
@@ -161,6 +162,7 @@ if __name__ == "__main__":
     modes.add_argument("--training-seed2-fork", action="store_true", help="Run the separately registered native training fork.")
     modes.add_argument("--training-seed2-runtime-repair", action="store_true", help="Finish the training fork after a pre-physics legacy loader failure.")
     modes.add_argument("--seed2-command-box", action="store_true", help="Check the independently audited seed-2 outcome under the locked margin.")
+    modes.add_argument("--seed2-autonomous-panel", action="store_true", help="Run the locked four-start paired native evaluation.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -186,4 +188,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("seed2_command_box")
         DOC = DOC.with_name("seed2_command_box")
         ENTRY = ENTRY.with_name("seed2_command_box.py")
+    if options.seed2_autonomous_panel:
+        RUN = RUN.with_name("seed2_autonomous_panel")
+        DOC = DOC.with_name("seed2_autonomous_panel")
+        ENTRY = ENTRY.with_name("seed2_autonomous_panel.py")
     main()
