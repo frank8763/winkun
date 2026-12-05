@@ -16,6 +16,7 @@ from three_arm_overnight import ARMS, DOC, PRIOR, ROOT, isolated, means, measure
 
 
 LABEL = "peak-gate-audit"
+RECOVERY_LABEL = "peak-gate-isolation-recovery"
 ENTRY = Path(__file__).resolve()
 BLOCKS = tuple(f"s{seed}-b{block}" for seed in range(1, 4) for block in range(1, 4))
 KINDS = ("proposal", "accepted")
@@ -67,7 +68,13 @@ def solve():
         prior_doc, prior_run = paths(label)
         main = p.read(prior_run/"main_result.json")
         for arm, step, kind, file in vectors(prior_run):
-            isolated()
+            try:
+                isolated()
+            except RuntimeError as exc:
+                if str(exc) != "Other research line overlaps Stage physical cores":
+                    raise
+                supervisor.wait_for_clear_cores(auth["stop_epoch"])
+                isolated()
             assert time.time() < auth["stop_epoch"]
             saved = main["traces"][arm]["actor"][step-1]
             data = np.load(file, allow_pickle=False)
@@ -151,6 +158,20 @@ def register_and_launch():
             result_files=dict(main="main_result.json", audit="audit_result.json"),
             start_epoch=now, scout_wait_stop_epoch=now+480, stop_epoch=now+825, outer_stop=now+1085,
             inputs_sha256=inputs)
+        if LABEL == RECOVERY_LABEL:
+            original_doc, original_run = paths("peak-gate-audit")
+            previous = sync.read(original_doc/"AUTHORIZATION.json")
+            evidence = sync.read(original_doc/"EXECUTION.json")
+            assert not evidence["audit_pass"] and not (original_run/"main_result.json").exists()
+            assert "overlaps Stage physical cores" in (original_run/"main.stderr").read_text()
+            assert (original_doc/"REMOTE_HEAD.json").exists()
+            auth.update(state="REGISTERED_ISOLATION_RECOVERY_WITHIN_ORIGINAL_DEADLINE",
+                        main_limit_s=80, audit_limit_s=80,
+                        scout_wait_stop_epoch=min(now+95, previous["stop_epoch"]-270),
+                        stop_epoch=previous["stop_epoch"], outer_stop=previous["outer_stop"])
+            assert auth["stop_epoch"]-now > 280
+            for path in (original_doc/"AUTHORIZATION.json", original_doc/"REMOTE_HEAD.json", original_run/"main.stderr"):
+                inputs[str(path.relative_to(ROOT))] = sync.file_sha(path)
         doc.mkdir(exist_ok=True)
         auth_file = doc/"AUTHORIZATION.json"
         if auth_file.exists():
@@ -165,13 +186,14 @@ def register_and_launch():
                         auth["scout_wait_stop_epoch"])
             assert activity(unit, auth["outer_stop"])["MainPID"] == "0"
             remaining = int(auth["stop_epoch"]-time.time())
-            assert remaining > 370
+            assert remaining > auth["main_limit_s"]+auth["audit_limit_s"]+105
             with intent.open("x") as stream:
                 json.dump(dict(unit=unit, epoch=time.time()), stream)
             call(["systemd-run", "--user", f"--unit={unit}", "-p", f"WorkingDirectory={ROOT}",
                   "-p", "MemoryMax=8G", "-p", "MemorySwapMax=0", "-p", "CPUQuota=100%",
                   "-p", "AllowedCPUs=14", "-p", "Nice=19", "-p", f"RuntimeMaxSec={remaining}",
-                  "/usr/bin/env", *ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise"],
+                  "/usr/bin/env", *ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise",
+                  *(["--isolation-recovery"] if LABEL == RECOVERY_LABEL else [])],
                  auth["outer_stop"], limit=15)
         assert closeout(LABEL, root, auth), "Archived peak gate audit did not pass"
 
@@ -182,13 +204,18 @@ if __name__ == "__main__":
     mode.add_argument("--audit", action="store_true")
     mode.add_argument("--supervise", action="store_true")
     mode.add_argument("--launch", action="store_true")
+    parser.add_argument("--isolation-recovery", action="store_true")
     args = parser.parse_args()
+    if args.isolation_recovery:
+        LABEL = RECOVERY_LABEL
     doc, run = paths(LABEL)
     if args.launch:
         register_and_launch()
     elif args.supervise:
         auth = sync.read(doc/"AUTHORIZATION.json")
         supervisor.DOC, supervisor.RUN, supervisor.ENTRY = doc, run, ENTRY
+        if args.isolation_recovery:
+            supervisor.ENTRY_ARGS = ("--isolation-recovery",)
         supervisor.SCOUT_WAIT_DEADLINE = auth["scout_wait_stop_epoch"]
         supervisor.PAUSE_ON_OVERLAP = True
         supervisor.main()
