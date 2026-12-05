@@ -25,7 +25,7 @@ def no_learning(*_args, **_kwargs):
     raise AssertionError("Frozen autonomous evaluation permits no learning")
 
 
-def prepare(panel, logic):
+def prepare(panel, logic, independent_stress):
     p, learner = panel.P, logic.L
     torch = learner.torch
     learner.torch.autograd.grad = learner.torch.optim.Adam.step = no_learning
@@ -33,8 +33,15 @@ def prepare(panel, logic):
     assert candidate_report["state"] == "JOINT_WITNESS_AND_CONTROL_PASS"
     assert p.read(BOX_DOC / "EXECUTION.json")["independent_model_audit_pass"]
     assert p.read(BOX_DOC / "BACKUP_READBACK_RECEIPT.json")["state"] == "FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED"
-    checkpoint, sha = panel.margin.projection.WEIGHTED
-    w_state = torch.load(p.checked(dict(path=checkpoint, sha256=sha)), map_location="cpu", weights_only=False)
+    inputs = panel.contract()
+    archived_d = None
+    if independent_stress:
+        from independent_stress_validation import prepare_references
+
+        w_state, archived, archived_d = prepare_references(panel, logic, inputs)
+    else:
+        checkpoint, sha = panel.margin.projection.WEIGHTED
+        w_state = torch.load(p.checked(dict(path=checkpoint, sha256=sha)), map_location="cpu", weights_only=False)
     w = learner.make_actor()
     learner.set_adapters(w, w_state["adapters"])
     assert w.phash() == candidate_report["policy_w"] == w_state["policy_hash"]
@@ -56,20 +63,20 @@ def prepare(panel, logic):
         assert p.sha((vector-origin).numpy().tobytes()) == candidate_report[name + "_delta_sha256"]
         actors[name] = actor
 
-    inputs = panel.contract()
-    archived = panel.prior_panel()
-    base = panel.E.INITIAL_DOC / "isolated_resume"
-    archived_contract = p.read(base / "INPUT_CONTRACT.json")["tasks"]
-    for index, (task, row) in enumerate(zip(panel.TASKS, archived, strict=True), 8):
-        old = logic.load(p.checked(dict(path=f"stage/runs/t792_two_arm_replay_resumed/episode_{index:02d}.npz",
-                                        sha256=row["raw_sha256"])))
-        assert archived_contract[task] == inputs["tasks"][task]
-        readback = learner.verify(w, old, task, None, inputs)
-        assert all(row[k] == value for k, value in readback.items())
-    return actors, inputs, archived
+    if not independent_stress:
+        archived = panel.prior_panel()
+        base = panel.E.INITIAL_DOC / "isolated_resume"
+        archived_contract = p.read(base / "INPUT_CONTRACT.json")["tasks"]
+        for index, (task, row) in enumerate(zip(panel.TASKS, archived, strict=True), 8):
+            old = logic.load(p.checked(dict(path=f"stage/runs/t792_two_arm_replay_resumed/episode_{index:02d}.npz",
+                                            sha256=row["raw_sha256"])))
+            assert archived_contract[task] == inputs["tasks"][task]
+            readback = learner.verify(w, old, task, None, inputs)
+            assert all(row[k] == value for k, value in readback.items())
+    return actors, inputs, archived, archived_d
 
 
-def solve(audit):
+def solve(audit, independent_stress):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -83,7 +90,7 @@ def solve(audit):
     logic = panel.R.load_logic()
     p = panel.P
     auth = p.read(DOC / "AUTHORIZATION.json")
-    actors, inputs, archived = prepare(panel, logic)
+    actors, inputs, archived, archived_d = prepare(panel, logic, independent_stress)
     sizing = panel.capacity(logic)
     witness = frozen_native_setup.install(logic)
     frozen = dict(actors={name: actor.phash() for name, actor in actors.items()},
@@ -139,6 +146,8 @@ def solve(audit):
                arms=arms, rows=rows, reference_w=archived, fewer_old_losses=fewer,
                native_runs=len(rows), native_physics_steps=sum(row["physics"] for row in rows),
                additional_audit_physics_steps=0, optimizer_steps=0, accounting_commands=14)
+    if independent_stress:
+        out["reference_d"] = archived_d
     assert out["native_runs"] == auth["max_native"] == 8
     assert out["native_physics_steps"] <= auth["max_physics"]
     check_resources()
@@ -146,7 +155,17 @@ def solve(audit):
     p.save(RUN / ("audit_result.json" if audit else "main_result.json"), out)
 
 
-if __name__ == "__main__":
+def main(independent_stress=False):
+    global RUN, DOC, BOX, BOX_DOC
+    if independent_stress:
+        RUN = RUN.with_name("independent_stress_panel")
+        DOC = DOC.with_name("independent_stress_panel")
+        BOX = BOX.with_name("independent_stress_polished")
+        BOX_DOC = BOX_DOC.with_name("independent_stress_polished")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
-    solve(parser.parse_args().audit)
+    solve(parser.parse_args().audit, independent_stress)
+
+
+if __name__ == "__main__":
+    main()
