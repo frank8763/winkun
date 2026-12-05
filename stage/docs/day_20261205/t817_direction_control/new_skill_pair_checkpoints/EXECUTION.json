@@ -1,0 +1,106 @@
+{
+  "state": "VERIFIED_OLD_TIE_NEW_NOT_ACQUIRED",
+  "phases": {
+    "reconstruction": {
+      "state": "SAVED_PAIR_MATCHES_PRIOR_TRACE",
+      "progress": {
+        "state": "INDEPENDENT_AUDIT_PASS",
+        "supervisor_pid": 270366,
+        "roles": {
+          "main": {
+            "pid": 270575,
+            "startticks": "8730299",
+            "start_epoch": 1796481154.2453132,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 38.85512935600127,
+            "exit_epoch": 1796481193.099996,
+            "exited": true
+          },
+          "audit": {
+            "pid": 270842,
+            "startticks": "8734184",
+            "start_epoch": 1796481193.10194,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 39.008460179000394,
+            "exit_epoch": 1796481232.1099715,
+            "exited": true
+          }
+        },
+        "native_physics_steps": 0,
+        "optimizer_steps": 8,
+        "runs_bytes_before": 2284895227,
+        "scout_seconds": 30.018756456993287,
+        "scientific_state": "SAVED_PAIR_MATCHES_PRIOR_TRACE",
+        "exit_epoch": 1796481232.110337
+      },
+      "original_members": 11,
+      "main_model_seconds": 8.253782775995205,
+      "audit_model_seconds": 8.280014136995305,
+      "main_sha256": "9b1a972dfa1faa4857d28cea917f2bf33f74c744a4c77f8a11550f8c27388241",
+      "audit_sha256": "44ead97e8877d23995ff3e5258e6db87cad7acf2852f3b9375d15fa7569636b6"
+    },
+    "native": {
+      "state": "TWO_ARM_PAIRED_DEVELOPMENT_COMPLETE",
+      "progress": {
+        "state": "INDEPENDENT_AUDIT_PASS",
+        "supervisor_pid": 271633,
+        "roles": {
+          "main": {
+            "pid": 271652,
+            "startticks": "8749897",
+            "start_epoch": 1796481350.2333803,
+            "inner_model_limit_s": 210,
+            "outer_limit_s": 240,
+            "returncode": 0,
+            "elapsed_outer_seconds": 125.90986010400229,
+            "exit_epoch": 1796481476.1428132,
+            "exited": true
+          },
+          "audit": {
+            "pid": 272472,
+            "startticks": "8762488",
+            "start_epoch": 1796481476.144772,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 32.39171845300007,
+            "exit_epoch": 1796481508.536074,
+            "exited": true
+          }
+        },
+        "native_physics_steps": 147594,
+        "optimizer_steps": 0,
+        "runs_bytes_before": 2285312582,
+        "scout_seconds": 30.017347273009364,
+        "scientific_state": "TWO_ARM_PAIRED_DEVELOPMENT_COMPLETE",
+        "exit_epoch": 1796481508.5364265
+      },
+      "original_members": 23,
+      "main_model_seconds": 95.20717249900918,
+      "audit_model_seconds": 1.7663553379970836,
+      "main_sha256": "c7d90d06aebef799e9a8c5e19103da71318188e6fc96316d8dd57e476917b720",
+      "audit_sha256": "6f33e0f79402b20c2f825fd6c32daefde9a94a85c3d4dc18788756377966f580"
+    }
+  },
+  "arms": {
+    "U": {
+      "old_retained": 2,
+      "old_lost": [],
+      "new_acquired": false
+    },
+    "command_only": {
+      "old_retained": 2,
+      "old_lost": [],
+      "new_acquired": false
+    }
+  },
+  "native_runs": 6,
+  "physical_steps": 147594,
+  "accounting_commands": 11,
+  "all_model_and_supervisor_pids_exited": true,
+  "closed_epoch": 1796481602.739071
+}
