@@ -128,14 +128,46 @@ def learn(panel, logic, original, name, arm, records, rows, replay, anchor, reco
     return trace
 
 
-def save_checkpoint(learner, run, name, arm, audit):
+def checkpoint_differences(torch, left, right):
+    if isinstance(left, dict):
+        assert left.keys() == right.keys()
+        return [value for key in left for value in checkpoint_differences(torch, left[key], right[key])]
+    if isinstance(left, (list, tuple)):
+        assert len(left) == len(right)
+        return [value for a, b in zip(left, right, strict=True) for value in checkpoint_differences(torch, a, b)]
+    if isinstance(left, torch.Tensor):
+        assert left.shape == right.shape and left.dtype == right.dtype
+        if torch.equal(left, right):
+            return []
+        return [float((left.double()-right.double()).abs().max())]
+    return [] if left == right else [None]
+
+
+def save_checkpoint(learner, run, name, arm, audit, *, inspect_prefix=False):
     state = learner.checkpoint(arm)
     stream = io.BytesIO()
     learner.torch.save(state, stream)
     payload = stream.getvalue()
     main = run / f"{name}.pt"
     if audit:
-        assert payload == main.read_bytes()
+        archived = main.read_bytes()
+        if inspect_prefix:
+            torch = learner.torch
+            saved = torch.load(io.BytesIO(archived), map_location="cpu", weights_only=True)
+            differences = {}
+            for component in state:
+                values = checkpoint_differences(torch, state[component], saved[component])
+                differences[component] = dict(differing_leaves=len(values),
+                    max_numeric_abs_diff=max((value for value in values if value is not None), default=0.0),
+                    nonnumeric_differences=values.count(None))
+            result = dict(policy_sha256=saved["policy_hash"], state_sha256=learner.M.digest(saved),
+                          file_sha256=hashlib.sha256(archived).hexdigest(),
+                          cold_policy_sha256=arm[0].phash(), serialized_byte_exact=(payload == archived),
+                          component_differences=differences)
+            learner.set_adapters(arm[0], saved["adapters"])
+            assert arm[0].phash() == saved["policy_hash"]
+            return result
+        assert payload == archived
     else:
         with main.open("xb") as f:
             f.write(payload)
@@ -143,8 +175,9 @@ def save_checkpoint(learner, run, name, arm, audit):
                 file_sha256=hashlib.sha256(payload).hexdigest())
 
 
-def solve(round_no, audit, *, prefix=False):
+def solve(round_no, audit, *, prefix=False, inspect_prefix=False):
     assert not prefix or (round_no == 1 and audit)
+    assert not inspect_prefix or prefix
     doc, run = paths(round_no)
     isolation = time.monotonic()
     while time.monotonic() - isolation < 30:
@@ -231,7 +264,8 @@ def solve(round_no, audit, *, prefix=False):
                                  replay, history, recovery, radius, deadline)
             if not traces[name]["accepted"]:
                 break
-            final[name] = save_checkpoint(learner, run, name, arms[name], audit)
+            final[name] = save_checkpoint(learner, run, name, arms[name], audit,
+                                          inspect_prefix=inspect_prefix)
         if len(final) == len(ARMS):
             for task in OLD if prefix else TASKS:
                 if task not in reset_ids:
@@ -272,7 +306,8 @@ def solve(round_no, audit, *, prefix=False):
     assert len(rows) <= auth["max_native"] and physics <= auth["max_physics"] and commands <= auth["max_commands"]
     check_resources()
     if prefix:
-        return dict(state="TRAINING_AND_OLD_PREFIX_COLD_AUDITED", round=round_no, rows=rows,
+        return dict(state="TRAINING_AND_OLD_PREFIX_COMPARED" if inspect_prefix else
+                    "TRAINING_AND_OLD_PREFIX_COLD_AUDITED", round=round_no, rows=rows,
             verdicts=verdicts, traces=traces, checkpoints=final, native_physics_steps=physics,
             actor_optimizer_steps=a_updates, value_optimizer_steps=v_updates,
             partial=dict(structure, raw_sha256=p.sha(part_path.read_bytes()), committed_steps=committed))

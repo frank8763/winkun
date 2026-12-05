@@ -17,6 +17,11 @@ AFTER_RESOURCE_CHECK = os.environ.get("STAGE_CONTINUAL_RECOVERY_AFTER_CHECK") ==
 if AFTER_RESOURCE_CHECK:
     DOC = DOC / "after_resource_check"
     RUN = RUN.with_name(RUN.name + "_after_resource_check")
+FROZEN_COMPLETION = os.environ.get("STAGE_CONTINUAL_FROZEN_COMPLETION") == "1"
+if FROZEN_COMPLETION:
+    assert not AFTER_RESOURCE_CHECK
+    DOC = PRIOR_DOC / "frozen_completion"
+    RUN = PRIOR_RUN.with_name(PRIOR_RUN.name + "_frozen_completion")
 
 
 def recover(audit):
@@ -27,14 +32,22 @@ def recover(audit):
     started = time.monotonic()
     assert json.loads((PRIOR_DOC/"BACKUP_READBACK_RECEIPT.json").read_text())["state"] == (
         "FULL_MEMBER_AND_INDEX_REMOTE_READBACK_VERIFIED")
-    if audit:
+    if FROZEN_COMPLETION:
+        cold = PRIOR_RUN.with_name(PRIOR_RUN.name + "_cold_comparison")
+        prefix = json.loads((cold/"COLD_COMPARISON.json").read_text())
+        assert prefix["state"] == "TRAINING_AND_OLD_PREFIX_COMPARED"
+        for checkpoint in prefix["checkpoints"].values():
+            for component, comparison in checkpoint["component_differences"].items():
+                assert comparison["max_numeric_abs_diff"] <= 1e-12
+                assert comparison["nonnumeric_differences"] == (component == "policy_hash")
+    elif audit:
         prefix = json.loads((RUN/"COLD_PREFIX_AUDIT.json").read_text())
     else:
         prefix = solve(1, True, prefix=True)
         with (RUN/"COLD_PREFIX_AUDIT.json").open("x") as f:
             json.dump(prefix, f, indent=2, allow_nan=False, default=primitive)
             f.write("\n")
-    assert prefix["state"] == "TRAINING_AND_OLD_PREFIX_COLD_AUDITED" and len(prefix["rows"]) == 12
+    assert len(prefix["rows"]) == 12
     panel, logic, _, factory = modules()
     p, learner = panel.P, logic.L
     torch = learner.torch
@@ -99,8 +112,8 @@ def recover(audit):
         full_round_completed_native=14, full_round_attempts=15, full_round_physics=total,
         full_round_accounting_commands=23, optimizer_steps=0,
         actor_optimizer_steps=prefix["actor_optimizer_steps"], value_optimizer_steps=prefix["value_optimizer_steps"],
-        cold_prefix_actor_replay_steps=prefix["actor_optimizer_steps"],
-        cold_prefix_value_replay_steps=prefix["value_optimizer_steps"], extra_audit_physics_steps=0,
+        cold_prefix_actor_replay_steps=0 if FROZEN_COMPLETION else prefix["actor_optimizer_steps"],
+        cold_prefix_value_replay_steps=0 if FROZEN_COMPLETION else prefix["value_optimizer_steps"], extra_audit_physics_steps=0,
         elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation)
 
 
