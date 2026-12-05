@@ -1,0 +1,93 @@
+{
+  "state": "TWO_BATCHES_QUALIFIED",
+  "model_and_update_audit_pass": true,
+  "raw_main_trace_missing_due_to_serialization_error": true,
+  "final_main_and_audit_files_byte_match": {
+    "ordinary_parameters.npy": "e403e00aa48b7d95c26acf965458902560f242bd674cb107dbe931692c9c99a8",
+    "ordinary_adam.pt": "9096072b623085ed761422ee6882569eee5f11ab85655a79ba5e86db193d4c47",
+    "protected_parameters.npy": "0d7696e3d3acdcb80ee42c29efa7c812ac5c18d87e972b11349c5d83000bd7b2",
+    "protected_adam.pt": "0a0720b4f42831108b6e34d7a260d76de5215ea3557baba23226274ac5638294"
+  },
+  "cold_trace_sha256": "bd8f75bb8a7f2b1fd615b5c96a7c599b68771cf90e021a186326a9c70696c0ba",
+  "main_reexecuted": false,
+  "first_setup_failed_before_adam": {
+    "state": "INCOMPLETE",
+    "supervisor_pid": 254594,
+    "roles": {
+      "main": {
+        "pid": 254783,
+        "startticks": "8305003",
+        "start_epoch": 1796476901.2891655,
+        "inner_model_limit_s": 180,
+        "outer_limit_s": 210,
+        "returncode": 1,
+        "elapsed_outer_seconds": 32.48029240401229,
+        "exit_epoch": 1796476933.7690425,
+        "exited": true
+      }
+    },
+    "native_physics_steps": 0,
+    "optimizer_steps": null,
+    "runs_bytes_before": 2275036675,
+    "scout_seconds": 30.01744919399789,
+    "error": "MAIN_EXIT_1",
+    "exit_epoch": 1796476933.7692716
+  },
+  "main_runtime": {
+    "state": "INCOMPLETE",
+    "supervisor_pid": 254958,
+    "roles": {
+      "main": {
+        "pid": 255134,
+        "startticks": "8317349",
+        "start_epoch": 1796477024.7545223,
+        "inner_model_limit_s": 177,
+        "outer_limit_s": 207,
+        "returncode": 1,
+        "elapsed_outer_seconds": 43.532183928997256,
+        "exit_epoch": 1796477068.286249,
+        "exited": true
+      }
+    },
+    "native_physics_steps": 0,
+    "optimizer_steps": null,
+    "runs_bytes_before": 2275037784,
+    "scout_seconds": 30.01871963099984,
+    "error": "MAIN_EXIT_1",
+    "exit_epoch": 1796477068.2864592
+  },
+  "audit_runtime": {
+    "state": "INDEPENDENT_FINAL_FILES_MATCH",
+    "supervisor_pid": 256008,
+    "roles": {
+      "audit": {
+        "pid": 256009,
+        "startticks": "8332211",
+        "start_epoch": 1796477173.368924,
+        "inner_model_limit_s": 180,
+        "outer_limit_s": 210,
+        "returncode": 0,
+        "elapsed_outer_seconds": 43.53367283499392,
+        "exit_epoch": 1796477216.902276,
+        "exited": true
+      }
+    },
+    "main_reexecuted": false,
+    "native_physics_steps": 0,
+    "audit_training_trace_recovered": true,
+    "optimizer_steps": 16,
+    "final_file_sha256": {
+      "ordinary_parameters.npy": "e403e00aa48b7d95c26acf965458902560f242bd674cb107dbe931692c9c99a8",
+      "ordinary_adam.pt": "9096072b623085ed761422ee6882569eee5f11ab85655a79ba5e86db193d4c47",
+      "protected_parameters.npy": "0d7696e3d3acdcb80ee42c29efa7c812ac5c18d87e972b11349c5d83000bd7b2",
+      "protected_adam.pt": "0a0720b4f42831108b6e34d7a260d76de5215ea3557baba23226274ac5638294"
+    },
+    "scientific_state": "TWO_BATCHES_QUALIFIED",
+    "exit_epoch": 1796477216.90334
+  },
+  "actual_main_adam_proposals": 16,
+  "actual_audit_adam_proposals": 16,
+  "native_physics_steps": 0,
+  "originals_deleted": 0,
+  "closed_epoch": 1796477277.5679827
+}
