@@ -33,8 +33,11 @@ def main():
 
     sync.guard = guard
     started = time.monotonic()
-    content = {str(path.relative_to(ROOT)): path.read_bytes()
-               for path in sorted(RUN.rglob("*")) if path.is_file()}
+    folders = [RUN]
+    if RUN.name.endswith("_lock_repair"):
+        folders.insert(0, RUN.with_name("g_pressure_initialization"))
+    content = {str(path.relative_to(ROOT)): path.read_bytes() for folder in folders
+               for path in sorted(folder.rglob("*")) if path.is_file()}
     assert content and sum(map(len, content.values())) <= auth["run_bytes_max"]
     archive = io.BytesIO()
     with tarfile.open(fileobj=archive, mode="w:gz") as stream:

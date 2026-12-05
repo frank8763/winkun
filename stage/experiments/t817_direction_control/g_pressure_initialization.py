@@ -3,6 +3,7 @@
 import argparse
 import copy
 import json
+import os
 import time
 
 from g_seed0_pressure import CPU, PRIOR, ROOT, SOURCE, T801, check_resources, modules
@@ -11,6 +12,9 @@ from independent_stress_batch import checkpoint, evidence
 
 DOC = ROOT / "stage/docs/day_20261205/t817_direction_control/pressure_evidence_audit"
 RUN = ROOT / "stage/runs/t817_direction_control/g_pressure_initialization"
+if os.environ.get("STAGE_PRESSURE_SOURCE_LOCK_REPAIR") == "1":
+    DOC = DOC / "source_lock_repair"
+    RUN = RUN.with_name("g_pressure_initialization_lock_repair")
 
 
 def forbid_native(*args, **kwargs):
