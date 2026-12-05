@@ -124,9 +124,12 @@ def main():
             main_limit = auth.get("main_limit_s", 45)
             audit_limit = auth.get("audit_limit_s", 45)
             native_limit = auth.get("max_physics", 0)
+            optimizer_limit = auth.get("max_optimizer_steps", 0)
             result_files = auth.get("result_files", {})
             if native_limit:
                 progress["native_physics_steps"] = None
+            if optimizer_limit:
+                progress["optimizer_steps"] = None
             file_limit = auth.get("max_file_bytes", 128 * 1024)
             resource.setrlimit(resource.RLIMIT_FSIZE, (file_limit, file_limit))
             progress["runs_bytes_before"] = verify_admission(auth)
@@ -134,6 +137,7 @@ def main():
             progress["scout_seconds"] = scout()
             original = run_once("main", progress, auth["stop_epoch"], main_limit, result_files.get("main"))
             progress["native_physics_steps"] = original["native_physics_steps"]
+            progress["optimizer_steps"] = original["optimizer_steps"]
             save("PROGRESS.json", progress)
             audited = run_once("audit", progress, auth["stop_epoch"], audit_limit, result_files.get("audit"))
             timing = {"elapsed_seconds", "isolation_sampled_seconds"}
@@ -143,7 +147,7 @@ def main():
             for result, limit in ((original, main_limit), (audited, audit_limit)):
                 assert result["elapsed_seconds"] <= limit
                 assert 0 <= result["native_physics_steps"] <= native_limit
-                assert result["optimizer_steps"] == 0
+                assert 0 <= result["optimizer_steps"] <= optimizer_limit
             progress.update(state="INDEPENDENT_AUDIT_PASS", scientific_state=original["state"])
         except BaseException as exc:
             progress.update(state="INCOMPLETE", error=str(exc))
@@ -166,6 +170,7 @@ if __name__ == "__main__":
     modes.add_argument("--independent-stress-box", action="store_true", help="Apply the joint gate to the separately archived W-prime stress batch.")
     modes.add_argument("--independent-stress-polished", action="store_true", help="Resolve the W-prime box using the numerical working set.")
     modes.add_argument("--independent-stress-panel", action="store_true", help="Run paired autonomous evaluations on the W-prime batch.")
+    modes.add_argument("--continual-two-batches", action="store_true", help="Compare matched continuous PPO updates.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -207,4 +212,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("independent_stress_panel")
         DOC = DOC.with_name("independent_stress_panel")
         ENTRY = ENTRY.with_name("independent_stress_panel.py")
+    if options.continual_two_batches:
+        RUN = RUN.with_name("continual_two_batches")
+        DOC = DOC.with_name("continual_two_batches")
+        ENTRY = ENTRY.with_name("continual_two_batches.py")
     main()
