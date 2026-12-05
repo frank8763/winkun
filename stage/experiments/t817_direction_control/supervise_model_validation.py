@@ -171,6 +171,7 @@ if __name__ == "__main__":
     modes.add_argument("--independent-stress-polished", action="store_true", help="Resolve the W-prime box using the numerical working set.")
     modes.add_argument("--independent-stress-panel", action="store_true", help="Run paired autonomous evaluations on the W-prime batch.")
     modes.add_argument("--continual-two-batches", action="store_true", help="Compare matched continuous PPO updates.")
+    modes.add_argument("--continual-two-batches-repair", action="store_true", help="Resume from the pre-optimizer guard correction.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -216,4 +217,9 @@ if __name__ == "__main__":
         RUN = RUN.with_name("continual_two_batches")
         DOC = DOC.with_name("continual_two_batches")
         ENTRY = ENTRY.with_name("continual_two_batches.py")
+    if options.continual_two_batches_repair:
+        RUN = RUN.with_name("continual_two_batches_runtime_repair")
+        DOC = DOC.with_name("continual_two_batches") / "runtime_repair"
+        ENTRY = ENTRY.with_name("continual_two_batches.py")
+        ENTRY_ARGS = ("--repair",)
     main()

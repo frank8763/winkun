@@ -32,6 +32,10 @@ def check_resources():
     assert os.sched_getaffinity(0) == {CPU}
 
 
+def forbid_native(*_args, **_kwargs):
+    raise AssertionError("The archived PPO comparison permits no native training steps")
+
+
 def read_groups(logic, panel, base, value, inputs):
     p, learner = panel.P, logic.L
     batches = []
@@ -156,7 +160,7 @@ def solve(audit):
     radius = box["maximum_added_parameter_norm"]
     logic = original.experiment.R.load_logic()
     learner, torch = logic.L, logic.L.torch
-    logic.Native.start = panel.no_learning
+    logic.Native.start = forbid_native
     vector = torch.nn.utils.parameters_to_vector
     _, base, value, _, _ = original.experiment.load_start(logic)
     saved = stress.checkpoint(logic, stress.evidence(p), p)
@@ -240,7 +244,12 @@ def solve(audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
-    result, started, isolation_start = solve(parser.parse_args().audit)
+    parser.add_argument("--repair", action="store_true")
+    options = parser.parse_args()
+    if options.repair:
+        RUN = RUN.with_name("continual_two_batches_runtime_repair")
+        DOC = DOC / "runtime_repair"
+    result, started, isolation_start = solve(options.audit)
     check_resources()
     result.update(elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation_start)
     print(json.dumps(result, indent=2, allow_nan=False))
