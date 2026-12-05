@@ -31,7 +31,7 @@ def backed(p, doc, run):
     return p.read(run / "main_result.json")
 
 
-def initial(p, learner, logic, original, round_no):
+def initial(p, learner, logic, original, round_no, recovered_predecessor=False):
     torch = learner.torch
     warm = checkpoint(logic, evidence(p), p) if round_no == 1 else None
     if round_no == 1:
@@ -39,7 +39,10 @@ def initial(p, learner, logic, original, round_no):
         assert previous["state"] == "SAVED_PAIR_MATCHES_PRIOR_TRACE"
     else:
         doc, run = paths(round_no-1)
-        previous = backed(p, doc, run)
+        if recovered_predecessor:
+            previous = backed(p, doc / "recovery", run.with_name(run.name + "_recovery"))
+        else:
+            previous = backed(p, doc, run)
         assert previous["state"] == "CONTINUAL_ROUND_COMPLETE"
     arms = {}
     for name in ARMS:
@@ -140,7 +143,8 @@ def save_checkpoint(learner, run, name, arm, audit):
                 file_sha256=hashlib.sha256(payload).hexdigest())
 
 
-def solve(round_no, audit):
+def solve(round_no, audit, *, prefix=False):
+    assert not prefix or (round_no == 1 and audit)
     doc, run = paths(round_no)
     isolation = time.monotonic()
     while time.monotonic() - isolation < 30:
@@ -156,7 +160,7 @@ def solve(round_no, audit):
     auth = p.read(doc / "AUTHORIZATION.json")
     seeds = SEEDS[round_no]
     assert list(seeds) == auth["seeds"] and round_no == auth["round"]
-    arms = initial(p, learner, logic, original, round_no)
+    arms = initial(p, learner, logic, original, round_no, auth.get("recovered_predecessor", False))
     pre_hashes = {name: arm[0].phash() for name, arm in arms.items()}
     assert pre_hashes == auth["initial_policy_sha256"]
     assert len(set(pre_hashes.values())) == 2
@@ -203,6 +207,8 @@ def solve(round_no, audit):
         path = run/f"episode_{i:02d}.npz"
         row = panel.read_episode(logic, actor, path, task, job, record_slot=SLOT, policy_seed=seed)
         rows.append(dict(row, arm=name, policy_sha256=actor.phash(), seed=seed))
+        if prefix:
+            assert rows[-1] == p.read(run/f"completed_{i:02d}.json")
         if not audit:
             p.save(run/f"completed_{i:02d}.json", rows[-1])
         if seed is not None:
@@ -227,7 +233,7 @@ def solve(round_no, audit):
                 break
             final[name] = save_checkpoint(learner, run, name, arms[name], audit)
         if len(final) == len(ARMS):
-            for task in TASKS:
+            for task in OLD if prefix else TASKS:
                 if task not in reset_ids:
                     reset(task)
                 for name in ARMS:
@@ -236,12 +242,24 @@ def solve(round_no, audit):
                 tested = [row for row in rows if row["arm"] == name and row["seed"] is None]
                 lost = [row["task"] for row in tested if row["task"] in OLD and not row["safe"]]
                 verdicts[name] = dict(old_retained=len(OLD)-len(lost), old_lost=lost,
-                    new_acquired=next(row["safe"] for row in tested if row["task"] == NEW),
+                    new_acquired=next((row["safe"] for row in tested if row["task"] == NEW), None),
                     stochastic_safe=sum(row["safe"] for row in rows if row["arm"] == name and row["seed"] is not None))
     finally:
         if not audit:
             assert logic.Native.close() == os.getpid()
-    if audit:
+    if prefix:
+        assert len(final) == 2 and len(rows) == 12
+        part_path = run / "partial_12.npz"
+        partial = panel.restore_record(logic, logic.load(part_path))
+        structure = logic.record_audit.structure(partial, allow_partial=True,
+                                                  autonomous_task=NEW, step_cap=CAPS[-1])
+        assert structure["state"] == "PARTIAL_PRESERVED" and partial["policy"].item() == final["U"]["policy_sha256"]
+        assert not partial["end_flags"].any()
+        assert p.sha(partial["initial"].tobytes()) == jobs["tasks"][NEW]["job"]["initial_contract"]["integration_sha256"]
+        assert partial["scene"].item() == jobs["tasks"][NEW]["job"]["initial_contract"]["scene_sha256"]
+        committed = int(partial["counts"].sum())
+        assert 0 <= structure["steps"]-committed < 100
+    elif audit:
         assert p.read(run/"ZERO_STEP_RESETS.json") == reset_ids
     else:
         p.save(run/"ZERO_STEP_RESETS.json", reset_ids)
@@ -250,9 +268,14 @@ def solve(round_no, audit):
     a_updates = sum(len(trace["actor"]) for trace in traces.values())
     v_updates = sum(len(trace["value"]) for trace in traces.values())
     if verdicts:
-        assert len(rows) == 14 and a_updates == 8 and v_updates == 32
+        assert len(rows) == (12 if prefix else 14) and a_updates == 8 and v_updates == 32
     assert len(rows) <= auth["max_native"] and physics <= auth["max_physics"] and commands <= auth["max_commands"]
     check_resources()
+    if prefix:
+        return dict(state="TRAINING_AND_OLD_PREFIX_COLD_AUDITED", round=round_no, rows=rows,
+            verdicts=verdicts, traces=traces, checkpoints=final, native_physics_steps=physics,
+            actor_optimizer_steps=a_updates, value_optimizer_steps=v_updates,
+            partial=dict(structure, raw_sha256=p.sha(part_path.read_bytes()), committed_steps=committed))
     return dict(state="CONTINUAL_ROUND_COMPLETE" if verdicts else "PROTECTED_UPDATE_NOT_QUALIFIED",
         round=round_no, verdicts=verdicts, rows=rows, traces=traces, checkpoints=final,
         native_runs=len(rows), native_physics_steps=physics, accounting_commands=commands,
