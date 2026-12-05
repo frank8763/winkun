@@ -145,6 +145,7 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--corrected", action="store_true", help="Use the separately registered compact-record repair attempt.")
     modes.add_argument("--joint-feasibility", action="store_true", help="Run the separately registered joint constraint witness.")
+    modes.add_argument("--joint-command-box", action="store_true", help="Run the original finite command margin check.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -153,4 +154,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("joint_feasibility")
         DOC = DOC.with_name("joint_feasibility")
         ENTRY = ENTRY.with_name("joint_feasibility.py")
+    if options.joint_command_box:
+        RUN = RUN.with_name("joint_command_box")
+        DOC = DOC.with_name("joint_command_box")
+        ENTRY = ENTRY.with_name("joint_command_box.py")
     main()

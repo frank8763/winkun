@@ -40,7 +40,7 @@ def forbid_work(*_args, **_kwargs):
     raise AssertionError("The joint feasibility check permits no native or Adam steps")
 
 
-def solve(audit):
+def solve(audit, finite_box=False):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -97,13 +97,16 @@ def solve(audit):
     assert tuple(hold_raw.shape) == (203, 2)
     assert float((hold_raw.detach() - torch.from_numpy(hold["raw"])).abs().max()) < 1e-10
 
-    rows = []
-    for i, scalar in enumerate(hold_raw.flatten()):
-        if i % 32 == 0:
-            check_resources()
-        gradient = torch.autograd.grad(scalar, parameters, retain_graph=i < hold_raw.numel() - 1)
-        rows.append(vector(gradient).detach().numpy())
-    old_jacobian = np.stack(rows)
+    def command_jacobian(raw):
+        rows = []
+        for i, scalar in enumerate(raw.flatten()):
+            if i % 32 == 0:
+                check_resources()
+            gradient = torch.autograd.grad(scalar, parameters, retain_graph=i < raw.numel() - 1)
+            rows.append(vector(gradient).detach().numpy())
+        return np.stack(rows)
+
+    old_jacobian = command_jacobian(hold_raw)
     _, singular, right = np.linalg.svd(old_jacobian, full_matrices=False)
     rank = int(np.count_nonzero(singular > RANK_RELATIVE_TOLERANCE * singular[0]))
     protected_span = right[:rank]
@@ -119,9 +122,10 @@ def solve(audit):
     end_norm = float(np.linalg.norm(retained_endpoint))
     ppo_norm = float(np.linalg.norm(retained_ppo))
     result = dict(
-        state="NO_WITNESS_IN_FIXED_SUBSPACE", native_physics_steps=0, optimizer_steps=0,
+        state="NO_WITNESS_WITHIN_FINITE_COMMAND_BOX" if finite_box else "NO_WITNESS_IN_FIXED_SUBSPACE",
+        native_physics_steps=0, optimizer_steps=0,
         policy_w=w["policy_sha256"], command_margin=COMMAND_MARGIN, maximum_added_parameter_norm=radius,
-        old_rows=len(states), old_coordinate_jacobian_rows=len(rows), old_jacobian_rank=rank,
+        old_rows=len(states), old_coordinate_jacobian_rows=len(old_jacobian), old_jacobian_rank=rank,
         recovery_gradient_fraction=end_norm / float(np.linalg.norm(endpoint)),
         ppo_gradient_fraction=ppo_norm / float(np.linalg.norm(ppo)), iterations=[],
     )
@@ -158,7 +162,28 @@ def solve(audit):
     selected = {key: features[key][cut:cut+1] for key in ("f", "logits")}
     command_guard = np.finfo(np.float32).eps * float(direction.abs().sum())
     ppo_guard = 64 * np.finfo(np.float64).eps
-    x = np.zeros(2)
+    if finite_box:
+        from command_box import closest_point, linearized_old_bounds
+
+        def propose_box(x, jacobian, values, index):
+            if index == 0:
+                raw, command_gradients = hold_raw, old_jacobian
+            else:
+                raw = learner.M.location(actor, hold_features)
+                command_gradients = command_jacobian(raw)
+            rows, rhs = linearized_old_bounds(
+                command_gradients, raw.detach().flatten().numpy(),
+                hold_w.double().flatten().numpy(), x, COMMAND_MARGIN,
+            )
+            proposal, trace = closest_point(
+                np.vstack((jacobian, rows)),
+                np.concatenate((jacobian @ x - values, rhs)),
+                radius,
+            )
+            result["iterations"][-1]["linearized_box_solver"] = trace
+            return proposal
+
+    x = np.zeros(origin.numel() if finite_box else 2)
     for index in range(MAX_CANDIDATES + 1):
         check_resources()
         arm = measure()
@@ -178,18 +203,27 @@ def solve(audit):
         end_gradient = vector(torch.autograd.grad(progress, parameters)).detach().numpy()
         ppo_gradient = original.ppo_gradient(learner, actor, groups, parameters).numpy()
         values = np.array([float(progress.detach()) - command_guard, arm["ppo_surrogate"] - score_w - ppo_guard])
-        jacobian = np.stack((end_gradient, ppo_gradient)) @ basis
-        proposal = minimum_in_halfplanes(np, jacobian, jacobian @ x - values)
+        jacobian = np.stack((end_gradient, ppo_gradient))
+        if finite_box:
+            proposal = propose_box(x, jacobian, values, index)
+        else:
+            jacobian = jacobian @ basis
+            proposal = minimum_in_halfplanes(np, jacobian, jacobian @ x - values)
         if proposal is None or float(np.linalg.norm(proposal)) > radius:
-            result["solver_stop"] = "NO_LINEARIZED_PROPOSAL_IN_FIXED_SPAN_AND_RADIUS"
+            result["solver_stop"] = (
+                "NO_LINEARIZED_BOX_PROPOSAL_WITHIN_RADIUS" if finite_box
+                else "NO_LINEARIZED_PROPOSAL_IN_FIXED_SPAN_AND_RADIUS"
+            )
             return result, started, isolation_start
         x = proposal
-        set_step(basis @ x)
+        set_step(x if finite_box else basis @ x)
 
     rescue = arm
+    rescue_parameters = vector(parameters).detach().numpy()
     rescue_vector = (vector(parameters).detach()-origin).numpy()
     set_step(retained_ppo * (rescue["parameter_delta_l2"] / ppo_norm))
     control = measure()
+    control_parameters = vector(parameters).detach().numpy()
     control_vector = (vector(parameters).detach()-origin).numpy()
     assert learner.M.L.fixed_hash(actor) == fixed
     gates = dict(
@@ -208,14 +242,26 @@ def solve(audit):
         result[name + "_delta_sha256"] = hashlib.sha256(delta.tobytes()).hexdigest()
         with (OUTPUT / f"{name}{suffix}.npy").open("xb") as f:
             np.save(f, delta, allow_pickle=False)
+    if finite_box:
+        for name, point in (("rescue", rescue_parameters), ("ppo_control", control_parameters)):
+            result[name + "_parameters_sha256"] = hashlib.sha256(point.tobytes()).hexdigest()
+            with (OUTPUT / f"{name}_parameters{suffix}.npy").open("xb") as f:
+                np.save(f, point, allow_pickle=False)
     return result, started, isolation_start
 
 
-if __name__ == "__main__":
+def main(finite_box=False):
+    global OUTPUT
+    if finite_box:
+        OUTPUT = OUTPUT.with_name("joint_command_box")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
     options = parser.parse_args()
-    result, started, isolation_start = solve(options.audit)
+    result, started, isolation_start = solve(options.audit, finite_box=finite_box)
     check_resources()
     result.update(elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation_start)
     print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
