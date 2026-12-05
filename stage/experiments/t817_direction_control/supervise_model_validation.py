@@ -142,8 +142,15 @@ def main():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corrected", action="store_true", help="Use the separately registered compact-record repair attempt.")
-    if parser.parse_args().corrected:
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--corrected", action="store_true", help="Use the separately registered compact-record repair attempt.")
+    modes.add_argument("--joint-feasibility", action="store_true", help="Run the separately registered joint constraint witness.")
+    options = parser.parse_args()
+    if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
         DOC = DOC.with_name("model_validation_corrected")
+    if options.joint_feasibility:
+        RUN = RUN.with_name("joint_feasibility")
+        DOC = DOC.with_name("joint_feasibility")
+        ENTRY = ENTRY.with_name("joint_feasibility.py")
     main()
