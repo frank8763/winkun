@@ -60,7 +60,7 @@ def primitive(value):
     raise TypeError(f"Unsupported result type {type(value).__name__}")
 
 
-def solve(audit):
+def solve(audit, *, selected_arms=ARMS, authorization_dir=DOC, capture=None):
     isolation = time.monotonic()
     while time.monotonic() - isolation < 30:
         check_resources()
@@ -77,7 +77,7 @@ def solve(audit):
     p, learner = panel.P, logic.L
     torch = learner.torch
     vector = torch.nn.utils.parameters_to_vector
-    auth = p.read(DOC / "AUTHORIZATION.json")
+    auth = p.read(authorization_dir / "AUTHORIZATION.json")
     batch = p.read(BATCH_RUN / "main_result.json")
     assert batch["state"] == "SHARED_BATCH_HAS_SAFE_EXPERIENCE"
     assert p.read(BATCH_RUN / "PROGRESS.json")["state"] == "INDEPENDENT_AUDIT_PASS"
@@ -90,7 +90,7 @@ def solve(audit):
     _, replay_base, value, _, _ = original.experiment.load_start(logic)
     value.load_state_dict(state["value"])
     value.requires_grad_(False)
-    arms = {name: actor_start(learner, state, parameters, parent_hash) for name in ARMS}
+    arms = {name: actor_start(learner, state, parameters, parent_hash) for name in selected_arms}
     parent = arms["U"][0]
     anchor = p.read(PRIOR / "main_result.json")["rows"][3]
     assert anchor["task"] == HOLD_TASK and anchor["safe"] and anchor["policy_sha256"] == parent_hash
@@ -114,7 +114,7 @@ def solve(audit):
     replay = original.experiment.check.replay_features(logic, replay_base)
     recovery = load_recovery(logic, replay_base, original)
     radius = prior["maximum_added_parameter_norm"]
-    trace, counts, first, failures = [], dict.fromkeys(ARMS, 0), {}, []
+    trace, counts, first, failures = [], dict.fromkeys(selected_arms, 0), {}, []
     solvers = {"command_only": protect_commands, "consequence": project}
     for step in range(4):
         for name, (actor, params, adam) in arms.items():
@@ -154,10 +154,14 @@ def solve(audit):
     final = {name: arm[0].phash() for name, arm in arms.items()}
     if failures:
         verdict = "NONZERO_PROTECTED_UPDATE_NOT_QUALIFIED"
-    elif len(set(final.values())) < 3:
+    elif len(set(final.values())) < len(selected_arms):
         verdict = "MATCHED_ARMS_ALIAS_AFTER_FOUR_STEPS"
     else:
-        verdict = "THREE_DISTINCT_NONZERO_ACTOR_UPDATES"
+        verdict = ("THREE_DISTINCT_NONZERO_ACTOR_UPDATES" if selected_arms == ARMS
+                   else "TWO_DISTINCT_NONZERO_ACTOR_UPDATES")
+    if capture is not None and verdict == "TWO_DISTINCT_NONZERO_ACTOR_UPDATES":
+        for name, (_, params, _) in arms.items():
+            capture(name, vector(params).detach().numpy())
     return dict(state=verdict, accepted=counts, failure_arms=failures, final_policy_sha256=final,
                 first_raw_proposal_identical=True, behavior_advantages_sha256=batch["advantages_sha256"],
                 trace=trace, native_physics_steps=0, optimizer_steps=len(trace), value_optimizer_steps=0,
