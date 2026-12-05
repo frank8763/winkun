@@ -1,5 +1,6 @@
 """Run the newly registered T817 model comparison once, with a cold audit."""
 
+import argparse
 import fcntl
 import hashlib
 import json
@@ -140,4 +141,9 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corrected", action="store_true", help="Use the separately registered compact-record repair attempt.")
+    if parser.parse_args().corrected:
+        RUN = RUN.with_name("model_validation_corrected")
+        DOC = DOC.with_name("model_validation_corrected")
     main()

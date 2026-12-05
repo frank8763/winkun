@@ -1,0 +1,90 @@
+{
+  "state": "AUDITED_NEGATIVE_DIRECTION_PREFLIGHT",
+  "main_sha256": "9c59a93d97f2e0d66d642f41fa32ebb2dbd53f556bacec0dfb04c4e927c293ef",
+  "model_audit_sha256": "1483d77f44bdb289979698a335ea769af23bce9a67a5db74cf8ca9ebdb94b798",
+  "model_audit_pass": true,
+  "saved_result_reconciliation": {
+    "distinct_arms": true,
+    "closer_to_recovery_than_both_controls": true,
+    "ppo_preserved": false,
+    "old_local_command_preserved": false
+  },
+  "recovery_distance_reduction_vs_equal_norm": 0.8602524712381735,
+  "old_hold_limit": 0.0002,
+  "old_hold_limit_multiple": 3.9465725421905518,
+  "ppo_surrogate_delta": {
+    "unmodified": 0.0,
+    "successful_control": -2.7600458668564087e-08,
+    "recovery": -3.936490847178398e-08
+  },
+  "original_progress": {
+    "state": "INCOMPLETE",
+    "supervisor_pid": 228456,
+    "roles": {
+      "main": {
+        "pid": 228686,
+        "startticks": "7875825",
+        "start_epoch": 1796472609.5084643,
+        "inner_model_limit_s": 45,
+        "outer_limit_s": 75,
+        "returncode": 0,
+        "elapsed_outer_seconds": 35.68572052899981,
+        "exit_epoch": 1796472645.1937692,
+        "exited": true
+      },
+      "audit": {
+        "pid": 228829,
+        "startticks": "7879393",
+        "start_epoch": 1796472645.194477,
+        "inner_model_limit_s": 45,
+        "outer_limit_s": 75,
+        "returncode": -9,
+        "elapsed_outer_seconds": 6.107312770996941,
+        "exit_epoch": 1796472651.3013885,
+        "exited": true
+      }
+    },
+    "native_physics_steps": 0,
+    "optimizer_steps": 0,
+    "runs_bytes_before": 2267532497,
+    "scout_seconds": 30.018089323988534,
+    "error": "PHYSICAL_CORE_OVERLAP {'phase': [228833], 'other': []}",
+    "exit_epoch": 1796472651.3016105
+  },
+  "continued_audit_admission": {
+    "state": "INDEPENDENT_AUDIT_PASS",
+    "supervisor_pid": 229121,
+    "roles": {
+      "audit": {
+        "pid": 229501,
+        "startticks": "7891088",
+        "start_epoch": 1796472762.1419704,
+        "inner_model_limit_s": 45,
+        "outer_limit_s": 75,
+        "returncode": 0,
+        "elapsed_outer_seconds": 35.645730831005494,
+        "exit_epoch": 1796472797.787326,
+        "exited": true
+      }
+    },
+    "stop_epoch": 1796472939.310762,
+    "prior_audit_gate_exit_s": 6.107312770996941,
+    "prior_audit_model_started": false,
+    "main_result_sha256": "9c59a93d97f2e0d66d642f41fa32ebb2dbd53f556bacec0dfb04c4e927c293ef",
+    "authority": "Existing T817 independent audit model allocation. No new main/model quota or deadline.",
+    "native_physics_steps": 0,
+    "optimizer_steps": 0,
+    "scout_seconds": 30.138459997993778,
+    "conflict_samples_before_admission": 30,
+    "scientific_state": "FAIL_DIRECTION_PREFLIGHT",
+    "exit_epoch": 1796472797.787662
+  },
+  "original_fixed_stop_epoch": 1796472939.310762,
+  "native_physics_steps": 0,
+  "optimizer_steps": 0,
+  "independent_review_scope": "Replay in a fresh process with NumPy projection check",
+  "forbidden_eval_inputs_used": false,
+  "manual_scope_note": "A historical reserved-evaluation report was inadvertently opened during a documentation search. No reserved raw record, reset, or model input was loaded, and the report was excluded from the evaluation and conclusions.",
+  "completed_at_epoch": 1796472818.6540906,
+  "originals_deleted": 0
+}
