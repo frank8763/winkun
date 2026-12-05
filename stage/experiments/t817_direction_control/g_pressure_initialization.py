@@ -15,13 +15,18 @@ RUN = ROOT / "stage/runs/t817_direction_control/g_pressure_initialization"
 if os.environ.get("STAGE_PRESSURE_SOURCE_LOCK_REPAIR") == "1":
     DOC = DOC / "source_lock_repair"
     RUN = RUN.with_name("g_pressure_initialization_lock_repair")
+FRESH = os.environ.get("STAGE_PRESSURE_INITIALIZATION_FRESH") == "1"
+if FRESH:
+    assert os.environ.get("STAGE_PRESSURE_SOURCE_LOCK_REPAIR") != "1"
+    DOC = DOC.with_name("pressure_initialization_followup")
+    RUN = RUN.with_name("g_pressure_initialization_followup")
 
 
 def forbid_native(*args, **kwargs):
     raise RuntimeError("This experiment cannot start or query a native worker")
 
 
-def solve():
+def solve(audit):
     check_resources()
     isolation = time.monotonic()
     while time.monotonic() - isolation < 30:
@@ -98,8 +103,18 @@ def solve():
                     assert not delta.any()
                 metrics[name] = dict(rows=len(inputs), rmse=np.sqrt(np.mean(delta**2, axis=0)).tolist(),
                                      maximum=np.max(np.abs(delta), axis=0).tolist())
-            results[f"{actor_name}__{train_name}"] = dict(policy_sha256=policy_sha,
-                initial_policy_sha256=initial_sha, batches=batches, command_metrics=metrics)
+            key = f"{actor_name}__{train_name}"
+            results[key] = dict(policy_sha256=policy_sha, initial_policy_sha256=initial_sha,
+                                batches=batches, command_metrics=metrics)
+            if FRESH and key in ("t786__wprime", "common__t786"):
+                final = torch.nn.utils.parameters_to_vector(learner.M.L.variables(actor)).detach().numpy()
+                assert final.shape == (11906,) and np.isfinite(final).all()
+                path = RUN / f"{key}{'_audit' if audit else ''}.npy"
+                with path.open("xb") as handle:
+                    np.save(handle, final, allow_pickle=False)
+                results[key]["vector_file_sha256"] = p.sha(path.read_bytes())
+                if audit:
+                    assert path.read_bytes() == (RUN / f"{key}.npy").read_bytes()
     check_resources()
     return dict(state="FOUR_CORNERS_RECONSTRUCTED", results=results, native_physics_steps=0,
                 optimizer_steps=408, elapsed_seconds=time.monotonic()-start,
@@ -110,7 +125,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
     args = parser.parse_args()
-    result = solve()
+    result = solve(args.audit)
     with (RUN / ("audit_result.json" if args.audit else "main_result.json")).open("x") as handle:
         json.dump(result, handle, indent=2, allow_nan=False)
         handle.write("\n")
