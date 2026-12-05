@@ -1,0 +1,49 @@
+{
+  "state": "CLOSED_RESOURCE_INTERRUPTION_NO_MODEL_RESULT",
+  "source_commit": "614980e9e446f011adc350dccbc2cb463dca2a41",
+  "attempts": [
+    {
+      "directory": "stage/runs/t817_direction_control/dinner_model",
+      "pid": 181913,
+      "startticks": "7137194",
+      "exit_epoch": 1796465240.342961,
+      "outer_seconds": 17.140742218995,
+      "scout_seconds": 0,
+      "returncode": -15,
+      "reason": "PHYSICAL_CORE_OVERLAP",
+      "model_stage": "NOT_ENTERED"
+    },
+    {
+      "directory": "stage/runs/t817_direction_control/dinner_model_002",
+      "pid": 186310,
+      "startticks": "7182344",
+      "exit_epoch": 1796465703.2052288,
+      "outer_seconds": 28.50604911299888,
+      "scout_seconds": 0,
+      "returncode": -15,
+      "reason": "PHYSICAL_CORE_OVERLAP",
+      "model_stage": "NOT_ENTERED"
+    },
+    {
+      "directory": "stage/runs/t817_direction_control/dinner_model_003",
+      "pid": 187435,
+      "startticks": "7205586",
+      "exit_epoch": 1796465938.2587266,
+      "outer_seconds": 31.143066924996674,
+      "scout_seconds": 30.229882856001495,
+      "returncode": -15,
+      "reason": "PHYSICAL_CORE_OVERLAP",
+      "model_stage": "UNKNOWN_AFTER_30S_BOUNDARY"
+    }
+  ],
+  "sum_attempt_outer_seconds": 76.78985825699056,
+  "sum_scout_seconds": 30.229882856001495,
+  "third_attempt_model_stage_wall_upper_seconds": 1.143066924996674,
+  "model_admission_charged_conservatively": true,
+  "completed_model_results": 0,
+  "completed_model_audits": 0,
+  "native_physics_steps": 0,
+  "optimizer_steps": 0,
+  "candidate_comparison": "MISSING",
+  "automatic_retry_admitted": false
+}
