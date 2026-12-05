@@ -1,0 +1,104 @@
+{
+  "state": "QUALIFIED_TRAINING_FORK",
+  "audit_pass": true,
+  "first_run": {
+    "state": "INCOMPLETE",
+    "supervisor_pid": 238702,
+    "roles": {
+      "main": {
+        "pid": 238913,
+        "startticks": "8039476",
+        "start_epoch": 1796474246.016616,
+        "inner_model_limit_s": 90,
+        "outer_limit_s": 120,
+        "returncode": 1,
+        "elapsed_outer_seconds": 32.639159206999466,
+        "exit_epoch": 1796474278.6553264,
+        "exited": true
+      }
+    },
+    "native_physics_steps": null,
+    "optimizer_steps": 0,
+    "runs_bytes_before": 2267549991,
+    "scout_seconds": 30.01767262100475,
+    "error": "MAIN_EXIT_1",
+    "exit_epoch": 1796474278.655559
+  },
+  "repaired_run": {
+    "state": "INCOMPLETE",
+    "supervisor_pid": 239116,
+    "roles": {
+      "main": {
+        "pid": 239327,
+        "startticks": "8056279",
+        "start_epoch": 1796474414.0485265,
+        "inner_model_limit_s": 87,
+        "outer_limit_s": 117,
+        "returncode": 0,
+        "elapsed_outer_seconds": 70.04885504300182,
+        "exit_epoch": 1796474484.0969446,
+        "exited": true
+      }
+    },
+    "native_physics_steps": null,
+    "optimizer_steps": 0,
+    "runs_bytes_before": 2267554341,
+    "scout_seconds": 30.017475950997323,
+    "error": "Expecting value: line 1 column 1 (char 0)",
+    "exit_epoch": 1796474484.0972116
+  },
+  "primary_sha256": "d5eba1815563180cedf840ff2e05399f8693f8f2a1b48bdcdb793a0795bf0a2b",
+  "audit_sha256": "b26ede5acdb208019366d91a58e3180a29146d994f789cc778f1c39b617e0b17",
+  "raw_native_stdout_sha256": "3f32c85eb02a68315e0ad573725895e04f61c980d48a31b2444de41184f3ec8a",
+  "standalone_audit_run": {
+    "state": "INDEPENDENT_AUDIT_PASS",
+    "supervisor_pid": 239504,
+    "roles": {
+      "audit": {
+        "pid": 239505,
+        "startticks": "8066990",
+        "start_epoch": 1796474521.1648993,
+        "inner_model_limit_s": 35,
+        "outer_limit_s": 65,
+        "returncode": 0,
+        "elapsed_outer_seconds": 32.909914082003525,
+        "exit_epoch": 1796474554.074499,
+        "exited": true
+      }
+    },
+    "native_physics_steps": 56610,
+    "additional_audit_physics_steps": 0,
+    "previous_raw_stdout_sha256": "3f32c85eb02a68315e0ad573725895e04f61c980d48a31b2444de41184f3ec8a",
+    "scientific_state": "QUALIFIED_TRAINING_FORK",
+    "exit_epoch": 1796474554.0747814
+  },
+  "additional_audit_physics_steps": 0,
+  "original_failed_native_setup_steps": 0,
+  "original_setup_commands": 1,
+  "completed_new_native": 3,
+  "complete_new_physics_steps": 56610,
+  "original_files_deleted": 0,
+  "new_adapters_fitted": 0,
+  "trajectory_comparison": {
+    "branch_0.npz": {
+      "max_xy_gap_on_common_decisions_m": 0.09408659766365801,
+      "first_one_cm_decision_index": 37,
+      "raw_sha256": "d1e9cd4bd1f539cd109e041cf83068f180f76327693a109bf4037149a92ef6ff",
+      "physics": 19026
+    },
+    "branch_1.npz": {
+      "max_xy_gap_on_common_decisions_m": 0.08721633813757015,
+      "first_one_cm_decision_index": 39,
+      "raw_sha256": "207a1fcc908184828d05fe681170b418dfa27ed275a2d27a8f9b8bc9a922eaf5",
+      "physics": 18558
+    },
+    "branch_2.npz": {
+      "max_xy_gap_on_common_decisions_m": 0.09408659766365801,
+      "first_one_cm_decision_index": 37,
+      "raw_sha256": "d1e9cd4bd1f539cd109e041cf83068f180f76327693a109bf4037149a92ef6ff",
+      "physics": 19026
+    }
+  },
+  "exact_restart_cutoff_epoch": 1796474632.8339472,
+  "closed_at_epoch": 1796474574.7215364
+}
