@@ -37,7 +37,9 @@ def verify_admission(auth):
     used = int(subprocess.check_output(["du", "-sb", str(RUNS)]).split()[0])
     assert used + auth["run_bytes_max"] + 128 * 2**20 < int(9.95 * 2**30)
     assert shutil.disk_usage(ROOT).free > 40 * 2**30
-    assert time.time() + 190 < auth["stop_epoch"]
+    main_limit = auth.get("main_limit_s", 45)
+    audit_limit = auth.get("audit_limit_s", 45)
+    assert time.time() + 100 + main_limit + audit_limit < auth["stop_epoch"]
     return used
 
 
@@ -67,8 +69,9 @@ def scout():
         time.sleep(min(0.5, 30 - elapsed))
 
 
-def run_once(role, progress, deadline):
+def run_once(role, progress, deadline, work_limit=45):
     started = time.monotonic()
+    outer_limit = 30 + work_limit
     argv = [sys.executable, str(ENTRY)]
     if role == "audit":
         argv.append("--audit")
@@ -76,13 +79,13 @@ def run_once(role, progress, deadline):
         with subprocess.Popen(argv, cwd=ROOT, stdout=out, stderr=err) as child:
             stat = Path(f"/proc/{child.pid}/stat").read_text()
             row = dict(pid=child.pid, startticks=stat.rsplit(")", 1)[1].split()[19],
-                       start_epoch=time.time(), inner_model_limit_s=45, outer_limit_s=75)
+                       start_epoch=time.time(), inner_model_limit_s=work_limit, outer_limit_s=outer_limit)
             progress["roles"][role] = row
             try:
                 save("PROGRESS.json", progress)
                 # The entry samples isolation for at least 30 seconds before loading models.
                 while child.poll() is None:
-                    remaining = min(75 - (time.monotonic() - started), deadline - time.time())
+                    remaining = min(outer_limit - (time.monotonic() - started), deadline - time.time())
                     if remaining <= 0:
                         raise TimeoutError(f"{role.upper()}_TIME_LIMIT")
                     check_resources()
@@ -115,22 +118,30 @@ def main():
         progress = dict(state="ADMISSION", supervisor_pid=os.getpid(), roles={},
                         native_physics_steps=0, optimizer_steps=0)
         signal.signal(signal.SIGTERM, on_stop)
-        # The six planned raw outputs together fit well below 1 MiB.
-        resource.setrlimit(resource.RLIMIT_FSIZE, (128 * 1024, 128 * 1024))
         try:
             auth = json.loads((DOC / "AUTHORIZATION.json").read_text())
+            main_limit = auth.get("main_limit_s", 45)
+            audit_limit = auth.get("audit_limit_s", 45)
+            native_limit = auth.get("max_physics", 0)
+            if native_limit:
+                progress["native_physics_steps"] = None
+            file_limit = auth.get("max_file_bytes", 128 * 1024)
+            resource.setrlimit(resource.RLIMIT_FSIZE, (file_limit, file_limit))
             progress["runs_bytes_before"] = verify_admission(auth)
             save("PROGRESS.json", progress)
             progress["scout_seconds"] = scout()
-            original = run_once("main", progress, auth["stop_epoch"])
-            audited = run_once("audit", progress, auth["stop_epoch"])
+            original = run_once("main", progress, auth["stop_epoch"], main_limit)
+            progress["native_physics_steps"] = original["native_physics_steps"]
+            save("PROGRESS.json", progress)
+            audited = run_once("audit", progress, auth["stop_epoch"], audit_limit)
             timing = {"elapsed_seconds", "isolation_sampled_seconds"}
             assert {k: v for k, v in original.items() if k not in timing} == {
                 k: v for k, v in audited.items() if k not in timing
             }, "MAIN_AUDIT_MISMATCH"
-            for result in (original, audited):
-                assert result["elapsed_seconds"] <= 45
-                assert result["native_physics_steps"] == result["optimizer_steps"] == 0
+            for result, limit in ((original, main_limit), (audited, audit_limit)):
+                assert result["elapsed_seconds"] <= limit
+                assert 0 <= result["native_physics_steps"] <= native_limit
+                assert result["optimizer_steps"] == 0
             progress.update(state="INDEPENDENT_AUDIT_PASS", scientific_state=original["state"])
         except BaseException as exc:
             progress.update(state="INCOMPLETE", error=str(exc))
@@ -146,6 +157,7 @@ if __name__ == "__main__":
     modes.add_argument("--corrected", action="store_true", help="Use the separately registered compact-record repair attempt.")
     modes.add_argument("--joint-feasibility", action="store_true", help="Run the separately registered joint constraint witness.")
     modes.add_argument("--joint-command-box", action="store_true", help="Run the original finite command margin check.")
+    modes.add_argument("--training-seed2-fork", action="store_true", help="Run the separately registered native training fork.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -158,4 +170,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("joint_command_box")
         DOC = DOC.with_name("joint_command_box")
         ENTRY = ENTRY.with_name("joint_command_box.py")
+    if options.training_seed2_fork:
+        RUN = RUN.with_name("seed2_training_fork")
+        DOC = DOC.with_name("seed2_training_fork")
+        ENTRY = ENTRY.with_name("seed2_training_fork.py")
     main()
