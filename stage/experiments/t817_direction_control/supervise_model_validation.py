@@ -163,6 +163,7 @@ if __name__ == "__main__":
     modes.add_argument("--training-seed2-runtime-repair", action="store_true", help="Finish the training fork after a pre-physics legacy loader failure.")
     modes.add_argument("--seed2-command-box", action="store_true", help="Check the independently audited seed-2 outcome under the locked margin.")
     modes.add_argument("--seed2-autonomous-panel", action="store_true", help="Run the locked four-start paired native evaluation.")
+    modes.add_argument("--independent-stress-box", action="store_true", help="Apply the joint gate to the separately archived W-prime stress batch.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -192,4 +193,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("seed2_autonomous_panel")
         DOC = DOC.with_name("seed2_autonomous_panel")
         ENTRY = ENTRY.with_name("seed2_autonomous_panel.py")
+    if options.independent_stress_box:
+        RUN = RUN.with_name("independent_stress_box")
+        DOC = DOC.with_name("independent_stress_box")
+        ENTRY = ENTRY.with_name("independent_stress_box.py")
     main()

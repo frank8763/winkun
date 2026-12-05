@@ -40,7 +40,7 @@ def forbid_work(*_args, **_kwargs):
     raise AssertionError("The joint feasibility check permits no native or Adam steps")
 
 
-def solve(audit, finite_box=False, training_seed2=False):
+def solve(audit, finite_box=False, training_seed2=False, independent_stress=False):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -57,17 +57,28 @@ def solve(audit, finite_box=False, training_seed2=False):
     logic.Native.start = forbid_work
     torch.optim.Adam.step = forbid_work
     _, base, value, _, _ = original.experiment.load_start(logic)
-    groups = projection.ppo_groups(logic, base, value)
+    if independent_stress:
+        import independent_stress_batch as stress
+
+        weighted_state, groups, hold, archived, hold_contract = stress.prepare_training(logic, base, value, original)
+    else:
+        groups = projection.ppo_groups(logic, base, value)
+        weighted_state = torch.load(
+            original.P.checked({"path": projection.WEIGHTED[0], "sha256": projection.WEIGHTED[1]}),
+            map_location="cpu", weights_only=False,
+        )
+        hold = logic.load(original.P.checked({"path": HOLD, "sha256": HOLD_SHA}))
+        docs = original.experiment.INITIAL_DOC / "isolated_resume"
+        archived = original.P.read(docs / "AUDIT_RECONCILIATION.json")["result"]["panels"]["W"][1]
+        assert archived["task"] == HOLD_TASK and archived["raw_sha256"] == HOLD_SHA
+        task = original.P.read(docs / "INPUT_CONTRACT.json")["tasks"][HOLD_TASK]
+        hold_contract = {"tasks": {HOLD_TASK: task}}
     if training_seed2:
         from seed2_qualified_label import load
 
         recovery = load(logic, base, original)
     else:
         recovery = original.branch_label(logic, base, "seed3")
-    weighted_state = torch.load(
-        original.P.checked({"path": projection.WEIGHTED[0], "sha256": projection.WEIGHTED[1]}),
-        map_location="cpu", weights_only=False,
-    )
     actor = learner.make_actor()
     learner.set_adapters(actor, weighted_state["adapters"])
     actor.drive_adapter.requires_grad_(True)
@@ -76,31 +87,30 @@ def solve(audit, finite_box=False, training_seed2=False):
     vector = torch.nn.utils.parameters_to_vector
     origin = vector(parameters).detach().clone()
     fixed = learner.M.L.fixed_hash(actor)
-    radius = float((origin - vector(learner.M.L.variables(base)).detach()).norm())
+    parent_displacement = float((origin - vector(learner.M.L.variables(base)).detach()).norm())
     reference = json.loads(REFERENCE.read_text())
     w = reference["arms"]["unmodified"]
-    assert radius == reference["maximum_added_parameter_norm"] and origin.numel() == 11906
-    assert actor.phash() == weighted_state["policy_hash"] == w["policy_sha256"]
+    radius = reference["maximum_added_parameter_norm"]
+    assert origin.numel() == 11906 and actor.phash() == weighted_state["policy_hash"]
     score_w = projection.ppo_objective(learner, actor, groups)
-    assert score_w == w["ppo_surrogate"]
     belief_w = original.commands(logic, actor, recovery)
+    if not independent_stress:
+        assert radius == parent_displacement and actor.phash() == w["policy_sha256"]
+        assert score_w == w["ppo_surrogate"]
     if not training_seed2:
         assert belief_w == w["recovery_history"]
 
-    hold = logic.load(original.P.checked({"path": HOLD, "sha256": HOLD_SHA}))
-    docs = original.experiment.INITIAL_DOC / "isolated_resume"
-    archived = original.P.read(docs / "AUDIT_RECONCILIATION.json")["result"]["panels"]["W"][1]
-    assert archived["task"] == HOLD_TASK and archived["raw_sha256"] == HOLD_SHA
-    task = original.P.read(docs / "INPUT_CONTRACT.json")["tasks"][HOLD_TASK]
-    verified = learner.verify(actor, hold, HOLD_TASK, None, {"tasks": {HOLD_TASK: task}})
+    verified = learner.verify(actor, hold, HOLD_TASK, None, hold_contract)
     assert verified["safe"] and all(archived[key] == value for key, value in verified.items())
     states = hold["states"]
     noise = torch.zeros((len(states), 2), dtype=torch.float64)
     hold_w = projection.single_row_commands(logic, actor, states, noise)
     assert logic.same(hold_w.numpy(), hold["actions"])
-    hold_features = learner.M.features(actor, hold, HOLD_TASK, HOLD_SHA)
+    hold_features = learner.M.features(actor, hold, HOLD_TASK, archived["raw_sha256"])
     hold_raw = learner.M.location(actor, hold_features)
-    assert tuple(hold_raw.shape) == (203, 2)
+    assert tuple(hold_raw.shape) == (len(states), 2)
+    if not independent_stress:
+        assert len(states) == 203
     assert float((hold_raw.detach() - torch.from_numpy(hold["raw"])).abs().max()) < 1e-10
 
     def command_jacobian(raw):
@@ -130,11 +140,12 @@ def solve(audit, finite_box=False, training_seed2=False):
     result = dict(
         state="NO_WITNESS_WITHIN_FINITE_COMMAND_BOX" if finite_box else "NO_WITNESS_IN_FIXED_SUBSPACE",
         native_physics_steps=0, optimizer_steps=0,
-        policy_w=w["policy_sha256"], command_margin=COMMAND_MARGIN, maximum_added_parameter_norm=radius,
+        policy_w=actor.phash(), command_margin=COMMAND_MARGIN, maximum_added_parameter_norm=radius,
         old_rows=len(states), old_coordinate_jacobian_rows=len(old_jacobian), old_jacobian_rank=rank,
         recovery_gradient_fraction=end_norm / float(np.linalg.norm(endpoint)),
         ppo_gradient_fraction=ppo_norm / float(np.linalg.norm(ppo)), iterations=[],
         recovery_seed=2 if training_seed2 else 3, w_recovery_history=belief_w,
+        w_ppo_surrogate=score_w, independent_stress=independent_stress,
     )
     if training_seed2 and belief_w["endpoint_reached"]:
         result["state"] = "W_ALREADY_CROSSES_SEED2_ENDPOINT_ON_SAVED_HISTORY"
@@ -241,7 +252,7 @@ def solve(audit, finite_box=False, training_seed2=False):
         control_old_commands=control["old_command_delta_max"] <= COMMAND_MARGIN,
         control_norm_matched=math.isclose(control["parameter_delta_l2"], rescue["parameter_delta_l2"],
                                           rel_tol=1e-10, abs_tol=1e-13),
-        distinct_policies=len({w["policy_sha256"], rescue["policy_sha256"], control["policy_sha256"]}) == 3,
+        distinct_policies=len({result["policy_w"], rescue["policy_sha256"], control["policy_sha256"]}) == 3,
         closer_than_controls=rescue["recovery_history"]["target_distance"] < min(
             belief_w["target_distance"], control["recovery_history"]["target_distance"]),
     )
@@ -260,16 +271,20 @@ def solve(audit, finite_box=False, training_seed2=False):
     return result, started, isolation_start
 
 
-def main(finite_box=False, training_seed2=False):
+def main(finite_box=False, training_seed2=False, independent_stress=False):
     global OUTPUT
-    if training_seed2:
+    if independent_stress:
+        OUTPUT = OUTPUT.with_name("independent_stress_box")
+    elif training_seed2:
         OUTPUT = OUTPUT.with_name("seed2_command_box")
     elif finite_box:
         OUTPUT = OUTPUT.with_name("joint_command_box")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
     options = parser.parse_args()
-    result, started, isolation_start = solve(options.audit, finite_box=finite_box, training_seed2=training_seed2)
+    result, started, isolation_start = solve(
+        options.audit, finite_box=finite_box, training_seed2=training_seed2, independent_stress=independent_stress,
+    )
     check_resources()
     result.update(elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation_start)
     print(json.dumps(result, indent=2, allow_nan=False))
