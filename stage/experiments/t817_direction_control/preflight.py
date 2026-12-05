@@ -10,6 +10,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 HOLD = "stage/runs/t792_two_arm_replay_resumed/episode_09.npz"
 HOLD_SHA = "848d936beb164fa0558ac7bcefe41a34ea6451af0b0a5e56d7e5f366d8367f82"
+HOLD_TASK = "hold_task6_06"
 CPU = 14
 COMMAND_MARGIN = 2e-4
 sys.path[:0] = [str(ROOT / "stage/experiments" / name) for name in ("retention_memory", "t792_paired_noise")]
@@ -50,10 +51,14 @@ def run(audit):
     assert origin.numel() == 11906 and radius > 0
 
     hold = logic.load(original.P.checked({"path": HOLD, "sha256": HOLD_SHA}))
-    hold_result = logic.record_audit.read_json(hold["terminal_json"])
-    assert hold["task"].item() == "hold_task6_06" and hold["policy"].item() == actor.phash()
-    assert hold_result["success"] and not any(hold_result[key] for key in ("collision", "timeout", "administrative_censor"))
-    assert not hold["stochastic"].any()
+    docs = original.experiment.INITIAL_DOC / "isolated_resume"
+    audit_result = original.P.read(docs / "AUDIT_RECONCILIATION.json")
+    archived = audit_result["result"]["panels"]["W"][1]
+    assert archived["task"] == HOLD_TASK and archived["raw_sha256"] == HOLD_SHA
+    contract = original.P.read(docs / "INPUT_CONTRACT.json")
+    hold_contract = {"tasks": {HOLD_TASK: contract["tasks"][HOLD_TASK]}}
+    hold_result = learner.verify(actor, hold, HOLD_TASK, None, hold_contract)
+    assert hold_result["safe"] and all(archived[key] == value for key, value in hold_result.items())
     states = hold["states"]
     noise = torch.zeros((len(states), 2), dtype=torch.float64)
     hold_origin = projection.single_row_commands(logic, actor, states, noise)
