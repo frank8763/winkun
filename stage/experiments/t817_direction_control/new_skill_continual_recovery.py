@@ -13,6 +13,10 @@ from new_skill_update_preflight import primitive
 PRIOR_DOC, PRIOR_RUN = paths(1)
 DOC = PRIOR_DOC / "recovery"
 RUN = PRIOR_RUN.with_name(PRIOR_RUN.name + "_recovery")
+AFTER_RESOURCE_CHECK = os.environ.get("STAGE_CONTINUAL_RECOVERY_AFTER_CHECK") == "1"
+if AFTER_RESOURCE_CHECK:
+    DOC = DOC / "after_resource_check"
+    RUN = RUN.with_name(RUN.name + "_after_resource_check")
 
 
 def recover(audit):
