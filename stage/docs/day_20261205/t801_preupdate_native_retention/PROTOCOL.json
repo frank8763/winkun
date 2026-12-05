@@ -1,0 +1,13 @@
+{
+  "id":"T801_PREUPDATE_NATIVE_RETENTION",
+  "arms":["U","G","C_live"],
+  "seeds":[0,1],
+  "probe_order":"parent_then_G_then_C_offline_before_any_six_batch_update",
+  "final_batches_per_arm":6,
+  "training_sources":["dev_task6_04","dev_task7_14"],
+  "evaluation_roles":{"old":["dev_task6_21","hold_task6_06"],"new":"seed-specific field task","heldout":"seed-specific heldout task"},
+  "forbidden_tasks":["dev_task6_00","dev_task6_23"],
+  "native_budget":{"records":30,"physics_steps":650000,"commands":38,"science_seconds":1200,"audit_seconds":300,"backup_seconds":300,"output_mib":24,"admission_mib":32},
+  "retention_rule":"old collision or timeout is loss, new and heldout must be safe for a retention claim",
+  "no_auto_extension":true
+}
