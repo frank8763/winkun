@@ -1,0 +1,155 @@
+{
+  "label": "s3-b3",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [
+    2026120633,
+    2026120634,
+    2026120635,
+    2026120636
+  ],
+  "unit": "stage-t817-three-arm-s3-b3.service",
+  "counts": {
+    "native": 21,
+    "physics": 485599,
+    "commands": 26
+  },
+  "roles": {
+    "main": {
+      "pid": 327023,
+      "startticks": "9536631",
+      "start_epoch": 1796489217.5673757,
+      "inner_model_limit_s": 900,
+      "outer_limit_s": 930,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796489321.8702307,
+          "conflicts": {
+            "phase": [
+              327340
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.129925320012262,
+          "resume_epoch": 1796489356.001552
+        },
+        {
+          "pause_epoch": 1796489384.457838,
+          "conflicts": {
+            "phase": [
+              327480
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.12054195300152,
+          "resume_epoch": 1796489430.6011264
+        },
+        {
+          "pause_epoch": 1796489525.7401419,
+          "conflicts": {
+            "phase": [
+              327935
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.125265042996034,
+          "resume_epoch": 1796489568.402663
+        },
+        {
+          "pause_epoch": 1796489605.8972845,
+          "conflicts": {
+            "phase": [
+              328235
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.11998622601095,
+          "resume_epoch": 1796489651.7618985
+        },
+        {
+          "pause_epoch": 1796489673.7202363,
+          "conflicts": {
+            "phase": [
+              328366
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.125991642998997,
+          "resume_epoch": 1796489716.9398968
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 605.6221854450123,
+      "exit_epoch": 1796489823.189263,
+      "exited": true
+    },
+    "audit": {
+      "pid": 328886,
+      "startticks": "9597193",
+      "start_epoch": 1796489823.1913624,
+      "inner_model_limit_s": 270,
+      "outer_limit_s": 300,
+      "returncode": 0,
+      "elapsed_outer_seconds": 41.985336707002716,
+      "exit_epoch": 1796489865.1762702,
+      "exited": true
+    }
+  },
+  "arms": {
+    "U": {
+      "old_lost": [],
+      "new_safe": false,
+      "accepted_updates": 4,
+      "accepted": 4,
+      "projected": 0,
+      "restored_actor_and_adam": 0,
+      "mean_kl_max": 4.3079929498805404e-05,
+      "command_delta_max": 0.001142650842666626,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "7537374ba457311f9698ef60ac79c2fdfad9aabf1ad5a1bc2b23879bf4bcc8e3",
+        "state_sha256": "5e95e075fda436851f32cc66c466a727c6c80cf5584c6ce2851ce6415389d788",
+        "file_sha256": "b2f05039483a02d81ba13640c6dee5884130fbe3729f62d0395799c108cd7f8e"
+      }
+    },
+    "K": {
+      "old_lost": [],
+      "new_safe": false,
+      "accepted_updates": 0,
+      "accepted": 0,
+      "projected": 4,
+      "restored_actor_and_adam": 4,
+      "mean_kl_max": 2.038289333712994e-06,
+      "command_delta_max": 0.00020432472229003906,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "8d4f5e7c3f48db36c7843970baa2470d80907ca3a104d384ad615dcf467fa26d",
+        "state_sha256": "3dbd704aaef492b9927ec304cb4b1e4a4fc1a380cf5a105ec5ba82208bbe2bfc",
+        "file_sha256": "641dff2e5f4841fc55889aa7f761498c3b0918421308d8777c355c878a39fc1c"
+      }
+    },
+    "C": {
+      "old_lost": [],
+      "new_safe": false,
+      "accepted_updates": 4,
+      "accepted": 4,
+      "projected": 4,
+      "restored_actor_and_adam": 0,
+      "mean_kl_max": 4.923436934007721e-06,
+      "command_delta_max": 0.00019991397857666016,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "a07ae6a9b8e7dfc447a80911aa9692731f6882f9d92a590324564581530a52d5",
+        "state_sha256": "da077dac872be02068de22507e66d28f133d98950f6a883e4d71c91d0ebb3362",
+        "file_sha256": "8b83e7f037af5ebb628c1155afbf904adc6a181fe5d1c14bb8d81bad7ea12980"
+      }
+    }
+  },
+  "main_seconds": 574.9754308389965,
+  "first_raw_proposals_equal": false,
+  "audit_seconds": 11.49426994699752
+}
