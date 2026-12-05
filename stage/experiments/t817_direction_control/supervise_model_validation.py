@@ -20,6 +20,8 @@ RUN = RUNS / "t817_direction_control/model_validation"
 DOC = ROOT / "stage/docs/day_20261205/t817_direction_control/model_validation"
 ENTRY = Path(__file__).with_name("preflight.py")
 ENTRY_ARGS = ()
+SCOUT_WAIT_DEADLINE = None
+PAUSE_ON_OVERLAP = False
 sys.path.insert(0, str(ROOT / "stage/experiments/retention_memory"))
 import resource_isolation
 
@@ -61,6 +63,8 @@ def check_resources():
 
 
 def scout():
+    if SCOUT_WAIT_DEADLINE is not None:
+        return wait_for_clear_cores(SCOUT_WAIT_DEADLINE)
     started = time.monotonic()
     while True:
         check_resources()
@@ -68,6 +72,38 @@ def scout():
         if elapsed >= 30:
             return elapsed
         time.sleep(min(0.5, 30 - elapsed))
+
+
+def wait_for_clear_cores(deadline):
+    clear_since = None
+    while time.time() < deadline:
+        if any(overlapping_pids().values()):
+            clear_since = None
+        else:
+            now = time.monotonic()
+            clear_since = now if clear_since is None else clear_since
+            if now-clear_since >= 30:
+                return now-clear_since
+        time.sleep(0.25)
+    raise TimeoutError("No continuously isolated 30-second resource window")
+
+
+def supervise_child_resources(child, row, role_stop, progress):
+    if not PAUSE_ON_OVERLAP:
+        check_resources()
+        return
+    conflicts = overlapping_pids()
+    if not any(conflicts.values()) or child.poll() is not None:
+        return
+    child.send_signal(signal.SIGSTOP)
+    pause = dict(pause_epoch=time.time(), conflicts=conflicts)
+    row.setdefault("resource_pauses", []).append(pause)
+    save("PROGRESS.json", progress)
+    pause["continuous_clear_seconds"] = wait_for_clear_cores(role_stop)
+    if child.poll() is None:
+        child.send_signal(signal.SIGCONT)
+    pause["resume_epoch"] = time.time()
+    save("PROGRESS.json", progress)
 
 
 def run_once(role, progress, deadline, work_limit=45, result_file=None):
@@ -81,6 +117,7 @@ def run_once(role, progress, deadline, work_limit=45, result_file=None):
             stat = Path(f"/proc/{child.pid}/stat").read_text()
             row = dict(pid=child.pid, startticks=stat.rsplit(")", 1)[1].split()[19],
                        start_epoch=time.time(), inner_model_limit_s=work_limit, outer_limit_s=outer_limit)
+            role_stop = min(deadline, row["start_epoch"]+outer_limit)
             progress["roles"][role] = row
             try:
                 save("PROGRESS.json", progress)
@@ -89,12 +126,13 @@ def run_once(role, progress, deadline, work_limit=45, result_file=None):
                     remaining = min(outer_limit - (time.monotonic() - started), deadline - time.time())
                     if remaining <= 0:
                         raise TimeoutError(f"{role.upper()}_TIME_LIMIT")
-                    check_resources()
+                    supervise_child_resources(child, row, role_stop, progress)
                     try:
                         child.wait(timeout=min(0.45, remaining))
                     except subprocess.TimeoutExpired:
                         pass
-                check_resources()
+                if not PAUSE_ON_OVERLAP:
+                    check_resources()
             except BaseException:
                 if child.poll() is None:
                     child.kill()

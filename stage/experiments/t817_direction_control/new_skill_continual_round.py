@@ -9,7 +9,7 @@ import time
 
 import numpy as np
 
-from g_seed0_pressure import CPU, PRIOR, SOURCE, check_resources, modules
+from g_seed0_pressure import CPU, PRIOR, SOURCE, check_resources as strict_resources, modules
 from independent_stress_batch import checkpoint, evidence
 from new_skill_continual_seed import DOC as BASE_DOC, RUN as SEED_RUN
 from new_skill_pair_panel import ARMS, CAPS, NEW, OLD, SLOT, TASKS, RUN as PAIR_RUN, QUAL_DOC
@@ -19,10 +19,29 @@ from preflight import HOLD_TASK
 
 SEEDS = {1: (2026120505, 2026120506, 2026120507, 2026120508),
          2: (2026120509, 2026120510, 2026120511, 2026120512)}
+RESOURCE_READY = os.environ.get("STAGE_CONTINUAL_SCOUT_RECOVERY") == "1"
 
 
 def paths(round_no):
-    return BASE_DOC / f"round_{round_no}", SEED_RUN.with_name(f"new_skill_continual_round_{round_no}")
+    doc = BASE_DOC / f"round_{round_no}"
+    run = SEED_RUN.with_name(f"new_skill_continual_round_{round_no}")
+    if round_no == 2 and RESOURCE_READY:
+        return doc / "resource_ready", run.with_name(run.name + "_resource_ready")
+    return doc, run
+
+
+def check_resources():
+    try:
+        strict_resources()
+    except RuntimeError:
+        if not RESOURCE_READY:
+            raise
+        from supervise_model_validation import wait_for_clear_cores
+
+        doc, _ = paths(2)
+        stop = json.loads((doc/"AUTHORIZATION.json").read_text())["stop_epoch"]
+        wait_for_clear_cores(stop)
+        strict_resources()
 
 
 def backed(p, doc, run):
@@ -216,6 +235,10 @@ def solve(round_no, audit, *, prefix=False, inspect_prefix=False):
     import outcome_margin as original
     from seed2_qualified_label import load as load_recovery
 
+    if RESOURCE_READY:
+        import new_skill_update_preflight as projection
+
+        projection.check_resources = check_resources
     p, learner = panel.P, logic.L
     torch = learner.torch
     auth = p.read(doc / "AUTHORIZATION.json")
