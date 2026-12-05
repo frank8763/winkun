@@ -83,7 +83,7 @@ def prepare(logic):
     return candidate, checkpoint["adapters"], parent, references, proposals, contract
 
 
-def solve(audit):
+def solve(audit, repair):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -97,6 +97,15 @@ def solve(audit):
     p = branch.P
     auth = p.read(DOC / "AUTHORIZATION.json")
     logic = branch.R.load_logic()
+    if repair:
+        import frozen_native_setup
+
+        factory = frozen_native_setup.install(logic)
+        if audit:
+            assert factory == p.read(RUN / "NATIVE_CONFIGURATION.json")
+        else:
+            p.save(RUN / "NATIVE_CONFIGURATION.json", factory)
+        original_preflight = ROOT / "stage/runs/t817_direction_control/seed2_training_fork/COMMAND_PREFLIGHT.json"
     candidate, weights, parent, references, proposals, contract = prepare(logic)
     distinct = len({parent["actions"][CUT].tobytes(),
                     *(q["reference_command"].tobytes() for q in proposals)}) == 3
@@ -107,6 +116,8 @@ def solve(audit):
             name: q["reference_command"].tolist() for name, q in zip(ARMS, proposals, strict=True)
         }, all_commands_distinct=distinct, slot_fixture_sizes=sizes,
     )
+    if repair:
+        assert preflight == p.read(original_preflight)
     end = min(auth["stop_epoch"], time.time() + max(0., auth["main_limit_s"] - (time.monotonic() - started)))
 
     class Clock:
@@ -174,4 +185,9 @@ def solve(audit):
 if __name__ == "__main__":
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("--audit", action="store_true")
-    print(json.dumps(solve(options.parse_args().audit), indent=2, allow_nan=False))
+    options.add_argument("--repair", action="store_true")
+    arguments = options.parse_args()
+    if arguments.repair:
+        RUN = RUN.with_name("seed2_training_fork_runtime_repair")
+        DOC = DOC / "runtime_repair"
+    print(json.dumps(solve(arguments.audit, arguments.repair), indent=2, allow_nan=False))

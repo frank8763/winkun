@@ -19,6 +19,7 @@ RUNS = ROOT / "stage/runs"
 RUN = RUNS / "t817_direction_control/model_validation"
 DOC = ROOT / "stage/docs/day_20261205/t817_direction_control/model_validation"
 ENTRY = Path(__file__).with_name("preflight.py")
+ENTRY_ARGS = ()
 sys.path.insert(0, str(ROOT / "stage/experiments/retention_memory"))
 import resource_isolation
 
@@ -72,7 +73,7 @@ def scout():
 def run_once(role, progress, deadline, work_limit=45):
     started = time.monotonic()
     outer_limit = 30 + work_limit
-    argv = [sys.executable, str(ENTRY)]
+    argv = [sys.executable, str(ENTRY), *ENTRY_ARGS]
     if role == "audit":
         argv.append("--audit")
     with (RUN / f"{role}.json").open("xb") as out, (RUN / f"{role}.stderr").open("xb") as err:
@@ -158,6 +159,7 @@ if __name__ == "__main__":
     modes.add_argument("--joint-feasibility", action="store_true", help="Run the separately registered joint constraint witness.")
     modes.add_argument("--joint-command-box", action="store_true", help="Run the original finite command margin check.")
     modes.add_argument("--training-seed2-fork", action="store_true", help="Run the separately registered native training fork.")
+    modes.add_argument("--training-seed2-runtime-repair", action="store_true", help="Finish the training fork after a pre-physics legacy loader failure.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -174,4 +176,9 @@ if __name__ == "__main__":
         RUN = RUN.with_name("seed2_training_fork")
         DOC = DOC.with_name("seed2_training_fork")
         ENTRY = ENTRY.with_name("seed2_training_fork.py")
+    if options.training_seed2_runtime_repair:
+        RUN = RUN.with_name("seed2_training_fork_runtime_repair")
+        DOC = DOC.with_name("seed2_training_fork") / "runtime_repair"
+        ENTRY = ENTRY.with_name("seed2_training_fork.py")
+        ENTRY_ARGS = ("--repair",)
     main()
