@@ -40,7 +40,7 @@ def forbid_work(*_args, **_kwargs):
     raise AssertionError("The joint feasibility check permits no native or Adam steps")
 
 
-def solve(audit, finite_box=False):
+def solve(audit, finite_box=False, training_seed2=False):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -58,7 +58,12 @@ def solve(audit, finite_box=False):
     torch.optim.Adam.step = forbid_work
     _, base, value, _, _ = original.experiment.load_start(logic)
     groups = projection.ppo_groups(logic, base, value)
-    recovery = original.branch_label(logic, base, "seed3")
+    if training_seed2:
+        from seed2_qualified_label import load
+
+        recovery = load(logic, base, original)
+    else:
+        recovery = original.branch_label(logic, base, "seed3")
     weighted_state = torch.load(
         original.P.checked({"path": projection.WEIGHTED[0], "sha256": projection.WEIGHTED[1]}),
         map_location="cpu", weights_only=False,
@@ -79,7 +84,8 @@ def solve(audit, finite_box=False):
     score_w = projection.ppo_objective(learner, actor, groups)
     assert score_w == w["ppo_surrogate"]
     belief_w = original.commands(logic, actor, recovery)
-    assert belief_w == w["recovery_history"]
+    if not training_seed2:
+        assert belief_w == w["recovery_history"]
 
     hold = logic.load(original.P.checked({"path": HOLD, "sha256": HOLD_SHA}))
     docs = original.experiment.INITIAL_DOC / "isolated_resume"
@@ -128,7 +134,11 @@ def solve(audit, finite_box=False):
         old_rows=len(states), old_coordinate_jacobian_rows=len(old_jacobian), old_jacobian_rank=rank,
         recovery_gradient_fraction=end_norm / float(np.linalg.norm(endpoint)),
         ppo_gradient_fraction=ppo_norm / float(np.linalg.norm(ppo)), iterations=[],
+        recovery_seed=2 if training_seed2 else 3, w_recovery_history=belief_w,
     )
+    if training_seed2 and belief_w["endpoint_reached"]:
+        result["state"] = "W_ALREADY_CROSSES_SEED2_ENDPOINT_ON_SAVED_HISTORY"
+        return result, started, isolation_start
     if min(end_norm, ppo_norm) <= 1e-12:
         return result, started, isolation_start
 
@@ -250,14 +260,16 @@ def solve(audit, finite_box=False):
     return result, started, isolation_start
 
 
-def main(finite_box=False):
+def main(finite_box=False, training_seed2=False):
     global OUTPUT
-    if finite_box:
+    if training_seed2:
+        OUTPUT = OUTPUT.with_name("seed2_command_box")
+    elif finite_box:
         OUTPUT = OUTPUT.with_name("joint_command_box")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
     options = parser.parse_args()
-    result, started, isolation_start = solve(options.audit, finite_box=finite_box)
+    result, started, isolation_start = solve(options.audit, finite_box=finite_box, training_seed2=training_seed2)
     check_resources()
     result.update(elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation_start)
     print(json.dumps(result, indent=2, allow_nan=False))

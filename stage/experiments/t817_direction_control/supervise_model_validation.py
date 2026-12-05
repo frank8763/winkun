@@ -160,6 +160,7 @@ if __name__ == "__main__":
     modes.add_argument("--joint-command-box", action="store_true", help="Run the original finite command margin check.")
     modes.add_argument("--training-seed2-fork", action="store_true", help="Run the separately registered native training fork.")
     modes.add_argument("--training-seed2-runtime-repair", action="store_true", help="Finish the training fork after a pre-physics legacy loader failure.")
+    modes.add_argument("--seed2-command-box", action="store_true", help="Check the independently audited seed-2 outcome under the locked margin.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -181,4 +182,8 @@ if __name__ == "__main__":
         DOC = DOC.with_name("seed2_training_fork") / "runtime_repair"
         ENTRY = ENTRY.with_name("seed2_training_fork.py")
         ENTRY_ARGS = ("--repair",)
+    if options.seed2_command_box:
+        RUN = RUN.with_name("seed2_command_box")
+        DOC = DOC.with_name("seed2_command_box")
+        ENTRY = ENTRY.with_name("seed2_command_box.py")
     main()
