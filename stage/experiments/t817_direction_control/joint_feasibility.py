@@ -40,7 +40,7 @@ def forbid_work(*_args, **_kwargs):
     raise AssertionError("The joint feasibility check permits no native or Adam steps")
 
 
-def solve(audit, finite_box=False, training_seed2=False, independent_stress=False):
+def solve(audit, finite_box=False, training_seed2=False, independent_stress=False, working_set_polish=False):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -199,7 +199,7 @@ def solve(audit, finite_box=False, training_seed2=False, independent_stress=Fals
             proposal, trace = closest_point(
                 np.vstack((jacobian, rows)),
                 np.concatenate((jacobian @ x - values, rhs)),
-                radius,
+                radius, working_set_polish=working_set_polish,
             )
             result["iterations"][-1]["linearized_box_solver"] = trace
             return proposal
@@ -271,9 +271,11 @@ def solve(audit, finite_box=False, training_seed2=False, independent_stress=Fals
     return result, started, isolation_start
 
 
-def main(finite_box=False, training_seed2=False, independent_stress=False):
+def main(finite_box=False, training_seed2=False, independent_stress=False, working_set_polish=False):
     global OUTPUT
-    if independent_stress:
+    if working_set_polish:
+        OUTPUT = OUTPUT.with_name("independent_stress_polished")
+    elif independent_stress:
         OUTPUT = OUTPUT.with_name("independent_stress_box")
     elif training_seed2:
         OUTPUT = OUTPUT.with_name("seed2_command_box")
@@ -284,6 +286,7 @@ def main(finite_box=False, training_seed2=False, independent_stress=False):
     options = parser.parse_args()
     result, started, isolation_start = solve(
         options.audit, finite_box=finite_box, training_seed2=training_seed2, independent_stress=independent_stress,
+        working_set_polish=working_set_polish,
     )
     check_resources()
     result.update(elapsed_seconds=time.monotonic()-started, isolation_sampled_seconds=started-isolation_start)

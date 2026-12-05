@@ -21,7 +21,7 @@ def linearized_old_bounds(jacobian, raw, old_commands, origin_offset, margin):
     return rows, rhs
 
 
-def closest_point(rows, bounds, radius):
+def closest_point(rows, bounds, radius, working_set_polish=False):
     """Project zero onto linear halfspaces with a bounded dual-coordinate solve."""
     lengths = np.linalg.norm(rows, axis=1)
     usable = lengths > 1e-12
@@ -42,6 +42,12 @@ def closest_point(rows, bounds, radius):
         multipliers[coordinate] += change
         influence += change * gram[:, coordinate]
         steps += 1
+    initial_violation = max(0., float((bounds - influence).max()))
+    polish_steps = 0
+    if working_set_polish and initial_violation > PROJECTION_TOLERANCE:
+        from command_box_working_set import polish
+
+        multipliers, polish_steps = polish(gram, bounds, multipliers, PROJECTION_TOLERANCE)
     point = rows.T @ multipliers
     residual = bounds - rows @ point
     norm = float(np.linalg.norm(point))
@@ -52,6 +58,8 @@ def closest_point(rows, bounds, radius):
         normalized_projected_dual_residual=float(np.abs(np.maximum(residual, -multipliers)).max()),
         dual_lower_bound_minimum_half_norm_squared=lower_bound,
     )
+    if working_set_polish:
+        note.update(polish_steps=polish_steps, normalized_violation_before_polish=initial_violation)
     if lower_bound > .5 * radius**2 + 1e-12:
         note["state"] = "LINEARIZED_MINIMUM_EXCEEDS_RADIUS"
         return None, note

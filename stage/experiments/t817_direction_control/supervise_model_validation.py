@@ -164,6 +164,7 @@ if __name__ == "__main__":
     modes.add_argument("--seed2-command-box", action="store_true", help="Check the independently audited seed-2 outcome under the locked margin.")
     modes.add_argument("--seed2-autonomous-panel", action="store_true", help="Run the locked four-start paired native evaluation.")
     modes.add_argument("--independent-stress-box", action="store_true", help="Apply the joint gate to the separately archived W-prime stress batch.")
+    modes.add_argument("--independent-stress-polished", action="store_true", help="Resolve the W-prime box using the numerical working set.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -197,4 +198,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("independent_stress_box")
         DOC = DOC.with_name("independent_stress_box")
         ENTRY = ENTRY.with_name("independent_stress_box.py")
+    if options.independent_stress_polished:
+        RUN = RUN.with_name("independent_stress_polished")
+        DOC = DOC.with_name("independent_stress_polished")
+        ENTRY = ENTRY.with_name("independent_stress_polished.py")
     main()
