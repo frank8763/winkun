@@ -25,10 +25,14 @@ def no_learning(*_args, **_kwargs):
     raise AssertionError("Frozen autonomous evaluation permits no learning")
 
 
-def prepare(panel, logic, independent_stress):
+def prepare(panel, logic, independent_stress, continual):
     p, learner = panel.P, logic.L
     torch = learner.torch
     learner.torch.autograd.grad = learner.torch.optim.Adam.step = no_learning
+    if continual:
+        from continual_validation import prepare as prepare_continual
+
+        return prepare_continual(panel, logic)
     candidate_report = p.read(BOX / "main.json")
     assert candidate_report["state"] == "JOINT_WITNESS_AND_CONTROL_PASS"
     assert p.read(BOX_DOC / "EXECUTION.json")["independent_model_audit_pass"]
@@ -76,7 +80,7 @@ def prepare(panel, logic, independent_stress):
     return actors, inputs, archived, archived_d
 
 
-def solve(audit, independent_stress):
+def solve(audit, independent_stress, continual):
     check_resources()
     isolation_start = time.monotonic()
     while time.monotonic() - isolation_start < 30:
@@ -90,7 +94,7 @@ def solve(audit, independent_stress):
     logic = panel.R.load_logic()
     p = panel.P
     auth = p.read(DOC / "AUTHORIZATION.json")
-    actors, inputs, archived, archived_d = prepare(panel, logic, independent_stress)
+    actors, inputs, archived, archived_d = prepare(panel, logic, independent_stress, continual)
     sizing = panel.capacity(logic)
     witness = frozen_native_setup.install(logic)
     frozen = dict(actors={name: actor.phash() for name, actor in actors.items()},
@@ -113,7 +117,7 @@ def solve(audit, independent_stress):
             check_resources()
             job = inputs["tasks"][task]["job"]
             if started_native:
-                assert panel.collect(logic, actors["rescue"], task, job, 0, end, cancel=True,
+                assert panel.collect(logic, actors[ARMS[1]], task, job, 0, end, cancel=True,
                                      check_resources=check_resources) == "ZERO_STEP_PASS"
                 resets.append(task)
             for j, name in enumerate(ARMS):
@@ -139,7 +143,7 @@ def solve(audit, independent_stress):
                           lost_old=[row["task"] for row in results[:2] if not row["safe"]],
                           gains_vs_w=[r["task"] for r, w in zip(results, archived, strict=True) if r["safe"] and not w["safe"]],
                           losses_vs_w=[r["task"] for r, w in zip(results, archived, strict=True) if w["safe"] and not r["safe"]])
-    rescue, control = arms["rescue"], arms["ppo_control"]
+    rescue, control = arms[ARMS[1]], arms[ARMS[0]]
     fewer = len(control["lost_old"])-len(rescue["lost_old"])
     passed = rescue["old_safe"] == rescue["recent_safe"] == 2 and fewer >= 1
     out = dict(state="AUTONOMOUS_RETENTION_GATE_PASS" if passed else "AUTONOMOUS_RETENTION_GATE_FAIL",
@@ -148,6 +152,8 @@ def solve(audit, independent_stress):
                additional_audit_physics_steps=0, optimizer_steps=0, accounting_commands=14)
     if independent_stress:
         out["reference_d"] = archived_d
+    if continual:
+        out["reference_stage"] = "common_4of4_before_both_ppo_batches"
     assert out["native_runs"] == auth["max_native"] == 8
     assert out["native_physics_steps"] <= auth["max_physics"]
     check_resources()
@@ -155,16 +161,20 @@ def solve(audit, independent_stress):
     p.save(RUN / ("audit_result.json" if audit else "main_result.json"), out)
 
 
-def main(independent_stress=False):
-    global RUN, DOC, BOX, BOX_DOC
-    if independent_stress:
+def main(independent_stress=False, continual=False):
+    global RUN, DOC, BOX, BOX_DOC, ARMS
+    if continual:
+        RUN = RUN.with_name("continual_autonomous_panel")
+        DOC = DOC.with_name("continual_autonomous_panel")
+        ARMS = ("ordinary", "protected")
+    elif independent_stress:
         RUN = RUN.with_name("independent_stress_panel")
         DOC = DOC.with_name("independent_stress_panel")
         BOX = BOX.with_name("independent_stress_polished")
         BOX_DOC = BOX_DOC.with_name("independent_stress_polished")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
-    solve(parser.parse_args().audit, independent_stress)
+    solve(parser.parse_args().audit, independent_stress, continual)
 
 
 if __name__ == "__main__":
