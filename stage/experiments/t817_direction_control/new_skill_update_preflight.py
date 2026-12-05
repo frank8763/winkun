@@ -60,7 +60,7 @@ def primitive(value):
     raise TypeError(f"Unsupported result type {type(value).__name__}")
 
 
-def solve(audit, *, selected_arms=ARMS, authorization_dir=DOC, capture=None):
+def solve(audit, *, selected_arms=ARMS, authorization_dir=DOC, capture=None, capture_adam=None):
     isolation = time.monotonic()
     while time.monotonic() - isolation < 30:
         check_resources()
@@ -159,9 +159,12 @@ def solve(audit, *, selected_arms=ARMS, authorization_dir=DOC, capture=None):
     else:
         verdict = ("THREE_DISTINCT_NONZERO_ACTOR_UPDATES" if selected_arms == ARMS
                    else "TWO_DISTINCT_NONZERO_ACTOR_UPDATES")
-    if capture is not None and verdict == "TWO_DISTINCT_NONZERO_ACTOR_UPDATES":
-        for name, (_, params, _) in arms.items():
-            capture(name, vector(params).detach().numpy())
+    if verdict == "TWO_DISTINCT_NONZERO_ACTOR_UPDATES":
+        for name, (_, params, adam) in arms.items():
+            if capture is not None:
+                capture(name, vector(params).detach().numpy())
+            if capture_adam is not None:
+                capture_adam(name, adam.state_dict())
     return dict(state=verdict, accepted=counts, failure_arms=failures, final_policy_sha256=final,
                 first_raw_proposal_identical=True, behavior_advantages_sha256=batch["advantages_sha256"],
                 trace=trace, native_physics_steps=0, optimizer_steps=len(trace), value_optimizer_steps=0,

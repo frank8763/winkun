@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 
 import numpy as np
@@ -18,7 +19,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def solve(audit):
+def solve(audit, *, output=RUN, authorization_dir=DOC, retain_actor_adam=False):
     reference = read(pilot.RUN / "main_result.json")
     assert reference["state"] == "MATCHED_ARMS_ALIAS_AFTER_FOUR_STEPS"
     assert read(pilot.RUN / "PROGRESS.json")["state"] == "INDEPENDENT_AUDIT_PASS"
@@ -29,7 +30,26 @@ def solve(audit):
         assert data.shape == (11906,) and np.isfinite(data).all()
         vectors[name] = data.copy()
 
-    result = pilot.solve(audit, selected_arms=ARMS, authorization_dir=DOC, capture=capture)
+    def save_matched(name, extension, data):
+        canonical = output / f"{name}.{extension}"
+        path = output / f"{name}_audit.{extension}" if audit else canonical
+        with path.open("xb") as f:
+            f.write(data)
+        if audit:
+            assert data == canonical.read_bytes()
+        return hashlib.sha256(data).hexdigest()
+
+    adam_files = {}
+
+    def save_adam(name, state):
+        import torch
+
+        buffer = io.BytesIO()
+        torch.save(state, buffer)
+        adam_files[name] = save_matched(name, "pt", buffer.getvalue())
+
+    result = pilot.solve(audit, selected_arms=ARMS, authorization_dir=authorization_dir, capture=capture,
+                         capture_adam=save_adam if retain_actor_adam else None)
     assert result["state"] == "TWO_DISTINCT_NONZERO_ACTOR_UPDATES"
     assert result["accepted"] == dict.fromkeys(ARMS, 4)
     assert result["behavior_advantages_sha256"] == reference["behavior_advantages_sha256"]
@@ -38,15 +58,14 @@ def solve(audit):
     assert normalized == [row for row in reference["trace"] if row["arm"] in ARMS]
     files = {}
     for name, data in vectors.items():
-        name_main = f"{name}.npy"
-        path = RUN / (f"{name}_audit.npy" if audit else name_main)
-        with path.open("xb") as f:
-            np.save(f, data, allow_pickle=False)
-        original = path.read_bytes()
-        if audit:
-            assert original == (RUN / name_main).read_bytes()
-        files[name] = hashlib.sha256(original).hexdigest()
-    return dict(result, state="SAVED_PAIR_MATCHES_PRIOR_TRACE", parameter_files_sha256=files)
+        buffer = io.BytesIO()
+        np.save(buffer, data, allow_pickle=False)
+        files[name] = save_matched(name, "npy", buffer.getvalue())
+    result = dict(result, state="SAVED_PAIR_MATCHES_PRIOR_TRACE", parameter_files_sha256=files)
+    if retain_actor_adam:
+        assert set(adam_files) == set(ARMS)
+        result["adam_files_sha256"] = adam_files
+    return result
 
 
 if __name__ == "__main__":
