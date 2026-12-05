@@ -1,0 +1,143 @@
+"""Run the newly registered T817 model comparison once, with a cold audit."""
+
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+
+ROOT = Path(__file__).resolve().parents[3]
+RUNS = ROOT / "stage/runs"
+RUN = RUNS / "t817_direction_control/model_validation"
+DOC = ROOT / "stage/docs/day_20261205/t817_direction_control/model_validation"
+ENTRY = Path(__file__).with_name("preflight.py")
+sys.path.insert(0, str(ROOT / "stage/experiments/retention_memory"))
+import resource_isolation
+
+
+def save(name, data):
+    output = RUN / name
+    temporary = output.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    temporary.replace(output)
+
+
+def verify_admission(auth):
+    assert os.sched_getaffinity(0) == {14}
+    for path, expected in auth["inputs_sha256"].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected, path
+    used = int(subprocess.check_output(["du", "-sb", str(RUNS)]).split()[0])
+    assert used + auth["run_bytes_max"] + 128 * 2**20 < int(9.95 * 2**30)
+    assert shutil.disk_usage(ROOT).free > 40 * 2**30
+    assert time.time() + 190 < auth["stop_epoch"]
+    return used
+
+
+def overlapping_pids():
+    view = resource_isolation.snapshot()
+    phase = view["phase_snapshot"]["phase_process_metadata_only"]
+    other = view["other_compute_metadata"]
+    return dict(
+        phase=[p["pid"] for p in phase if p["stage_physical_overlap"]],
+        other=[p["pid"] for p in other if p["physical_overlap_cpus"]],
+    )
+
+
+def check_resources():
+    conflicts = overlapping_pids()
+    if any(conflicts.values()):
+        raise RuntimeError(f"PHYSICAL_CORE_OVERLAP {conflicts}")
+
+
+def scout():
+    started = time.monotonic()
+    while True:
+        check_resources()
+        elapsed = time.monotonic() - started
+        if elapsed >= 30:
+            return elapsed
+        time.sleep(min(0.5, 30 - elapsed))
+
+
+def run_once(role, progress, deadline):
+    started = time.monotonic()
+    argv = [sys.executable, str(ENTRY)]
+    if role == "audit":
+        argv.append("--audit")
+    with (RUN / f"{role}.json").open("xb") as out, (RUN / f"{role}.stderr").open("xb") as err:
+        with subprocess.Popen(argv, cwd=ROOT, stdout=out, stderr=err) as child:
+            stat = Path(f"/proc/{child.pid}/stat").read_text()
+            row = dict(pid=child.pid, startticks=stat.rsplit(")", 1)[1].split()[19],
+                       start_epoch=time.time(), inner_model_limit_s=45, outer_limit_s=75)
+            progress["roles"][role] = row
+            try:
+                save("PROGRESS.json", progress)
+                # The entry samples isolation for at least 30 seconds before loading models.
+                while child.poll() is None:
+                    remaining = min(75 - (time.monotonic() - started), deadline - time.time())
+                    if remaining <= 0:
+                        raise TimeoutError(f"{role.upper()}_TIME_LIMIT")
+                    check_resources()
+                    try:
+                        child.wait(timeout=min(0.45, remaining))
+                    except subprocess.TimeoutExpired:
+                        pass
+                check_resources()
+            except BaseException:
+                if child.poll() is None:
+                    child.kill()
+                raise
+            finally:
+                row.update(returncode=child.wait(), elapsed_outer_seconds=time.monotonic() - started,
+                           exit_epoch=time.time(), exited=True)
+                save("PROGRESS.json", progress)
+    if row["returncode"]:
+        raise RuntimeError(f"{role.upper()}_EXIT_{row['returncode']}")
+    return json.loads((RUN / f"{role}.json").read_text())
+
+
+def on_stop(signum, _frame):
+    raise RuntimeError(f"SUPERVISOR_SIGNAL_{signum}")
+
+
+def main():
+    with (RUN.parent / "dinner_model.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        RUN.mkdir()
+        progress = dict(state="ADMISSION", supervisor_pid=os.getpid(), roles={},
+                        native_physics_steps=0, optimizer_steps=0)
+        signal.signal(signal.SIGTERM, on_stop)
+        # The six planned raw outputs together fit well below 1 MiB.
+        resource.setrlimit(resource.RLIMIT_FSIZE, (128 * 1024, 128 * 1024))
+        try:
+            auth = json.loads((DOC / "AUTHORIZATION.json").read_text())
+            progress["runs_bytes_before"] = verify_admission(auth)
+            save("PROGRESS.json", progress)
+            progress["scout_seconds"] = scout()
+            original = run_once("main", progress, auth["stop_epoch"])
+            audited = run_once("audit", progress, auth["stop_epoch"])
+            timing = {"elapsed_seconds", "isolation_sampled_seconds"}
+            assert {k: v for k, v in original.items() if k not in timing} == {
+                k: v for k, v in audited.items() if k not in timing
+            }, "MAIN_AUDIT_MISMATCH"
+            for result in (original, audited):
+                assert result["elapsed_seconds"] <= 45
+                assert result["native_physics_steps"] == result["optimizer_steps"] == 0
+            progress.update(state="INDEPENDENT_AUDIT_PASS", scientific_state=original["state"])
+        except BaseException as exc:
+            progress.update(state="INCOMPLETE", error=str(exc))
+            raise
+        finally:
+            progress["exit_epoch"] = time.time()
+            save("PROGRESS.json", progress)
+
+
+if __name__ == "__main__":
+    main()
