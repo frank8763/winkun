@@ -1,0 +1,54 @@
+{
+  "label": "coverage-audit",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t817-three-arm-coverage-audit.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0
+  },
+  "roles": {
+    "main": {
+      "pid": 335937,
+      "startticks": "9713804",
+      "start_epoch": 1796490989.3034203,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "returncode": 0,
+      "elapsed_outer_seconds": 32.192304131996934,
+      "exit_epoch": 1796491021.495304,
+      "exited": true
+    },
+    "audit": {
+      "pid": 335991,
+      "startticks": "9717024",
+      "start_epoch": 1796491021.4975078,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796491044.4379497,
+          "conflicts": {
+            "phase": [
+              336031
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.12321352600702,
+          "resume_epoch": 1796491075.1071863
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 55.75523908699688,
+      "exit_epoch": 1796491077.2523396,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 1.600840746992617,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 1.6220060959894909
+}
