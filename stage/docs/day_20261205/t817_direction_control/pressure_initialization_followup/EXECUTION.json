@@ -1,0 +1,101 @@
+{
+  "state": "FULLY_AUDITED_AND_BACKED_UP",
+  "phases": {
+    "initialization": {
+      "progress": {
+        "state": "INDEPENDENT_AUDIT_PASS",
+        "supervisor_pid": 263468,
+        "roles": {
+          "main": {
+            "pid": 263491,
+            "startticks": "8546159",
+            "start_epoch": 1796479312.8493655,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 40.84244341199519,
+            "exit_epoch": 1796479353.6913054,
+            "exited": true
+          },
+          "audit": {
+            "pid": 263636,
+            "startticks": "8550243",
+            "start_epoch": 1796479353.694084,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 40.94758482000907,
+            "exit_epoch": 1796479394.6412244,
+            "exited": true
+          }
+        },
+        "native_physics_steps": 0,
+        "optimizer_steps": 408,
+        "runs_bytes_before": 2280299072,
+        "scout_seconds": 30.017839920998085,
+        "scientific_state": "FOUR_CORNERS_RECONSTRUCTED",
+        "exit_epoch": 1796479394.6415236
+      },
+      "main_sha256": "7ca2c7d501bee23762641bca95dddc3c5a884c314447fa284c3b179429efb9bc",
+      "audit_sha256": "8a208231c54575090c67ae42abab26fbda3970b020198d77247046281ff350b6",
+      "native_physics_steps": 0,
+      "main_optimizer_steps": 408,
+      "audit_optimizer_steps": 408,
+      "receipt_members": 11,
+      "model_and_supervisor_pids_exited": true
+    },
+    "native": {
+      "progress": {
+        "state": "INDEPENDENT_AUDIT_PASS",
+        "supervisor_pid": 264416,
+        "roles": {
+          "main": {
+            "pid": 264532,
+            "startticks": "8564250",
+            "start_epoch": 1796479493.7577715,
+            "inner_model_limit_s": 240,
+            "outer_limit_s": 270,
+            "returncode": 0,
+            "elapsed_outer_seconds": 84.79723539898987,
+            "exit_epoch": 1796479578.5545816,
+            "exited": true
+          },
+          "audit": {
+            "pid": 264709,
+            "startticks": "8572730",
+            "start_epoch": 1796479578.5569348,
+            "inner_model_limit_s": 90,
+            "outer_limit_s": 120,
+            "returncode": 0,
+            "elapsed_outer_seconds": 32.24510202599049,
+            "exit_epoch": 1796479610.8016086,
+            "exited": true
+          }
+        },
+        "native_physics_steps": 78611,
+        "optimizer_steps": 0,
+        "runs_bytes_before": 2280701286,
+        "scout_seconds": 30.01754805899691,
+        "scientific_state": "MIXED_INITIALIZATION_PANEL_COMPLETE",
+        "exit_epoch": 1796479610.8019042
+      },
+      "main_sha256": "acad500fd0de0868608bf3d25dad4240bd8df1035afa9ae2e0cd5ad7b4e9b807",
+      "audit_sha256": "b67b3fe8f21bba5192d7d25824e4d9094f5f69c6693181d5cf4c9f70756146ff",
+      "native_physics_steps": 78611,
+      "main_optimizer_steps": 0,
+      "audit_optimizer_steps": 0,
+      "receipt_members": 19,
+      "model_and_supervisor_pids_exited": true
+    }
+  },
+  "old_safe_by_arm": {
+    "t786__wprime": 2,
+    "common__t786": 2
+  },
+  "lost_old_by_arm": {
+    "t786__wprime": 0,
+    "common__t786": 0
+  },
+  "recent": "NOT_RUN_EQUAL_OLD_RESULTS",
+  "closed_epoch": 1796479737.190795
+}
