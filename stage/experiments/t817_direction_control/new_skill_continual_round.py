@@ -39,9 +39,10 @@ def initial(p, learner, logic, original, round_no, recovered_predecessor=False):
         assert previous["state"] == "SAVED_PAIR_MATCHES_PRIOR_TRACE"
     else:
         doc, run = paths(round_no-1)
-        if recovered_predecessor:
-            previous = backed(p, doc / "recovery", run.with_name(run.name + "_recovery"))
+        if recovered_predecessor == "frozen_completion":
+            previous = backed(p, doc / "frozen_completion", run.with_name(run.name + "_frozen_completion"))
         else:
+            assert not recovered_predecessor
             previous = backed(p, doc, run)
         assert previous["state"] == "CONTINUAL_ROUND_COMPLETE"
     arms = {}
@@ -71,13 +72,18 @@ def initial(p, learner, logic, original, round_no, recovered_predecessor=False):
     return arms
 
 
-def learn(panel, logic, original, name, arm, records, rows, replay, anchor, recovery, radius, deadline):
+def learn(panel, logic, original, name, arm, records, rows, replay, anchor, recovery, radius, deadline,
+          journal=None):
     learner = logic.L
     torch = learner.torch
     vector = torch.nn.utils.parameters_to_vector
     actor, value, adam, v_adam = arm
     params = tuple(learner.M.L.variables(actor))
     groups = panel.E.common_batch(learner, actor, value, records, rows)
+    if journal is not None:
+        lengths = [group[-1].numel() for group in groups]
+        actual = journal.tensor("advantages", 0, torch.cat([group[-1] for group in groups]))
+        groups = [(*group[:-1], values) for group, values in zip(groups, actual.split(lengths), strict=True)]
     advantage_hash = learner.M.digest([group[-1] for group in groups])
     before_actor = {int(item["step"]) for item in adam.state.values()}
     before_value = {int(item["step"]) for item in v_adam.state.values()}
@@ -93,30 +99,46 @@ def learn(panel, logic, original, name, arm, records, rows, replay, anchor, reco
         loss = panel.E.actor_objective(learner, actor, groups, replay, (1, 1), initial_step=step == 0)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(params, 1., error_if_nonfinite=True)
+        if journal is not None:
+            journal.gradients("actor_gradient", step, params)
         gradient = learner.M.digest([param.grad for param in params])
         adam.step()
         proposal = vector(params).detach().clone()
+        if journal is not None:
+            journal.tensor("actor_proposal", step, proposal, exact=True)
         raw = measurement(logic, original, actor, groups, recovery, anchor[0], anchor[2])
         floor = max(baseline["ppo"], raw["ppo"])
         accepted, detail = True, []
         if name == "command_only":
             accepted, detail = protect_commands(logic, original, actor, params, proposal, groups,
                                                   recovery, anchor, floor, radius)
+        if journal is not None:
+            actual = journal.tensor("actor_accepted", step, vector(params).detach())
+            if journal.audit:
+                original.copy_vector(torch, params, actual)
+                if name == "command_only" and accepted:
+                    verify = measurement(logic, original, actor, groups, recovery, anchor[0], anchor[2])
+                    assert verify["hold_max"] <= 0.0002
+                    assert verify["ppo"] >= floor-1e-12
+                    assert float((actual-proposal).norm()) <= radius+1e-12
         step_norm = float((vector(params).detach()-before).norm())
         accepted = bool(accepted and step_norm > 0)
         trace["actor"].append(dict(accepted=accepted, loss=float(loss.detach()), clipped_grad_sha256=gradient,
             pre_clip_gradient_norm=float(norm), step_norm=step_norm, proposal=raw, policy_sha256=actor.phash(),
             adam_sha256=learner.M.digest(adam.state_dict()), iterations=detail))
         if not accepted:
-            return trace
-    for _ in range(16):
+            return trace if journal is None else journal.finish(trace)
+    value_params = tuple(value.parameters())
+    for value_step in range(16):
         check_resources()
         assert time.time() < deadline
         v_adam.zero_grad(set_to_none=True)
         loss = torch.stack([(value(features["f"])-target).square().mean()
                             for features, _, _, target, _ in groups]).mean()
         loss.backward()
-        norm = torch.nn.utils.clip_grad_norm_(value.parameters(), 1., error_if_nonfinite=True)
+        norm = torch.nn.utils.clip_grad_norm_(value_params, 1., error_if_nonfinite=True)
+        if journal is not None:
+            journal.gradients("value_gradient", value_step, value_params)
         v_adam.step()
         trace["value"].append(dict(loss=float(loss.detach()), pre_clip_gradient_norm=float(norm),
             value_sha256=learner.M.digest(value.state_dict()), adam_sha256=learner.M.digest(v_adam.state_dict())))
@@ -125,7 +147,7 @@ def learn(panel, logic, original, name, arm, records, rows, replay, anchor, reco
     assert frozen == learner.M.L.fixed_hash(actor)
     assert all(torch.isfinite(param).all().item() for param in [*params, *value.parameters()])
     trace["accepted"] = True
-    return trace
+    return trace if journal is None else journal.finish(trace)
 
 
 def checkpoint_differences(torch, left, right):
@@ -143,7 +165,7 @@ def checkpoint_differences(torch, left, right):
     return [] if left == right else [None]
 
 
-def save_checkpoint(learner, run, name, arm, audit, *, inspect_prefix=False):
+def save_checkpoint(learner, run, name, arm, audit, *, inspect_prefix=False, exact_tensor_audit=False):
     state = learner.checkpoint(arm)
     stream = io.BytesIO()
     learner.torch.save(state, stream)
@@ -167,7 +189,13 @@ def save_checkpoint(learner, run, name, arm, audit, *, inspect_prefix=False):
             learner.set_adapters(arm[0], saved["adapters"])
             assert arm[0].phash() == saved["policy_hash"]
             return result
-        assert payload == archived
+        if exact_tensor_audit:
+            saved = learner.torch.load(io.BytesIO(archived), map_location="cpu", weights_only=True)
+            assert not checkpoint_differences(learner.torch, state, saved)
+            assert learner.M.digest(state) == learner.M.digest(saved)
+            payload = archived
+        else:
+            assert payload == archived
     else:
         with main.open("xb") as f:
             f.write(payload)
@@ -191,6 +219,7 @@ def solve(round_no, audit, *, prefix=False, inspect_prefix=False):
     p, learner = panel.P, logic.L
     torch = learner.torch
     auth = p.read(doc / "AUTHORIZATION.json")
+    journal_enabled = auth.get("gradient_replay", False)
     seeds = SEEDS[round_no]
     assert list(seeds) == auth["seeds"] and round_no == auth["round"]
     arms = initial(p, learner, logic, original, round_no, auth.get("recovered_predecessor", False))
@@ -260,12 +289,17 @@ def solve(round_no, audit, *, prefix=False, inspect_prefix=False):
         reset(NEW)
         for name in ARMS:
             records = [evaluate(name, NEW, seed) for seed in seeds]
+            journal = None
+            if journal_enabled:
+                from new_skill_round_journal import Journal
+
+                journal = Journal(run, name, audit, torch)
             traces[name] = learn(panel, logic, original, name, arms[name], records, rows[-4:],
-                                 replay, history, recovery, radius, deadline)
+                                 replay, history, recovery, radius, deadline, journal)
             if not traces[name]["accepted"]:
                 break
             final[name] = save_checkpoint(learner, run, name, arms[name], audit,
-                                          inspect_prefix=inspect_prefix)
+                                          inspect_prefix=inspect_prefix, exact_tensor_audit=journal_enabled)
         if len(final) == len(ARMS):
             for task in OLD if prefix else TASKS:
                 if task not in reset_ids:
