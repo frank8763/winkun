@@ -1,0 +1,167 @@
+{
+  "state": "PASS_T806_COLD_LOAD_AUDIT",
+  "records": 12,
+  "physics": 211754,
+  "checks": [
+    {
+      "record": "episode_00.npz",
+      "task": "dev_task6_21",
+      "stage": "G_old_a",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 19226,
+      "bytes": 294652,
+      "sha256": "fecb8e949222ae2c245c1528b29fa1922b8ee6be700f8390b714c2e25a95929e"
+    },
+    {
+      "record": "episode_01.npz",
+      "task": "hold_task6_06",
+      "stage": "G_old_b",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 20013,
+      "bytes": 305821,
+      "sha256": "01db2b6c8d48c2b4e9aad3a8ce2cffb5db09a309080fdd2bb9b84eb971ca928c"
+    },
+    {
+      "record": "episode_02.npz",
+      "task": "t502_field_sector2_offset1",
+      "stage": "G_recent",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 15957,
+      "bytes": 248492,
+      "sha256": "6e539ad3a131c1509e62f6fe4ecbe0285665da9f891603c8beb8d9bf1bc96b74"
+    },
+    {
+      "record": "episode_03.npz",
+      "task": "dev_task3_16",
+      "stage": "G_heldout",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 12811,
+      "bytes": 205462,
+      "sha256": "df647e16b28644cc8b5a972f445f3b99947ada6233d5d8a90655a257aaea201c"
+    },
+    {
+      "record": "episode_04.npz",
+      "task": "dev_task6_21",
+      "stage": "M_cmd_old_a",
+      "safe": false,
+      "collision": true,
+      "timeout": false,
+      "physics": 16141,
+      "bytes": 251386,
+      "sha256": "4e71cc85455f9c95eafd9dd5ed831328d98169f8375973ccd6a3b3e36b7b7062"
+    },
+    {
+      "record": "episode_05.npz",
+      "task": "hold_task6_06",
+      "stage": "M_cmd_old_b",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 20473,
+      "bytes": 311336,
+      "sha256": "3cd072ca0e6d1165384e48944026bb58e8b32525a42b3574999402cb29b012a5"
+    },
+    {
+      "record": "episode_06.npz",
+      "task": "t502_field_sector2_offset1",
+      "stage": "M_cmd_recent",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 16391,
+      "bytes": 254293,
+      "sha256": "c2e92174db73f47152ee4a6ad3c4bea2de453f1f709c2925ee6b8878a07e89c7"
+    },
+    {
+      "record": "episode_07.npz",
+      "task": "dev_task3_16",
+      "stage": "M_cmd_heldout",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 12821,
+      "bytes": 205461,
+      "sha256": "d2f54c5e45bac95410c92a2931a97a408ee7fceb157481799cefc9b8dd4d65da"
+    },
+    {
+      "record": "episode_08.npz",
+      "task": "dev_task6_21",
+      "stage": "M_state_old_a",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 19073,
+      "bytes": 291784,
+      "sha256": "d4036899612640905612ce704c093e919ac659b8a6502f5ca3263e43187591d3"
+    },
+    {
+      "record": "episode_09.npz",
+      "task": "hold_task6_06",
+      "stage": "M_state_old_b",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 20679,
+      "bytes": 314201,
+      "sha256": "65d56a58d73fd54764efa29f95d914776db039f558644eb1904809320708739d"
+    },
+    {
+      "record": "episode_10.npz",
+      "task": "t502_field_sector2_offset1",
+      "stage": "M_state_recent",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 16624,
+      "bytes": 258259,
+      "sha256": "f79cb6337d9116ceaa53c1e4ef07c4b197b059d535c82a111421531c23a41b21"
+    },
+    {
+      "record": "episode_11.npz",
+      "task": "dev_task3_16",
+      "stage": "M_state_heldout",
+      "safe": true,
+      "collision": false,
+      "timeout": false,
+      "physics": 12933,
+      "bytes": 206857,
+      "sha256": "6a1694ce223ea26ccd4038f60bfa9a5cedc12c733a4505f200be1c5cd883444d"
+    }
+  ],
+  "summary": {
+    "G": {
+      "old_safe": 2,
+      "old_total": 2,
+      "new_safe": 1,
+      "heldout_safe": 1,
+      "lost_old_tasks": []
+    },
+    "M_cmd": {
+      "old_safe": 1,
+      "old_total": 2,
+      "new_safe": 1,
+      "heldout_safe": 1,
+      "lost_old_tasks": [
+        "dev_task6_21"
+      ]
+    },
+    "M_state": {
+      "old_safe": 2,
+      "old_total": 2,
+      "new_safe": 1,
+      "heldout_safe": 1,
+      "lost_old_tasks": []
+    }
+  },
+  "native_updates": 0,
+  "optimizer_updates": 0,
+  "forbidden_tasks_accessed": []
+}
