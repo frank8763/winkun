@@ -1,0 +1,47 @@
+{
+  "state": "ARCHIVED_CALIBRATION_ONLY",
+  "calibration_rule": "mean KL of archived command-only actor",
+  "history_task": "hold_task6_06",
+  "history_rows": 207,
+  "history_sha256": "2a8c8cbded649f9283f0669d189fd6a3ebd859c42c922f12ed0131c9d81a348d",
+  "reference_policy_sha256": "6e9c9272b20a2ac5ff6dcdb54b5a58d1866634c41da9132ef2425218b95db861",
+  "sigma": 0.05,
+  "command_limit": 0.0002,
+  "command_projection_radius": 0.005736391476236676,
+  "proposed_mean_kl_limit": 4.511459042200044e-06,
+  "archived_actors": {
+    "U": {
+      "policy_sha256": "0cdfd298f95549a0bda016d2dbd2d256d24ad20b81292b3b25c622286766825f",
+      "vector_sha256": "26abc8056be39503c3fb4d61141121cb76d34f81b138580aecb571dacb3f2062",
+      "kl_mean": 1.2658326870063427e-05,
+      "kl_peak": 8.67970866718419e-05,
+      "max_executed_delta": 0.0005371570587158203,
+      "max_latent_mean_delta": 0.0005371237474539603
+    },
+    "command_only": {
+      "policy_sha256": "49fe04e66c6b59001536d651f30a2a9ec22a3a2b3a6d9d5f38ecdf0909de4f5d",
+      "vector_sha256": "aa662f28c6c1d3196ac1d95882a9fdc684f2cc40c2fba3853740efa35cee6949",
+      "kl_mean": 4.511459042200044e-06,
+      "kl_peak": 1.5980842418611173e-05,
+      "max_executed_delta": 0.00019991397857666016,
+      "max_latent_mean_delta": 0.00019989733535641374
+    }
+  },
+  "synthetic_examples": {
+    "single_row_spike": {
+      "kl_mean": 1.545893719806763e-07,
+      "kl_peak": 3.199999999999999e-05,
+      "max_executed_delta": 0.00039999998989515007,
+      "max_latent_mean_delta": 0.0004
+    },
+    "saturated_distributions": {
+      "kl_mean": 0.00040000000000008936,
+      "kl_peak": 0.0004000000000000894,
+      "max_executed_delta": 0.0,
+      "max_latent_mean_delta": 0.001000000000000112
+    }
+  },
+  "forward_decisions": 621,
+  "native_steps": 0,
+  "optimizer_steps": 0
+}

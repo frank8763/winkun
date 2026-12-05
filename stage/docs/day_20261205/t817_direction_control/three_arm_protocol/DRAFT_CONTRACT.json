@@ -1,0 +1,163 @@
+{
+  "state": "DRAFT_FOR_REVIEW_NO_RUN_AUTHORIZED",
+  "arms": {
+    "U": "uniform_replay_ppo_adam",
+    "K": "matched_post_adam_mean_latent_forward_gaussian_kl",
+    "C": "matched_post_adam_max_executed_clipped_command"
+  },
+  "inputs": {
+    "reference_actor_sha256": "6e9c9272b20a2ac5ff6dcdb54b5a58d1866634c41da9132ef2425218b95db861",
+    "reference_vector_file_sha256": "ae7b559a30e9d06ccecf5f826a537d5c16371e6d156bf85b3d370c0ceb0ea766",
+    "warm_checkpoint_file_sha256": "3250c3c6e436d619523c05f366a183a4219589989948e7f0eb104c09be9c6f41",
+    "warm_checkpoint_state_sha256": "9d8c20b9eb0b8f98d79bb5ff5b0affcbde66b172a407234eb75fc2d45332cc37",
+    "anchor_task": "hold_task6_06",
+    "anchor_rows": 207,
+    "anchor_record_sha256": "2a8c8cbded649f9283f0669d189fd6a3ebd859c42c922f12ed0131c9d81a348d"
+  },
+  "protection": {
+    "sigma": 0.05,
+    "kl_mean_limit": 4.511459042200044e-06,
+    "executed_max_limit": 0.0002,
+    "shared_projection_radius": 0.005736391476236676,
+    "shared_max_linear_proposals": 6,
+    "finite_step_ppo_floor": "max(previous, original_adam_proposal)",
+    "loss_replay_weights": [
+      1,
+      1
+    ]
+  },
+  "evaluation": {
+    "order": [
+      "dev_task6_21",
+      "hold_task6_06",
+      "t502_field_sector0_offset1"
+    ],
+    "caps": [
+      23334,
+      23334,
+      34697
+    ],
+    "exposed_anchor": "hold_task6_06",
+    "exposed_development_pressure": "dev_task6_21",
+    "independent_family_evaluation": "pending_separate_frozen_panel"
+  },
+  "prospective_seed_groups": [
+    [
+      [
+        2026120601,
+        2026120602,
+        2026120603,
+        2026120604
+      ],
+      [
+        2026120605,
+        2026120606,
+        2026120607,
+        2026120608
+      ],
+      [
+        2026120609,
+        2026120610,
+        2026120611,
+        2026120612
+      ]
+    ],
+    [
+      [
+        2026120613,
+        2026120614,
+        2026120615,
+        2026120616
+      ],
+      [
+        2026120617,
+        2026120618,
+        2026120619,
+        2026120620
+      ],
+      [
+        2026120621,
+        2026120622,
+        2026120623,
+        2026120624
+      ]
+    ],
+    [
+      [
+        2026120625,
+        2026120626,
+        2026120627,
+        2026120628
+      ],
+      [
+        2026120629,
+        2026120630,
+        2026120631,
+        2026120632
+      ],
+      [
+        2026120633,
+        2026120634,
+        2026120635,
+        2026120636
+      ]
+    ]
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "tasks_training": [
+        "t502_field_sector0_offset1"
+      ],
+      "sampler": "shared",
+      "training_count": 4,
+      "eval_count": 9,
+      "max_physics": 382883,
+      "actor_adam_per_arm": 4,
+      "value_adam_per_arm": 0,
+      "max_commands": 18
+    },
+    {
+      "batch": 2,
+      "tasks_training": [
+        "t502_field_sector0_offset1"
+      ],
+      "sampler": "arm_local",
+      "training_count": 12,
+      "eval_count": 9,
+      "max_physics": 660459,
+      "actor_adam_per_arm": 4,
+      "value_adam_per_arm": 16,
+      "max_commands": 26
+    },
+    {
+      "batch": 3,
+      "tasks_training": [
+        "t502_field_sector0_offset1"
+      ],
+      "sampler": "arm_local",
+      "training_count": 12,
+      "eval_count": 9,
+      "max_physics": 660459,
+      "actor_adam_per_arm": 4,
+      "value_adam_per_arm": 16,
+      "max_commands": 26
+    }
+  ],
+  "per_sequence_budget": {
+    "max_native": 55,
+    "max_physics": 1703801,
+    "max_commands": 70,
+    "actor_adam_per_role": 36,
+    "value_adam_per_role": 96,
+    "run_bytes_max": 75497472,
+    "storage_reserve_components_bytes": {
+      "raw_record_slots": 43253760,
+      "actor_gradient_and_two_vectors": 10300608,
+      "value_gradient_vectors": 9155328,
+      "nine_snapshot_slots": 5529600,
+      "other_artifacts_and_headroom": 4194304
+    }
+  },
+  "calibration_sha256": "34f58fb60c699b4fb667848e0abf8b378fb8dcdbaa7d2d5e2d16aa1c64f088fd"
+}
