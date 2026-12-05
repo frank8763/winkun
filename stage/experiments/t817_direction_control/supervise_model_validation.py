@@ -173,6 +173,7 @@ if __name__ == "__main__":
     modes.add_argument("--continual-two-batches", action="store_true", help="Compare matched continuous PPO updates.")
     modes.add_argument("--continual-two-batches-repair", action="store_true", help="Resume from the pre-optimizer guard correction.")
     modes.add_argument("--continual-autonomous-panel", action="store_true", help="Evaluate both continued PPO policies.")
+    modes.add_argument("--g-seed0-pressure", action="store_true", help="Qualify the locked G pressure on the common 4/4 policy.")
     options = parser.parse_args()
     if options.corrected:
         RUN = RUN.with_name("model_validation_corrected")
@@ -227,4 +228,8 @@ if __name__ == "__main__":
         RUN = RUN.with_name("continual_autonomous_panel")
         DOC = DOC.with_name("continual_autonomous_panel")
         ENTRY = ENTRY.with_name("continual_autonomous_panel.py")
+    if options.g_seed0_pressure:
+        RUN = RUN.with_name("g_seed0_pressure")
+        DOC = DOC.with_name("g_seed0_pressure")
+        ENTRY = ENTRY.with_name("g_seed0_pressure.py")
     main()
