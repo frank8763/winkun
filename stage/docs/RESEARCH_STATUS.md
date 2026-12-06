@@ -2437,3 +2437,5 @@ T207已Release核验备份：https://github.com/frank8763/winkun/releases/tag/st
 2026-12-06 T881 固定斜向布局 (+0.0668734405, −0.0153354343) 米作用于 real_circle_obs_9，唯一恢复六项零步通过，新几何 SHA 有别于原窄与加宽，两旧首观测各变 7 列，其余四项首观测逐位一致。首命令格式和误设单圆柱断言保留。零策略前向、原生、物理或优化器，独审、恢复 11 原件与索引读回，登记 PID 已退。下一 T882 只验 T501 学习前两旧基线。 [T881 结果](day_20261206/t881_off_axis_scene_identity_recovery/FINDINGS.md)
 
 2026-12-06 T882 现场资源等待未取得连续 30 秒物理核隔离，首入口零主算、冷审、原生及零步检查，两旧缺测。服务和 PID/startticks 已退，原件和索引全远端读回。后续独立现场检查实测 30.169 秒隔离，只登记一次原两项未消费科学的资源恢复，恢复仍独立核验隔离。 [原执行](day_20261206/t882_off_axis_parent_old_baseline/FINDINGS.md) · [恢复协议](day_20261206/t882_off_axis_parent_old_baseline_recovery/PROTOCOL.md)
+
+2026-12-06 T882 唯一资源恢复中，固定 T501 在斜向场景两旧均碰撞，14,685／14,605 步，终距 1.4486／1.3207 米。窄布局同政策两旧安全，加宽同政策两旧超时。2 原生、29,290 步、6 调用、零优化器／越界／缺测，冷审、13 原件及索引远端逐件读回，PID 已退。学习前旧安全门失败，学习后对子未登记。下一优先在现有固定场景内建立旧能力基线，先核 T850 两训练根资格与隔离，保持所有验收角色。 [结果](day_20261206/t882_off_axis_parent_old_baseline_recovery/FINDINGS.md) · [后续资格](day_20261206/t882_off_axis_parent_old_baseline_recovery/NEXT.md)
