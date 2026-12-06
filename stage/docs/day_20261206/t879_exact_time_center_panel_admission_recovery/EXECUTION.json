@@ -1,0 +1,39 @@
+{
+  "label": "t879-exact-time-center-panel-admission-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "No continuously isolated 30-second resource window",
+  "seeds": [],
+  "unit": "stage-t879-exact-time-center-panel-admission-recovery.service",
+  "counts": null,
+  "roles": {
+    "main": {
+      "pid": 706866,
+      "startticks": "15696071",
+      "start_epoch": 1796550811.97504,
+      "inner_model_limit_s": 170,
+      "outer_limit_s": 200,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796550877.697925,
+          "conflicts": {
+            "phase": [
+              707195,
+              707219,
+              707220
+            ],
+            "other": []
+          }
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 200.04380971199134,
+      "exit_epoch": 1796551012.0184352,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
