@@ -1,0 +1,52 @@
+{
+  "label": "t885-off-axis-training-trace-audit-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "No continuously isolated 30-second resource window",
+  "seeds": [],
+  "unit": "stage-t885-off-axis-training-trace-audit-recovery.service",
+  "counts": null,
+  "roles": {
+    "audit": {
+      "pid": 730378,
+      "startticks": "15976612",
+      "start_epoch": 1796553617.3759122,
+      "inner_model_limit_s": 105,
+      "outer_limit_s": 135,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796553637.0879197,
+          "conflicts": {
+            "phase": [
+              730591,
+              730597,
+              730598
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.062888345011743,
+          "resume_epoch": 1796553680.3263066
+        },
+        {
+          "pause_epoch": 1796553707.9442809,
+          "conflicts": {
+            "phase": [
+              731181,
+              731192,
+              731193
+            ],
+            "other": []
+          }
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 135.00979620599537,
+      "exit_epoch": 1796553752.3853035,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
