@@ -1,0 +1,54 @@
+{
+  "label": "t821-history-entry-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "No continuously isolated 30-second resource window",
+  "seeds": [],
+  "unit": "stage-t821-replay-history-entry-recovery.service",
+  "counts": null,
+  "roles": {
+    "main": {
+      "pid": 520339,
+      "startticks": "13313397",
+      "start_epoch": 1796526985.2288392,
+      "inner_model_limit_s": 255,
+      "outer_limit_s": 285,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796527082.6356466,
+          "conflicts": {
+            "phase": [
+              520886,
+              520890,
+              520891,
+              520892
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.138137074012775,
+          "resume_epoch": 1796527191.5760102
+        },
+        {
+          "pause_epoch": 1796527207.02439,
+          "conflicts": {
+            "phase": [
+              522053,
+              522057,
+              522058,
+              522059
+            ],
+            "other": []
+          }
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 285.2532632910006,
+      "exit_epoch": 1796527270.4817166,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
