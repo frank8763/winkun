@@ -26,6 +26,7 @@ ENTRY = Path(__file__).resolve()
 OFFLINE, NATIVE = "qualification", "closed-loop"
 RECOVERY = "qualification-audit-recovery"
 NATIVE_RECOVERY = "closed-loop-entry-recovery"
+PARTIAL_AUDIT = "partial-closed-loop-audit"
 ARMS = ("P","D")
 TASKS = ("dev_task6_21","hold_task6_06","t502_field_sector0_offset1")
 LABELS = ("seed2","seed3")
@@ -420,7 +421,7 @@ def recover_audit_driver():
         driver.git_publish([DOC/"RESULTS.json"],"Publish the recovery-memory comparison after the cold audit retry",root["all_stop"])
 
 
-def supervise_audit_only(auth, run):
+def supervise_audit_only(auth, run, label):
     with (OUTPUT/"dinner_model.lock").open("a+b") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         run.mkdir()
@@ -433,10 +434,14 @@ def supervise_audit_only(auth, run):
             supervisor.save("PROGRESS.json",progress)
             progress["scout_seconds"]=supervisor.scout()
             audited=supervisor.run_once("audit",progress,auth["stop_epoch"],auth["audit_limit_s"],"audit_result.json")
-            main=sync.read(paths(OFFLINE)[1]/"main_result.json")
-            timing={"elapsed_seconds","isolation_sampled_seconds"}
-            assert {k:v for k,v in audited.items() if k not in timing}=={k:v for k,v in main.items() if k not in timing}
-            assert audited["gate_pass"] and audited["elapsed_seconds"]<=auth["audit_limit_s"]
+            if label==RECOVERY:
+                main=sync.read(paths(OFFLINE)[1]/"main_result.json")
+                timing={"elapsed_seconds","isolation_sampled_seconds"}
+                assert {k:v for k,v in audited.items() if k not in timing}=={k:v for k,v in main.items() if k not in timing}
+                assert audited["gate_pass"]
+            else:
+                assert len(audited["rows"])==5
+            assert audited["elapsed_seconds"]<=auth["audit_limit_s"]
             progress.update(state="INDEPENDENT_AUDIT_PASS",scientific_state=audited["state"])
         except BaseException as exc:
             progress.update(state="INCOMPLETE",error=str(exc))
@@ -479,13 +484,95 @@ def recover_native_driver():
         driver.git_publish([DOC/"RESULTS.json"],"Publish the T818 matched comparison after zero-consumption entry repair",root["all_stop"])
 
 
+def partial_audit(auth, started, isolation):
+    panel,logic,_,_=study.modules()
+    import outcome_margin as original
+    p,learner=panel.P,logic.L
+    torch=learner.torch
+    def forbid(*_args,**_kwargs):
+        raise RuntimeError("Only causal reads of the five complete traces are allowed")
+    logic.Native.start=logic.Native.collect=torch.optim.Adam.step=torch.Tensor.backward=forbid
+    _,source=paths(NATIVE_RECOVERY)
+    qrun=paths(OFFLINE)[1]
+    q=p.read(qrun/"main_result.json")
+    jobs=p.read(source/"INPUT_CONTRACT.json")["tasks"]
+    actors={}
+    for arm in ARMS:
+        _,actor,_=load_source(learner,p,"block-3")
+        file=p.checked(dict(path=str(qrun/f"{arm}.npy"),sha256=q["candidates"][arm]["vector_sha256"]))
+        original.copy_vector(torch,learner.M.L.variables(actor),torch.from_numpy(np.load(file,allow_pickle=False)))
+        assert actor.phash()==q["candidates"][arm]["policy_sha256"]
+        actors[arm]=actor
+    rows=[]
+    for i in range(5):
+        guarded(auth["stop_epoch"])
+        task,arm=TASKS[i//2],ARMS[i%2]
+        path=source/f"episode_{i:02d}.npz"
+        row=panel.read_episode(logic,actors[arm],path,task,jobs[task]["job"],record_slot=study.SLOT)
+        observed=dict(row,arm=arm,policy_sha256=actors[arm].phash())
+        assert observed==p.read(source/f"completed_{i:02d}.json")
+        rows.append(observed)
+    assert not (source/"episode_05.npz").exists()
+    missing=dict(arm="D",task=TASKS[-1],state="CENSORED_AFTER_ZERO_COMPLETE_RECORD")
+    return dict(state="FIVE_COMPLETED_TRACES_CAUSALLY_VERIFIED",rows=rows,missing=missing,
+                completed_physics=sum(row["physics"] for row in rows),native_physics_steps=0,optimizer_steps=0,
+                elapsed_seconds=time.monotonic()-started,isolation_sampled_seconds=isolation)
+
+
+def partial_audit_driver():
+    driver.paths=paths
+    root=sync.read(DOC/"AUTHORIZATION.json")
+    source_doc,source=paths(NATIVE_RECOVERY)
+    doc,run=paths(PARTIAL_AUDIT)
+    with (OUTPUT/"driver.lock").open("a+b") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        previous=sync.read(source_doc/"AUTHORIZATION.json")
+        assert sync.read(source/"PROGRESS.json")["error"]=="MAIN_TIME_LIMIT"
+        assert sync.read(source_doc/"BACKUP_READBACK_RECEIPT.json")["state"]==RECEIPT_STATE
+        assert len(list(source.glob("episode_*.npz")))==len(list(source.glob("completed_*.json")))==5
+        assert not doc.exists() and not run.exists()
+        now=time.time()
+        stop=min(previous["outer_stop"]-75,root["all_stop"]-120)
+        assert stop-now>140
+        inputs=dict(previous["inputs_sha256"])
+        for path in (ENTRY,source_doc/"BACKUP_READBACK_RECEIPT.json",source/"PROGRESS.json",
+                     source/"INPUT_CONTRACT.json",*sorted(source.glob("episode_*.npz")),
+                     *sorted(source.glob("completed_*.json"))):
+            inputs[str(path.relative_to(ROOT))]=sync.file_sha(path)
+        auth=dict(previous,unit="stage-t818-recovery-memory-partial-audit.service",
+                  state="REGISTERED_COLD_AUDIT_OF_COMPLETE_TRAJECTORIES_ONLY",start_epoch=now,stop_epoch=stop,
+                  scout_wait_stop_epoch=min(now+110,stop-125),main_limit_s=0,audit_limit_s=90,
+                  max_native=0,max_physics=0,max_commands=0,run_bytes_max=512*1024,inputs_sha256=inputs)
+        doc.mkdir()
+        sync.save(doc/"AUTHORIZATION.json",auth)
+        driver.git_publish([doc/"AUTHORIZATION.json"],"Lock the five T818 completed-record cold audit",auth["scout_wait_stop_epoch"])
+        remaining=int(stop-time.time())
+        assert remaining>135
+        sync.save(doc/"LAUNCH_INTENT.json",dict(unit=auth["unit"],epoch=time.time()))
+        driver.call(["systemd-run","--user",f"--unit={auth['unit']}","-p",f"WorkingDirectory={ROOT}",
+                     "-p","MemoryMax=8G","-p","MemorySwapMax=0","-p","CPUQuota=100%",
+                     "-p","AllowedCPUs=14","-p","Nice=19",f"--property=RuntimeMaxSec={remaining}",
+                     "/usr/bin/env",*driver.ENV,"taskset","-c","14",sys.executable,str(ENTRY),
+                     "--label",PARTIAL_AUDIT,"--supervise"],auth["outer_stop"],limit=15)
+        passed=driver.closeout(PARTIAL_AUDIT,root,auth)
+        result=sync.read(DOC/"RESULTS.json")
+        result.update(partial_closed_loop_audit=passed)
+        if passed:
+            audited=sync.read(run/"audit_result.json")
+            result.update(completed_native=5,completed_physics=audited["completed_physics"],
+                          missing=audited["missing"],complete_rows=audited["rows"])
+        sync.save(DOC/"RESULTS.json",result)
+        driver.git_publish([DOC/"RESULTS.json"],"Publish T818 audited exposed failures and censoring",root["all_stop"])
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--label",choices=(OFFLINE,NATIVE,RECOVERY,NATIVE_RECOVERY))
+    parser.add_argument("--label",choices=(OFFLINE,NATIVE,RECOVERY,NATIVE_RECOVERY,PARTIAL_AUDIT))
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--drive",action="store_true")
     mode.add_argument("--recover-audit",action="store_true")
     mode.add_argument("--recover-native-entry",action="store_true")
+    mode.add_argument("--audit-partial",action="store_true")
     mode.add_argument("--supervise",action="store_true")
     mode.add_argument("--audit",action="store_true")
     args=parser.parse_args()
@@ -495,6 +582,8 @@ if __name__ == "__main__":
         recover_audit_driver()
     elif args.recover_native_entry:
         recover_native_driver()
+    elif args.audit_partial:
+        partial_audit_driver()
     else:
         doc,run=paths(args.label)
         auth=sync.read(doc/"AUTHORIZATION.json")
@@ -503,16 +592,20 @@ if __name__ == "__main__":
             supervisor.ENTRY_ARGS=("--label",args.label)
             supervisor.SCOUT_WAIT_DEADLINE=auth["scout_wait_stop_epoch"]
             supervisor.PAUSE_ON_OVERLAP=True
-            if args.label==RECOVERY:
-                supervise_audit_only(auth,run)
+            if args.label in (RECOVERY,PARTIAL_AUDIT):
+                supervise_audit_only(auth,run,args.label)
             else:
                 supervisor.main()
         else:
             isolation=supervisor.wait_for_clear_cores(auth["stop_epoch"])
             started=time.monotonic()
-            solve=qualification if args.label in (OFFLINE,RECOVERY) else native_panel
-            evidence=paths(OFFLINE)[1] if args.label==RECOVERY else run
-            result=solve(auth,evidence,args.audit,started,isolation)
+            if args.label==PARTIAL_AUDIT:
+                assert args.audit
+                result=partial_audit(auth,started,isolation)
+            else:
+                solve=qualification if args.label in (OFFLINE,RECOVERY) else native_panel
+                evidence=paths(OFFLINE)[1] if args.label==RECOVERY else run
+                result=solve(auth,evidence,args.audit,started,isolation)
             with (run/("audit_result.json" if args.audit else "main_result.json")).open("x") as f:
                 json.dump(result,f,indent=2,allow_nan=False,default=study.primitive)
                 f.write("\n")
