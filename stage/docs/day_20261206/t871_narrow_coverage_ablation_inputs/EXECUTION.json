@@ -1,0 +1,55 @@
+{
+  "label": "t871-narrow-coverage-ablation-inputs",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t871-narrow-coverage-ablation-inputs.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0,
+    "labels_per_arm": 32
+  },
+  "roles": {
+    "main": {
+      "pid": 686761,
+      "startticks": "15460891",
+      "start_epoch": 1796548460.175106,
+      "inner_model_limit_s": 35,
+      "outer_limit_s": 65,
+      "returncode": 0,
+      "elapsed_outer_seconds": 30.27864690401475,
+      "exit_epoch": 1796548490.4532628,
+      "exited": true
+    },
+    "audit": {
+      "pid": 686985,
+      "startticks": "15463920",
+      "start_epoch": 1796548490.4552472,
+      "inner_model_limit_s": 35,
+      "outer_limit_s": 65,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796548494.2239327,
+          "conflicts": {
+            "phase": [
+              686990
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.23416288100998,
+          "resume_epoch": 1796548524.4753206
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 34.18540022202069,
+      "exit_epoch": 1796548524.6402535,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 0.03701768702012487,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 0.036971703986637294
+}
