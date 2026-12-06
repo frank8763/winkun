@@ -1,0 +1,65 @@
+{
+  "label": "t876-trajectory-title-layout-repair",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "No continuously isolated 30-second resource window",
+  "seeds": [],
+  "unit": "stage-t876-trajectory-title-layout-repair.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0,
+    "figures": 1,
+    "formats": 2
+  },
+  "roles": {
+    "main": {
+      "pid": 698613,
+      "startticks": "15619597",
+      "start_epoch": 1796550047.2322142,
+      "inner_model_limit_s": 35,
+      "outer_limit_s": 65,
+      "returncode": 0,
+      "elapsed_outer_seconds": 42.39854949101573,
+      "exit_epoch": 1796550089.630334,
+      "exited": true
+    },
+    "audit": {
+      "pid": 698779,
+      "startticks": "15623837",
+      "start_epoch": 1796550089.6332252,
+      "inner_model_limit_s": 35,
+      "outer_limit_s": 65,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796550112.1183436,
+          "conflicts": {
+            "phase": [
+              698859
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.00490951500251,
+          "resume_epoch": 1796550142.1389244
+        },
+        {
+          "pause_epoch": 1796550146.8069892,
+          "conflicts": {
+            "phase": [
+              699152
+            ],
+            "other": []
+          }
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 65.20871531800367,
+      "exit_epoch": 1796550154.8414917,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 0.8351209829852451,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
