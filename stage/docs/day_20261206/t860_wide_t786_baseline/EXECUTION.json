@@ -1,0 +1,56 @@
+{
+  "label": "t860-wide-t786-baseline",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t860-wide-t786-baseline.service",
+  "counts": {
+    "native": 4,
+    "physics": 78941,
+    "commands": 10,
+    "missing": 0,
+    "attempted": 4
+  },
+  "roles": {
+    "main": {
+      "pid": 663401,
+      "startticks": "15115413",
+      "start_epoch": 1796545005.39163,
+      "inner_model_limit_s": 260,
+      "outer_limit_s": 290,
+      "returncode": 0,
+      "elapsed_outer_seconds": 83.50356806398486,
+      "exit_epoch": 1796545088.8948228,
+      "exited": true
+    },
+    "audit": {
+      "pid": 663900,
+      "startticks": "15123764",
+      "start_epoch": 1796545088.8968422,
+      "inner_model_limit_s": 75,
+      "outer_limit_s": 105,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796545105.759845,
+          "conflicts": {
+            "phase": [
+              663928
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.00152802199591,
+          "resume_epoch": 1796545148.8969896
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 62.054831204004586,
+      "exit_epoch": 1796545150.9512806,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 52.952594581001904,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 1.5045130670187064
+}
