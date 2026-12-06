@@ -20,6 +20,7 @@ DOC = ROOT / "stage/docs/day_20261206/t826_projection_guard"
 RUN = ROOT / "stage/runs/t817_direction_control/t826_projection_guard"
 LABEL = "t826-projection-guard-synthetic"
 UNIT = "stage-t826-projection-guard-synthetic.service"
+ROLE_ARGS = ()
 ENTRY = Path(__file__).resolve()
 
 
@@ -95,10 +96,11 @@ def drive(auth, doc, run):
     driver.call(["systemd-run", "--user", f"--unit={UNIT}", "-p", f"WorkingDirectory={ROOT}",
                  "-p", "MemoryMax=8G", "-p", "MemorySwapMax=0", "-p", "CPUQuota=100%",
                  "-p", "AllowedCPUs=14", "-p", "Nice=19", f"--property=RuntimeMaxSec={remaining}",
-                 "/usr/bin/env", *driver.ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise"],
+                 "/usr/bin/env", *driver.ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise", *ROLE_ARGS],
                 auth["outer_stop"], limit=15)
     passed = driver.closeout(LABEL, dict(all_stop=auth["outer_stop"]), auth)
     result = sync.read(run / "main_result.json") if passed else dict(state="INCOMPLETE")
+    result["execution_label"] = LABEL
     sync.save(DOC / "RESULTS.json", result)
     driver.git_publish([DOC / "RESULTS.json"], "Publish T826 synthetic roundoff-guard verification", auth["outer_stop"])
 
@@ -108,13 +110,19 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     for flag in ("drive", "supervise", "audit"):
         mode.add_argument(f"--{flag}", action="store_true")
+    parser.add_argument("--entry-recovery", action="store_true")
     args = parser.parse_args()
+    if args.entry_recovery:
+        LABEL = "t826-guard-entry-recovery"
+        UNIT = "stage-t826-guard-entry-recovery.service"
+        ROLE_ARGS = ("--entry-recovery",)
     doc, run = paths(LABEL)
     auth = json.loads((doc / "AUTHORIZATION.json").read_text())
     if args.drive:
         drive(auth, doc, run)
     elif args.supervise:
         supervisor.DOC, supervisor.RUN, supervisor.ENTRY = doc, run, ENTRY
+        supervisor.ENTRY_ARGS = ROLE_ARGS
         supervisor.SCOUT_WAIT_DEADLINE = auth["scout_wait_stop_epoch"]
         supervisor.PAUSE_ON_OVERLAP = True
         supervisor.main()
