@@ -1,0 +1,57 @@
+{
+  "label": "t883-off-axis-replay-roots-identity",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t883-off-axis-replay-roots-identity.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0,
+    "resets": 2
+  },
+  "roles": {
+    "main": {
+      "pid": 722791,
+      "startticks": "15893052",
+      "start_epoch": 1796552781.7782154,
+      "inner_model_limit_s": 50,
+      "outer_limit_s": 80,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796552793.5265625,
+          "conflicts": {
+            "phase": [
+              722965,
+              722973,
+              722974
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.04461873898981,
+          "resume_epoch": 1796552823.854381
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 78.28315214099712,
+      "exit_epoch": 1796552860.0609248,
+      "exited": true
+    },
+    "audit": {
+      "pid": 723607,
+      "startticks": "15900880",
+      "start_epoch": 1796552860.0633206,
+      "inner_model_limit_s": 50,
+      "outer_limit_s": 80,
+      "returncode": 0,
+      "elapsed_outer_seconds": 36.147783178981626,
+      "exit_epoch": 1796552896.2107167,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 5.629871971992543,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 5.654326980991755
+}
