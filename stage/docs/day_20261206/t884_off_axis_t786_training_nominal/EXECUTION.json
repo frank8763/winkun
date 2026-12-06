@@ -1,0 +1,58 @@
+{
+  "label": "t884-off-axis-t786-training-nominal",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t884-off-axis-t786-training-nominal.service",
+  "counts": {
+    "native": 2,
+    "physics": 26874,
+    "commands": 6,
+    "missing": 0,
+    "attempted": 2
+  },
+  "roles": {
+    "main": {
+      "pid": 725125,
+      "startticks": "15913819",
+      "start_epoch": 1796552989.4467542,
+      "inner_model_limit_s": 155,
+      "outer_limit_s": 185,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796553037.2887578,
+          "conflicts": {
+            "phase": [
+              725574,
+              725609,
+              725610
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.039327748003416,
+          "resume_epoch": 1796553067.613747
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 113.17496278701583,
+      "exit_epoch": 1796553102.6212835,
+      "exited": true
+    },
+    "audit": {
+      "pid": 725823,
+      "startticks": "15925136",
+      "start_epoch": 1796553102.6243815,
+      "inner_model_limit_s": 85,
+      "outer_limit_s": 115,
+      "returncode": 0,
+      "elapsed_outer_seconds": 31.90806156900362,
+      "exit_epoch": 1796553134.5320368,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 82.49260054598562,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 1.3302522180019878
+}
