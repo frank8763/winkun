@@ -1,0 +1,57 @@
+{
+  "label": "qualification",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "AUDIT_TIME_LIMIT",
+  "seeds": [],
+  "unit": "stage-t818-recovery-memory-qualification.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0
+  },
+  "roles": {
+    "main": {
+      "pid": 500618,
+      "startticks": "13116892",
+      "start_epoch": 1796525020.1835358,
+      "inner_model_limit_s": 90,
+      "outer_limit_s": 120,
+      "returncode": 0,
+      "elapsed_outer_seconds": 35.244579638005234,
+      "exit_epoch": 1796525055.4278054,
+      "exited": true
+    },
+    "audit": {
+      "pid": 500973,
+      "startticks": "13120417",
+      "start_epoch": 1796525055.4303417,
+      "inner_model_limit_s": 90,
+      "outer_limit_s": 120,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796525071.4333105,
+          "conflicts": {
+            "phase": [
+              501193,
+              501197,
+              501198,
+              501199
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.073799339006655,
+          "resume_epoch": 1796525156.4475849
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 120.0189730039856,
+      "exit_epoch": 1796525175.4489074,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 4.668517829006305,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
