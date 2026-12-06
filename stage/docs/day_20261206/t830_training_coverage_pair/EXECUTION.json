@@ -1,0 +1,55 @@
+{
+  "label": "t830-training-coverage-pair",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "MAIN_EXIT_1",
+  "seeds": [
+    202612068301,
+    202612068302,
+    202612068303,
+    202612068304
+  ],
+  "unit": "stage-t830-training-coverage-pair.service",
+  "counts": null,
+  "roles": {
+    "main": {
+      "pid": 577515,
+      "startticks": "14063510",
+      "start_epoch": 1796534486.3621395,
+      "inner_model_limit_s": 480,
+      "outer_limit_s": 510,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796534589.2128606,
+          "conflicts": {
+            "phase": [
+              577727
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.2592872469977,
+          "resume_epoch": 1796534624.8734782
+        },
+        {
+          "pause_epoch": 1796534631.1664062,
+          "conflicts": {
+            "phase": [
+              578001
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.080311289988458,
+          "resume_epoch": 1796534661.2668912
+        }
+      ],
+      "returncode": 1,
+      "elapsed_outer_seconds": 195.2947644770029,
+      "exit_epoch": 1796534681.656544,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
