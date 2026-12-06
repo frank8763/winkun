@@ -32,7 +32,7 @@ def collect(logic, panel, actor, job, original, command, target, deadline):
     peaks = []
     next_probe = 0.
 
-    def guard(_physical=False):
+    def guard(physical=False):
         nonlocal next_probe
         assert time.time() < deadline
         now = time.monotonic()
@@ -173,13 +173,18 @@ def solve(auth, audit):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repair-entry", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--supervise", action="store_true")
     mode.add_argument("--audit", action="store_true")
     args = parser.parse_args()
+    if args.repair_entry:
+        DOC = DOC / "guard_entry_recovery"
+        RUN = RUN.with_name("t833_training_prefix_guard_entry_recovery")
     auth = sync.read(DOC / "AUTHORIZATION.json")
     if args.supervise:
         supervisor.DOC, supervisor.RUN, supervisor.ENTRY = DOC, RUN, Path(__file__).resolve()
+        supervisor.ENTRY_ARGS = ("--repair-entry",) if args.repair_entry else ()
         supervisor.SCOUT_WAIT_DEADLINE = auth["scout_wait_stop_epoch"]
         supervisor.PAUSE_ON_OVERLAP = True
         supervisor.main()
