@@ -2439,3 +2439,5 @@ T207已Release核验备份：https://github.com/frank8763/winkun/releases/tag/st
 2026-12-06 T882 现场资源等待未取得连续 30 秒物理核隔离，首入口零主算、冷审、原生及零步检查，两旧缺测。服务和 PID/startticks 已退，原件和索引全远端读回。后续独立现场检查实测 30.169 秒隔离，只登记一次原两项未消费科学的资源恢复，恢复仍独立核验隔离。 [原执行](day_20261206/t882_off_axis_parent_old_baseline/FINDINGS.md) · [恢复协议](day_20261206/t882_off_axis_parent_old_baseline_recovery/PROTOCOL.md)
 
 2026-12-06 T882 唯一资源恢复中，固定 T501 在斜向场景两旧均碰撞，14,685／14,605 步，终距 1.4486／1.3207 米。窄布局同政策两旧安全，加宽同政策两旧超时。2 原生、29,290 步、6 调用、零优化器／越界／缺测，冷审、13 原件及索引远端逐件读回，PID 已退。学习前旧安全门失败，学习后对子未登记。下一优先在现有固定场景内建立旧能力基线，先核 T850 两训练根资格与隔离，保持所有验收角色。 [结果](day_20261206/t882_off_axis_parent_old_baseline_recovery/FINDINGS.md) · [后续资格](day_20261206/t882_off_axis_parent_old_baseline_recovery/NEXT.md)
+
+2026-12-06 T883 固定斜向布局两训练根均通过零步核验，场景 SHA 同 T881，八积分哈希各异。旧训练根首观测 6 列变化，短根逐位同原，旧根与两旧验收共目标。主算恢复隔离后完成，独审、11 原件和索引远端读回，登记 PID 已退。零原生、物理、策略前向或优化器。下一 T884 固定 T786 两训练根各一次名义续行，只取训练来源证据。 [结果](day_20261206/t883_off_axis_replay_roots_identity/FINDINGS.md)
