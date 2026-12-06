@@ -1,0 +1,55 @@
+{
+  "label": "t824-training-new-command-constraint",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "No continuously isolated 30-second resource window",
+  "seeds": [],
+  "unit": "stage-t824-training-new-command-constraint.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0
+  },
+  "roles": {
+    "main": {
+      "pid": 536176,
+      "startticks": "13463434",
+      "start_epoch": 1796528485.5954716,
+      "inner_model_limit_s": 90,
+      "outer_limit_s": 120,
+      "returncode": 0,
+      "elapsed_outer_seconds": 39.43218869500561,
+      "exit_epoch": 1796528525.0270572,
+      "exited": true
+    },
+    "audit": {
+      "pid": 536327,
+      "startticks": "13467377",
+      "start_epoch": 1796528525.0291038,
+      "inner_model_limit_s": 90,
+      "outer_limit_s": 120,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796528549.487356,
+          "conflicts": {
+            "phase": [
+              536438,
+              536442,
+              536443,
+              536444
+            ],
+            "other": []
+          }
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 120.16200300099445,
+      "exit_epoch": 1796528645.1906557,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 8.822003712994047,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
