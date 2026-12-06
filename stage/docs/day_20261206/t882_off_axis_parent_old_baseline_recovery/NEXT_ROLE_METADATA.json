@@ -1,0 +1,65 @@
+{
+  "state": "STATIC_ROLE_METADATA_VERIFIED_NOT_REGISTERED",
+  "scene_sha256": "4c2696b4497a81c049d8564dff40f81ac33ea2c11daf804cbd7cf716bdaccab8",
+  "replay_sources": {
+    "dev_task6_20": {
+      "narrow_identity": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "integration_sha256": "8d4a8fa13c9dadba5ba219bdae5c04d9ef1892be74a47b5b033da4e5966133d5",
+        "initial120_sha256": "4652f863b2afc0d487d9e2a7dc5d9cab4a8576fc1e63778e28e25da1aaf2205d",
+        "goal_xy": [
+          1.5750185651952417,
+          -3.676543648434686
+        ]
+      },
+      "step_cap": 23334,
+      "nominal_trace_path": "stage/runs/t817_direction_control/t847_t786_old_training_nominal/episode_00.npz",
+      "nominal_trace_sha256": "f9e3e731bd1e53b24bb79518e3dfede2b15b31bfa0dacbafb5cf1258bb06291d",
+      "contract_path": "stage/runs/t817_direction_control/t847_t786_old_training_nominal/INPUT_CONTRACT.json"
+    },
+    "t834_training_prefix_3": {
+      "narrow_identity": {
+        "initial120_sha256": "cc6fcb8195c4b992c06f5e45a1877ac12319ff604e119cb76464031f0a7e5001",
+        "integration_sha256": "1531e308a4854d18a8bb99141d8693cb4d0c41591d1d80db57c1c2450ad379ef",
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "goal_xy": [
+          6.875803159922967,
+          -0.2741562726912501
+        ]
+      },
+      "step_cap": 34697,
+      "nominal_trace_path": "stage/runs/t817_direction_control/t837_deterministic_donor_goal/episode_00.npz",
+      "nominal_trace_sha256": "0be9500cc27f8d23aca27d544201694b260a994f658798f3a547fa0f71842538",
+      "contract_path": "stage/runs/t817_direction_control/t837_deterministic_donor_goal/INPUT_CONTRACT.json"
+    }
+  },
+  "ppo_roots": [
+    "t502_field_sector0_offset1",
+    "t502_field_sector7_offset2"
+  ],
+  "evaluation_roots": [
+    "dev_task6_21",
+    "hold_task6_06",
+    "t502_field_sector2_offset1",
+    "t502_field_sector5_offset1"
+  ],
+  "initial_integration_hashes_unique": 8,
+  "replay_goals_shared_with_evaluation": {
+    "dev_task6_20": [
+      "dev_task6_21",
+      "hold_task6_06"
+    ],
+    "t834_training_prefix_3": []
+  },
+  "source_sha256": {
+    "stage/runs/t817_direction_control/t853_t786_matched_response_manifest/main_result.json": "d987d528a84f60957a6b0dd5e9cb93d854b6112ac79c91114d6be325d0fc93c4",
+    "stage/runs/t817_direction_control/t881_off_axis_scene_identity_recovery/main_result.json": "0ecafd6b4880e8ce1c8de965ea3693d973d9fdf7d5f305d5a0ff24d3807e8194",
+    "stage/runs/t817_direction_control/t847_t786_old_training_nominal/episode_00.npz": "f9e3e731bd1e53b24bb79518e3dfede2b15b31bfa0dacbafb5cf1258bb06291d",
+    "stage/runs/t817_direction_control/t847_t786_old_training_nominal/INPUT_CONTRACT.json": "47c123519fa51f7e33304573442c63cb5b4150b126e3626b868dbb0dfd946144",
+    "stage/runs/t817_direction_control/t837_deterministic_donor_goal/episode_00.npz": "0be9500cc27f8d23aca27d544201694b260a994f658798f3a547fa0f71842538",
+    "stage/runs/t817_direction_control/t837_deterministic_donor_goal/INPUT_CONTRACT.json": "25836bf7df82339f464ba7b95da1041f23bc590467f39e5a5220dffbbc1a9b08"
+  },
+  "new_native": 0,
+  "new_model_calls": 0,
+  "new_optimizer_steps": 0
+}
