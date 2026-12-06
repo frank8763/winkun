@@ -2435,3 +2435,5 @@ T207已Release核验备份：https://github.com/frank8763/winkun/releases/tag/st
 2026-12-06 T880 零原生独审确认同时点中心的两个完整旧项均安全到达，原失例 19,087 步、另一旧项 20,613 步。sector2 已开始后删失，sector5 未启动，两新与联合门缺测。T879 原生总步保守 39,700–74,397。T880 4 原件、索引完整远端读回，登记 PID 已退。下一优先按独立种子或场景族锁定前瞻基线资格。现有足量标签 160 对只有 159 个可取同时点中心，无等量全支持。 [独审结果](day_20261206/t880_censored_center_archive_audit/FINDINGS.md) · [下一复验](day_20261206/t880_censored_center_archive_audit/NEXT.md)
 
 2026-12-06 T881 固定斜向布局 (+0.0668734405, −0.0153354343) 米作用于 real_circle_obs_9，唯一恢复六项零步通过，新几何 SHA 有别于原窄与加宽，两旧首观测各变 7 列，其余四项首观测逐位一致。首命令格式和误设单圆柱断言保留。零策略前向、原生、物理或优化器，独审、恢复 11 原件与索引读回，登记 PID 已退。下一 T882 只验 T501 学习前两旧基线。 [T881 结果](day_20261206/t881_off_axis_scene_identity_recovery/FINDINGS.md)
+
+2026-12-06 T882 现场资源等待未取得连续 30 秒物理核隔离，首入口零主算、冷审、原生及零步检查，两旧缺测。服务和 PID/startticks 已退，原件和索引全远端读回。后续独立现场检查实测 30.169 秒隔离，只登记一次原两项未消费科学的资源恢复，恢复仍独立核验隔离。 [原执行](day_20261206/t882_off_axis_parent_old_baseline/FINDINGS.md) · [恢复协议](day_20261206/t882_off_axis_parent_old_baseline_recovery/PROTOCOL.md)
