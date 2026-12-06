@@ -1,0 +1,54 @@
+{
+  "label": "t840-old-response-entry-recovery",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t840-old-response-entry-recovery.service",
+  "counts": {
+    "native": 2,
+    "physics": 37997,
+    "commands": 5
+  },
+  "roles": {
+    "main": {
+      "pid": 612272,
+      "startticks": "14478276",
+      "start_epoch": 1796538634.0206242,
+      "inner_model_limit_s": 120,
+      "outer_limit_s": 150,
+      "returncode": 0,
+      "elapsed_outer_seconds": 59.06486312899506,
+      "exit_epoch": 1796538693.0850468,
+      "exited": true
+    },
+    "audit": {
+      "pid": 612828,
+      "startticks": "14484183",
+      "start_epoch": 1796538693.0869632,
+      "inner_model_limit_s": 55,
+      "outer_limit_s": 85,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796538706.7002199,
+          "conflicts": {
+            "phase": [
+              612901
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.119400747993495,
+          "resume_epoch": 1796538736.8360023
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 45.710609203000786,
+      "exit_epoch": 1796538738.7971947,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 28.41673026198987,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 1.4126926560129505
+}
