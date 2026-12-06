@@ -1,0 +1,131 @@
+{
+  "state": "SYNTHETIC_PROJECTION_GUARD_CHECKS_PASS",
+  "cases": {
+    "zero": {
+      "status": "FINITE_CHECK_ELIGIBLE",
+      "ppo_projection": "ZERO",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.0,
+      "row_max_residual": 0.0,
+      "ppo_slope": 0.0,
+      "ppo_slope_state": "UNRESOLVED_AT_ZERO",
+      "old_gain": 0.0223606797749979,
+      "direction": [
+        0.0,
+        0.00894427190999916,
+        0.00447213595499958
+      ]
+    },
+    "below_resolution": {
+      "status": "FINITE_CHECK_ELIGIBLE",
+      "ppo_projection": "UNRESOLVED",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 5.551115123125783e-18,
+      "row_max_residual": 0.0,
+      "ppo_slope": 4.965068306494546e-19,
+      "ppo_slope_state": "POSITIVE",
+      "old_gain": 0.0223606797749979,
+      "direction": [
+        0.0,
+        0.00894427190999916,
+        0.00447213595499958
+      ]
+    },
+    "unresolved_with_negative_slope": {
+      "status": "ORIGINAL_PPO_SLOPE_FAILED",
+      "ppo_projection": "UNRESOLVED",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 5.551115123125783e-17,
+      "row_max_residual": 4.965068306494548e-19,
+      "ppo_slope": -4.965068306494546e-19,
+      "ppo_slope_state": "NEGATIVE",
+      "old_gain": 0.0223606797749979,
+      "direction": null
+    },
+    "resolved_antagonistic": {
+      "status": "FINITE_CHECK_ELIGIBLE",
+      "ppo_projection": "RESOLVED",
+      "ppo_adjusted": true,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.09950371902099892,
+      "row_max_residual": 0.0,
+      "ppo_slope": 0.0,
+      "ppo_slope_state": "UNRESOLVED_AT_ZERO",
+      "old_gain": 0.01,
+      "direction": [
+        0.0,
+        0.0,
+        0.01
+      ]
+    },
+    "resolved_small_absolute_scale": {
+      "status": "FINITE_CHECK_ELIGIBLE",
+      "ppo_projection": "RESOLVED",
+      "ppo_adjusted": true,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.7071067811865476,
+      "row_max_residual": 0.0,
+      "ppo_slope": 0.0,
+      "ppo_slope_state": "UNRESOLVED_AT_ZERO",
+      "old_gain": 0.01,
+      "direction": [
+        0.0,
+        0.0,
+        0.01
+      ]
+    },
+    "resolved_aligned": {
+      "status": "FINITE_CHECK_ELIGIBLE",
+      "ppo_projection": "RESOLVED",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.09950371902099892,
+      "row_max_residual": 0.0,
+      "ppo_slope": 0.00894427190999916,
+      "ppo_slope_state": "POSITIVE",
+      "old_gain": 0.0223606797749979,
+      "direction": [
+        0.0,
+        0.00894427190999916,
+        0.00447213595499958
+      ]
+    },
+    "wrong_basis": {
+      "status": "ORIGINAL_ROW_LIMIT_FAILED",
+      "ppo_projection": "ZERO",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.0,
+      "row_max_residual": 0.007071067811865478,
+      "ppo_slope": 0.0,
+      "ppo_slope_state": "UNRESOLVED_AT_ZERO",
+      "old_gain": 0.014142135623730949,
+      "direction": null
+    },
+    "old_direction_exhausted": {
+      "status": "NO_RESOLVED_OLD_DIRECTION",
+      "ppo_projection": "ZERO",
+      "ppo_adjusted": false,
+      "resolution": 1.3322676295501882e-15,
+      "ppo_projected_ratio": 0.0,
+      "row_max_residual": null,
+      "ppo_slope": null,
+      "ppo_slope_state": null,
+      "old_gain": null,
+      "direction": null
+    }
+  },
+  "native_physics_steps": 0,
+  "optimizer_steps": 0,
+  "duration_contract": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0
+  },
+  "elapsed_seconds": 0.01713994800229557,
+  "isolation_sampled_seconds": 30.040471660991898,
+  "execution_label": "t826-guard-entry-recovery"
+}
