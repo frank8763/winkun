@@ -1,0 +1,54 @@
+{
+  "label": "t842-training-goal-bridge",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [],
+  "unit": "stage-t842-training-goal-bridge.service",
+  "counts": {
+    "native": 2,
+    "physics": 69394,
+    "commands": 5
+  },
+  "roles": {
+    "main": {
+      "pid": 617868,
+      "startticks": "14529117",
+      "start_epoch": 1796539142.4281206,
+      "inner_model_limit_s": 120,
+      "outer_limit_s": 150,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796539153.730652,
+          "conflicts": {
+            "phase": [
+              617891
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.043127031007316,
+          "resume_epoch": 1796539199.6364396
+        }
+      ],
+      "returncode": 0,
+      "elapsed_outer_seconds": 104.59642262299894,
+      "exit_epoch": 1796539247.0241287,
+      "exited": true
+    },
+    "audit": {
+      "pid": 618350,
+      "startticks": "14539577",
+      "start_epoch": 1796539247.0261626,
+      "inner_model_limit_s": 55,
+      "outer_limit_s": 85,
+      "returncode": 0,
+      "elapsed_outer_seconds": 32.11053284400259,
+      "exit_epoch": 1796539279.1362953,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 46.841122365003685,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": 1.4704417329921853
+}
