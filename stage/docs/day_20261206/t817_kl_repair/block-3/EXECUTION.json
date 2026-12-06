@@ -1,0 +1,100 @@
+{
+  "label": "block-3",
+  "audit_pass": true,
+  "state": "INDEPENDENT_AUDIT_PASS",
+  "error": null,
+  "seeds": [
+    2026120645,
+    2026120646,
+    2026120647,
+    2026120648
+  ],
+  "unit": "stage-t817-kl-repair-block-3.service",
+  "counts": {
+    "native": 21,
+    "physics": 449356,
+    "commands": 26
+  },
+  "roles": {
+    "main": {
+      "pid": 484796,
+      "startticks": "12964288",
+      "start_epoch": 1796523494.1365764,
+      "inner_model_limit_s": 900,
+      "outer_limit_s": 930,
+      "returncode": 0,
+      "elapsed_outer_seconds": 344.79610293899896,
+      "exit_epoch": 1796523838.9322698,
+      "exited": true
+    },
+    "audit": {
+      "pid": 487603,
+      "startticks": "12998767",
+      "start_epoch": 1796523838.9343536,
+      "inner_model_limit_s": 270,
+      "outer_limit_s": 300,
+      "returncode": 0,
+      "elapsed_outer_seconds": 42.33667859599518,
+      "exit_epoch": 1796523881.2705941,
+      "exited": true
+    }
+  },
+  "arms": {
+    "U": {
+      "old_lost": [
+        "dev_task6_21"
+      ],
+      "new_safe": true,
+      "accepted_updates": 4,
+      "accepted": 4,
+      "projected": 0,
+      "restored_actor_and_adam": 0,
+      "mean_kl_max": 4.4902156562424136e-05,
+      "command_delta_max": 0.0012879669666290283,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "3dd7c91da04a1a8dd1e99c418c717028b30a43e5837940ac4b936643981ec8f3",
+        "state_sha256": "d3cc0caba4489609fc06d3a6e1d6df29941534c2e67131b9b56635989dacf88d",
+        "file_sha256": "25c4c24b5fa0802077938d2fac5b187865df819ee1c8d740792b83353b0fcc4f"
+      }
+    },
+    "K": {
+      "old_lost": [],
+      "new_safe": false,
+      "accepted_updates": 0,
+      "accepted": 0,
+      "projected": 4,
+      "restored_actor_and_adam": 4,
+      "mean_kl_max": 4.511222768271993e-06,
+      "command_delta_max": 0.00031751394271850586,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "ab70d77309005a67d75dcfa95dccb8de6800454cddd2a1bc40e65f34e034c4d3",
+        "state_sha256": "ef7a1d310ef898969a286b3748d44679bf5cde2f264511ee315b6cc702df95ae",
+        "file_sha256": "06d09a1e6c5ec99149233e239116e3bfb91b1c84c0faec3c74f1700a60a73b29"
+      }
+    },
+    "C": {
+      "old_lost": [],
+      "new_safe": false,
+      "accepted_updates": 4,
+      "accepted": 4,
+      "projected": 4,
+      "restored_actor_and_adam": 0,
+      "mean_kl_max": 4.867852390988337e-06,
+      "command_delta_max": 0.00019991397857666016,
+      "actor_update_attempts": 4,
+      "value_updates": 16,
+      "checkpoint": {
+        "policy_sha256": "40c3b12ab4ab2d2cb11959c709aef377436572b6beba43ccc662e3effa9a8f0c",
+        "state_sha256": "7c63289e9865f199ef4c1fd55879d074bce3a430ccc574b0cb053599b8a5a4a9",
+        "file_sha256": "da6134cb0e7f784fd966c065c27df066675d7a31574e126483a61ca3867ee639"
+      }
+    }
+  },
+  "main_seconds": 314.1181287250074,
+  "first_raw_proposals_equal": false,
+  "audit_seconds": 11.759636071990826
+}
