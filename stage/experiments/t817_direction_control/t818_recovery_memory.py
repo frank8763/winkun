@@ -24,6 +24,7 @@ SOURCE_DOC = ROOT/"stage/docs/day_20261206/t817_kl_repair"
 SOURCE = ROOT/"stage/runs/t817_direction_control/kl_solver_comparison"
 ENTRY = Path(__file__).resolve()
 OFFLINE, NATIVE = "qualification", "closed-loop"
+RECOVERY = "qualification-audit-recovery"
 ARMS = ("P","D")
 TASKS = ("dev_task6_21","hold_task6_06","t502_field_sector0_offset1")
 LABELS = ("seed2","seed3")
@@ -229,7 +230,13 @@ def native_panel(auth, run, audit, started, isolation):
     offline_doc, offline_run = paths(OFFLINE)
     q = p.read(offline_run/"main_result.json")
     assert q["gate_pass"] and p.read(offline_doc/"BACKUP_READBACK_RECEIPT.json")["state"]==RECEIPT_STATE
-    assert p.read(offline_run/"PROGRESS.json")["state"]=="INDEPENDENT_AUDIT_PASS"
+    audit_label = auth.get("qualification_audit_label",OFFLINE)
+    audit_doc, audit_run = paths(audit_label)
+    assert p.read(audit_run/"PROGRESS.json")["state"]=="INDEPENDENT_AUDIT_PASS"
+    assert p.read(audit_doc/"BACKUP_READBACK_RECEIPT.json")["state"]==RECEIPT_STATE
+    audited = p.read(audit_run/"audit_result.json")
+    timing = {"elapsed_seconds","isolation_sampled_seconds"}
+    assert {k:v for k,v in q.items() if k not in timing}=={k:v for k,v in audited.items() if k not in timing}
     deadline = min(auth["stop_epoch"],time.time()+auth["audit_limit_s" if audit else "main_limit_s"]-(time.monotonic()-started))
     def guard():
         guarded(deadline)
@@ -298,7 +305,10 @@ def register(label, root):
     inputs[str((DOC/"AUTHORIZATION.json").relative_to(ROOT))]=sync.file_sha(DOC/"AUTHORIZATION.json")
     if native:
         qdoc, qrun=paths(OFFLINE)
-        for path in [qdoc/"BACKUP_READBACK_RECEIPT.json",qrun/"main_result.json",*(qrun/f"{arm}.npy" for arm in ARMS)]:
+        audit_label=root.get("qualification_audit_label",OFFLINE)
+        adoc,arun=paths(audit_label)
+        for path in [qdoc/"BACKUP_READBACK_RECEIPT.json",qrun/"main_result.json",*(qrun/f"{arm}.npy" for arm in ARMS),
+                     adoc/"BACKUP_READBACK_RECEIPT.json",arun/"audit_result.json",arun/"PROGRESS.json"]:
             inputs[str(path.relative_to(ROOT))]=sync.file_sha(path)
     a=dict(state="REGISTERED_T818_PHASE",unit=f"stage-t818-recovery-memory-{label}.service",preflight=False,seeds=[],
            radius=root["radius"], max_native=6 if native else 0,max_physics=162730 if native else 0,
@@ -308,6 +318,8 @@ def register(label, root):
            start_epoch=now,scout_wait_stop_epoch=now+350,stop_epoch=now+(800 if native else 650),
            outer_stop=now+(1020 if native else 870),inputs_sha256=inputs)
     assert a["outer_stop"]<root["all_stop"]
+    if native:
+        a["qualification_audit_label"]=audit_label
     doc.mkdir(exist_ok=True)
     with file.open("x") as stream:
         json.dump(a,stream,indent=2,allow_nan=False)
@@ -352,16 +364,94 @@ def run_driver():
         driver.git_publish([DOC/"RESULTS.json"],"Publish the T818 matched recovery-memory outcome",root["all_stop"])
 
 
+def recover_audit_driver():
+    assert os.sched_getaffinity(0)=={14}
+    driver.paths=paths
+    old_doc,old_run=paths(OFFLINE)
+    root=sync.read(DOC/"AUTHORIZATION.json")
+    doc,run=paths(RECOVERY)
+    with (OUTPUT/"driver.lock").open("a+b") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        prior=sync.read(old_doc/"AUTHORIZATION.json")
+        progress=sync.read(old_run/"PROGRESS.json")
+        assert progress["error"]=="AUDIT_TIME_LIMIT"
+        assert progress["roles"]["main"]["returncode"]==0
+        assert progress["roles"]["audit"]["resource_pauses"]
+        assert sync.read(old_run/"main_result.json")["gate_pass"]
+        assert sync.read(old_doc/"BACKUP_READBACK_RECEIPT.json")["state"]==RECEIPT_STATE
+        now=time.time()
+        assert prior["stop_epoch"]-now>140
+        inputs=dict(prior["inputs_sha256"])
+        for path in (ENTRY,old_doc/"AUTHORIZATION.json",old_doc/"BACKUP_READBACK_RECEIPT.json",
+                     old_run/"main_result.json",old_run/"P.npy",old_run/"D.npy"):
+            inputs[str(path.relative_to(ROOT))]=sync.file_sha(path)
+        auth=dict(prior,unit="stage-t818-recovery-memory-audit-recovery.service",
+                  state="REGISTERED_AUDIT_ONLY_WITH_ORIGINAL_CUTOFF",start_epoch=now,
+                  scout_wait_stop_epoch=min(now+70,prior["stop_epoch"]-125),
+                  main_limit_s=0,inputs_sha256=inputs)
+        assert not doc.exists() and not run.exists()
+        doc.mkdir()
+        sync.save(doc/"AUTHORIZATION.json",auth)
+        driver.git_publish([doc/"AUTHORIZATION.json"],"Lock the T818 audit-only recovery",auth["scout_wait_stop_epoch"])
+        remaining=int(auth["stop_epoch"]-time.time())
+        assert remaining>135
+        sync.save(doc/"LAUNCH_INTENT.json",dict(unit=auth["unit"],epoch=time.time()))
+        driver.call(["systemd-run","--user",f"--unit={auth['unit']}","-p",f"WorkingDirectory={ROOT}",
+                     "-p","MemoryMax=8G","-p","MemorySwapMax=0","-p","CPUQuota=100%",
+                     "-p","AllowedCPUs=14","-p","Nice=19",f"--property=RuntimeMaxSec={remaining}",
+                     "/usr/bin/env",*driver.ENV,"taskset","-c","14",sys.executable,str(ENTRY),
+                     "--label",RECOVERY,"--supervise"],auth["outer_stop"],limit=15)
+        audited=driver.closeout(RECOVERY,root,auth)
+        result=dict(qualification="QUALIFIED" if audited else "INCOMPLETE",qualification_gate=audited)
+        if audited:
+            root["qualification_audit_label"]=RECOVERY
+            root["fixed_inputs_sha256"].update({str(ENTRY.relative_to(ROOT)):sync.file_sha(ENTRY)})
+            final=execute(NATIVE,root)
+            result.update(closed_loop=final["state"],gate_pass=final["gate_pass"],
+                          adaptive_outcomes=final.get("outcomes"),counts=final.get("duration_contract"))
+        sync.save(DOC/"RESULTS.json",result)
+        driver.git_publish([DOC/"RESULTS.json"],"Publish the recovery-memory comparison after the cold audit retry",root["all_stop"])
+
+
+def supervise_audit_only(auth, run):
+    with (OUTPUT/"dinner_model.lock").open("a+b") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        run.mkdir()
+        progress=dict(state="ADMISSION",roles={},supervisor_pid=os.getpid(),native_physics_steps=0,optimizer_steps=0)
+        try:
+            assert os.sched_getaffinity(0)=={14}
+            for path,sha in auth["inputs_sha256"].items():
+                assert sync.file_sha(ROOT/path)==sha,path
+            assert time.time()+125<auth["stop_epoch"]
+            supervisor.save("PROGRESS.json",progress)
+            progress["scout_seconds"]=supervisor.scout()
+            audited=supervisor.run_once("audit",progress,auth["stop_epoch"],auth["audit_limit_s"],"audit_result.json")
+            main=sync.read(paths(OFFLINE)[1]/"main_result.json")
+            timing={"elapsed_seconds","isolation_sampled_seconds"}
+            assert {k:v for k,v in audited.items() if k not in timing}=={k:v for k,v in main.items() if k not in timing}
+            assert audited["gate_pass"] and audited["elapsed_seconds"]<=auth["audit_limit_s"]
+            progress.update(state="INDEPENDENT_AUDIT_PASS",scientific_state=audited["state"])
+        except BaseException as exc:
+            progress.update(state="INCOMPLETE",error=str(exc))
+            raise
+        finally:
+            progress["exit_epoch"]=time.time()
+            supervisor.save("PROGRESS.json",progress)
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--label",choices=(OFFLINE,NATIVE))
+    parser.add_argument("--label",choices=(OFFLINE,NATIVE,RECOVERY))
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--drive",action="store_true")
+    mode.add_argument("--recover-audit",action="store_true")
     mode.add_argument("--supervise",action="store_true")
     mode.add_argument("--audit",action="store_true")
     args=parser.parse_args()
     if args.drive:
         run_driver()
+    elif args.recover_audit:
+        recover_audit_driver()
     else:
         doc,run=paths(args.label)
         auth=sync.read(doc/"AUTHORIZATION.json")
@@ -370,12 +460,16 @@ if __name__ == "__main__":
             supervisor.ENTRY_ARGS=("--label",args.label)
             supervisor.SCOUT_WAIT_DEADLINE=auth["scout_wait_stop_epoch"]
             supervisor.PAUSE_ON_OVERLAP=True
-            supervisor.main()
+            if args.label==RECOVERY:
+                supervise_audit_only(auth,run)
+            else:
+                supervisor.main()
         else:
             isolation=supervisor.wait_for_clear_cores(auth["stop_epoch"])
             started=time.monotonic()
-            solve=qualification if args.label==OFFLINE else native_panel
-            result=solve(auth,run,args.audit,started,isolation)
+            solve=qualification if args.label in (OFFLINE,RECOVERY) else native_panel
+            evidence=paths(OFFLINE)[1] if args.label==RECOVERY else run
+            result=solve(auth,evidence,args.audit,started,isolation)
             with (run/("audit_result.json" if args.audit else "main_result.json")).open("x") as f:
                 json.dump(result,f,indent=2,allow_nan=False,default=study.primitive)
                 f.write("\n")
