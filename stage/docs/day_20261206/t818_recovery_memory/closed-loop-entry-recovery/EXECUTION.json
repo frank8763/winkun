@@ -1,0 +1,53 @@
+{
+  "label": "closed-loop-entry-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "MAIN_TIME_LIMIT",
+  "seeds": [],
+  "unit": "stage-t818-recovery-memory-closed-loop-entry-recovery.service",
+  "counts": null,
+  "roles": {
+    "main": {
+      "pid": 506393,
+      "startticks": "13178696",
+      "start_epoch": 1796525638.2197359,
+      "inner_model_limit_s": 210,
+      "outer_limit_s": 240,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796525677.560864,
+          "conflicts": {
+            "phase": [
+              506820,
+              506824,
+              506825,
+              506826
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.023746082006255,
+          "resume_epoch": 1796525737.4816504
+        },
+        {
+          "pause_epoch": 1796525812.7179487,
+          "conflicts": {
+            "phase": [
+              507814
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.02030645799823,
+          "resume_epoch": 1796525843.0288994
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 240.08228119797423,
+      "exit_epoch": 1796525878.3015742,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
