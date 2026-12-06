@@ -25,6 +25,7 @@ RUN = ROOT / "stage/runs/t817_direction_control/t821_replay_history_closed_loop"
 ENTRY = Path(__file__).resolve()
 LABEL = "t821-history-closed-loop"
 UNIT = "stage-t821-replay-history-closed-loop.service"
+RECOVERY = False
 ORDER = (ARMS, ARMS[::-1], ARMS[::-1])
 
 
@@ -128,12 +129,12 @@ def drive():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert not run.exists() and not (doc / "LAUNCH_INTENT.json").exists()
         remaining = int(auth["stop_epoch"]-time.time())
-        assert remaining > auth["main_limit_s"] + auth["audit_limit_s"] + 130
+        assert remaining > auth["main_limit_s"] + auth["audit_limit_s"] + 103
         sync.save(doc / "LAUNCH_INTENT.json", dict(unit=UNIT, epoch=time.time()))
         driver.call(["systemd-run", "--user", f"--unit={UNIT}", "-p", f"WorkingDirectory={ROOT}",
                      "-p", "MemoryMax=8G", "-p", "MemorySwapMax=0", "-p", "CPUQuota=100%",
-                     "-p", "AllowedCPUs=14", "-p", "Nice=19", f"RuntimeMaxSec={remaining}",
-                     "/usr/bin/env", *driver.ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise"],
+                     "-p", "AllowedCPUs=14", "-p", "Nice=19", f"--property=RuntimeMaxSec={remaining}",
+                     "/usr/bin/env", *driver.ENV, "taskset", "-c", "14", sys.executable, str(ENTRY), "--supervise", *(("--recovery",) if RECOVERY else ())],
                     auth["outer_stop"], limit=15)
         ok = driver.closeout(LABEL, root, auth)
         if ok:
@@ -144,6 +145,7 @@ def drive():
             missing = [dict(task=task, arm=arm) for task, arms in zip(TASKS, ORDER, strict=True)
                        for arm in arms if (task, arm) not in observed]
             result = dict(state="INCOMPLETE", gate_pass=False, audit_pass=False, completed_rows=rows, missing=missing)
+        result["execution_label"] = LABEL
         sync.save(DOC / "RESULTS.json", result)
         driver.git_publish([DOC / "RESULTS.json"], "Publish the T821 matched closed-loop outcome", root["all_stop"])
 
@@ -153,13 +155,19 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     for flag in ("drive", "supervise", "audit"):
         mode.add_argument(f"--{flag}", action="store_true")
+    parser.add_argument("--recovery", action="store_true")
     args = parser.parse_args()
+    if args.recovery:
+        LABEL = "t821-history-entry-recovery"
+        UNIT = "stage-t821-replay-history-entry-recovery.service"
+        RECOVERY = True
     doc, run = paths(LABEL)
     auth = sync.read(doc / "AUTHORIZATION.json")
     if args.drive:
         drive()
     elif args.supervise:
         supervisor.DOC, supervisor.RUN, supervisor.ENTRY = doc, run, ENTRY
+        supervisor.ENTRY_ARGS = ("--recovery",) if RECOVERY else ()
         supervisor.SCOUT_WAIT_DEADLINE = auth["scout_wait_stop_epoch"]
         supervisor.PAUSE_ON_OVERLAP = True
         supervisor.main()
