@@ -1,0 +1,17 @@
+# T850 同一冻结 T786 的训练配对响应与一手依据
+
+2026-12-06。T850 检查同一冻结 T786 对固定转向扰动的局部闭环响应，在同一场景的两个训练起点与目标组合上分别执行。名义控制均已安全到达。配对资格取决于本轮各分支的原生终局和对齐命令。 [T850 协议](PROTOCOL.md) · [T847 名义控制](../t847_t786_old_training_nominal/FINDINGS.md) · [T837 名义控制](../t837_deterministic_donor_goal/FINDINGS.md)
+
+## 论文与作者实现
+
+- **DART（Laskey 等，CoRL 2017）。** 示范者在受扰轨迹访问的状态上提供原本要执行的动作。作者的 `collect_traj` 分开记录意图和实际动作，只把后者送入环境。`test_dart.py` 用意图动作训练学习者，并在指定迭代根据学习者误差估计高斯噪声协方差。T850 借鉴的是明确记录干预和自主命令，以及让同一示范者在实际受扰历史上继续控制。固定一次 `±0.05` 只定义本轮两个干预，学习者误差分布仍未知。 [论文 §3–4.1](https://proceedings.mlr.press/v78/laskey17a/laskey17a.pdf#page=3) · [作者采集实现](https://github.com/BerkeleyAutomation/DART/blob/c6b2a860f393d274da20c0df8be06154b99070f8/experiments/tools/statistics.py#L104-L138) · [作者训练及协方差实现](https://github.com/BerkeleyAutomation/DART/blob/c6b2a860f393d274da20c0df8be06154b99070f8/experiments/test_dart.py#L53-L100)
+- **TaSIL（Pfrommer 等，NeurIPS 2022）。** 在同一个专家状态比较专家与学习者的策略动作和导数。作者的差分实现以同一输入 `x` 及其邻域查询两套策略，以扰动尺度归一化后比较方向差分。理论界依赖专家闭环的增量输入到状态稳定性和相应正则条件。T850 同一物理时点的两条命令来自不同的受扰观测和循环历史，差值是该固定剂量下沿真实动力学传播的闭环响应。两条成功轨迹无法识别同一输入的策略雅可比或检验该稳定性条件。 [论文 §3–4](https://proceedings.neurips.cc/paper_files/paper/2022/file/7f10c3d66c3b7863a9cda255dcac5bb7-Paper-Conference.pdf#page=4) · [作者导数及差分实现](https://github.com/unstable-zeros/TaSIL/blob/4b10cb71a220dac0cf961618b8d68580c4779722/imitation_learning/__init__.py#L66-L114)
+- **CCIL（Ke 等，ICLR 2024）。** 以示范训练局部连续的动力学模型，用它反求附近的状态与纠正动作，并限制标签到示范的距离以控制局部误差界。作者发布版的快速后向方法用 `s − f̂(s,a)` 构造合成状态，复用示范动作 `a` 并以 `s` 为返回目标。T850 直接采集已执行的自主后缀，用两侧安全到达筛选。每根的两支可以沿不同路径到达同一个原目标。该终局只验证本次执行，无法估计 CCIL 的局部模型误差。 [论文 §4.3–4.4](https://proceedings.iclr.cc/paper_files/paper/2024/file/99831104028c3b7e6079fd8bdcc42c8f-Paper-Conference.pdf#page=6) · [作者发布版 `gen_backward_euler_fast`](https://github.com/personalrobotics/CCIL/blob/5a9e3c169874f876419953105fcba88cb5a3695e/correct_il/gen_aug_label.py#L83-L101)
+
+## T850 的配对与证据边界
+
+T847 的 `dev_task6_20` 有 187 个自主决策，T837 的第三训练短目标有 132 个。用零基较低中位位置 `⌊(N−1)/2⌋` 固定在第 93 和第 65 个决策，即已走 9,300 和 6,500 个物理步。每支逐位复核同根名义前缀的实际命令、观测、循环历史及原生持有摘要。每根先跑负向分支，再跑正向分支，只改该决策的转向。实际转向须能实现规定等幅，油门沿用原命令。T840、T841 可提供方向和剂量的历史依据，其冻结 U 与这里的 T786 不同。T786 配对标签取自本轮执行。 [T850 协议](PROTOCOL.md) · [T847 结果](../t847_t786_old_training_nominal/FINDINGS.md) · [T837 结果](../t837_deterministic_donor_goal/FINDINGS.md) · [T840 协议](../t840_old_response_family/PROTOCOL.md) · [T841 协议](../t841_second_training_response/PROTOCOL.md)
+
+每支干预一次后，同一冻结 T786 根据该支的实际历史自主控制。按从原重置起算的绝对物理步匹配实际命令起点，只取干预结束后且两支均有自主命令的时点。配对资格要求两支均安全到达、无接触、越界、超时或缺测，且至少一个共同时间的实际 `float32` 命令有差异。强制命令和单侧尾段排除出配对，所有终局保留。通过所支持的陈述是 T786 在该训练根和固定剂量下产生了可区分的安全闭环响应。 [T850 协议](PROTOCOL.md)
+
+Spencer 等的困难情形给出分布偏移的限制。学习者可能访问示范者从未访问的状态，使学习者与示范者的状态访问密度比无界。两条安全后缀只能覆盖已经访问的历史，后续更新改变访问分布后的闭环表现仍需实测。TaSIL 的样本结论以独立同分布的初态所生成的整条轨迹为单位。这里每根两支共享前缀，同支各命令依赖先前动作，故按两个固定训练根报告，命令行数仅表示时间覆盖。单场景外推同样需要独立数据。Codevilla 等的 NoCrash 表 2 中，CILRS 的常规交通成功率从训练条件的 83% 降至新城镇与新天气组合下的 56%。该比较改变了两个条件，说明训练内表现不足以推定新条件下的表现。 [Spencer 等 §4.2–4.3](https://jspencer.org/data/spencer2021feedback.pdf#page=4) · [TaSIL §2](https://proceedings.neurips.cc/paper_files/paper/2022/file/7f10c3d66c3b7863a9cda255dcac5bb7-Paper-Conference.pdf#page=3) · [TaSIL 定理 4.2–4.3](https://proceedings.neurips.cc/paper_files/paper/2022/file/7f10c3d66c3b7863a9cda255dcac5bb7-Paper-Conference.pdf#page=8) · [NoCrash §5.3、表 2](https://openaccess.thecvf.com/content_ICCV_2019/papers/Codevilla_Exploring_the_Limitations_of_Behavior_Cloning_for_Autonomous_Driving_ICCV_2019_paper.pdf#page=6)
