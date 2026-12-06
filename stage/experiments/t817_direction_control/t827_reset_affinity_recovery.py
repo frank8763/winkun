@@ -18,10 +18,7 @@ if __name__ == "__main__":
     experiment.RUN = experiment.RUN.with_name("t827_prospective_resets_affinity_recovery")
     if args.supervise:
         supervisor.DOC, supervisor.RUN, supervisor.ENTRY = experiment.DOC, experiment.RUN, Path(__file__).resolve()
-        supervisor.SCOUT_WAIT_DEADLINE = min(
-            experiment.read(experiment.DOC / "AUTHORIZATION.json")["stop_epoch"] - 165,
-            experiment.read(experiment.DOC / "AUTHORIZATION.json")["scout_wait_stop_epoch"],
-        )
+        supervisor.SCOUT_WAIT_DEADLINE = experiment.read(experiment.DOC / "AUTHORIZATION.json")["scout_wait_stop_epoch"]
         supervisor.PAUSE_ON_OVERLAP = True
         supervisor.main()
     else:
