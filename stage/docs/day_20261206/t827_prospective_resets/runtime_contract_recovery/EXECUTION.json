@@ -1,0 +1,42 @@
+{
+  "label": "t827-reset-runtime-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "AUDIT_EXIT_1",
+  "seeds": [],
+  "unit": "stage-t827-reset-runtime-recovery.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0,
+    "reset_identities": 2
+  },
+  "roles": {
+    "main": {
+      "pid": 566844,
+      "startticks": "13931390",
+      "start_epoch": 1796533165.1604323,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "returncode": 0,
+      "elapsed_outer_seconds": 36.65720012100064,
+      "exit_epoch": 1796533201.817275,
+      "exited": true
+    },
+    "audit": {
+      "pid": 566991,
+      "startticks": "13935056",
+      "start_epoch": 1796533201.819352,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "returncode": 1,
+      "elapsed_outer_seconds": 32.03610299600405,
+      "exit_epoch": 1796533233.8550546,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 5.836970325995935,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
