@@ -1,5 +1,5 @@
 {
-  "state": "REGISTERED_ZERO_PHYSICS_AFFINITY_ENTRY_RECOVERY",
+  "state": "REGISTERED_ZERO_PHYSICS_ENTRY_ONLY_RECOVERY",
   "unit": "stage-t827-resets-affinity-recovery.service",
   "seeds": [],
   "cpu": [
@@ -12,13 +12,13 @@
   "max_reset_initializations_per_role": 2,
   "max_file_bytes": 131072,
   "run_bytes_max": 524288,
-  "main_limit_s": 15,
-  "audit_limit_s": 15,
+  "main_limit_s": 40,
+  "audit_limit_s": 40,
   "transport_limit_s": 150,
-  "start_epoch": 1796532795.5341518,
-  "scout_wait_stop_epoch": 1796532931.2729146,
-  "stop_epoch": 1796533045.5341518,
-  "outer_stop": 1796533220.5341518,
+  "start_epoch": 1796532958.7933145,
+  "scout_wait_stop_epoch": 1796533048.7933145,
+  "stop_epoch": 1796533203.7933145,
+  "outer_stop": 1796533388.7933145,
   "result_files": {
     "main": "main_result.json",
     "audit": "audit_result.json"
@@ -44,6 +44,9 @@
     "stage/docs/day_20261206/t827_prospective_resets/REMOTE_HEAD.json": "aa95fdede2df950ff8096f127c1e66953358f2ad7e6327046b3da4368668a2f2",
     "stage/docs/day_20261206/t827_prospective_resets/EXECUTION.json": "423e49bb03938f08d73852d2db2d2bccd1c89788ad576a8e5060e4d795fe0659",
     "stage/docs/day_20261206/t827_prospective_resets/affinity_recovery/RESET_DRAFT.json": "63549d282220506f5e034b7fc94add5150b2e9172f6cbff25e36f7aa4659b59d",
-    "stage/experiments/t817_direction_control/t827_reset_affinity_recovery.py": "30b30ce64911e7eaf63a67dfd389a18d70c8502dc09cd78078eb0c0f9d52e772"
-  }
+    "stage/experiments/t817_direction_control/t827_reset_affinity_recovery.py": "c0c7a50cf0685788c9c3896ce98d8bbd7052673ce9ddc084c8b4b9c321d3693d",
+    "stage/docs/day_20261206/t827_prospective_resets/affinity_recovery/UNLAUNCHED_WINDOW_AUTHORIZATION.json": "698c1df670012945c06210d69aee45bbefd33700156e5f466701b19573b97310",
+    "stage/docs/day_20261206/t827_prospective_resets/ORIGINAL_ENTRY_FAILURE.txt": "e93c1b122400c87306b3538a03ee79d8ac0a6214ced3b9db4faac0428374a76d"
+  },
+  "authorization_scope": "One entry-only recovery. Original run reached zero model calls and zero resets. The earlier recovery authorization had no launch."
 }

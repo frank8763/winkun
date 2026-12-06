@@ -1,0 +1,11 @@
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 systemd[2681]: Started stage-t827-prospective-resets.service - /usr/bin/env CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 /home/linghu/miniconda3/envs/mk_mujoco/bin/python /home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/t827_prospective_resets.py --supervise.
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]: Traceback (most recent call last):
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:   File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/t827_prospective_resets.py", line 150, in <module>
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:     supervisor.main()
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:   File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/supervise_model_validation.py", line 173, in main
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:     progress["runs_bytes_before"] = verify_admission(auth)
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:   File "/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/supervise_model_validation.py", line 37, in verify_admission
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]:     assert os.sched_getaffinity(0) == {14}
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 env[563829]: AssertionError
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 systemd[2681]: stage-t827-prospective-resets.service: Main process exited, code=exited, status=1/FAILURE
+Dec 06 12:53:22 linghu-Legion-R9000P-ADR10 systemd[2681]: stage-t827-prospective-resets.service: Failed with result 'exit-code'.
