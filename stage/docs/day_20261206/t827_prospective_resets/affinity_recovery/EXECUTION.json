@@ -1,0 +1,41 @@
+{
+  "label": "t827-resets-affinity-recovery",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "MAIN_EXIT_1",
+  "seeds": [],
+  "unit": "stage-t827-resets-affinity-recovery.service",
+  "counts": null,
+  "roles": {
+    "main": {
+      "pid": 565443,
+      "startticks": "13914079",
+      "start_epoch": 1796532992.0506353,
+      "inner_model_limit_s": 40,
+      "outer_limit_s": 70,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796533007.0821972,
+          "conflicts": {
+            "phase": [
+              565540,
+              565570,
+              565571
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.118469253007788,
+          "resume_epoch": 1796533037.489611
+        }
+      ],
+      "returncode": 1,
+      "elapsed_outer_seconds": 51.526033066998934,
+      "exit_epoch": 1796533043.576281,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": null,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
