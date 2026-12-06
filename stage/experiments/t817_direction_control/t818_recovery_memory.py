@@ -25,6 +25,7 @@ SOURCE = ROOT/"stage/runs/t817_direction_control/kl_solver_comparison"
 ENTRY = Path(__file__).resolve()
 OFFLINE, NATIVE = "qualification", "closed-loop"
 RECOVERY = "qualification-audit-recovery"
+NATIVE_RECOVERY = "closed-loop-entry-recovery"
 ARMS = ("P","D")
 TASKS = ("dev_task6_21","hold_task6_06","t502_field_sector0_offset1")
 LABELS = ("seed2","seed3")
@@ -247,7 +248,13 @@ def native_panel(auth, run, audit, started, isolation):
     for row in jobs.values():
         p.checked(dict(path=row["job"]["exact_snapshot"],sha256=row["reset_snapshot_sha256"]))
     panel.OUT = logic.C.OUT = logic.C.DOC = run
-    factory.install(logic)
+    runtime = factory.install(logic)
+    if audit:
+        assert p.read(run/"INPUT_CONTRACT.json")==contract
+        assert p.read(run/"RUNTIME_CONTRACT.json")==runtime
+    else:
+        p.save(run/"INPUT_CONTRACT.json",contract)
+        p.save(run/"RUNTIME_CONTRACT.json",runtime)
     actors={}
     for arm in ARMS:
         _, actor, _ = load_source(learner,p,"block-3")
@@ -439,12 +446,46 @@ def supervise_audit_only(auth, run):
             supervisor.save("PROGRESS.json",progress)
 
 
+def recover_native_driver():
+    assert os.sched_getaffinity(0)=={14}
+    driver.paths=paths
+    root=sync.read(DOC/"AUTHORIZATION.json")
+    old_doc,old_run=paths(NATIVE)
+    doc,run=paths(NATIVE_RECOVERY)
+    with (OUTPUT/"driver.lock").open("a+b") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        previous=sync.read(old_doc/"AUTHORIZATION.json")
+        assert sync.read(old_run/"PROGRESS.json")["error"]=="MAIN_EXIT_1"
+        stderr=(old_run/"main.stderr").read_text()
+        assert "FileNotFoundError" in stderr and str(old_run/"INPUT_CONTRACT.json") in stderr
+        assert not list(old_run.glob("episode_*")) and not list(old_run.glob("completed_*"))
+        assert sync.read(old_doc/"BACKUP_READBACK_RECEIPT.json")["state"]==RECEIPT_STATE
+        now=time.time()
+        assert previous["stop_epoch"]-now>450
+        inputs=dict(previous["inputs_sha256"])
+        for path in (ENTRY,old_doc/"AUTHORIZATION.json",old_doc/"BACKUP_READBACK_RECEIPT.json",old_run/"main.stderr"):
+            inputs[str(path.relative_to(ROOT))]=sync.file_sha(path)
+        auth=dict(previous,unit="stage-t818-recovery-memory-closed-loop-entry-recovery.service",
+                  state="REGISTERED_NATIVE_ENTRY_RECOVERY_ZERO_CONSUMED",start_epoch=now,
+                  scout_wait_stop_epoch=min(now+150,previous["stop_epoch"]-440),inputs_sha256=inputs)
+        assert not doc.exists() and not run.exists()
+        doc.mkdir()
+        sync.save(doc/"AUTHORIZATION.json",auth)
+        final=execute(NATIVE_RECOVERY,root)
+        result=dict(qualification="QUALIFIED",qualification_gate=True,closed_loop=final["state"],
+                    gate_pass=final["gate_pass"],adaptive_outcomes=final.get("outcomes"),
+                    counts=final.get("duration_contract"),closed_loop_label=NATIVE_RECOVERY)
+        sync.save(DOC/"RESULTS.json",result)
+        driver.git_publish([DOC/"RESULTS.json"],"Publish the T818 matched comparison after zero-consumption entry repair",root["all_stop"])
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--label",choices=(OFFLINE,NATIVE,RECOVERY))
+    parser.add_argument("--label",choices=(OFFLINE,NATIVE,RECOVERY,NATIVE_RECOVERY))
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--drive",action="store_true")
     mode.add_argument("--recover-audit",action="store_true")
+    mode.add_argument("--recover-native-entry",action="store_true")
     mode.add_argument("--supervise",action="store_true")
     mode.add_argument("--audit",action="store_true")
     args=parser.parse_args()
@@ -452,6 +493,8 @@ if __name__ == "__main__":
         run_driver()
     elif args.recover_audit:
         recover_audit_driver()
+    elif args.recover_native_entry:
+        recover_native_driver()
     else:
         doc,run=paths(args.label)
         auth=sync.read(doc/"AUTHORIZATION.json")
