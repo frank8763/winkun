@@ -1,0 +1,58 @@
+{
+  "label": "t885-off-axis-training-trace-comparison",
+  "audit_pass": false,
+  "state": "INCOMPLETE",
+  "error": "AUDIT_TIME_LIMIT",
+  "seeds": [],
+  "unit": "stage-t885-off-axis-training-trace-comparison.service",
+  "counts": {
+    "native": 0,
+    "physics": 0,
+    "commands": 0,
+    "archived_records": 4,
+    "archived_physics": 58696
+  },
+  "roles": {
+    "main": {
+      "pid": 727808,
+      "startticks": "15942451",
+      "start_epoch": 1796553275.7738981,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "returncode": 0,
+      "elapsed_outer_seconds": 30.293064226018032,
+      "exit_epoch": 1796553306.066528,
+      "exited": true
+    },
+    "audit": {
+      "pid": 727928,
+      "startticks": "15945481",
+      "start_epoch": 1796553306.0685346,
+      "inner_model_limit_s": 45,
+      "outer_limit_s": 75,
+      "resource_pauses": [
+        {
+          "pause_epoch": 1796553330.44485,
+          "conflicts": {
+            "phase": [
+              728134,
+              728140,
+              728141
+            ],
+            "other": []
+          },
+          "continuous_clear_seconds": 30.060863891994813,
+          "resume_epoch": 1796553360.7903044
+        }
+      ],
+      "returncode": -9,
+      "elapsed_outer_seconds": 75.0293219119776,
+      "exit_epoch": 1796553381.097473,
+      "exited": true
+    }
+  },
+  "arms": {},
+  "main_seconds": 0.039634023007238284,
+  "first_raw_proposals_equal": null,
+  "audit_seconds": null
+}
