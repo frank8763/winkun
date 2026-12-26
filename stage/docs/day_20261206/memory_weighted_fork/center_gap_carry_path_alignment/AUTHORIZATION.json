@@ -1,0 +1,72 @@
+{
+  "state": "REGISTERED_CENTER_GAP_CARRY_PATH_ALIGNMENT",
+  "unit": "stage-memory-weighted-center-gap-carry-path-alignment.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796585993.9158425,
+  "scout_wait_stop_epoch": 1796586113.9158425,
+  "stop_epoch": 1796586463.9158425,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_commands": 0,
+  "max_model_calls": 0,
+  "max_sampling_calls": 0,
+  "max_optimizer_steps": 0,
+  "run_bytes_max": 1048576,
+  "max_file_bytes": 131072,
+  "transport_limit_s": 130,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "identity": {
+    "scene_sha256": "9affb5c946408666c51f73d9b900c31afc41485b8f8b58a7b0a5bf7fae7b9a43",
+    "integration_sha256": "b9a3cb9c2baea25438cf46ba9836d88605347cb2efa8515eeb3757d8627a4035",
+    "initial120_sha256": "0a394480e0d70a83619c813835a9ab0cd33984f0b07bb00ca3fed811ec4630c4",
+    "goal_xy": [
+      3.3,
+      0.95
+    ],
+    "actual_execution_pose": [
+      -3.1,
+      0.95,
+      0.0
+    ],
+    "native_steps": 0
+  },
+  "sources": [
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_endpoint/train_center_gap_eastbound_1.npz",
+      "sha256": "cf3625fef789c201639f3060f29ad4305933bad1a286828b45f4cf06e9604558",
+      "physics": 6436
+    },
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_front_carry_terminal/episode.npz",
+      "sha256": "b13965f213caa88733ed4268b39516236832331d05c56354076480c4ebfb71a2",
+      "physics": 7191
+    }
+  ],
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_center_gap_carry_path_alignment.py": "82664f81e86f053470d2f7a0c9f6a2eb110e30c564229afc1b2e392f2259e314",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_carry_path_alignment/PROTOCOL.md": "fedf742bb9d3736f237a46f3e0c338f7d69f155e06f17c186e8faa17dd71bb57",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_front_carry_terminal/BACKUP_READBACK_RECEIPT.json": "c087d180a358ddd27358214ae55ba4c12738a7728f60e1879670cb310a58137e",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_front_carry_terminal/RESTORE_INDEX.json": "f507b13be0b87b0fbf35f01fce4ae07f483ee60a84dabc03f16f485cd2d466b1",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_front_carry_terminal/EXECUTION.json": "adae6761c139cbe7e880b3c9d9bc8bc5ed25a3f19fe05fc734f8c29593d0967d",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_front_carry_terminal/AUTHORIZATION.json": "f1ae4b4f36506677db04df3a0b7af5986c56773162717fccd87bbb7568c4ed95",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_front_carry_terminal/main_result.json": "31941e693289bd75cfed4644314a8c471d64723d712b80453ac3de7a75e202b8",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_front_carry_terminal/audit_result.json": "d30347696777a3ba9c185babef9de6f57de36c3807118ff1b9445e91c8a3f706",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_front_carry_terminal/episode.npz": "b13965f213caa88733ed4268b39516236832331d05c56354076480c4ebfb71a2",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_endpoint/BACKUP_READBACK_RECEIPT.json": "a0f1ce41441a891af6976e268bfbf5a2e874d942f9be54b6d5a2b0c4711f3e9b",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_endpoint/RESTORE_INDEX.json": "91f0093e058a3c87ee08fcb2e2d466d8770fda978057f28848c6e73c71327077",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_endpoint/EXECUTION.json": "86b9cb119abac6ff83c5668bf4b327d7dc1ef67dcc02ac8c5e77847759c4218e",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_endpoint/train_center_gap_eastbound_1.npz": "cf3625fef789c201639f3060f29ad4305933bad1a286828b45f4cf06e9604558"
+  }
+}

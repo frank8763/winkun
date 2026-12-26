@@ -1,0 +1,89 @@
+{
+  "state": "REGISTERED_STAGE_SOUTHWEST_CYLINDER_DEPARTURE",
+  "unit": "stage-memory-weighted-southwest-cylinder-departure.service",
+  "role_cpus": {
+    "main": 14,
+    "audit": 15
+  },
+  "start_epoch": 1796612468.453747,
+  "stop_epoch": 1796612683.453747,
+  "scout_wait_stop_epoch": 1796612588.453747,
+  "role_limit_s": 70,
+  "transport_limit_s": 150,
+  "run_bytes_max": 1048576,
+  "max_file_bytes": 131072,
+  "max_physics": 0,
+  "max_native": 0,
+  "max_model_calls": 0,
+  "max_optimizer_steps": 0,
+  "max_acceptance": 0,
+  "max_initializations_per_role": 0,
+  "max_sampling_calls": 0,
+  "window_holds": 8,
+  "minimum_clearance_gain_m": 0.05,
+  "minimum_away_holds": 4,
+  "closest_source": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/audit_result.json"
+  },
+  "sources": [
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_endpoints/train_southwest_cylinder_west_pass_0.npz",
+      "sha256": "43e72a8e69ac7fb1d2ee5b43ce3d73acbdc015b92b56f90d4d9535798e41fe98",
+      "weight": 0,
+      "physics": 13247
+    },
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_endpoints/train_southwest_cylinder_west_pass_1.npz",
+      "sha256": "25d53b997dc5ccd8bbd2464f3e84363935974e094b9bd08394fe50e7eb46a7e6",
+      "weight": 1,
+      "physics": 13500
+    }
+  ],
+  "cylinder": "real_circle_obs_8",
+  "identity": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "abc57a0d0652a5e3d81e9895815fcfc5f5fa4f4eed640dc22741267ba1df0437",
+    "initial120_sha256": "efb6fd899e83ceaa55c855b56d33c6b2b588543a2185b1f00d3c03590c9d03a7",
+    "goal_xy": [
+      -4.4,
+      -4.8
+    ],
+    "actual_execution_pose": [
+      -4.4,
+      -1.55,
+      -1.5707963267948963
+    ],
+    "native_steps": 0
+  },
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_departure/PROTOCOL.md": "357205966c0cc623201f1c3ea98c797bc19f06dc166e91dce7ab0fa25282ebda",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_identity/ROOT.json": "895586272b7b82f4378256bcad987cbfb26362b3294192321710d2119c9771b3",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/AUTHORIZATION.json": "c2520d913a61706250bd4cdef25f75d0e22cad1ab35b5a7fb6d51fc1ce3af554",
+    "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/main_result.json": "3147a1d9090107238a06fe4905087f3b51b61d80807a855ed7e147af452ae975",
+    "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/audit_result.json": "8079cce08c9909a4069ac2ab3b0bda68ba50e37e04f2c0a29af0c64a33bb8a78",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_endpoints/train_southwest_cylinder_west_pass_0.npz": "43e72a8e69ac7fb1d2ee5b43ce3d73acbdc015b92b56f90d4d9535798e41fe98",
+    "stage/runs/t817_direction_control/memory_weighted_fork/southwest_cylinder_endpoints/train_southwest_cylinder_west_pass_1.npz": "25d53b997dc5ccd8bbd2464f3e84363935974e094b9bd08394fe50e7eb46a7e6",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/BACKUP_READBACK_RECEIPT.json": "0127203e1ad9debabd690f298f490e9cf861166076b877a63f1722c1a8cb5ba9",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_control_window_audit_recovery/RESTORE_INDEX.json": "c000a17043a596853037ff843329b54ea8bf74249ae10251b6ff455172c3f6ad",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_endpoints/BACKUP_READBACK_RECEIPT.json": "532615a652ffc63d3cbac4ed36fd9656cfa7bc73fcd1f1776a8f645203f7e1da",
+    "stage/docs/day_20261206/memory_weighted_fork/southwest_cylinder_endpoints/RESTORE_INDEX.json": "d8ef2bd3c82bf4a8bd9967180c1cf8a0138221fa3ed5f2e27168821a088098fe",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/BACKUP_READBACK_RECEIPT.json": "75e5256049a10a9f32a8097fe8b0ecc66852fa2e3faa2c2daf8b45f6f2a1ebd4",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/RESTORE_INDEX.json": "581b306dbda2df384b1a49a52e20f03940b56d19d0e97ba797ac02186d5025f1",
+    "stage/docs/day_20261206/memory_weighted_fork/north_wall_exit_geometry_contrast/BACKUP_READBACK_RECEIPT.json": "75c9f273206de21b4202990c1b6792cd614fc721d354d9c87c7e3434bdc4a25f",
+    "stage/docs/day_20261206/memory_weighted_fork/north_wall_exit_geometry_contrast/RESTORE_INDEX.json": "e2c8dabd1be506e0d8a8da8123b4331dafd17fb38f2e616514904e253e0f0e53",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/memory_weighted_vehicle_envelope.py": "e7260a6267b102fe9a190745cdadca04cb2b2418a3004d5ae1be395980949c8f",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_southwest_cylinder_control_window.py": "38ecc91ae0a9eecc565fe632c5db4981f809f7069a7dd8e534e7d2adecd5b931",
+    "stage/experiments/t817_direction_control/memory_weighted_southwest_cylinder_departure.py": "e9222fbfb257216df1bb3b1a5500186b90ce46b2106159d413d42392f741c61d"
+  }
+}

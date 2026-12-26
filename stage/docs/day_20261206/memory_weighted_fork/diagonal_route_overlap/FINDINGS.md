@@ -1,0 +1,5 @@
+# 27 条路线失败格的排重来源已归因
+
+上一块筛查中关键路线低于 0.65 米、其余门通过的 27 格逐点重算完成。56 条许可来源中，首个最小来源按标签计为 08:train_reverse_south=2, 26:train_reverse_east=1, 30:train_reverse_east_alt_goal=2, 38:train_south_extension_rect8_eastbound=1, 39:train_south_extension_rect8_eastbound=2, 44:stage/docs/day_20261206/memory_weighted_fork/southeast_extension_longitudinal_box/ROOT.json=1, 45:stage/docs/day_20261206/memory_weighted_fork/southeast_extension_longitudinal_box/ROOT.json=1, 48:stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json=5, 49:stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json=6, 50:stage/docs/day_20261206/memory_weighted_fork/southwest_transverse_box_tip/ROOT.json=4, 51:stage/docs/day_20261206/memory_weighted_fork/southwest_transverse_box_tip/ROOT.json=2。西南横截箱体、南向反向档、东北双柱和东南纵向档分别形成连续重叠簇。两角色逐格和逐来源排序逐字节一致，未把来源归因当作新训练候选。
+
+监督与两角色均正常退出，SMT 隔离连续 30.165 秒。零初始化、原生回合、物理步、前向、采样、学习和验收。合格异终局家族仍一，同前缀终局配对仍为零。 [合同](PROTOCOL.md) · [计账](EXECUTION.json) · [接续](NEXT.md)

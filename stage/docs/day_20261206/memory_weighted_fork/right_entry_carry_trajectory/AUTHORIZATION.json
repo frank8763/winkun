@@ -1,0 +1,104 @@
+{
+  "state": "REGISTERED_RIGHT_ENTRY_CARRY_TRAJECTORY",
+  "unit": "stage-memory-weighted-right-entry-carry-trajectory.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796582512.2743845,
+  "scout_wait_stop_epoch": 1796582632.2743845,
+  "stop_epoch": 1796582982.2743845,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_commands": 0,
+  "max_model_calls": 0,
+  "max_optimizer_steps": 0,
+  "run_bytes_max": 1048576,
+  "max_file_bytes": 131072,
+  "transport_limit_s": 130,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "vehicle": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "axle_m": 0.6,
+    "rear_to_target_reference_m": 0.3,
+    "center_steer_limit_rad": 0.4363323129985824,
+    "commanded_rear_turn_radius_m": 1.2867041523,
+    "command_source_sha256": "135d4f4b8ea46faa23666d8e1e826a8662782599bde2251680c29ee1fdd52237",
+    "command_probes": {
+      "straight": [
+        0.0,
+        5.0,
+        0.15,
+        0.0
+      ],
+      "full_right": [
+        -0.4363323129985824,
+        5.0,
+        0.15,
+        -0.16653844934107093
+      ],
+      "full_left": [
+        0.4363323129985824,
+        5.0,
+        0.15,
+        0.16653844934107093
+      ]
+    },
+    "factory_integral_unchanged": true
+  },
+  "identity": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "6282dcc8b8d64a6d26abc725d6263f46abf22969a3342d4c27d18101785b88c9",
+    "initial120_sha256": "2d12e57fbdae3b253751c714f4dd126fcd37c2ef9b092063b88d9d6a9c10029d",
+    "goal_xy": [
+      -0.18,
+      0.26
+    ],
+    "actual_execution_pose": [
+      -1.25,
+      1.1,
+      0.0
+    ],
+    "native_steps": 0
+  },
+  "records": [
+    {
+      "role": "original",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/right_side_approach_endpoint/train_right_side_central_approach_1.npz",
+      "physics": 32594,
+      "sha256": "6f776e05582a18595068c2019f7cdbede7b7300f9fa79440ab5ef7aea9b1e8b4"
+    },
+    {
+      "role": "one_reset",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/right_entry_carry_terminal/episode.npz",
+      "physics": 33131,
+      "sha256": "7f2226f1701e6cd61e4fe76db1092d8b1387c6e8c2d9c8aba578329bbe7e9941"
+    }
+  ],
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_right_entry_carry_trajectory.py": "84d847bdbb66a5d2dc8c479ec83076370124216e0ee23553461c02f52768113d",
+    "stage/docs/day_20261206/memory_weighted_fork/right_entry_carry_trajectory/PROTOCOL.md": "3bb236ef5c67d79c3e81433e458023171f28a28503e691eeb944fb50f703f419",
+    "stage/docs/day_20261206/memory_weighted_fork/right_entry_carry_terminal/AUTHORIZATION.json": "047c05b5f87866a3ad8c2fbd482094a6cfec7b938509083880ec11fde416aee8",
+    "stage/docs/day_20261206/memory_weighted_fork/right_side_approach_mechanism/AUTHORIZATION.json": "48d4319267b3c14ad9682ed810684728c6207b9403df06c66733dbed880295c7",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/memory_weighted_right_side_approach_mechanism.py": "950afec55eef34a9a8e06adf493586f57c4d54261dc6cfa1a5268643b65ab5ef",
+    "stage/experiments/t817_direction_control/memory_weighted_west_flank_path_separation.py": "7c1f30a81afaf25c0073fddb042671e4090c151858a68f6ea61b0ad3ea7fc5aa",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/runs/t817_direction_control/memory_weighted_fork/right_side_approach_endpoint/train_right_side_central_approach_1.npz": "6f776e05582a18595068c2019f7cdbede7b7300f9fa79440ab5ef7aea9b1e8b4",
+    "stage/docs/day_20261206/memory_weighted_fork/right_side_approach_endpoint/EXECUTION.json": "be56ca8cb11d9cb09f6a040d08bd62c61db3c437a83299a019fc81fb06185059",
+    "stage/docs/day_20261206/memory_weighted_fork/right_side_approach_endpoint/BACKUP_READBACK_RECEIPT.json": "e9f9d8b17d4388138b640091379c3b02ebcf6e9edbc88b64fd49640b30194896",
+    "stage/docs/day_20261206/memory_weighted_fork/right_side_approach_endpoint/RESTORE_INDEX.json": "2723e616a1811cea155200fd932e805455942e1cfaca0fb0329d0cf1749339df",
+    "stage/runs/t817_direction_control/memory_weighted_fork/right_side_approach_endpoint/main_result.json": "4cd63362bab66bde1af130eea3c16f373875c1786e501e72db23d26979566a91",
+    "stage/runs/t817_direction_control/memory_weighted_fork/right_entry_carry_terminal/episode.npz": "7f2226f1701e6cd61e4fe76db1092d8b1387c6e8c2d9c8aba578329bbe7e9941",
+    "stage/docs/day_20261206/memory_weighted_fork/right_entry_carry_terminal/EXECUTION.json": "bd5cc37915a5631e050d8540ac1f2064229840b485b88a620866f1aa5541dfec",
+    "stage/docs/day_20261206/memory_weighted_fork/right_entry_carry_terminal/BACKUP_READBACK_RECEIPT.json": "373a14712814f49cccc0c2692ee2e5cc9c860c35f510fe4eabefb192e2c456c3",
+    "stage/docs/day_20261206/memory_weighted_fork/right_entry_carry_terminal/RESTORE_INDEX.json": "b218a5d3dcb7d7366604a9a6f5f702d168cc4da04ca4bb30ce180e3dc10cfa55",
+    "stage/runs/t817_direction_control/memory_weighted_fork/right_entry_carry_terminal/main_result.json": "6f6b6141f0a739f5299eeccc91964c46d9e1cc093b9d2f9db1338f653d5ffd26"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "state": "REGISTERED_SYNTHETIC_PAIR_INGESTION_PREFLIGHT",
+  "unit": "stage-memory-weighted-pair-ingestion-preflight.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796567809.6146512,
+  "scout_wait_stop_epoch": 1796567929.6146512,
+  "stop_epoch": 1796568229.6146512,
+  "main_limit_s": 60,
+  "audit_limit_s": 60,
+  "transport_limit_s": 120,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_optimizer_steps": 0,
+  "max_file_bytes": 131072,
+  "run_bytes_max": 1048576,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "expected": {
+    "collision": "eligible",
+    "timeout": "eligible",
+    "boundary": "eligible",
+    "cross_split_parent": "split_overlap",
+    "cross_split_goal": "split_overlap",
+    "development_source": "source_role",
+    "false_prefix": "common_prefix",
+    "different_hidden": "fork_identity",
+    "missing_command": "command",
+    "wrong_previous": "previous_command",
+    "censored": "censored",
+    "future_query": "query_fields",
+    "same_terminal": "no_safe_contrast"
+  },
+  "inputs_sha256": {
+    "stage/docs/day_20261206/MEMORY_WEIGHTED_NAVIGATION_EXPERIMENT_PLAN.md": "6b27e496066b33579b5cd357bc95f378be5f078258c6a4073769e8e1e5dfc435",
+    "stage/docs/day_20261206/memory_weighted_fork/measured_curvature/BACKUP_READBACK_RECEIPT.json": "3e27ad50beac1c19bfdce7da181ad16067b484656e97d17979fccc55cfa41330",
+    "stage/docs/day_20261206/memory_weighted_fork/measured_curvature/EXECUTION.json": "8c2add053e27532f622ae03e63ed5105f714783a6709ab06716370a0e4bc4ada",
+    "stage/docs/day_20261206/memory_weighted_fork/measured_curvature/NEXT.md": "bcc5f5ba055c4511c26b4243c04776e3c93e476273321dfdf2c1dd137971d88e",
+    "stage/docs/day_20261206/memory_weighted_fork/pair_ingestion_preflight/PROTOCOL.md": "61919eb0b15b96fa97624137a327f9109c48c503278731207d94719a8a8860c2",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t817_direction_control/memory_weighted_pair_ingestion_preflight.py": "478921153f2a7a67fbdf458ae42ce3dba0c91562975913ab0e89f6cffb307b99",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91"
+  }
+}

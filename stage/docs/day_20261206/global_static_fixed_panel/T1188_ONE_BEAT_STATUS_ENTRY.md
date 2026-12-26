@@ -1,0 +1,3 @@
+2026-12-20 14:01 **T1188　六帧末次状态外推未通过。第 6 拍 286 个转向对的纵移/偏航方向命中 153/286、155/286，绝对误差改善仅 106/286、104/286；规则令转向对纵移 RMSE 0.178352→0.249280、偏航 RMSE 0.152371→0.241492。** [协议](day_20261206/global_static_fixed_panel/T1188_ONE_BEAT_PROTOCOL.md) · [报告](../runs/t817_direction_control/t1188_one_beat/REPORT.md) · [独审](../runs/t817_direction_control/t1188_one_beat/INDEPENDENT.json) · [主算](../runs/t817_direction_control/t1188_one_beat/MAIN.json) · [结果和失败索引](../runs/t817_direction_control/t1188_one_beat/RESULT.json) · [收据](../runs/t817_direction_control/t1188_one_beat/RECEIPT.sha256)
+
+两路逐元素最大差 2.054×10⁻¹⁷，14776 个比较项全同。第 5 拍与第 6 拍均拒绝，B1128、B1021 的头 100 步偏航残差虽下降但纵移残差扩大，不能宣称后碰已修复。T1091-R1、T1113 及训练前硬门仍未全过，Actor NO-GO。零训练、零风险头/Q 更新、零新轨迹，原协议和失败原件保留。远端未核。

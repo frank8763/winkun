@@ -1,0 +1,38 @@
+{
+  "state": "READBACK_DEADLINE",
+  "registration": {
+    "unit": "stage-memory-weighted-west-inner-northbound-release-preparation-backup.service",
+    "pid": 299108,
+    "startticks": "9735171",
+    "service": {
+      "MainPID": "299108",
+      "AllowedCPUs": "14",
+      "MemoryMax": "8589934592",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "InvocationID": "1e5a4d7e395145cda49cb768f3ea5212"
+    },
+    "epoch": 1796702807.2252944
+  },
+  "systemd_final": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ActiveState": "failed"
+  },
+  "identity_exited_verified": true,
+  "log": [
+    "Started stage-memory-weighted-west-inner-northbound-release-preparation-backup.service - /usr/bin/taskset -c 14 /home/linghu/miniconda3/envs/mk_mujoco/bin/python3 stage/experiments/t817_direction_control/memory_weighted_block_readback.py stage/docs/day_20261206/memory_weighted_fork/west_inner_northbound_release_preparation stage/runs/t817_direction_control/memory_weighted_fork/west_inner_northbound_release_preparation stage/experiments/t817_direction_control/memory_weighted_west_inner_northbound_release_preparation.py supervise.",
+    "Traceback (most recent call last):",
+    "  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/memory_weighted_block_readback.py\", line 70, in <module>",
+    "    result = main(doc, run, entry, mode, float(sys.argv[5]) if mode == \"transfer\" else None)",
+    "  File \"/home/linghu/Documents/Codex/2026-10-30/new-chat/winkun/stage/experiments/t817_direction_control/memory_weighted_block_readback.py\", line 57, in main",
+    "    raise TimeoutError(\"Fixed readback deadline\")",
+    "TimeoutError: Fixed readback deadline",
+    "stage-memory-weighted-west-inner-northbound-release-preparation-backup.service: Main process exited, code=exited, status=1/FAILURE",
+    "stage-memory-weighted-west-inner-northbound-release-preparation-backup.service: Failed with result 'exit-code'.",
+    "stage-memory-weighted-west-inner-northbound-release-preparation-backup.service: Consumed 11.738s CPU time, 31.6M memory peak, 0B memory swap peak."
+  ],
+  "archive_receipt_present": false,
+  "original_evidence_preserved": true,
+  "native_replay_attempted": false
+}

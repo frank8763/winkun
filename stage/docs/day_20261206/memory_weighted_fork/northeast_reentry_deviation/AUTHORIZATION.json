@@ -1,0 +1,99 @@
+{
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "topology": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_geometry_topology/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_geometry_topology/audit_result.json"
+  },
+  "envelope": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_articulated_bounds/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_articulated_bounds/audit_result.json"
+  },
+  "height_domain": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/arm_drive_height_domain/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/arm_drive_height_domain/audit_result.json"
+  },
+  "turn_shape": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/terminal_geometry/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/terminal_geometry/audit_result.json"
+  },
+  "state": "REGISTERED_STAGE_NORTHEAST_REENTRY_DEVIATION",
+  "unit": "stage-memory-weighted-northeast-reentry-deviation.service",
+  "root_file": "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json",
+  "sources": [
+    {
+      "root": "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json",
+      "id": "train_northeast_two_post_inward_turn",
+      "branch": "T501",
+      "outcome": "timeout",
+      "physics": 34697,
+      "telemetry": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/physics.f64",
+      "commands": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/commands.npz",
+      "account": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/ACCOUNT.json"
+    },
+    {
+      "root": "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json",
+      "id": "train_northeast_two_post_inward_turn",
+      "branch": "T786",
+      "outcome": "collision",
+      "physics": 30042,
+      "telemetry": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/physics.f64",
+      "commands": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/commands.npz",
+      "account": "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/ACCOUNT.json"
+    }
+  ],
+  "role_cpus": {
+    "main": 14,
+    "audit": 15
+  },
+  "start_epoch": 1796674136.1869342,
+  "stop_epoch": 1796674376.1869342,
+  "scout_wait_stop_epoch": 1796674256.1869342,
+  "role_limit_s": 85,
+  "transport_limit_s": 150,
+  "run_bytes_max": 2097152,
+  "max_file_bytes": 196608,
+  "max_initializations_per_role": 0,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_model_calls": 0,
+  "max_sampling_calls": 0,
+  "max_optimizer_steps": 0,
+  "max_acceptance": 0,
+  "inputs_sha256": {
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/BACKUP_READBACK_RECEIPT.json": "55b0f0eb4526976e26feda99a227c610265cf5a640c28be193f405994889d513",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/RESTORE_INDEX.json": "c27af2ce0098cde0e07cf7b312a7e4038f7f280f72d66d02c5a63ff4b080c135",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post_endpoints/BACKUP_READBACK_RECEIPT.json": "35150c167e43c7bcf20a405ec588c326b8ef7566c27d16140d5da83541927c85",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post_endpoints/RESTORE_INDEX.json": "48cd08515e25c10935e5ec9a3875a832f4b22fc8c00d8fed89b3d8fd0c32ce7b",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/ROOT.json": "39f1ea9ff5332399447bda47fad3e7657ba487c381ad7c8b9cebe89a3eb37a97",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post/AUTHORIZATION.json": "a0df8421676a747ca420ebe4c31a92a7e4fbddd9d251666710b88600df0fe813",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post/main_result.json": "4dd48d4da38f23ece6e4444770f56939e6b75ab2f43925e8d8fdc6f2bb27433f",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_geometry_topology/main_result.json": "c17b131d62d4267ac0554f651e12efe2724695c8aca437240b5e62760f80979e",
+    "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_geometry_topology/audit_result.json": "c17b131d62d4267ac0554f651e12efe2724695c8aca437240b5e62760f80979e",
+    "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_articulated_bounds/main_result.json": "dfd17dc89d47f16862f67935ad176f069e345fa3841ed43a52622b620b0a5e7c",
+    "stage/runs/t817_direction_control/memory_weighted_fork/vehicle_articulated_bounds/audit_result.json": "dfd17dc89d47f16862f67935ad176f069e345fa3841ed43a52622b620b0a5e7c",
+    "stage/runs/t817_direction_control/memory_weighted_fork/arm_drive_height_domain/main_result.json": "2c61052ba4f2bb53bc257134ff787b920ee9418ff02f98c63ffa5e6f518b6026",
+    "stage/runs/t817_direction_control/memory_weighted_fork/arm_drive_height_domain/audit_result.json": "2c61052ba4f2bb53bc257134ff787b920ee9418ff02f98c63ffa5e6f518b6026",
+    "stage/runs/t817_direction_control/memory_weighted_fork/terminal_geometry/main_result.json": "3a8e225246b2491b045a0162804bffe1ed9359761cb8c99a958f2f7a3703517f",
+    "stage/runs/t817_direction_control/memory_weighted_fork/terminal_geometry/audit_result.json": "2a32e4107853b520041e19a944c434876f44db0409f0fb348aca4e9eff1f3896",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main_result.json": "44bfc24fc00dc01dfb35c383edc9983de9dbcb1fd36cd03bbb7a04c6c8311239",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/physics.f64": "c1006796567bf995c5bd5fc50ad4619bc9054b8d23fcdab920a1e3f2a60110cf",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/commands.npz": "28c6a0413079cd8c82c13a39f7d556eeb8bc4d5100e102b509878e8f538a93e3",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/main/ACCOUNT.json": "181a67e213e70e2422610a5f190fd218aefa3b58917a6d7a4c1fa0420033aaaa",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/physics.f64": "af485a3d70dda2c0b3514fc7e88a977efab9b1b96afda1ab1d71c7ba75fa8aa0",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/commands.npz": "4b7351de8c88f6b0efa8d12940f437aa5c86f2e2e4d4b61399a9b9f8baeb0c75",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northeast_reentry_two_post_endpoints/audit/ACCOUNT.json": "1101bb088861e8c36d85cb42898aaac1f81eb8f551126741fa99b0cf67e02e58",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_deviation/PROTOCOL.md": "1c9866ce5f69ea4825c2db99b409e7ee54601633f28651c49fa919a1856aad81",
+    "stage/docs/day_20261206/memory_weighted_fork/northeast_reentry_two_post_endpoints/NEXT.md": "0d572c43e0a21df53e613abb7f313142e431eee913a5bca88d36dcbd57f86f35",
+    "stage/experiments/t817_direction_control/memory_weighted_northeast_reentry_deviation.py": "1e17d3fe248b352877c600ad174418190b8c4317284d1817ba623017f5e0b3c2",
+    "stage/experiments/t817_direction_control/memory_weighted_north_band_terminal_approach.py": "4cafd742cb461c7b88bcaa69b85c942c30498a4d2f3b78c6f4e152359f4a7ad2",
+    "stage/experiments/t817_direction_control/memory_weighted_south_extension_rect8_eastbound.py": "0bbd01119a7e9efb99ae811df8a24fcf461ceda17a38d1a6d5a98e942b454700",
+    "stage/experiments/t817_direction_control/memory_weighted_vehicle_envelope.py": "e7260a6267b102fe9a190745cdadca04cb2b2418a3004d5ae1be395980949c8f",
+    "stage/experiments/t817_direction_control/memory_weighted_southwest_rect8_north_arc.py": "a08beaf19ed762bd910b96b0c30ce5d1c66daf155da20277dfcb502d1abf6577",
+    "stage/experiments/t817_direction_control/memory_weighted_per_geometry_all_angle_clearance.py": "19b282d4c0553fc4e83b261775c6be5a1b086796e6a0b41e2ffe3ba80734ad1a"
+  }
+}

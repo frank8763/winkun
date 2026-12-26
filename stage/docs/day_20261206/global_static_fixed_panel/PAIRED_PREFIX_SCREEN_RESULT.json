@@ -1,0 +1,147 @@
+{
+  "state": "SCREEN_COMPLETE_NO_CONFIRMATION",
+  "science_attempts": 16,
+  "physics": 285600,
+  "physics_cap": 555152,
+  "independent_confirmation": 0,
+  "optimizer_updates": 0,
+  "families": {
+    "north": {
+      "equal_margins": true,
+      "strict_order": false,
+      "qualified": false
+    },
+    "south": {
+      "equal_margins": false,
+      "strict_order": true,
+      "qualified": false
+    }
+  },
+  "rows": [
+    {
+      "family": "north",
+      "step": 400,
+      "physics": 68558,
+      "observed": {
+        "minus": [
+          "arrival",
+          "arrival"
+        ],
+        "plus": [
+          "arrival",
+          "collision"
+        ]
+      },
+      "marginals": {
+        "minus": {
+          "arrival": 2
+        },
+        "plus": {
+          "arrival": 1,
+          "collision": 1
+        }
+      },
+      "paired_flips": 1,
+      "permuted_flips": 1,
+      "learnability": 0.1875,
+      "mean_return_variance": 0.25,
+      "receipt": "stage/runs/t817_direction_control/global_static_paired_prefix_screen_north_400/LOCAL_READBACK.json",
+      "audit": "stage/runs/t817_direction_control/global_static_paired_prefix_screen_north_400/AUDIT.json"
+    },
+    {
+      "family": "north",
+      "step": 800,
+      "physics": 69115,
+      "observed": {
+        "minus": [
+          "arrival",
+          "arrival"
+        ],
+        "plus": [
+          "collision",
+          "arrival"
+        ]
+      },
+      "marginals": {
+        "minus": {
+          "arrival": 2
+        },
+        "plus": {
+          "collision": 1,
+          "arrival": 1
+        }
+      },
+      "paired_flips": 1,
+      "permuted_flips": 1,
+      "learnability": 0.1875,
+      "mean_return_variance": 0.25,
+      "receipt": "stage/runs/t817_direction_control/global_static_paired_prefix_screen_north_800/LOCAL_READBACK.json",
+      "audit": "stage/runs/t817_direction_control/global_static_paired_prefix_screen_north_800/AUDIT.json"
+    },
+    {
+      "family": "south",
+      "step": 400,
+      "physics": 69043,
+      "observed": {
+        "minus": [
+          "arrival",
+          "collision"
+        ],
+        "plus": [
+          "arrival",
+          "collision"
+        ]
+      },
+      "marginals": {
+        "minus": {
+          "arrival": 1,
+          "collision": 1
+        },
+        "plus": {
+          "arrival": 1,
+          "collision": 1
+        }
+      },
+      "paired_flips": 0,
+      "permuted_flips": 2,
+      "learnability": 0.25,
+      "mean_return_variance": 0.0,
+      "receipt": "stage/runs/t817_direction_control/memory_weighted_fork/paired_prefix_screen_south_400_layout/LOCAL_READBACK.json",
+      "audit": "stage/runs/t817_direction_control/memory_weighted_fork/paired_prefix_screen_south_400_layout/AUDIT.json"
+    },
+    {
+      "family": "south",
+      "step": 800,
+      "physics": 78884,
+      "observed": {
+        "minus": [
+          "collision",
+          "collision"
+        ],
+        "plus": [
+          "arrival",
+          "collision"
+        ]
+      },
+      "marginals": {
+        "minus": {
+          "collision": 2
+        },
+        "plus": {
+          "arrival": 1,
+          "collision": 1
+        }
+      },
+      "paired_flips": 1,
+      "permuted_flips": 1,
+      "learnability": 0.1875,
+      "mean_return_variance": 0.25,
+      "receipt": "stage/runs/t817_direction_control/memory_weighted_fork/paired_prefix_screen_south_800_layout/LOCAL_READBACK.json",
+      "audit": "stage/runs/t817_direction_control/memory_weighted_fork/paired_prefix_screen_south_800_layout/AUDIT.json"
+    }
+  ],
+  "local_scientific_members": 256,
+  "local_scientific_bytes": 50508505,
+  "remote_readback": false,
+  "prior_zero_step_stop": "stage/runs/t817_direction_control/global_static_paired_prefix_screen_south_400/LOCAL_READBACK.json"
+}

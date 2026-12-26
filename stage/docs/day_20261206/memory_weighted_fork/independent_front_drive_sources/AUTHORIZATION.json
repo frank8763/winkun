@@ -1,0 +1,111 @@
+{
+  "state": "REGISTERED_INDEPENDENT_FRONT_DRIVE_SOURCES",
+  "unit": "stage-memory-weighted-independent-front-drive-sources.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796586134.0176837,
+  "scout_wait_stop_epoch": 1796586254.0176837,
+  "stop_epoch": 1796586604.0176837,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_commands": 0,
+  "max_model_calls": 0,
+  "max_sampling_calls": 0,
+  "max_optimizer_steps": 0,
+  "run_bytes_max": 1048576,
+  "max_file_bytes": 131072,
+  "transport_limit_s": 130,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "sources": [
+    {
+      "root": "train_reverse_south",
+      "family": "long_south_boundary_traverse",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/train_reverse_south_1.npz",
+      "sha256": "838fbc19e894fb9ee79271f22a0e78a770aed64631210ef328ad97c7912ba1e5",
+      "identity": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "integration_sha256": "8d95bc11b3190c78655765308ed0c774050a0e0ab4558849c490ab26ca0d85dd",
+        "initial120_sha256": "c3bc9306bd99f3c341c3541793849201a9bdc0e301978c9a42daa0a4d6b83cb8",
+        "goal_xy": [
+          2.6,
+          -5.39
+        ],
+        "actual_execution_pose": [
+          -5.96,
+          -5.63,
+          0.028030039959846476
+        ],
+        "native_steps": 0,
+        "root": "train_reverse_south"
+      }
+    },
+    {
+      "root": "train_reverse_center",
+      "family": "interior_longitudinal_corridor",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/train_reverse_center_1.npz",
+      "sha256": "2f66a3dd5af7d67d4f6413fcaadb814b05bb472ea65733ac7be8965b679d340c",
+      "identity": {
+        "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+        "integration_sha256": "31c2d2b82d94419dbcb8421138c76fb69e05d6e1b75c487424782ebd3ce39cb0",
+        "initial120_sha256": "a02c7c6345c1e26131d91c59735439064fc2da6d38d0d3d3190d7fb2814e7c06",
+        "goal_xy": [
+          -1.51,
+          3.61
+        ],
+        "actual_execution_pose": [
+          -1.12,
+          -2.27,
+          1.6370258519111287
+        ],
+        "native_steps": 0,
+        "root": "train_reverse_center"
+      }
+    }
+  ],
+  "policies": [
+    "4a6907852b1d6e32f199a3289e42af404062b38f36523beb936aa8b3a9eef6b6",
+    "31e2b8176e0a2f98aa1c67a4666b3937902a265a24ed1c7b09173d090c9eef05"
+  ],
+  "drive_cap": 0.4142135679721832,
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_independent_front_drive_sources.py": "a784ab30b40ba7cfddc2eb419f1d6a8e5bd84a2dd6e62ee4b3b11bfeda074e74",
+    "stage/docs/day_20261206/memory_weighted_fork/independent_front_drive_sources/PROTOCOL.md": "b27feedd9472aeade33d4eacac4aa2a026a4cf193017be4d30aea3ba7d84682c",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/memory_weighted_center_gap_collision_trace.py": "67452bf976ddad10b5b23e564c65b6f77efd7bb2cc4482cddbffcf9eb0ec0c15",
+    "stage/experiments/t817_direction_control/memory_weighted_off_axis_short_goal_screen.py": "64b58adf88fffd4ab90e4b82d67afa29b4effdfbdb1d889690c1bc4cf3089b70",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/docs/day_20261206/memory_weighted_fork/reverse_qualification/BACKUP_READBACK_RECEIPT.json": "eecd04cc3f0678a5003eb19285daec919594def961a693d18d2e35952f5b7453",
+    "stage/docs/day_20261206/memory_weighted_fork/reverse_qualification/RESTORE_INDEX.json": "d9408ba6639cfea9c3c24c9917a147e2799ddfb99d916004f330e3ee80a6c75a",
+    "stage/docs/day_20261206/memory_weighted_fork/reverse_qualification/EXECUTION.json": "fdf54463caca41ec95bbe0cd95faf40f99b4e8127045ee088bfbea989f2b0dc3",
+    "stage/docs/day_20261206/memory_weighted_fork/reverse_qualification/ROOTS.json": "cd55f49da13298e4426d37db5ac5a3476c6bdf4144fff9c17ae818bd4e5a4f85",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/RESET_CHECKS.json": "f5cc2d837adeb910408e0c5e84a7f7d3cb253eff0f7a26440042248fdd5c52ea",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/main_result.json": "90e6b75fe6c9d7f1a4c30691aadb02e19d4ff94f89f9807388067a9d5a511afd",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/audit_result.json": "9b355351339470018b508e2ce22c329ff16046f05549c2681e0a1970e89bf47a",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/train_reverse_south_1.npz": "838fbc19e894fb9ee79271f22a0e78a770aed64631210ef328ad97c7912ba1e5",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/train_reverse_center_1.npz": "2f66a3dd5af7d67d4f6413fcaadb814b05bb472ea65733ac7be8965b679d340c",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_drive_hold_mapping_repair/BACKUP_READBACK_RECEIPT.json": "7c21c6e51bee7e2daee9dc67e8f23fce848b28b35235a1fefd74bca912a7b2f5",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_drive_hold_mapping_repair/RESTORE_INDEX.json": "e3c6d51b6a4f6fc21f02cf696e59066388fe8225dc0e169c69f53013082e3e0c",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_drive_hold_mapping_repair/EXECUTION.json": "14580f49ae8760833fea9490c948369a7f5ff077ff16db8e2b54a91f0722ca3c",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_drive_hold_mapping_repair/main_result.json": "7eae17534f84e7fbd4bdd3b6445d54a9e2ba9807215ea561edebc4ef887ff3c1",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_drive_hold_mapping_repair/audit_result.json": "c71231d9db15649a96f6f9afc795636a878a7fd2dad5deaf7de1546da81161fb",
+    "stage/docs/day_20261206/memory_weighted_fork/south_passage_front_drive_support/BACKUP_READBACK_RECEIPT.json": "e62735586dfac735e05d20c4ad3d0dd0905c66e859f1191114fa4a8b6210eb78",
+    "stage/docs/day_20261206/memory_weighted_fork/south_passage_front_drive_support/RESTORE_INDEX.json": "c2c95081547580d1daa12c235e2c8ca2ba8c51280c51b82acbff8c567d77c406",
+    "stage/docs/day_20261206/memory_weighted_fork/south_passage_front_drive_support/EXECUTION.json": "f3ccc8cf3391800513e26412d07497b4627d20fffce03d3ed22f73952a03ffea",
+    "stage/runs/t817_direction_control/memory_weighted_fork/south_passage_front_drive_support/main_result.json": "46b04d569d8b5e7c951c115406b8114b2d4ada0fda508e358c7ef53793bf352c",
+    "stage/runs/t817_direction_control/memory_weighted_fork/south_passage_front_drive_support/audit_result.json": "1f892776a5b8c5919f21c2073a2fd399f2d01e4e94b5d5512541178ce4f71b2d",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_carry_path_alignment/BACKUP_READBACK_RECEIPT.json": "51f9e05fb0fd492e54554c0f7f7b21d0f4b2e265241652c6d9ecac0be61e90d5",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_carry_path_alignment/RESTORE_INDEX.json": "976926854d06251927d9e91bd2741b5cc2bb732cad702f254562302481b79af8",
+    "stage/docs/day_20261206/memory_weighted_fork/center_gap_carry_path_alignment/EXECUTION.json": "6aa24a5f4b2689a090f3d5a09231c995ef967c73124ec67e7539c5ae699e47ca",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_carry_path_alignment/main_result.json": "993767d8e7f1d6bac753848dc05160f6f556bca21384997edc379bac496f04dd",
+    "stage/runs/t817_direction_control/memory_weighted_fork/center_gap_carry_path_alignment/audit_result.json": "fe6e91a015cdbf700906f5d032010dc473bfb3e4a5487b9d078ff2b9d93897f9"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "state": "REGISTERED_NORTHWEST_TRAINING_PATH_SEPARATION",
+  "unit": "stage-memory-weighted-northwest-path-separation.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796579859.463307,
+  "scout_wait_stop_epoch": 1796579979.463307,
+  "stop_epoch": 1796580329.463307,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "transport_limit_s": 130,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_commands": 0,
+  "max_model_calls": 0,
+  "max_optimizer_steps": 0,
+  "run_bytes_max": 1048576,
+  "max_file_bytes": 131072,
+  "identity": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "6f38068e8b1202b3be16d20781b99a15baeef5216ca237e15b655213ad5e0c9e",
+    "initial120_sha256": "c01585ffe313f50e0f824c9342d1a9878820987f979139420578053336aa4b61",
+    "goal_xy": [
+      -4.79,
+      4.67
+    ],
+    "actual_execution_pose": [
+      -0.34,
+      6.54,
+      -2.7437736546971023
+    ],
+    "native_steps": 0
+  },
+  "records": [
+    {
+      "weight": 0.0,
+      "source": "northwest_endpoint_control",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/northwest_endpoint_control/t501.npz",
+      "sha256": "4181fb6a78b5bd1efd9f730d8c0ff8302297fc25b0a37d86a85d8129577102ed",
+      "decisions": 149,
+      "steps": 14880
+    },
+    {
+      "weight": 1.0,
+      "source": "forks",
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/forks/episode_08.npz",
+      "sha256": "354a0eb219fd921bd5484f715a130ef4f57d53b5ef561ea7748e7d3f88b14e50",
+      "decisions": 152,
+      "steps": 15112
+    }
+  ],
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_northwest_path_separation.py": "1acc44444b7926baa6d98eb36fcbd4f947f4b76c3555afbb4e15fee0db02e819",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_path_separation/PROTOCOL.md": "4c8b3dad918a1c4780e7858fa1ff40001e7d72d9aa3ea175eb856b5d3dd24bde",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_endpoint_control/AUTHORIZATION.json": "9acc4fcc576e09b100c8ce5ff23f35c706e0510dc194202621058a89e2119958",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northwest_endpoint_control/main_result.json": "508a72dfb0aafb4fb45dc577d4d4e7a101c1c88b82b2a2ca0eb0c733154b55db",
+    "stage/runs/t817_direction_control/memory_weighted_fork/northwest_endpoint_control/t501.npz": "4181fb6a78b5bd1efd9f730d8c0ff8302297fc25b0a37d86a85d8129577102ed",
+    "stage/runs/t817_direction_control/memory_weighted_fork/forks/episode_08.npz": "354a0eb219fd921bd5484f715a130ef4f57d53b5ef561ea7748e7d3f88b14e50",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t817_direction_control/memory_weighted_south_wall_path_separation.py": "92cd081812f18545df519fba6cbaa563623b304c2fcd20de764d9c27d1781b09",
+    "stage/experiments/t817_direction_control/memory_weighted_west_flank_path_separation.py": "7c1f30a81afaf25c0073fddb042671e4090c151858a68f6ea61b0ad3ea7fc5aa",
+    "stage/experiments/t817_direction_control/memory_weighted_center_gap_identity.py": "56c7e7510d0076d835c3792177abc2cbca996b9b932b7c5f425a4673f022dd32",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_endpoint_control/EXECUTION.json": "b6a8cfe3a895413d4eef9a85d63ed2a87e799c631991a9d81cfbd62fcb73ce26",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_endpoint_control/BACKUP_READBACK_RECEIPT.json": "b9a4ea0b694b6fcff68e8048ed70018fba6d9102e3bda96150938dafa2bc4af4",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_endpoint_control/RESTORE_INDEX.json": "a60e0e5f9b51d7183f12e4d073a9d55a98b54ad0d93b1bc1bb44883363108f68",
+    "stage/docs/day_20261206/memory_weighted_fork/forks/EXECUTION.json": "9f07fd573aaf01626a5fce08ddfb2e86cd3ba1fc6c5df6f7b7fb3c0404eab4ae",
+    "stage/docs/day_20261206/memory_weighted_fork/forks/BACKUP_READBACK_RECEIPT.json": "fddf99c0caf378953dcdc44238acbc51b1be504fdcea6d70d2bdad8ea898a5eb",
+    "stage/docs/day_20261206/memory_weighted_fork/forks/RESTORE_INDEX.json": "8710fbcdb43a87bd9bb0ff8e072c3b679aad0f245725800269e74f76e70e4d5c",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/EXECUTION.json": "1982844f49329f4ce18fdec53133fd4a0db44e29668f900acf51b001aafa1f05",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/BACKUP_READBACK_RECEIPT.json": "75e5256049a10a9f32a8097fe8b0ecc66852fa2e3faa2c2daf8b45f6f2a1ebd4",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/RESTORE_INDEX.json": "581b306dbda2df384b1a49a52e20f03940b56d19d0e97ba797ac02186d5025f1",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_lineage_screen_recovery/EXECUTION.json": "d36655e373bf1a3513bbe8d8aeb669649f36fda1125b7ab4c38ce0bddcf156d7",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_lineage_screen_recovery/BACKUP_READBACK_RECEIPT.json": "6b326958969ecf52002bb777e70d4192dd7ae893d30669abad3e40181a76d5d3",
+    "stage/docs/day_20261206/memory_weighted_fork/northwest_lineage_screen_recovery/RESTORE_INDEX.json": "d6da6663fc9e053f2911e4da7c3782acece750badf0591a3005d162b68d441d3"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "state": "REGISTERED_FIXED_APPROACH_ALIGNMENT_THREE_NATIVE_ARCHIVES",
+  "unit": "stage-memory-weighted-approach-alignment.service",
+  "cpu": [
+    14
+  ],
+  "policy": "31e2b8176e0a2f98aa1c67a4666b3937902a265a24ed1c7b09173d090c9eef05",
+  "task": "t502_field_sector7_offset2",
+  "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+  "initial": "4a4bc471307bf6e65e747ffcb5addc24c897c595d849314a929cffc879e921f9",
+  "initial120": "3af10e93099be90c439e45daec64ff3501acae2ff52c55f20d7633cbd3ec64b4",
+  "goal": [
+    4.8083261120685235,
+    4.808326112068523
+  ],
+  "bands": [
+    1.3,
+    0.65
+  ],
+  "history_decisions": 8,
+  "sources": [
+    {
+      "role": "deterministic",
+      "experiment": "t865_narrow_training_root_reference",
+      "catalog": "rows",
+      "index": 1,
+      "path": "stage/runs/t817_direction_control/t865_narrow_training_root_reference/episode_01.npz",
+      "sha256": "3ba90b44275af1975650b262e02032b23015e7c2ca9b02e2ebcba710e17f56f9",
+      "seed": -1,
+      "arrived": false
+    },
+    {
+      "role": "sample_02",
+      "experiment": "t852_independent_seed_pressure",
+      "catalog": "training",
+      "index": 2,
+      "path": "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz",
+      "sha256": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9",
+      "seed": 202612068512,
+      "arrived": true
+    },
+    {
+      "role": "sample_03",
+      "experiment": "t852_independent_seed_pressure",
+      "catalog": "training",
+      "index": 3,
+      "path": "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_03.npz",
+      "sha256": "ad2382490bb570fea8f03f4aeee4dc79df8ae513a491c7bf8eace719efc9b30c",
+      "seed": 202612068513,
+      "arrived": true
+    }
+  ],
+  "start_epoch": 1796564050.122015,
+  "scout_wait_stop_epoch": 1796564170.122015,
+  "stop_epoch": 1796564505.122015,
+  "main_limit_s": 75,
+  "audit_limit_s": 75,
+  "transport_limit_s": 120,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_optimizer_steps": 0,
+  "max_file_bytes": 262144,
+  "run_bytes_max": 2097152,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_approach_alignment.py": "467f66b6b651df18b37cf68a575787d59ff7e3c3370850212eb4e934ec3262fa",
+    "stage/docs/day_20261206/memory_weighted_fork/approach_alignment/PROTOCOL.md": "30a2cf275ce5095506aec2de3536f59d6c0a2835ee772d2dc0b176d1af825fa6",
+    "stage/docs/day_20261206/memory_weighted_fork/steering_shadow_native_audit_recovery/EXECUTION.json": "c9ed5fc7d36065f8205874e6b587531bc43298f4023382679df78503027569f3",
+    "stage/docs/day_20261206/memory_weighted_fork/steering_shadow_native_audit_recovery/BACKUP_READBACK_RECEIPT.json": "8c39f15951bdb0b0713778cecf31d4fe78748468d3e480b044a41f0895c94ae3",
+    "stage/docs/day_20261206/memory_weighted_fork/steering_shadow_native/NEXT.md": "ec8897cfd586a64bfe6a951a332d36bac2606c7e1cb911a67d82385e9c454631",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/runs/t817_direction_control/t865_narrow_training_root_reference/INPUT_CONTRACT.json": "2806142c9f50d2a74a39fbcc7b9d82f3f7f68926406942fc9acd9f1ed880f820",
+    "stage/runs/t817_direction_control/t865_narrow_training_root_reference/episode_01.npz": "3ba90b44275af1975650b262e02032b23015e7c2ca9b02e2ebcba710e17f56f9",
+    "stage/runs/t817_direction_control/t865_narrow_training_root_reference/main_result.json": "e530791744c65c704a112963de0d659fb494f3b433f145dd3fd45212477dcd98",
+    "stage/docs/day_20261206/t865_narrow_training_root_reference/EXECUTION.json": "d95dfc3ea3b2357fd26707b70ff316f1619245423583e9c808fb0a250d368d29",
+    "stage/docs/day_20261206/t865_narrow_training_root_reference/REMOTE_HEAD.json": "45348d6601584c4408db0c0695ccf8606ec91097b1d1603274b8d48c694bfea8",
+    "stage/docs/day_20261206/t865_narrow_training_root_reference/PROTOCOL.md": "8b834ed7cda4a62a2bf73ac5235b787e8fcd18e18196ec062e9547245619d63b",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/main_result.json": "7b5d2a7c86e63bd6c00e034ae1d0b90f44ef1611ea009a1d027a87dc4312fc79",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/EXECUTION.json": "dff96980bbe0ede249f95734a4e1cb663e9de9961db266fe540dc785fdea7bd5",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/REMOTE_HEAD.json": "4579fd511360245d0519d0c14d7344e64782faab5e37eb10d3fc99034c3ee099",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/PROTOCOL.md": "ece96ca384c5ad7a648e13fb9875e31e610fd49a674e81fd8102c1b7406eda40",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_03.npz": "ad2382490bb570fea8f03f4aeee4dc79df8ae513a491c7bf8eace719efc9b30c"
+  }
+}

@@ -1,0 +1,7 @@
+# 加宽 sector0 与 sector7 的早期验收谱系
+
+原 T502 的 24 任务是冻结 T501 的全场地迁移验收。后来在 T859／T864 用作收集的 `t502_field_sector0_offset1` 与 `t502_field_sector7_offset2` 已逐项对到该原验收登记。两根在前后合同中的父重置 ID、起始完整姿态、目标和物理时钟全部相等。加宽改变静态场地，父重置和目标仍来自同一早期验收谱系。当前记忆加权研究按早期角色关闭后续 T501 缺臂准备，并保留原有宽布局结果。 [T502 验收合同](../../../review_20261112/T502_PLAN.md) · [T502 完成账](../../../review_20261112/T502_FINAL_REPORT.json) · [T859 后期角色登记](../../t859_explicit_scene_geometry/AUTHORIZATION.json) · [T864 结果](../../t864_wide_training_root_qualification/FINDINGS.md)
+
+本次只比任务标识与注册几何元数据。输入来自旧 24 任务的源同步前协议 `field_jobs` 和 T864 的 `INPUT_CONTRACT.json`，SHA256 分别为 `d097ec8596f4e580ad74c66b15425e6a1ae0a5d2614c854e5c54a4653c48a8d5` 与 `7333019996fc513f3c4751bca8e1250cf5610d0a8e89424d80ee1e675a36ab91`。这两项均未进入原 18 个完整配对。比较只涉及来源资格，零新增原生、物理、前向和更新。 [原端点总表](../endpoint_family_census/FINDINGS.md) · [总表续项](../south_rect_rear_lineage/NEXT.md)
+
+原 T502 sector0 根的起点和目标绕原点旋转 −37.5°，与 T829 新 sector7 的原登记完全相等。T837 短目标的初始积分又与 T829 该根完全相同。窄和斜向短目标的两对到达保留于 18 条历史结果，按最早来源与整家族隔离在当前训练资格中排除。扣除这两条后的待复核训练清单为 16 个完整配对、15 个谱系，仍是一族异终局。T829 输入资格元数据 SHA256 为 `0d7990419ffbee65ff008c16c82558719174fdf3f28c55761e309bd676228b9b`。 [T829 构造规则](../../t829_training_coverage_resets/PROTOCOL.md) · [T829 角色台账](../../t829_training_coverage_resets/VERIFIED_TRAINING_INPUTS.json) · [T837 目标派生](../../t837_deterministic_donor_goal/PROTOCOL.md) · [研究拆分规则](../../MEMORY_WEIGHTED_NAVIGATION_EXPERIMENT_PLAN.md)

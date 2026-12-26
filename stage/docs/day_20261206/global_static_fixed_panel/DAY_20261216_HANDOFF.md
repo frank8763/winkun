@@ -1,0 +1,8 @@
+# 12 月 16 日日间工作交接
+
+只接续，不补发。先看 [T1006–T1007 事前协议](T1006_CLEARANCE_PROTOCOL.md)、[来源及反例](T1006_CLEARANCE_SOURCES.md)、[故障及预算](T1006_CLEARANCE_HANDOFF.md)、[拟合细则](T1007_SPLIT_SPEC.md)。用户希望下午看到独审结果。仍限冻结 Actor 的局部训练场与离线辅助预测，无全场、相机、外部验收、晋升或推送。禁止在已知检验布局上更改模型重算。
+
+1. stage-t1006-clearance 30073/565474 已 OOM 退出，双零步各 192 相符，原批发出物理任务 0。原件 t1006_clearance 禁写。接续 stage-t1006-pending 30944/598933，按 8+8 槽运行，只读[故障收据](../../../runs/t817_direction_control/t1006_pending/HANDOFF.json)与[原始身份](../../../runs/t817_direction_control/t1006_pending/ORIGIN.json)。10:46 原控制已完成 192 条，1,406,542 步，同胞监控 40 次暂停与恢复。两种干预共 384 条已排定。服务完成以 t1006_pending/LOCAL_READBACK.json 为准。
+2. 唯一等待服务 stage-t1006-handoff 32088/627329 在物理服务退出前不持写锁。[脚本](../../../experiments/t817_direction_control/t1006_handoff.sh)先核原服务身份，再执行 t1006_post.py，核 t1006_report 的 DETAIL.json 与 LOCAL_READBACK.json。只有支持通过才会提交一次 stage-t1007-split，T1007 的提前实现快照 [T1007_CODE_LOCK.json](T1007_CODE_LOCK.json) 的 SHA-256 为 8a1bfa3b724d4caf53e08b08a3345b3e7e42e6f0d5dc14bd2638a1797d411dc4。正式 T1007_SPLIT_AUTHORIZATION.json 只在退出复核合格后创建。未过门、缺件或失败，不得手动重发。服务失败时看 journalctl --user -u 对应名称、STOP、FAIL*、进程身份和计数，分别记账。
+3. 等所有服务和登记进程退出，确认唯一写锁空闲。核对 t1007_split/audit/RESULT.json、estimate/RESULT.json、LOCAL_READBACK.json，检查逐件 SHA、退出身份、组别、判据及速率。若 T1007 已完成且还没有报告，优先检查 t1007_report.py 是否已就绪，读脚本后仅做报告阶段。使用 mk_mujoco 环境，Stage 仓库根为 STAGE_REPO_ROOT，stage/runs 为 STAGE_RUN_ROOT，OMP、MKL、OpenBLAS 和 NumExpr 均单线程，固定 CPU 14，禁用字节码。检查图文及链接和本地读回，在 RESEARCH_STATUS.md 顶部接续新状态。远端未核。图文和原件禁止覆盖。
+4. 以 48 个布局为独立单位。全部起点、速度偏移与原分布分开。反转两端都判对与同向保留同时看。仅小驱动安全另分原控制也安全、三臂唯一安全。若快慢标签仍能完全猜中反转方向，不做因果或闭环优越性主张。若只赢直接对照，须再检查排序净空以及仅速度解释。按 T1007 细则分流，最多再两个独立有界工作块，优先解决最薄弱证据，禁止用新检验集作参数搜索。下午 15:00 后只收尾。

@@ -1,0 +1,161 @@
+"""T1290. Fork positions with instantaneous ray turns and axial segment attribution. Scoring after double seal."""
+from t1178_control import *
+from t1240_response import compare,resource,M
+PRE=R/'t1289_body_turn'
+PROTO=D/'T1290_AXIAL_SEGMENTS.md'
+PRIOR='f02c6cf1ffae98d6c1688e15511e8b510fce95a5f7ae317db0013a9d2104576b'
+def freeze():
+    assert sha(PROTO)=='ffd8586752631050876b3a80aa94e98ce94cbc02843b8ff1d9b39a5d150241b7'
+    ack=PRE/'RECEIPT.sha256'
+    pins={rel(ack):'55c83f78972de0ec272844d4a814f037fbc578732eba8184148835b730c18619'}
+    for f in (ack,PRE/'SHA256.txt'):
+        assert sha(f)==pins[rel(f)]
+        for line in f.read_text().splitlines():assert pins.setdefault(line[66:],line[:64])==line[:64]
+    assert len(pins)==5521
+    verify(pins)
+    reg=load(PRE/'REGISTRATION.json')
+    ids=set(map(tuple,reg['retired']))
+    for p in PRE.glob('*.json'):
+        w=load(p) if p.name not in ('INDEPENDENT.json','MAIN.json','RESULT.json','BOUNDARY.json','MAIN_BOUNDARY.json','CHECK_BOUNDARY.json','FORECAST.json','MAIN_FORECAST.json') else None
+        if w and 'pid' in w:ids.add((w['pid'],w['ticks']))
+    assert len(ids)==2502 and load(PRE/'LOCAL_READBACK.json')['status_after']==PRIOR
+    src=reg['source'];assert len(src['tasks'])==672 and len(src['pairs'])==448
+    assert all(f+'/ticks.jsonl.gz' in pins for k,f in src['tasks'].values())
+    assert all(f+'/decisions.jsonl' in pins for k,f in src['tasks'].values())
+    for p in (D/'T1285_RESOURCE_HANDOFF.json',E/'t1288_rays.py',E/'t1290_motion.py',E/'t1290_segments.py',E/'t1243_score.py',E/'t1243_geometry.py',E/'t1290_score.py',E/'t1240_response.py',E/'t1165_compare.py',E/'t1178_control.py'):
+        assert pins.setdefault(rel(p),sha(p))==sha(p)
+    return pins,ids,src
+def admit():
+    # Yield between unstarted phases without redispatch or extending any computation.
+    until=time.monotonic()+180
+    while isolation.snapshot()['overlap']:
+        if time.monotonic()>=until:raise RuntimeError('Resource overlap: unstarted phase withheld')
+        time.sleep(2)
+    return health()
+def launch(name, directory, protocol, prior, freeze, routes, details):
+    """Register once, then isolate each named computation in a fresh process."""
+    out=R/directory
+    signal.signal(signal.SIGALRM,timeout)
+    signal.alarm(150)
+    with locked():
+        initial=health()
+        assert not list(R.glob(name.lower()+'*')) and not list(D.glob(name+'*FAIL*'))
+        assert sha(S)==prior
+        phase='registration'
+        out.mkdir()
+        try:
+            pins,ids,extra=freeze()
+            for p in [protocol,Path(__file__).resolve(),E.parent/'retention_memory/resource_isolation.py',
+                      E.parent/'night_20261130_1201/stage1130_resources.py',ROOT/'run_stage.sh',
+                      *[E/f for _,f in routes]]:
+                assert pins.setdefault(rel(p),sha(p))==sha(p)
+            verify(pins)
+            retire(ids)
+            reg=dict(**BASE,task=name,protocol=rel(protocol),prior_status=prior,pins=pins,
+                     retired=sorted(ids),sec_per_stage=150,max_bytes=details['MiB']*2**20,
+                     locks=[rel(p) for p in LOCKS],admission=initial,details=details,source=extra,
+                     roles=routes,**who())
+            put(out/'REGISTRATION.json',reg)
+            rh=sha(out/'REGISTRATION.json')
+            print('REGISTERED',name,rh,len(pins),len(ids),flush=True)
+            completed={}
+            for phase,file in routes:
+                signal.alarm(0)
+                assert not (out/'STOP').exists() and sha(S)==prior
+                assert sha(out/'REGISTRATION.json')==rh
+                admit()
+                verify(pins)
+                verify(completed)
+                before=admit()
+                put(out/(phase+'_START.json'),dict(**before,registration=rh,code_sha256=sha(E/file)))
+                env=dict(os.environ,CUDA_VISIBLE_DEVICES=DEVICE if phase.startswith(('MAIN','CHECK')) else '',
+                         CUBLAS_WORKSPACE_CONFIG=':4096:8',CUDA_CACHE_DISABLE='1',TORCH_DEVICE_BACKEND_AUTOLOAD='0',STAGE_EVIDENCE_DIR=str(out),
+                         STAGE_REG_HASH=rh,STAGE_ROLE=phase)
+                t=time.monotonic()
+                subprocess.run([sys.executable,'-B',str(E/file)],env=env,check=True,timeout=150)
+                target=out/(phase+'.json')
+                raw=load(target)
+                retire([(raw['pid'],raw['ticks'])])
+                assert raw['role']==phase and raw['registration']==rh and raw['cpu']==[14]
+                assert all(raw[k]==v for k,v in BASE.items())
+                completed[rel(target)]=sha(target)
+                for k,h in raw.get('arrays',{}).items():
+                    assert k not in completed and (ROOT/k).parent==out and k.endswith('.npy') and sha(ROOT/k)==h
+                    completed[k]=h
+                print(phase,raw['status'],round(time.monotonic()-t,3),sha(target),flush=True)
+                assert bytes_used(out)<(details['MiB']-4)*2**20
+            admit()
+            signal.alarm(150)
+            phase='postcheck'
+            verify(pins)
+            verify(completed)
+            assert sha(S)==prior and sha(out/'REGISTRATION.json')==rh
+            put(out/'CLOSEOUT.json',dict(**BASE,**health(),completed=completed,registration=rh,
+                 attempts={k:1 for k,_ in routes},bytes_before_close=bytes_used(out)))
+        except BaseException:
+            put(out/('FAILURE_'+str(time.time_ns())+'.json'),dict(phase=phase,trace=traceback.format_exc(),**BASE,**who()))
+            raise
+        finally:
+            signal.alarm(0)
+
+
+def work(role):
+    out=start(role)
+    try:
+        src=load(out/'REGISTRATION.json')['source']
+        if role=='FIXTURE':
+            from t1290_motion import fixture
+            finish(out,role,'SIX_EDGE_TESTS',examples=fixture())
+        elif role in ('FORECAST','MAIN_FORECAST'):
+            assert not (out/'INDEPENDENT_START.json').exists()
+            if role=='MAIN_FORECAST':assert load(out/'FORECAST.json')['wall_ns']<load(out/'MAIN_FORECAST_START.json')['wall_ns']
+            from t1290_motion import forecast
+            finish(out,role,'MOVING_RAYS',**forecast(out,role,src))
+        elif role=='SEAL':
+            assert not (out/'INDEPENDENT_START.json').exists()
+            files={};values=[]
+            import numpy as np
+            for tag in ['FORECAST','MAIN_FORECAST']:
+                p=out/(tag+'.json');v=load(p)
+                assert not v['labels_read'] and len(v['data']['arms'])==610 and v['frames']==6774
+                files[rel(p)]=sha(p);values.append(v['data'])
+                files.update(v['inputs']);files.update(v['arrays'])
+            verify(files)
+            x,y=[np.load(out/(tag+'_RAYS.npy'),mmap_mode='r',allow_pickle=False) for tag in ['FORECAST','MAIN_FORECAST']]
+            assert x.shape==y.shape==(6774,199)
+            diff=np.abs(x-y).max(0).tolist();assert max(diff)<=1e-9 and np.array_equal(x[:,103:199],y[:,103:199])
+            finish(out,role,'RAYS_SEALED',files=files,stats=compare(*values),series_error=diff,labels_read=False)
+        elif role in ('INDEPENDENT','MAIN'):
+            if role=='MAIN':assert load(out/'INDEPENDENT.json')['wall_ns']<load(out/'MAIN_START.json')['wall_ns']
+            seal0=load(out/'SEAL.json');verify(seal0['files'])
+            assert not seal0['labels_read'] and seal0['wall_ns']<load(out/'INDEPENDENT_START.json')['wall_ns']
+            from t1290_score import score
+            detail=score(out,role)
+            finish(out,role,'SEGMENT_SCORE',**detail,seal=sha(out/'SEAL.json'))
+        else:
+            assert role=='RESULT'
+            a,b=[load(out/(t+'.json')) for t in ('INDEPENDENT','MAIN')]
+            assert a['seal']==b['seal']==sha(out/'SEAL.json')
+            stat=compare(a['data'],b['data']);ss=compare(a['summary'],b['summary'])
+            import numpy as np
+            x,y=[np.load(out/(tag+'_FACTORS.npy'),mmap_mode='r') for tag in ('INDEPENDENT','MAIN')]
+            assert x.shape==y.shape and x.shape[1]==15 and 0<len(x)<=222*12
+            assert np.array_equal(x[:,:4],y[:,:4])
+            dx=np.zeros(15)
+            for j in range(0,len(x),30000):
+                dx=np.maximum(dx,abs(x[j:j+30000]-y[j:j+30000]).max(0))
+            assert max(dx)<=1e-9,dx
+            s=b['summary']
+            assert not s['actor_authorized']
+            assert s['full']['rays']==4975*48 and [s['inherited']['counts'][k][1] for k in ('pairs','registered','squares')]==[170,404,58]
+            finish(out,role,'OFFLINE_SEGMENTS_ONLY',audit=sha(out/'INDEPENDENT.json'),primary=sha(out/'MAIN.json'),
+                   compare=stat,stepwise=dx.tolist(),summary_compare=ss,summary=s,seal=a['seal'])
+    except BaseException:
+        put(out/(role+'_EXCEPTION.json'),dict(trace=traceback.format_exc(),**who()));raise
+if __name__=='__main__':
+    role=os.environ.get('STAGE_ROLE')
+    if role:work(role)
+    else:launch('T1290','t1290_axial_segments',PROTO,PRIOR,freeze,
+        [[r,Path(__file__).name] for r in ('FIXTURE','FORECAST','MAIN_FORECAST','SEAL','INDEPENDENT','MAIN','RESULT')],
+        dict(MiB=160,neutral_steps_per_route=0,decoded_logs=0,live_queries=0,frozen_forwards_per_route=0,
+             synthetic=6,attribution_max_per_route=222*12,forecast_decisions=6774,score_decisions=4975,workers_max=14))

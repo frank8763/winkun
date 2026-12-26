@@ -1,0 +1,79 @@
+{
+  "state": "REGISTERED_T792_RESCUE_PATH",
+  "unit": "stage-memory-weighted-t792-rescue-path.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796588481.18177,
+  "scout_wait_stop_epoch": 1796588601.18177,
+  "stop_epoch": 1796588951.18177,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_commands": 0,
+  "max_model_calls": 0,
+  "max_sampling_calls": 0,
+  "max_optimizer_steps": 0,
+  "run_bytes_max": 2097152,
+  "max_file_bytes": 262144,
+  "transport_limit_s": 130,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "prefix": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/t792_single_hold_prefix/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/t792_single_hold_prefix/audit_result.json"
+  },
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "records": [
+    "stage/runs/t792_paired_noise_remaining_seeds_final/episode_03.npz",
+    "stage/runs/t792_seed3_single_hold_repaired/branch_0.npz"
+  ],
+  "task": "dev_task6_20",
+  "seed": [
+    66920261120,
+    3
+  ],
+  "clock": 23334,
+  "identity": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "8d4a8fa13c9dadba5ba219bdae5c04d9ef1892be74a47b5b033da4e5966133d5",
+    "initial120_sha256": "4652f863b2afc0d487d9e2a7dc5d9cab4a8576fc1e63778e28e25da1aaf2205d",
+    "goal_xy": [
+      1.5750185651952417,
+      -3.676543648434686
+    ]
+  },
+  "inputs_sha256": {
+    "stage/docs/day_20261206/memory_weighted_fork/t792_archive_qualification/NEXT_SOURCE_PIN.json": "67f8adfceb185540c1707b7ee5dd0787935f6ff6f52c0419e43be8c974754c3b",
+    "stage/docs/day_20261206/memory_weighted_fork/t792_rescue_path/PROTOCOL.md": "24aa8508a7ac412bdeb7ec0893f0f175b1637f5949c7df63a93edf60e8f8c3ac",
+    "stage/docs/day_20261206/memory_weighted_fork/t792_single_hold_prefix/AUTHORIZATION.json": "2451db342404259a4b672b63feaf2060c1007cc20dfa59c8efbb4f12eb766af7",
+    "stage/docs/day_20261206/memory_weighted_fork/t792_single_hold_prefix/BACKUP_READBACK_RECEIPT.json": "5436cbf0752da79d099854911a586a4acfbae5bc00167ee4c9cb966716d569a6",
+    "stage/docs/day_20261206/memory_weighted_fork/t792_single_hold_prefix/EXECUTION.json": "8843813407e4715399439b7db4003596d01bdadd36e0d8dac92afe398a5692e8",
+    "stage/docs/day_20261206/memory_weighted_fork/t792_single_hold_prefix/RESTORE_INDEX.json": "777bcad6f7d120505c64e40da95ff0f7cdd62c91fc9e550b5d52be404a53d0b0",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/AUTHORIZATION.json": "43bb2e95c8b8055307aa7063cfdc07a29ff3ed9382ae9725d83f42bf0fb96234",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/BACKUP_READBACK_RECEIPT.json": "75e5256049a10a9f32a8097fe8b0ecc66852fa2e3faa2c2daf8b45f6f2a1ebd4",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/EXECUTION.json": "1982844f49329f4ce18fdec53133fd4a0db44e29668f900acf51b001aafa1f05",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/RESTORE_INDEX.json": "581b306dbda2df384b1a49a52e20f03940b56d19d0e97ba797ac02186d5025f1",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t817_direction_control/memory_weighted_center_gap_carry_path_alignment.py": "82664f81e86f053470d2f7a0c9f6a2eb110e30c564229afc1b2e392f2259e314",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/memory_weighted_t792_rescue_path.py": "f5f1719d23005f5e4dfb2058fb01d63de275dc93909a1423e6df9424d1420ecb",
+    "stage/experiments/t817_direction_control/memory_weighted_t792_single_hold_prefix.py": "c5a1b6810fc93f400bd87103b207e315fbbce4606a8fd7f24016d8899b05872f",
+    "stage/experiments/t817_direction_control/memory_weighted_west_flank_path_separation.py": "7c1f30a81afaf25c0073fddb042671e4090c151858a68f6ea61b0ad3ea7fc5aa",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/runs/t792_paired_noise_remaining_seeds_final/episode_03.npz": "15498ca4241f32cb1c96d10b8f6d83f59e3db7e9bf738c6531bb0b1ab41e5104",
+    "stage/runs/t792_seed3_single_hold_repaired/branch_0.npz": "3f6834946be8dcd426475822ced046b863147929940aee495a974387b4feb75d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/t792_single_hold_prefix/audit_result.json": "8f4c2d14403318c2c445dae0aec472cf649ff7d2c5337a5eb29c9f68fac03bfa",
+    "stage/runs/t817_direction_control/memory_weighted_fork/t792_single_hold_prefix/main_result.json": "d56d50ced0b580dc44deb0ab2d269eede4977c5367468043a4687c078c2037e5",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9"
+  }
+}

@@ -1,0 +1,27 @@
+# Separating the effects of drive and steering in a recurrent navigation policy
+
+*Methods and results supplement. Training scenarios only. The earlier [joint perturbations](STAGE_MEMORY_RESULTS_EN_20261215.md) changed both commands together. This study varied one command at a time.*
+
+## Design and measurement
+
+We sampled 96 new starts, with 24 in each combination of conflict location (front or rear) and intervention time (early or late). The early intervention occurred at 1 s. The late intervention required the rear pedestrian to leave the lidar field of view following detection. Simulator identities served only to verify eligibility. We perturbed either the drive command by ±0.40 or the steering command by ±0.31 before the hyperbolic tangent transformation for one 0.2 s interval. The unperturbed command matched the reference bit for bit. The same frozen recurrent policy controlled subsequent decisions. This design estimates the effect of a brief command change under policy feedback. It does not identify interactions between commands.
+
+We measured minimum body clearance g from the intervention frame to termination in metres, assigning zero on contact. Risk was defined as clip(1 − g/0.10, 0, 1). Safe arrival required reaching the goal and maintaining at least 0.05 m clearance throughout the episode, sampled every 2 ms. The reference reached the goal in 77 of 96 starts, including 44 safe arrivals. Four collisions occurred with the front pedestrian and 15 with the rear pedestrian. One late event did not occur. That start ended safely and remained in the original denominator. The remaining 95 starts contributed 380 perturbed trajectories. We observed no technical losses or timeouts.
+
+## Single-command effects
+
+Among drive pairs with a qualifying prefix and an absolute risk difference of at least 0.01, the larger command increased risk in all 28 front-conflict pairs and decreased risk in all 29 rear-conflict pairs. We assigned +1 to risk reductions, −1 to increases, and zero to other starts, including the unavailable event. The rear-minus-front difference in mean scores was 1.1875 on a scale from −2 to 2 (95% stratified bootstrap interval 1.0000–1.3750, 10,000 resamples of complete starts). Only six drive pairs differed in safe arrival. Each drive condition yielded 44 safe arrivals among 95 matched starts, compared with 43 for the matched reference.
+
+Both steering conditions yielded 40 safe arrivals in the same 95 starts. The two steering branches agreed on the binary safety outcome in every pair. Relative to the reference, both branches restored safe arrival in the same eight rear-conflict starts and lost it in the same eleven front-conflict starts. Comparing only the two perturbed branches therefore misses safety changes shared by both. No perturbed trajectory came within 0.10 m of both pedestrians, even at different times. These observations provide limited evidence about simultaneous hazards.
+
+## Held-out prediction
+
+We held out complete starts in six folds, keeping both coordinates and all actions together. Five auxiliary models per fold used copies of a common encoder and recurrent policy memory. Each received 64 full-batch Adam updates. Each model estimated action-conditioned endpoint values. The prespecified candidate learned minimum clearance from ordered observations. We converted predicted clearances to risk using the fixed mapping above. We evaluated the risk difference between paired actions on all 190 observed pairs. Directional accuracy used 86 pairs from 68 starts with absolute measured differences of at least 0.01.
+
+The candidate obtained a root mean squared error of 0.09343 and 40 correct directions. The corresponding errors were 0.04820 for zero difference, 0.05402 for absolute risk supervision, and 0.03630 for direct risk-difference supervision. The candidate's excess mean squared error over direct difference supervision had a 95% interval of 0.00651 to 0.00830, conditional on the fitted predictions. The candidate failed the prespecified criteria. An independent CPU reconstruction reproduced all 1,330 held-out contrasts and 220,830 final parameter values within a maximum absolute discrepancy of 3.07 × 10⁻¹⁴. No policy weights changed.
+
+## Interpretation
+
+In an exploratory check, the clearance model predicted 49.97–62.82 mm across actions whose measured clearances ranged from 0 to 214.48 mm. It predicted two clearances below 50 mm, one of which was truly below that threshold. There were 212 such observations. Direct difference supervision correctly ranked 56 of 57 informative drive pairs and 21 of 29 steering pairs. Conflict location alone described all informative drive directions. The model did not receive this label, but it could have inferred location from the observations. Current-only and shuffled-history controls used clearance supervision. Their results cannot establish the contribution of ordered history under the direct difference loss. Testing this claim requires timing variations within the same initial geometry and held-out geometry families. The predictions provide no estimate of the change in closed-loop safe arrival after policy learning.
+
+[Intervention protocol](T988_AXES_PROTOCOL.md) · [Intervention results](T988_AXES_RESULTS.md) · [Prediction protocol](T989_CLEARANCE_PROTOCOL.md) · [All comparators](T989_CLEARANCE_RESULTS.md) · [Prediction figure](T989_CLEARANCE.png) · [Descriptive checks](NEXT_AFTER_T988.md)

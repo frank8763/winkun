@@ -1,0 +1,91 @@
+{
+  "state": "REGISTERED_SOUTH_WALL_PATH_SEPARATION",
+  "unit": "stage-memory-weighted-south-wall-path-separation.service",
+  "cpu": [
+    14
+  ],
+  "start_epoch": 1796575981.488607,
+  "scout_wait_stop_epoch": 1796576101.488607,
+  "stop_epoch": 1796576451.488607,
+  "main_limit_s": 80,
+  "audit_limit_s": 80,
+  "transport_limit_s": 130,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_optimizer_steps": 0,
+  "max_model_calls": 0,
+  "max_file_bytes": 131072,
+  "run_bytes_max": 1048576,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "records": [
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_south_approach_0.npz",
+      "sha256": "d017f0ecfc79abb4b6742b35aab3f8c44b4b036d04226ac621dd6bc8f132b59d",
+      "weight": 0,
+      "policy": "T501",
+      "steps": 17962,
+      "decisions": 180
+    },
+    {
+      "path": "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_south_approach_1.npz",
+      "sha256": "742949ca215f8a76aabd288bd73e94a71e07bdd1e5b197ca5647e770de3d91a9",
+      "weight": 1,
+      "policy": "T786",
+      "steps": 17915,
+      "decisions": 180
+    }
+  ],
+  "identity": {
+    "scene_sha256": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+    "integration_sha256": "132ca9a1366b11c9799e98de364928459dd70265c161676a93720c18ab86a685",
+    "initial120_sha256": "80eac463efc8b1ecbb278272d9d02e481305088060eb40386d008eb845a76ad7",
+    "goal_xy": [
+      4.83,
+      -5.6
+    ],
+    "actual_execution_pose": [
+      -0.76,
+      -5.85,
+      0.04469293791384321
+    ],
+    "native_steps": 0,
+    "root": "train_endpoint_south_approach"
+  },
+  "policies": [
+    "4a6907852b1d6e32f199a3289e42af404062b38f36523beb936aa8b3a9eef6b6",
+    "31e2b8176e0a2f98aa1c67a4666b3937902a265a24ed1c7b09173d090c9eef05"
+  ],
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_south_wall_path_separation.py": "92cd081812f18545df519fba6cbaa563623b304c2fcd20de764d9c27d1781b09",
+    "stage/docs/day_20261206/memory_weighted_fork/south_wall_path_separation/PROTOCOL.md": "24c5ea4acb652ceeab2f9d8e97a4858acdf1e8caefeb7019ff6f44f59b726d79",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/RESET_CHECKS.json": "1780dbee5e7eb295fd5cf323be68b25c8a8cfa605a4a4bbccd66e1ce0170f82c",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_west_flank_path_separation.py": "7c1f30a81afaf25c0073fddb042671e4090c151858a68f6ea61b0ad3ea7fc5aa",
+    "stage/experiments/t817_direction_control/memory_weighted_center_gap_identity.py": "56c7e7510d0076d835c3792177abc2cbca996b9b932b7c5f425a4673f022dd32",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/AUTHORIZATION.json": "d4492f153a4a8f8f80c0cf5ed1a06adb02a80da4cab323d142a21b9565347c38",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/ROOTS.json": "54bbf57feab657c570cb530bd8f6d65eaf7046a81c54d21606be0cd49a298254",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/EXECUTION.json": "bda524676931d35377a4bdf76545127e89127be51711e4a904e26b7ee9f6f3ed",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/BACKUP_READBACK_RECEIPT.json": "2abd4ec8a684ffa378428fac0e6439962106225abbcd57e4c1612049d5dc1370",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/RESTORE_INDEX.json": "bb5ae54cda76e2a4296c0240c59a2eab6dc26b9baff16a1aaf88b63089bde487",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/EXECUTION.json": "1982844f49329f4ce18fdec53133fd4a0db44e29668f900acf51b001aafa1f05",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/BACKUP_READBACK_RECEIPT.json": "75e5256049a10a9f32a8097fe8b0ecc66852fa2e3faa2c2daf8b45f6f2a1ebd4",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/RESTORE_INDEX.json": "581b306dbda2df384b1a49a52e20f03940b56d19d0e97ba797ac02186d5025f1",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/main_result.json": "efefd83eeab7925e7845bbdd96545aaee707c25ee6f4c8d8cad44ddb7a185945",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/audit_result.json": "d0a368d01b419b6dce31c31f9cbb93fe6f6e509bee12ac042cb485289076f133",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_south_approach_0.npz": "d017f0ecfc79abb4b6742b35aab3f8c44b4b036d04226ac621dd6bc8f132b59d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_south_approach_1.npz": "742949ca215f8a76aabd288bd73e94a71e07bdd1e5b197ca5647e770de3d91a9"
+  }
+}

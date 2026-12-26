@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "stage/experiments/t817_direction_control/t995_trial.py": "eb6b449b9b10c2e52847cc288fc4a144809b8c232d916cbde6f6ba655abe146c",
+    "stage/experiments/t817_direction_control/t995_chain.sh": "2a056a85e7c4ecd1c5c54a2605d6864f6cfd4ac8ca04cda12c2da4deb6e33bb4",
+    "stage/docs/day_20261206/global_static_fixed_panel/T995_CHANGE_PROTOCOL.md": "f2ad4d6317b744b4a6aafdd39e4fe9e0fafdb9f1553f12cf6a3d8adee8a2c834",
+    "stage/docs/day_20261206/global_static_fixed_panel/T994_EFFECT_SOURCES.md": "46b54e5b68406cbd15f658c3ce6e60c88ee5920f2edce4f3be3a189a29c66c65",
+    "stage/experiments/t817_direction_control/t995_memory.py": "52374497d3e3eb248955c3c7d6c753e8f963fa3ce6a6c7ed70217f9d3b790317",
+    "stage/experiments/t817_direction_control/t986_memory.py": "99886a58206640460e0c4b2a8e40d444598fcb1e07ccd22f597d241759430312",
+    "stage/experiments/t817_direction_control/t994_readback.py": "89801c5e503c90ebbc26c91b1c594e28bcfbb1a11c5c4610ea6dc27844334e0c",
+    "stage/experiments/t817_direction_control/t995_safety.py": "76fe2d72eb455a5214b13e746ffe08d60dd71bbd112ff88e5e6e054b79f92f39",
+    "stage/experiments/t817_direction_control/t995_actor_bridge.py": "1345376584764af25911e48962ec6e5ed0dc10025942b658bf06e61cd056176e",
+    "stage/experiments/t817_direction_control/t995_synthetic.py": "9b34a55f603cfd8c41116b08b8f372eb1e29bb6a1f3cdf151ea98358518f34f0",
+    "stage/experiments/t817_direction_control/t987_joint_interface.py": "b6ba29e10a914453716981c819cc957ac2024718963b49f18af422a9cfeec1a8",
+    "stage/experiments/t817_direction_control/t965_policy.py": "7d5fe28fb602326eb41a2e699f1d89c7cb930574fadb9bb462f3b17c77605b55"
+  },
+  "predict": {
+    "synthetic_only": true,
+    "actor_updates": 0,
+    "physical": 0,
+    "auxiliary_steps": 12,
+    "discarded_steps": 12,
+    "max_abs": 1.3586354263850353e-14,
+    "family_crossfit": true,
+    "paired_bootstrap": true,
+    "history_controls": true,
+    "exact_thresholds": true,
+    "strict_tie_rejection": true,
+    "paired_direction": true,
+    "explicit_half_change_gradient": true,
+    "single_factor_edges": true,
+    "same_direction_guard": true
+  },
+  "bridge": {
+    "synthetic_only": true,
+    "physical_steps": 0,
+    "optimizer_steps": 0,
+    "actor_updates": 0,
+    "auxiliary_updates": 0,
+    "layouts": 2,
+    "starts": 8,
+    "edges": 8,
+    "loss": 0.07790398161358965,
+    "scalar_abs": 2.7755575615628914e-17,
+    "gradient_max_abs": 3.469446951953614e-18,
+    "gradient_norms": {
+      "encoder": 0.002006356265361076,
+      "memory": 0.0013340843554149543,
+      "commands": 0.0,
+      "auxiliary_head": 0.0017091101566698783
+    },
+    "detached_inputs_actions_labels": true,
+    "command_gradient_unchanged": true,
+    "standalone_head": true,
+    "equal_residual_gradient": true,
+    "deployment_unchanged": true,
+    "rejected": [
+      "incomplete",
+      "mixed",
+      "duplicate",
+      "order",
+      "reset",
+      "steering",
+      "reversed_drive",
+      "attached_head"
+    ]
+  }
+}

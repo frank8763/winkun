@@ -1,0 +1,93 @@
+{
+  "state": "REGISTERED_STAGE_EAST_NORTH_SIGNED_ENDPOINT_READBACK",
+  "unit": "stage-memory-weighted-east-north-signed-endpoint-readback.service",
+  "pairs": [
+    {
+      "block": "east_outer_northbound_opposed_box_then_post_endpoints",
+      "kind": "east",
+      "root_file": "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post/ROOT.json",
+      "root": "train_east_outer_northbound_opposed_box_then_post",
+      "obstacles": [
+        "real_rect_obs_4",
+        "real_circle_obs_4"
+      ]
+    },
+    {
+      "block": "endpoint_qualification",
+      "kind": "north",
+      "root_file": "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/ROOTS.json",
+      "root": "train_endpoint_north_turn",
+      "obstacles": [
+        "real_rect_obs_0"
+      ]
+    }
+  ],
+  "geometry": {
+    "main": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json",
+    "audit": "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json"
+  },
+  "start_epoch": 1796761603.2329783,
+  "stop_epoch": 1796761843.2329783,
+  "scout_wait_stop_epoch": 1796761723.2329783,
+  "role_cpus": {
+    "main": 14,
+    "audit": 15
+  },
+  "role_limit_s": 85,
+  "transport_admission_limit_s": 40,
+  "transport_limit_s": 150,
+  "run_bytes_max": 2097152,
+  "max_file_bytes": 196608,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_initializations_per_role": 0,
+  "max_model_calls": 0,
+  "max_sampling_calls": 0,
+  "max_optimizer_steps": 0,
+  "max_acceptance": 0,
+  "inputs_sha256": {
+    "stage/docs/day_20261206/memory_weighted_fork/east_north_signed_endpoint_readback/PROTOCOL.md": "b41846f62f0b686d661b60f3cf235b83f958a5f5f93977ec79b8b0838d2b4880",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post/BACKUP_READBACK_RECEIPT.json": "8631b4a3564e17256442c1f806cdf6865eaedb0fe13a02b80f93106e9244cf37",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post/RESTORE_INDEX.json": "11cdcd6555ee262000e964bc55e78ff8a314f137eaa7ac5a2a7f2dfca1cd2373",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post/ROOT.json": "102d20b5f7266633d39f74eb4f285c701739029ef536c92f212bfa2f80d8273d",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/BACKUP_READBACK_RECEIPT.json": "d318513eedc43ad9aa27985400597d22e00082c41fd7eb9dfd423d780cd1e907",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/EXECUTION.json": "253dad33022bc516947aff6f6ecf0a5ff17641d48a0fb1cb152572098a8e3f88",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/LAUNCH.json": "52d8349b2b634c3d74956ed836c705e74aa1f1cd8644b091abc11fded21009ca",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/RESTORE_INDEX.json": "254a7df979fec4b0486261e4112c70f942b9d2cd6690d530bee30c27a9cde44e",
+    "stage/docs/day_20261206/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/TRANSPORT_LAUNCH.json": "0eab32e50d5b5b85e731f59183747fe8708eaa03b1e3fec7d9e6907a26909c87",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/BACKUP_READBACK_RECEIPT.json": "2abd4ec8a684ffa378428fac0e6439962106225abbcd57e4c1612049d5dc1370",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/EXECUTION.json": "bda524676931d35377a4bdf76545127e89127be51711e4a904e26b7ee9f6f3ed",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/RESTORE_INDEX.json": "bb5ae54cda76e2a4296c0240c59a2eab6dc26b9baff16a1aaf88b63089bde487",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/ROOTS.json": "54bbf57feab657c570cb530bd8f6d65eaf7046a81c54d21606be0cd49a298254",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/BACKUP_READBACK_RECEIPT.json": "75e5256049a10a9f32a8097fe8b0ecc66852fa2e3faa2c2daf8b45f6f2a1ebd4",
+    "stage/docs/day_20261206/memory_weighted_fork/training_geometry_inventory/RESTORE_INDEX.json": "581b306dbda2df384b1a49a52e20f03940b56d19d0e97ba797ac02186d5025f1",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t817_direction_control/memory_weighted_block_readback.py": "9bccc4135b028cc0144136c8270e4420eebabca62711a01f8876489f3c30c9b9",
+    "stage/experiments/t817_direction_control/memory_weighted_early_endpoint_commands.py": "1b20377b5ccfef5e739e4c864c362216c84d67d16d13ca318a858334fd76500c",
+    "stage/experiments/t817_direction_control/memory_weighted_east_north_signed_endpoint_readback.py": "f376684dcbb1fa400ca52654c06c4f5ad6c8151df7d4654cfd71f2034b245fe6",
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/experiments/t817_direction_control/memory_weighted_hold_guard.py": "52db8ae6f019f8aa14137e92339f8cbe1ade9ef47b0f3e03a3cd25f220627708",
+    "stage/experiments/t817_direction_control/memory_weighted_north_suffix_ray_transition.py": "4f141624615a7a40a5c9bbfad0fd478382584ba3244c6ccc65053fb484c28fab",
+    "stage/experiments/t817_direction_control/memory_weighted_northeast_cluster_zero_step.py": "cc1c3a3cd620681052e492bcbbb7425c3adecdce4c872d8e70f803cbf6371148",
+    "stage/experiments/t817_direction_control/memory_weighted_parallel_stage_pause.py": "f29b91cdff94efa984b221cefd53ef07d9306e9e33403430ff6ca29909d9aed6",
+    "stage/experiments/t817_direction_control/memory_weighted_southwest_apron_driver.py": "3b4f7f2fbe64706c31772699710faac28aac3b9235b6ba5b1d51bef837f43334",
+    "stage/experiments/t817_direction_control/memory_weighted_vehicle_envelope.py": "e7260a6267b102fe9a190745cdadca04cb2b2418a3004d5ae1be395980949c8f",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/audit/ATTEMPT.json": "a8851f36690ee14186a7391054ec53e4c89a2ee311b3494478d325fda654890e",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/audit/complete_episode.npz": "40f173e5ab00e60137c689b697d6d570a659191805a7a39ec7af5d282f08ca52",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/audit/physics.f64": "77c79fe4647ca325492b995c88369729bb2727dcca6aae4ea3fd4548f4f13ce0",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/audit_result.json": "6c0621b6494eed665bd78b50538755e028dee1251cf99e980538650d7ce208b5",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/main/ATTEMPT.json": "d433ce410cdb09a8e5bcc3bcfdaa3aa9cfdb9a7a92eafb88f31135c0dd330f2f",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/main/complete_episode.npz": "9e225b2d0a798e7be014b5bd95daacacc1aaa49a2432282bac39295e77d77355",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/main/physics.f64": "28d6cc99c776054aa76eeed6a3083e808498baedecc452399326482ee061986e",
+    "stage/runs/t817_direction_control/memory_weighted_fork/east_outer_northbound_opposed_box_then_post_endpoints/main_result.json": "6c0621b6494eed665bd78b50538755e028dee1251cf99e980538650d7ce208b5",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/RESET_CHECKS.json": "1780dbee5e7eb295fd5cf323be68b25c8a8cfa605a4a4bbccd66e1ce0170f82c",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/audit_result.json": "d0a368d01b419b6dce31c31f9cbb93fe6f6e509bee12ac042cb485289076f133",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/main_result.json": "efefd83eeab7925e7845bbdd96545aaee707c25ee6f4c8d8cad44ddb7a185945",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_north_turn_0.npz": "07a092980cac160341be5dda6003056d874ad4a72423d3ea30558d65601a4de9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_north_turn_1.npz": "ffb79b12492421281106996ab32fad2994a9148d990fb6da9e972ce0b190cef1",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/audit_result.json": "256b3731b05318b2ac01d40e0b0313e26f8e087bb86048607cfa1bd8f0147f0d",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9"
+  }
+}

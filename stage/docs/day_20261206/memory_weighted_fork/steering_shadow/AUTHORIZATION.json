@@ -1,0 +1,98 @@
+{
+  "state": "REGISTERED_TRAINING_ONLY_STEERING_SHADOW_FINITE_UPDATE",
+  "unit": "stage-memory-weighted-steering-shadow.service",
+  "cpu": [
+    14
+  ],
+  "source_policy": "31e2b8176e0a2f98aa1c67a4666b3937902a265a24ed1c7b09173d090c9eef05",
+  "backbone": "c11be2d3135667c4b1c1add05115aad8b91adcf3bd00c817c67b73ac8bdc8d9f",
+  "training": {
+    "path": "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz",
+    "sha256": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9",
+    "task": "t502_field_sector7_offset2",
+    "stream": 202612068512,
+    "terminal_start": 347,
+    "terminal_stop_exclusive": 381,
+    "layout": "narrow",
+    "prefix_weight": 0.5,
+    "terminal_weight": 0.5,
+    "target_distance_m": 1.3
+  },
+  "guard": {
+    "root": "train_endpoint_west_flank",
+    "path": "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_west_flank_1.npz",
+    "sha256": "1e6a414c23edfbbc50c23c661fcd9f646aa6fbc772825b420e723c03c1620dd9"
+  },
+  "prospective_qualification": {
+    "training_source_cap": 64112,
+    "independent_root": {
+      "id": "train_reverse_east",
+      "family": "northeast_around_lateral_wall",
+      "start": [
+        4.78,
+        4.96
+      ],
+      "goal": [
+        5.91,
+        -1.53
+      ],
+      "seed": 202612067024,
+      "fork_decision": 0,
+      "cap": 40000
+    },
+    "scheduled": false
+  },
+  "optimizer": {
+    "steps": 4,
+    "learning_rate": 3e-05,
+    "gradient_clip": 1,
+    "trainable_params": 33
+  },
+  "start_epoch": 1796563283.3710587,
+  "scout_wait_stop_epoch": 1796563408.3710587,
+  "stop_epoch": 1796563793.3710587,
+  "main_limit_s": 115,
+  "audit_limit_s": 115,
+  "transport_limit_s": 150,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_optimizer_steps": 4,
+  "max_file_bytes": 524288,
+  "run_bytes_max": 3145728,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/runs/t501_joint_command_repair/joint/proposal.pt.gz": "6c8cf7128cd096801aed3a20c672791bcfa64ca0c50cc7bf1c4e3e77bea18187",
+    "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+    "stage/runs/t665_remaining_verification/protocol.json": "b72b8d48cfdef7806b2cdeec92789b60f324d387ccb3e6edbbd95fc4b5907c6f",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t786_ppo_retention_baseline/t786_learner.py": "9d879c1e331ab8bf673567f2e6ba2f939cfe6426feb6e76ef92223a1508f86da",
+    "stage/experiments/t786_ppo_retention_baseline/t786_native.py": "4696f1165136b516129dd73578d1bba5450d8af0010261b106a88e1b5b10c055",
+    "stage/experiments/retention_memory/frozen_native_setup.py": "fbbe06f4dc4927bc5ad4013d03137af8c33edf58911f80cfd38758141d015a20",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t650_reset_contract_repair/consistent_reset.py": "9e30e687177b133bff5f456fb64bad5d91e26ef849b2bdb77462709404a8bae4",
+    "stage/experiments/t501_joint_command_repair/t501_learning.py": "5dbfc39021540466c2f352097c365bff85586924a5c5891f67992c1ebb289c23",
+    "stage/experiments/t817_direction_control/g_seed0_pressure.py": "d50c86d49898049d75dfc41b9acaca56b5e47a75730a9953f8410cf380fd1f8f",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/experiments/t817_direction_control/memory_weighted_steering_shadow.py": "c6e98c89d3297f9580b0f0b42772b162cde0cd5cec91dcc8d25d37c9951eb2f5",
+    "stage/docs/day_20261206/memory_weighted_fork/steering_shadow/PROTOCOL.md": "dad71801f7f83fb53f36680c40b4f0a20532b1125f9fd62cff80a627821226c2",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/main_result.json": "7b5d2a7c86e63bd6c00e034ae1d0b90f44ef1611ea009a1d027a87dc4312fc79",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/PROTOCOL.md": "ece96ca384c5ad7a648e13fb9875e31e610fd49a674e81fd8102c1b7406eda40",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/EXECUTION.json": "dff96980bbe0ede249f95734a4e1cb663e9de9961db266fe540dc785fdea7bd5",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/REMOTE_HEAD.json": "4579fd511360245d0519d0c14d7344e64782faab5e37eb10d3fc99034c3ee099",
+    "stage/docs/day_20261206/memory_weighted_fork/command_support_admission_recovery/EXECUTION.json": "393e47916664ee555698016dd426b881f948b2339a476b01746865b451c89a09",
+    "stage/docs/day_20261206/memory_weighted_fork/command_support_admission_recovery/BACKUP_READBACK_RECEIPT.json": "f27b09fb73f27f341346db08dfda59d69ec1307b93b0521ea1ddb5bcc5e2da39",
+    "stage/runs/t817_direction_control/memory_weighted_fork/command_support_admission_recovery/main_result.json": "3a935bd40030135cf0910779ec17fb132c463c2d672b0925142229c320f3548d",
+    "stage/docs/day_20261206/memory_weighted_fork/reverse_qualification/ROOTS.json": "cd55f49da13298e4426d37db5ac5a3476c6bdf4144fff9c17ae818bd4e5a4f85",
+    "stage/runs/t817_direction_control/memory_weighted_fork/reverse_qualification/main_result.json": "90e6b75fe6c9d7f1a4c30691aadb02e19d4ff94f89f9807388067a9d5a511afd",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/train_endpoint_west_flank_1.npz": "1e6a414c23edfbbc50c23c661fcd9f646aa6fbc772825b420e723c03c1620dd9",
+    "stage/runs/t817_direction_control/memory_weighted_fork/endpoint_qualification/main_result.json": "efefd83eeab7925e7845bbdd96545aaee707c25ee6f4c8d8cad44ddb7a185945",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/EXECUTION.json": "bda524676931d35377a4bdf76545127e89127be51711e4a904e26b7ee9f6f3ed",
+    "stage/docs/day_20261206/memory_weighted_fork/endpoint_qualification/BACKUP_READBACK_RECEIPT.json": "2abd4ec8a684ffa378428fac0e6439962106225abbcd57e4c1612049d5dc1370",
+    "stage/experiments/t665_remaining_verification/t665_learning.py": "2b55b6b56f971949ff97c879f5bcfece2774ecd553a65c724357a03a8c5bc1a3"
+  }
+}

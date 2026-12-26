@@ -1,0 +1,76 @@
+{
+  "state": "REGISTERED_FROZEN_BRANCH_COMMAND_SUPPORT_SIDE_ANALYSIS",
+  "unit": "stage-memory-weighted-command-support.service",
+  "cpu": [
+    14
+  ],
+  "source_task": "t502_field_sector7_offset2",
+  "source_stream": 202612068512,
+  "policies": [
+    "4a6907852b1d6e32f199a3289e42af404062b38f36523beb936aa8b3a9eef6b6",
+    "31e2b8176e0a2f98aa1c67a4666b3937902a265a24ed1c7b09173d090c9eef05"
+  ],
+  "max_rows": 762,
+  "sources": [
+    {
+      "layout": "narrow",
+      "experiment": "t852_independent_seed_pressure",
+      "path": "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz",
+      "report_group": "training",
+      "sha256": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9"
+    },
+    {
+      "layout": "wide",
+      "experiment": "t866_wide_matched_sampling_support",
+      "path": "stage/runs/t817_direction_control/t866_wide_matched_sampling_support/episode_01.npz",
+      "report_group": "rows",
+      "sha256": "1e56dcc9746174c38eecdb171eb5d38286df01c978bf1e70541125c80fa4a912"
+    }
+  ],
+  "tolerance": 1e-06,
+  "start_epoch": 1796562677.3768542,
+  "scout_wait_stop_epoch": 1796562797.3768542,
+  "stop_epoch": 1796563147.3768542,
+  "main_limit_s": 95,
+  "audit_limit_s": 95,
+  "transport_limit_s": 150,
+  "max_native": 0,
+  "max_physics": 0,
+  "max_optimizer_steps": 0,
+  "max_file_bytes": 393216,
+  "run_bytes_max": 3145728,
+  "result_files": {
+    "main": "main_result.json",
+    "audit": "audit_result.json"
+  },
+  "inputs_sha256": {
+    "stage/experiments/t817_direction_control/memory_weighted_fork.py": "f860bd0bd405b3565549b024752d296f23da38dec22ac3eaaf8aa8215f7109c3",
+    "stage/runs/t501_joint_command_repair/joint/proposal.pt.gz": "6c8cf7128cd096801aed3a20c672791bcfa64ca0c50cc7bf1c4e3e77bea18187",
+    "stage/runs/t786_ppo_retention_baseline/after_batch_4.pt": "2ce98eb607d9806ba9aa497e1d98b3b69ed869ccd7196051aad2d34d656fb45c",
+    "stage/runs/t665_remaining_verification/protocol.json": "b72b8d48cfdef7806b2cdeec92789b60f324d387ccb3e6edbbd95fc4b5907c6f",
+    "stage/experiments/t817_direction_control/supervise_model_validation.py": "b493d3e603598bf49890721c318e50590e0661a5e82080bc540b1db849a96155",
+    "stage/experiments/t786_ppo_retention_baseline/t786_learner.py": "9d879c1e331ab8bf673567f2e6ba2f939cfe6426feb6e76ef92223a1508f86da",
+    "stage/experiments/t786_ppo_retention_baseline/t786_native.py": "4696f1165136b516129dd73578d1bba5450d8af0010261b106a88e1b5b10c055",
+    "stage/experiments/retention_memory/frozen_native_setup.py": "fbbe06f4dc4927bc5ad4013d03137af8c33edf58911f80cfd38758141d015a20",
+    "stage/experiments/retention_memory/resource_isolation.py": "a4a36125067b1a8580e5db7e91d2adef1b972f09e80bbdb8c34e04127d13130a",
+    "stage/experiments/t650_reset_contract_repair/consistent_reset.py": "9e30e687177b133bff5f456fb64bad5d91e26ef849b2bdb77462709404a8bae4",
+    "stage/experiments/t501_joint_command_repair/t501_learning.py": "5dbfc39021540466c2f352097c365bff85586924a5c5891f67992c1ebb289c23",
+    "stage/experiments/t817_direction_control/memory_weighted_command_support.py": "3c882bd8e31b154602e00d8b028baf9bccc58286cf8793735a30940dd937ed0d",
+    "stage/experiments/t817_direction_control/g_seed0_pressure.py": "d50c86d49898049d75dfc41b9acaca56b5e47a75730a9953f8410cf380fd1f8f",
+    "stage/experiments/t817_direction_control/three_arm_backup.py": "e013523d8f95607acd30cb6999ae0cf2b737885a81ad24435739b898c3fdce91",
+    "stage/docs/day_20261206/memory_weighted_fork/command_support/PROTOCOL.md": "173999e7a331323a958586f64ea4ec9acdfbb09a5097cfc29b08ff6d0c91df87",
+    "stage/docs/day_20261206/memory_weighted_fork/off_axis_short_goal_screen/EXECUTION.json": "221120be67f595d46e7805560a183699cb8edccf5fbafe5d8e6709c0d9cf8870",
+    "stage/docs/day_20261206/memory_weighted_fork/off_axis_short_goal_screen/BACKUP_READBACK_RECEIPT.json": "45413cc4b5741936da801964e835c35cb8701ad2a282259497b32f8cc0f470a3",
+    "stage/runs/t817_direction_control/memory_weighted_fork/off_axis_short_goal_screen/main_result.json": "a6dd4413979fae616d7c82399715073bcd09143582d41e44d96057e2610de9e2",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/EXECUTION.json": "dff96980bbe0ede249f95734a4e1cb663e9de9961db266fe540dc785fdea7bd5",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/REMOTE_HEAD.json": "4579fd511360245d0519d0c14d7344e64782faab5e37eb10d3fc99034c3ee099",
+    "stage/docs/day_20261206/t852_independent_seed_pressure/PROTOCOL.md": "ece96ca384c5ad7a648e13fb9875e31e610fd49a674e81fd8102c1b7406eda40",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/episode_02.npz": "66e42b4acb51d5410dc070a76dca96fead80bc3286034640d75bbf95c80631c9",
+    "stage/runs/t817_direction_control/t852_independent_seed_pressure/main_result.json": "7b5d2a7c86e63bd6c00e034ae1d0b90f44ef1611ea009a1d027a87dc4312fc79",
+    "stage/docs/day_20261206/t866_wide_matched_sampling_support/EXECUTION.json": "a9409988dc335b33aae6636651c14f6bbe6e5ab2b0075f76b3fc40a95dad9cd1",
+    "stage/docs/day_20261206/t866_wide_matched_sampling_support/REMOTE_HEAD.json": "94da8c75d1622fe4514dbc2ff1382115f4536956113259fc319d6b836b3fab9e",
+    "stage/docs/day_20261206/t866_wide_matched_sampling_support/PROTOCOL.md": "0c4e1c7cc51d5cf3ecd592677dd86a7814ead97ca7367a87b2f421787f7f6274",
+    "stage/runs/t817_direction_control/t866_wide_matched_sampling_support/episode_01.npz": "1e56dcc9746174c38eecdb171eb5d38286df01c978bf1e70541125c80fa4a912",
+    "stage/runs/t817_direction_control/t866_wide_matched_sampling_support/main_result.json": "07739fd57f6abeac91bececd2fa285b7eda574976bdb6b37982031f3f7c04b29"
+  }
+}

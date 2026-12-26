@@ -1,0 +1,478 @@
+{
+  "state": "DESIGN_FIXED_BEFORE_DYNAMIC_ROLLOUT",
+  "schema": "stage_t502_moving_post_v1",
+  "scene": "906bd0fa2dc6f331baabdc3e6e9f6c3866cb2a6adc15c4fbb5cf43cbe095ab4d",
+  "source_sha256": {
+    "stage/docs/day_20261206/global_static_fixed_panel/FIXED_PANEL.json": "614781826b76f1cb2313fe6c12db9f55f3be030cc414128433c9976402c33274",
+    "stage/runs/t817_direction_control/memory_weighted_fork/training_geometry_inventory/main_result.json": "97e211b227451159deda1e6b3d5b8a11f51767ada71e2decd9b1fb60294fc0c9"
+  },
+  "units": "metres, seconds; time from native reset",
+  "motion": "p(t)=origin_xy+0.45*sin(2*pi*t/12)*unit_motion_xy",
+  "period_s": 12,
+  "amplitude_m": 0.45,
+  "phase_rad": 0,
+  "dt_s": 0.002,
+  "policy_input": "existing local 120-vector",
+  "simulated_steps_per_model_max": 1460600,
+  "model_count_max": 2,
+  "max_dynamic_steps": 2921200,
+  "optimizer_updates": 0,
+  "rows": [
+    {
+      "id": "t502_field_sector0_offset1",
+      "distance_m": 5.2044946801652205,
+      "sector": 0,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.9238795325112867,
+        -0.3826834323650897
+      ],
+      "static_chord_distance_m": 6.664833057928448,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector0_offset2",
+      "distance_m": 9.616652224137047,
+      "sector": 0,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "static_chord_distance_m": 6.36396098010271,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector0_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 0,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.38268343236508984,
+        -0.9238795325112866
+      ],
+      "static_chord_distance_m": 5.121858722754887,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector1_offset1",
+      "distance_m": 5.204494680165221,
+      "sector": 1,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.38268343236508984,
+        -0.9238795325112867
+      ],
+      "static_chord_distance_m": 8.801992203749025,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector1_offset2",
+      "distance_m": 9.616652224137045,
+      "sector": 1,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        -9.235837992257501e-17,
+        -1.0
+      ],
+      "static_chord_distance_m": 7.708326207435953,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector1_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 1,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.38268343236508967,
+        -0.9238795325112868
+      ],
+      "static_chord_distance_m": 3.9038377524545718,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector2_offset1",
+      "distance_m": 5.2044946801652205,
+      "sector": 2,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.3826834323650897,
+        -0.9238795325112867
+      ],
+      "static_chord_distance_m": 7.802457634862267,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector2_offset2",
+      "distance_m": 9.616652224137045,
+      "sector": 2,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.7071067811865475,
+        -0.7071067811865476
+      ],
+      "static_chord_distance_m": 4.313351500107852,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector2_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 2,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.9238795325112866,
+        -0.3826834323650899
+      ],
+      "static_chord_distance_m": 0.38606310150429085,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector3_offset1",
+      "distance_m": 5.2044946801652205,
+      "sector": 3,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.9238795325112867,
+        -0.3826834323650899
+      ],
+      "static_chord_distance_m": 4.31856471104494,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector3_offset2",
+      "distance_m": 9.616652224137045,
+      "sector": 3,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        1.0,
+        -1.8471675984515002e-16
+      ],
+      "static_chord_distance_m": 1.2083262074359538,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector3_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 3,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.9238795325112868,
+        0.38268343236508967
+      ],
+      "static_chord_distance_m": 1.8335008792043008,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector4_offset1",
+      "distance_m": 5.2044946801652205,
+      "sector": 4,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.9238795325112868,
+        0.38268343236508956
+      ],
+      "static_chord_distance_m": 1.846632601789839,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector4_offset2",
+      "distance_m": 9.616652224137047,
+      "sector": 4,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.7071067811865476,
+        0.7071067811865474
+      ],
+      "static_chord_distance_m": 0.21213203435596414,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector4_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 4,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        0.38268343236508995,
+        0.9238795325112866
+      ],
+      "static_chord_distance_m": 0.0826359574103354,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector5_offset1",
+      "distance_m": 5.204494680165221,
+      "sector": 5,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_8",
+      "origin_xy": [
+        -3.59999990463257,
+        -2.90000009536743
+      ],
+      "radius_m": 0.280000001192093,
+      "unit_motion_xy": [
+        0.38268343236508984,
+        0.9238795325112867
+      ],
+      "static_chord_distance_m": 2.225469768667214,
+      "min_swept_static_clearance_lower_m": 0.09879408515029836
+    },
+    {
+      "id": "t502_field_sector5_offset2",
+      "distance_m": 9.616652224137045,
+      "sector": 5,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        1.8471675984515002e-16,
+        1.0
+      ],
+      "static_chord_distance_m": 1.7083262074359535,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector5_offset3",
+      "distance_m": 12.5647616421535,
+      "sector": 5,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.38268343236508967,
+        0.9238795325112868
+      ],
+      "static_chord_distance_m": 0.6061942025990589,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector6_offset1",
+      "distance_m": 5.20449468016522,
+      "sector": 6,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.3826834323650896,
+        0.9238795325112868
+      ],
+      "static_chord_distance_m": 3.0739392783950805,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector6_offset2",
+      "distance_m": 9.616652224137047,
+      "sector": 6,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "static_chord_distance_m": 1.9798990716160283,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector6_offset3",
+      "distance_m": 12.564761642153499,
+      "sector": 6,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.9238795325112866,
+        0.3826834323650899
+      ],
+      "static_chord_distance_m": 0.5844371790132136,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector7_offset1",
+      "distance_m": 5.204494680165222,
+      "sector": 7,
+      "offset": 1,
+      "cap": 34697,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.9238795325112867,
+        0.3826834323650899
+      ],
+      "static_chord_distance_m": 4.264570660007353,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector7_offset2",
+      "distance_m": 9.616652224137047,
+      "sector": 7,
+      "offset": 2,
+      "cap": 64112,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -1.0,
+        1.8471675984515e-16
+      ],
+      "static_chord_distance_m": 3.90832613591038,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    },
+    {
+      "id": "t502_field_sector7_offset3",
+      "distance_m": 12.5647616421535,
+      "sector": 7,
+      "offset": 3,
+      "cap": 83766,
+      "moving_geom": "real_circle_obs_9",
+      "origin_xy": [
+        0.899999976158142,
+        -3.09999990463257
+      ],
+      "radius_m": 0.25,
+      "unit_motion_xy": [
+        -0.9238795325112868,
+        -0.3826834323650896
+      ],
+      "static_chord_distance_m": 2.9570743866856986,
+      "min_swept_static_clearance_lower_m": 0.11999997794628131
+    }
+  ]
+}

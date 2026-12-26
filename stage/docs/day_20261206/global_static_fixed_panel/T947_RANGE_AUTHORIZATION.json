@@ -1,0 +1,2028 @@
+{
+  "inputs": {
+    "stage/experiments/t817_direction_control/t946_calibration.py": "998723ef0acf749a3284f4f67bf4e35a5e2fc345eb7c926921ceae48cbbd92e1",
+    "stage/docs/day_20261206/global_static_fixed_panel/T946_CALIBRATION_PROTOCOL.md": "00180bc1c841e7dd297dbf2fb2615bd10defab3573cc06f0dc02ec97a7c48e8f",
+    "stage/experiments/t817_direction_control/t946_geometry.py": "467db36b060575c4e80ca1af8e9cabdc4ad163070888ef7b9b36b207e6b14af0",
+    "stage/experiments/t817_direction_control/t945_clear.py": "847af56c864172da428bf2ace21cacc07c31505edeb5d6d440614d70fbd34456",
+    "stage/docs/day_20261206/global_static_fixed_panel/T945_CLEAR_AUTHORIZATION.json": "62b979a8c2cd823606a366599db951d46faf534192d71515947f7f037c33e2d9",
+    "stage/runtime/mk-mini/training/e2e_phase10_lidar_v1/assets/phase10_original_scene.mjb": "35a26b4d7c9071f541913216e3f6ca8d905e2b0d028d88c236457bce9637fdfe",
+    "stage/runs/t817_direction_control/t945_clear/LOCAL_READBACK_FINAL.json": "5b058615c15987f61cca2d730bf3425340cd370a9c4b1c71fd18ef4bd88ffe7b",
+    "stage/experiments/t761_shared_native_transfer/t761_geometry.py": "8df1a58f79a9b85fb88b6802a037d25b2099eff522816112a7c9d83763f3af2e",
+    "stage/experiments/t817_direction_control/t945_surface.py": "0757bab68e4fff8021f517f5b7df86ce6681f1f5494322abe61de6652a59b127",
+    "stage/experiments/t817_direction_control/t935_team.py": "36ed4a0de3437323c2e696383307e1c3a3cc69d26156f2f2cbdf6cdaaa07cc66",
+    "stage/experiments/t817_direction_control/global_static_wide8_switch.py": "bc78624ed6d9361cc3ced1501bd72ca74e7ad8c8c424323cbf52342fc0833f2d",
+    "stage/experiments/t817_direction_control/t913_pilot.py": "98bccb85eed8ab9724430b8a8367ad7a4b4fc7293d53f04d44f986a5f67cc5aa",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/0/DONE.json": "73ab95c68e844b3ef0e175c562f2095e5390b393e697508d1632e658b0fd76a4",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/0/physics.f64": "f68faf687a020343764c626b76d3738a9ae3f8a756b72c20e2c4b77c8b731f52",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/0/surface.npz": "c1e94c98b641f9d0d28c2147da7e465d259d8947a3e0accff3a187c56c6c78ba",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/1/DONE.json": "4b3b4c07269895878de28b5d081e0a29c5d981b30bd0624cd7265f9270791526",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/1/physics.f64": "febb1ec3cd5fd72322dd437e52e6a8936af2a3578dfd43d67cac872e809eb26b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/1/surface.npz": "0f67c534f06e15405c009ddc69ab875518f5419b67a5d1ae74bc7ef13556904c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/2/DONE.json": "f0b8081b05efac2d741c4434f9acb7320e85a877a1f0bb39e46e4f6bfad8d2dc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/2/physics.f64": "2c5e6da411d6c9d070459e19e89ec9a50fbc3348c1bb065fa630c4854783f37e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/2/surface.npz": "d04bb758be6c5dd24334f95add81d49f75ea7a7d6de49ee19b518dd09e0bfa32",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/3/DONE.json": "7ad3fe2a82c2adcad8bff14d55c311ce64a7a5c8bbd99472759b6b12e9cfec06",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/3/physics.f64": "eb77d8a6b65bd194e5f6d889a217177f7786bbe711056e4dafdae0d65cb8a486",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/3/surface.npz": "b9ffbcefc3d3f68201ddf5bdb3c2604bebd4b39a6e565e4a5484957d3a230033",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/4/DONE.json": "04b65163fb30c760aa55437a3d622d57b40d10e42c21895afe7a640daea46913",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/4/physics.f64": "bd310baa863167346d9282d1e8a17b68c1032aa5a74938b2fa05bc7f2d3e8161",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/4/surface.npz": "646e15753997b217c134ef24e9921fc9a5d747ce90e2b4e14a64f5cf3fc56d1f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/5/DONE.json": "4e03e85edbd2b726ca78be18f602902015922cdc7871dec521b25c314631a0cd",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/5/physics.f64": "e165331a88ddb95374acf110d8d99a475bc28e1c29967fd0b54fc89e25b8448c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot0/5/surface.npz": "c42ca2369f514f17a643929701737ef64db2498b3dfe4b76d834e7a34d72b84d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/0/DONE.json": "8b61c66ecd2d4a89966079391f2c8145523a439ed33d9d5ebf25be8ccbf44f20",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/0/physics.f64": "3cd2163ff8cf957deab520efb0372966b0e24d7a5bda5d247f8814d1f580032f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/0/surface.npz": "ec8cc603186d2bd3cea523d2e70f582bc4ac24c29df4d5f1954bf74a9c581c25",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/1/DONE.json": "a898310c85e46e82864ba5ea908ec7e2d9a0f98a93e2696fee32080b2cc1b9fb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/1/physics.f64": "796157b8888bbbb01ae4fbf1c4eaa539064fd8898650092b66e2b84936ae537e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/1/surface.npz": "8c5dfd5da9074474c599f4a5ab8eb97fb6a258462b05b903960ceecee5afe37c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/2/DONE.json": "5782d66328903a6b2e715860c5513d1ddf2ff461bc885b8b919607d8100fe94b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/2/physics.f64": "46e6e7bb557e5743ec3c658d4a1cff79d186ab440c00740fa97d4fc8372a15f8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/2/surface.npz": "bb01648b6924b856b5982771b7aeceb20301c01712705936b352d992b1184e7b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/3/DONE.json": "0a0632ed361bc28b8bf940ba330ee38b36fa915229a14377dd0781591a978915",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/3/physics.f64": "139fde8044ee4c19da511af8c48821464d6bc4fb3b7c0ebb0ebfb2be696ac172",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/3/surface.npz": "dabf463db06b9a19d93dd56abf624757b9b52cd1bea29e808a96b6c72963eace",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/4/DONE.json": "f411b7ffb01656ee806db460c9f7ed037ce47bf9f859062c2485bef8c094a442",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/4/physics.f64": "e0b8c2e006801d7ae70cef8a6c86b883b8876cb04fc399a785948d85fdce530e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/4/surface.npz": "e6feaf92ae29a92b8ac5661d41c2793a31fa6e1673d8e5269422ac387e95075e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/5/DONE.json": "fb46704d66c086058e1f58d2ca9912bb7274de91e36c9a16a2b6005c8acb671c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/5/physics.f64": "6d67091824751f8cf244a0a46b2d0b7ae8354d26e95aa772f7364b0287545fbb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot1/5/surface.npz": "2a825d110529086def43187e87d30049447a1fb1d20b9afe99767938a5249042",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/0/DONE.json": "9a3ad7f4a4e056839769bac64d1eba83681ecf5c34370d73253102fd89ba1bd9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/0/physics.f64": "cc064146dc1358cca50906a02054c256fc4a3525ab72425cf3c6dbae6d31f6d3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/0/surface.npz": "374075897ad34cdb5f562bdbf77b1d9702ef3c4edccb8e5b6f5d769d91e43eb4",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/1/DONE.json": "677d86de8ed8372f177dd311e600b813312bc271f094b8b620843665e0284b07",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/1/physics.f64": "b313483b22b4c3f248eea7fc10396ac0d210d366c127dd4ff7f6c80bad89ee40",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/1/surface.npz": "87024555102fb2c78417933718efb5170d7753e03ddfa67e7c4872a9ab2cd37e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/2/DONE.json": "7858fca78a8d538129fa2dc725c764587e187691f0db2d27158b63c1e8a02e13",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/2/physics.f64": "b08df2762add6f3d8706ce09bca459b9a994a77bed2150e51d888a0c7ce3e18d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/2/surface.npz": "fa945ca10474f5ed4930743864e4cf4687dc6be8f82d2c5ca9dd24bf1d423034",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/3/DONE.json": "9a1f740bf7f7fffffe2116cf1928e59c440ef2b74ced45af7edceead255cc093",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/3/physics.f64": "448cc1980f3e31e68ee19b3af22098cda620a00d4772aae9469c6351159b2baf",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/3/surface.npz": "473fb3a74dddc6c8e6940beea4543c46ee08abf07169805ace65ce84215d5608",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/4/DONE.json": "cda074650bf650b0275e63e82d59cb13eec162f8b2ed608916584a8a26479ac4",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/4/physics.f64": "3f407a5ba85eab51feaf32944d8cd4101370d5546f65f896492e97d5e024c120",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/4/surface.npz": "2743d1cef01184ff069e66a37334b56f8dabb50bd6cc6296d5852f980beaea5d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/5/DONE.json": "fab814f38b2e6a4568521562d032246d94e31c40490133e06e44e0c78fe45e47",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/5/physics.f64": "8df5a296b12b73a3a9c650fdc3b17df719bb88f53b3a5cde0f5080b0ab5d4c8c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot10/5/surface.npz": "a97510cb00e1f72d14b90b48b8e41dc86c4310780dd61e2b02a469f9b02b58c1",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/0/DONE.json": "20cb9776c2802383a8f3c5d5d0179c8d0c165199429085f4cf2a5e613b952f59",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/0/physics.f64": "d7b9eda7a8c35850b88f78534871b1479516307b746e78a69539ca80478fc9c7",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/0/surface.npz": "8ea6a1cf95158c365e8f132d162fc1e484447e70949f08dca5f0d9ebfad11d71",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/1/DONE.json": "abf338f81f89c480b948e822b64fa2490f629910244dbadd2c6c2a087d07c209",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/1/physics.f64": "26edbf977ba6c1e756b6187c5a55060337e9293e6744bb3998cae8393254610d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/1/surface.npz": "b7db19f3b398d441b6bbdc58694bbebbf0f43213b997fa31b73d953645dacbf6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/2/DONE.json": "d2cd16978153c709ac728120af4ae86aad594ad9c29aae2cf20fdeabdef8046e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/2/physics.f64": "918e4f965637e83f18beb1c803d15ca7bfb7b04e428c8a48853a19dff9e2397f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/2/surface.npz": "f42b8d07c9f039a003168d06b557107da41e34f90279a6759353d972e1693803",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/3/DONE.json": "bc65b61bac5182baa0e7ecb984e895f3b9c314d7412652d5635adbfd4e02830e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/3/physics.f64": "5f8d1a8038df4bd76366dfbfa93c7a8eb7fec9fa6b7c594072aca571eca6d69b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/3/surface.npz": "ac1eecc1abc27d28fac471a54acce3f56c25b1899739f4c41d7430f1b286fe9b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/4/DONE.json": "f4205d750780a70780b3149d1ec9a262a842e583004c9177ed7e0d417045bde8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/4/physics.f64": "2ee199efd067983a424fbf87c2d9c85bb387d519f6cdecedec836a597207160c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/4/surface.npz": "50e9bf1bcfb122d1a183bf70bdab2fa62892ec85a48821cbbd308c5a71bdb913",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/5/DONE.json": "5219bf378eadf8aa275bb3e4e0f50e447c16c99860ec4070a706077a95e23c5e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/5/physics.f64": "c9db0c28990aa05d6205d066f6bf4ec7f208b11e6aa312b79da4481a5e0f00aa",
+    "stage/runs/t817_direction_control/t945_clear/train/slot11/5/surface.npz": "9ed707e223840ac3e21347a6a004867971751c351ffc0b7948fa20737a571d08",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/0/DONE.json": "46473ad4c09d45bf4cc1e2b28b43c1e7e64725952af286a2aaf3dc2e07dcbec8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/0/physics.f64": "375d9d98dd7efa8cc7628d9638be20e536445334a9ea0dcf235a52b8c6c7c4a1",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/0/surface.npz": "5c1801a94cdcd8546d29aaef0481454ffc0c252500b2449a3758ce72da64a4af",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/1/DONE.json": "5137582e71055b8d5649f26bb1062034d505fb0d59b73fbf45f2360112d173f9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/1/physics.f64": "32ea024765bda569ed797a0ed8e12014d0472afa92a2578285ca8b3f58ce5eaa",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/1/surface.npz": "096d11129322b60588a3a0576627d1b9912c05052a367345f8fe80896ffed173",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/2/DONE.json": "829ef01467a4e4709a62cafd1be8a2c41528f0a6b8ec7719d6834fdfe28aef4c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/2/physics.f64": "e324b2c6dcd0d8931742aea8436c9da1b1908ad6ebffeeec1e97a38af6d6b7cb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/2/surface.npz": "296233deace6b8931c4c5b7011d3cf3fc42485a46104b865920c60657308f4f8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/3/DONE.json": "651225998230234cb36f1990cf12b38e5647a8ba504e17a66cfc010c1b68b0bb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/3/physics.f64": "676944bcbcbfd82cde17cc801b25b1b175d126baf3e83f12399cfd0a572bab22",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/3/surface.npz": "d841fe30344f234997553b1749233e6c1dea41e17829e6fbd56578b00765fd30",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/4/DONE.json": "2da1799303c9c212a4d7c4d1900381a8d0b1803f46ec47731497663d38de0d77",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/4/physics.f64": "782ad32d56743f94a1cbeea255f07218d6a94ef4070215e0a42e54adf9dbcec7",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/4/surface.npz": "25a86c3c834d4db81763a82367406f4beb3415c08ab93fe4c639b86c488d9b47",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/5/DONE.json": "c3fdffe2d9862b861b0a2459a2fb5965554da2014ca65eb197cd2d192a3398fb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/5/physics.f64": "2247ad12c248c4f67ff8fad94f347a9d2e5658864a76859ec3d0e4881b988798",
+    "stage/runs/t817_direction_control/t945_clear/train/slot12/5/surface.npz": "d7c7f11beedf2f958b9e29fc46fc692c715ef614ac97d4411345825b47e76dad",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/0/DONE.json": "b327b3a27db5f871e5919210f7e8d06b5dd4eb751225343730a7f6cb143b1c30",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/0/physics.f64": "549398aa27484670e9129a5d3849a8cfcf4bedb58a0e7d2d8be47e8e4a80d92b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/0/surface.npz": "95fb97b2831bc695353e5a263b3926ebd17c016fde5e2882be3ad95ec221dfe3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/1/DONE.json": "f256725f54f7b15236c79c4367fd81b1c496ae00fe605facb8105508f88a99eb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/1/physics.f64": "80b60f9e6905046a06bfbfbfec7e2ac59c7c71506d5305890005bd55e83ef90d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/1/surface.npz": "a01f6c315d4c7824e5d1b57351cfe074b6b24e13268583dfdc47e1e9f8cbc34d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/2/DONE.json": "1d100d87089b1677062d4afcaeed1da4c327ea1c44173b8068fa1d5ff169b8d5",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/2/physics.f64": "44def868271ae831f66f6cbfaa8eeff3cc55a81c64c384f3930b307c3857e5c8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/2/surface.npz": "d625bf30a07c2311a2f12e9a8a80b57e8f3dbb18d55f904f26511e5fc2dc83f9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/3/DONE.json": "99f44611282697a4d1bd7c6d6d8d0b4e3a6573ab2df5bc4c32d594e19abf9d79",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/3/physics.f64": "62620fa5e10f5adc3c45b38964c249c6cf12a0a56c84f79cbc36635d9274f3f6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/3/surface.npz": "00ae908269e15d568e88d89bfa30757032f5c16d08693c49123efeee2e97ae49",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/4/DONE.json": "a92416e0fdb81af899b5464710b26c5ae61b107cc31e7183385bfe9f6a11f366",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/4/physics.f64": "7e32e723be165488e8900fda7f5f568698888e73a0af38881f400ea58fc3e922",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/4/surface.npz": "34778e08eca7a9b86859f4f6f95f586405e9e431d2bc8e65457b1f98a7fcc736",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/5/DONE.json": "c33e895af733710fbddf457c9b887213efc89f74c32885b361485e1a436555b6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/5/physics.f64": "1f7cd5a34c21ec5ced4e43831b99ab2d4693191d72441829d39025ef4ae65895",
+    "stage/runs/t817_direction_control/t945_clear/train/slot13/5/surface.npz": "7153b3cae3f49f1bdcb7a2cf2c7059c4132ce1918597c75feb2988d2546cafbe",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/0/DONE.json": "fe85d926e1a1e96f7d0304b0f668155c0fe04053c78796069380d502dbcf4298",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/0/physics.f64": "b89218b81e7361380f9a4b1e8fd93703831ed9ea4ca8c41915f5726df34489c2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/0/surface.npz": "eccad5cb224985d5a8ae0d5c9de4219699b61c8006287e1065e293fba511a308",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/1/DONE.json": "c61aef984f50903453e59719dc24adc4bbf7d9d10094fb926af79575fee10851",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/1/physics.f64": "3f78a48c6b392e13214d395f46691959c2478dc17fe6fd2358ed7c7399753909",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/1/surface.npz": "48105e9f29daab63360035cde42b2ef4931fe86e4b9981321a0302c3f48b1875",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/2/DONE.json": "0d8e1f2c15b64fc588975da125376b33ebbc6ab66bc6c97ebc4abb1b646f58c7",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/2/physics.f64": "cc408b84b192eb5890c5348e6c4f1e66217ca75996b88621865036b674a08d28",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/2/surface.npz": "3e35b345818455ffa3c3b45a4f3992e8ae353df523deae078fe5f6f4cb008e92",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/3/DONE.json": "a101d3320936351efc15ca0bf16f86e87197ba225e1d501275d10e6810cb21a8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/3/physics.f64": "4aa490b05c5a36218ff56c441559f88e7a160c5c46572a7ab956b545b4603a57",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/3/surface.npz": "93b1324a804aea494f66be7f1cabfe95db264f32979ce8bff599d54cf33a47bd",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/4/DONE.json": "92e251d55ef04953cfddf724881ea2228dc9ccff8ce09d6452df7e6a42c7888e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/4/physics.f64": "5c02cca364537472ddb21eefa7cd04a99dbfd924b81c4f14da8f745e17ee05e0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/4/surface.npz": "a78668717679ce1ff34f9ce13622532d2a79c35bf648a6f7c91d2a3b5baf08d9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/5/DONE.json": "34668dfde950dc70b8eb981a78d8a3bfff8860bc8260075a89826f5c1c43f2af",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/5/physics.f64": "5c86c005ccc606cc9fbcc5fe5c6eb864aaf6f0547dda619478b02f6620c3e4f4",
+    "stage/runs/t817_direction_control/t945_clear/train/slot14/5/surface.npz": "0eb3daaf15e02b936837326d8f8519886112fb1e099d10f36e3da7ea1928ee23",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/0/DONE.json": "1b354c650088094bbf895f6a96a785198acd5ac1b2dc5db7c4e2248b3c00e18e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/0/physics.f64": "6e5e466b795a289d17502d4795515b49458c0cb160f1ff2aae7389c6ef61eaac",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/0/surface.npz": "aa8eec89a244b63e67b2b0ef18af1aa62868b13313cd7172477a6b931ddea25a",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/1/DONE.json": "25153dee4fb7bbee35863ad7aa700e29718af83b0599210582cbe6af983c6316",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/1/physics.f64": "0cbd04b5495ddbc911cb9eaf5ea76a2c73a9dec496cace2a19a32c04128386d6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/1/surface.npz": "7046c7734ee6fbb1f936c1070429fa22bd3c228ffa7254740e7222a3531b665a",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/2/DONE.json": "b9f6fc526b17cf2deb554aad9c478d00679ecca49ab3dade2df4c638a723ffec",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/2/physics.f64": "916cafa930fb3405b3b510684b1fbd52644c2969b810bc11d795cf0b8aeafa89",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/2/surface.npz": "f60d7f3ccaa7a9c522d65b190130ad68f465a415816c98d924eb26476a2a4d44",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/3/DONE.json": "715193b0d475a7fca62310b54243d750f4201fc3a6305ab979295a8d010af0b5",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/3/physics.f64": "df0d73715c2b777e70b523ebc6c612f5962a6aa97fd4150db26c26e2e7a6549c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/3/surface.npz": "465fff9be67915506befea28c4b186bb6493d0871a236e0b412df95d2f122142",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/4/DONE.json": "66f1c3a70bfa2bb7697465d64e45bbf28e5cff716a6f3071db39124c75e7bfb0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/4/physics.f64": "aa779790c6167a223a90bbaedfa19cc5614ff96cf9f4c9ee5398a97d31b6f64c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/4/surface.npz": "0dbafb35c822723ce5d25397d54403f1c19f5b645632af59f4e7727f2d40579e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/5/DONE.json": "2eab740c9ee6cb94c2f1214f641e6fba27afcd001536c915c935c9ee63d14b16",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/5/physics.f64": "decda56939fb3e160a836cf204b287077e6545ba3bf27eaab2500bfdc788bcc3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot15/5/surface.npz": "3d7ee3140fd527207b83527b64ba3ac0f2b69ca1bad530a4b3467746c80c6347",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/0/DONE.json": "58d92c39df6c1af3ab0c759bb17139d06f184bc4914097feb1d2c0f1ce74368e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/0/physics.f64": "a76b794442da926a774aa3e1ec643b2dcc9c98b7832d964afccc8023a3785afb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/0/surface.npz": "bc23f8c3dbf65763fff1efb7416d5e829fbfe3dd7d82690cbed3dc65b9efd6d8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/1/DONE.json": "b168b9a54a619cac3260c5196960e7c728915236d3b012f6ee182463927f272b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/1/physics.f64": "3559d1e47608a2b59a42baf21fb74006f2dc899d49ab26d266a180546d64d569",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/1/surface.npz": "873229d23367177d839d210d663073203c2c5f932a9f53f2a09f3abcabe7e8ba",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/2/DONE.json": "21f20d77daef64831423d4d6be2549964d91b739dcdaccedd478cc57966fa28b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/2/physics.f64": "6a0527dc807f16adfe2f47aa334a09004d55ffd69037f4157a36827dda28f5f8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/2/surface.npz": "10cf15c50c5b667fd5763d7132c0c64e5fd0ced00dac239a908fc95a9086c599",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/3/DONE.json": "73cc086a2c26e6d74181df390ad25982891ccb0a25adb3c78cdb6122eca82328",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/3/physics.f64": "640c6049fd703d5ba23e01efbd9face154ddafdfa3b3431f473e48c00577de64",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/3/surface.npz": "813caabb7c1524cc39368b25a7556dbb8ed475fe02e4fcd388c0992abacf5af7",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/4/DONE.json": "ac8371789532339b6d61327924f60a33a28108c72d3b328d70325bc063269956",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/4/physics.f64": "b56d6cea1214c465008db208404bddc91bc813f5625ae3e3e32e95d273fa6c21",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/4/surface.npz": "0dad718f904d28414b30749f2d706e08eca9a06d2b92a5f5c9e0a73b3e3e2c69",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/5/DONE.json": "fb50779dff2377726eed2501758a3a011df9985a1cd049118edf052b0270e9c0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/5/physics.f64": "c3008b2649cf8687c6d5d62aabc6f405925d7c3ece17c79ce6d5bce0d5880dcc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot2/5/surface.npz": "ef4e7e3e08b85655a3cd331c717d4abe7c49912b6c0aba665314ac5ed0109394",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/0/DONE.json": "477277388ed0b131785597c52b0970ab7592535cb1ac041f7a7489717c3da025",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/0/physics.f64": "e16a393509c363bbf59fcbd1200d7d6c3862d3c6e5af08f89725fb35c67a58d2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/0/surface.npz": "7892f69693a151ddcae497299e1ee8ed17c75f9688f6e2c073463217ebda35ee",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/1/DONE.json": "0dcc1a817bf5cdf41f8a85a3eb8795fe251b57ca8fa957fff82114b9b083c9be",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/1/physics.f64": "fedc6f11a2aba4d07a48f570658b1cb9126c4fd5990dde22e7524b608db341b2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/1/surface.npz": "cc5d5c0c2fca60dc9101ec0861535bf0a906ee000e2405d5a83d5064e15070e0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/2/DONE.json": "4445d6ea7028c27c73575e8b77537061a54c8d06239e7d675b70ef9fa38f1b63",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/2/physics.f64": "f29465a83cbe30696ded4fe4ad1b35e1806d68405451e4a79ebd451237265aa2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/2/surface.npz": "46c053d2d41b848d2d1a03a7ff8ec4d02e153e21855a560d23b6c9403f5411f7",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/3/DONE.json": "63cf1847e6f472e4146304686e80715fa5bd70408955b68e8743c1b1530dc8bd",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/3/physics.f64": "61396ba39b24030f40a651aa2479b6a779070fe85c96b22fff472b037a6cabf2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/3/surface.npz": "3c7062265ab7e6eebaae513326926ee240456c45fe34e26d8d8c2bb25b6d41f6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/4/DONE.json": "aab94d94a453b9ea0cc9e7d06763246e3497bace6da62238cf15efb345cd341e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/4/physics.f64": "5a1bc54a50645b8dc766f27801d264dae2c45ec30c9dbcd318db34841c4ae345",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/4/surface.npz": "7d2e1e44e2c6c383f2228bd5e15c1eef81fac2e2b07e59dae4e034badc128021",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/5/DONE.json": "f63e50878aed969d60f453820eaab93fb1bb3d0fafecef8bccbf13e7e4844f5e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/5/physics.f64": "b2cb4d03dc4d59cf2c5b95044239a5742530850ddc18b5c593cd67129bb50b56",
+    "stage/runs/t817_direction_control/t945_clear/train/slot3/5/surface.npz": "410d35bcb27c9b2f9886b1ac3570a9209cbaa2331a5b0eae9e89dbccabd3db1b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/0/DONE.json": "70a9da10a6d391860404f9b606af6ec169f3a409b008bce275e67a731dbca02d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/0/physics.f64": "2732c1f96a9486da890ed0b01d4a9092297d8fdc41063763024c45aeee819bec",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/0/surface.npz": "8d10eb389b540aeb7aefd1c3eb5542d9ef93b7b07658df03103500235b80e748",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/1/DONE.json": "626f6e7e0de20cc04d0489e29ffa8a3815bf83ee914fd1526fd50bc89fa2e72c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/1/physics.f64": "c2324788a9adedc9cd308513452edf327d1ecbc818885735f9dd84e499683385",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/1/surface.npz": "0d2764a47fc396ab176c523cc1132fb906ae18a9d80e8989ea88cdc1996d4200",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/2/DONE.json": "39b801f10c451b5d8a314482a15eed39b369075c95152270dc654f880d041476",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/2/physics.f64": "29084dd9b819cdecc69059db432986f390cad79cd57a48adefc15a9b8de5b7fd",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/2/surface.npz": "a516b918c0f09f045b332f18804f6370d4d1571b04b70a44f456310e9cb8e271",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/3/DONE.json": "59fcda4623bfabeb0e5b17e2333ccd2e3e142e60abca9a957b64f775e4f33f18",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/3/physics.f64": "5745da461d0e531eeccf91185a880f6fc63897890c414cbfb7c5da10d4cbb672",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/3/surface.npz": "3dbe59c34aa6abb480d9f8533f3147ed8c85d2a6d1046131c1cde600fa38fbec",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/4/DONE.json": "2a43a5b9a65dc55c327e1035488bf3369e358f61236e646f9b6279ea79b88e0f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/4/physics.f64": "0c77994a80d3c6a6cfcd62224e6de5759b5d60b9c22d9e3b0d27c03397e588e6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/4/surface.npz": "6701acc51abed5bf51a401dcaa48d0004fc6c244fee0d881bfe046e51c2796f5",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/5/DONE.json": "0a83cab52cdf0d671bd3ecd97876b4de001f0afd1dbc4738b0ef55490fcdab1b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/5/physics.f64": "a06d25b9105020fd02e220ea61b34d47cc1019622cdc5cabbe38729050a505cd",
+    "stage/runs/t817_direction_control/t945_clear/train/slot4/5/surface.npz": "964cbbbcc2191c3260e631a9ddf50a19f72572e039edc69697f0b73d117c87b5",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/0/DONE.json": "e0347dca39bcdc850087c3c289e5c7a5bfa814e8788989b16ae029284d2cb963",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/0/physics.f64": "6cb1bbd4ad72a1240b547600d6a0680d9d1829c89ef1cdb6a8a36ccf594a4732",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/0/surface.npz": "cfb99537214a94323caceda50cb9a917502f4b9e9c3d3a9266b6db64fcd624c5",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/1/DONE.json": "136b5a49effdcfd9258a94f0443c365ac82be588ab05459666bd3a893e5d97ed",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/1/physics.f64": "1594d2b331f31488442a504ef65b3abf7435f440bbc34ca6553cf7d786afb74a",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/1/surface.npz": "77bdcedfc398dc018045ecda9bbb5e13f0d61ac8ebcbc3a540e639f6755ff7a0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/2/DONE.json": "25fe2c5ca3e88e4ebee14f86fb31fd9cec23977042444ad9bc42423451ba1ce4",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/2/physics.f64": "ba402dde57746d9baaa5a2c40437602950679446f6eb091c1ea7ab461efe3a0f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/2/surface.npz": "b1e7935c16efc7af8f74607ebfc38d1b8bf18dcf040a0b0af43fd8d00e8693c6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/3/DONE.json": "cb0105af60a3f68509fad68ad8f9077cfb6444d59e65347f777d7a0f050086b9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/3/physics.f64": "02f427d102bcc505820a9cac9751f399b2b8a0984f5249a5396b162d90375a6b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/3/surface.npz": "02ee3c42644b420e6e94ccc7d4b539cdd1311db71129598b5da5007513c21d2a",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/4/DONE.json": "8fd6251be0e0108c1a30906aa7aa75f7346261321e3419680300ae1a62db3d2b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/4/physics.f64": "c8b78a94e92997adf2190897a304e883dca84fa73a547ef8bf68c7bcdd968d11",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/4/surface.npz": "bd512a7b2eb83431f9d205e82a603aab85ee11f6e64bd7673529e4dff3d88d47",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/5/DONE.json": "a2653bb10b8e5e2d15c5b35a126dab9a9bb8cab6912e1ecd42ea733f44f50c5f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/5/physics.f64": "eed425e889b8e6a9e22e1edb228745cab7f95e5bfe925df4c19899ef0401ac12",
+    "stage/runs/t817_direction_control/t945_clear/train/slot5/5/surface.npz": "3e595f39d7021a882d30bd2510dbfc7b4ce8bf300bebb043b191cc170dfbdfb6",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/0/DONE.json": "7b4ee5301793df6dbe01ae608a37c8278a6c3e210d9afc906c2be679d22981ee",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/0/physics.f64": "4a69d71c7ff67865c02c12414521215e239b28f3ebf15c40676d0d15ae4867c0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/0/surface.npz": "fe155a281f051e606e963e548b4b1e089e3a3f4c4709287a90e95ed4f7b5da07",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/1/DONE.json": "d98bf875508a349ac93bd26d2308bb03664dfdcd61a67a860db7d5fc92effd85",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/1/physics.f64": "6764c0b1fea1cd0047221c6f85788f7b1863a8645c29f3d8bfdfe4c0f430eeed",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/1/surface.npz": "1d4a128c3109b01e199b174e2baf6549819d347d7901b3bfe337443eced1070f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/2/DONE.json": "128fe515eedf32b41ec27321c767a27c86f4d3e54e746405f6e05384a2e5d5a2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/2/physics.f64": "4b099253d37a422a3c3e270f1bf6e46e1b34717cc3ec999721e1a7512b244645",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/2/surface.npz": "a8dfe0a33de6be28147d7d803ed458af93624c382e3dc3baafe91464061c0bdc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/3/DONE.json": "26f00cee1788081dc346740afbf1d9cea583ea7368baa74f650eed9bf1801df3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/3/physics.f64": "b4d82a862ee71b2966d382b53db1f8098522e916fe0896612bf63004acfab600",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/3/surface.npz": "25b7b4a1a7606867a2f06dce95854b23d5f817b68b5bfd96877939562a783554",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/4/DONE.json": "7f394835a6a73841ad0b10e9a81eb74f46aecd816738a10fc594e8f46cadbbfb",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/4/physics.f64": "2b5b6d57f4a2b2e5d9319879a695f8248458b7340a7006a6ba6ab2d8be93933c",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/4/surface.npz": "eaf7c46c1160d3703f7d1883658411b820775cdea54ca887fb2dc3722521eeff",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/5/DONE.json": "f90a4f39ad6ea4b549ed34252b190f1bd711e3cdf02ef2b74f6afc7dccb1560f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/5/physics.f64": "219b0123dc105b5ab97a896eb6a003a708d142e95f54ed031b6657f675a836e9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot6/5/surface.npz": "46dbd9ba46bc08749bf0e026a7b0f19a9593465dbddced1d0a15ea5100555e25",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/0/DONE.json": "cc0d712d09b00c4ff7f4044575625878e9659d3eb40a7fefb9d4f3bc0b81c3bf",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/0/physics.f64": "0c0c615677155d6be8ca1610a55f0960c379009c8a96b5f6987b4957ca90246d",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/0/surface.npz": "4604d859b0752e9bfe6d3a142709465d51835b5da0dd298607983669e35621e1",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/1/DONE.json": "e41ff67afbd95afe26718dc1a8a972073fc2ddd1417d0c920bd0afe182c72f2f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/1/physics.f64": "2d7c854fe596dd4059a8ec523a23a81b7cd3fc283f570b819020ec5189f4c669",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/1/surface.npz": "2877906b2694a80b27782a0220eb3b40e07af6072383d2bca26d7ba2f75f9a27",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/2/DONE.json": "6f48c716d925a59f0f2599c856b08faa4206195e1db994afc574ec447f6f2608",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/2/physics.f64": "9d19193769ed4b0ee62e4c685669ddf55b4960cbba4cb1268e8c44af49bb22cc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/2/surface.npz": "12f9e9d9a11b72fd7fce7a129f3c6c00aaeca7442747ad24444a5140267aac3a",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/3/DONE.json": "bfb6b0cd6230d8e4d7f1e3e6ac7f68012740ecc0c879ef36db930601ec494863",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/3/physics.f64": "121c13a483d5a76fea6d88ec0f68689dc3991a139c4cdc721244b8ca0e6ba34b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/3/surface.npz": "7604e60731003d7d3a5fa57671d21f9be809e62bb98c4a76011b6345589e20dc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/4/DONE.json": "25e987758a5a28d78051fde0ffe90546bdac634c92765f9b178f2cbd99239c1e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/4/physics.f64": "19c910f52480649a1a26e34e9694a1b9bf0c730e9db7b38c8ec0954a53a89e63",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/4/surface.npz": "9b89735c04ceb0ee236f925f820c5edfc97d421748ab03a68c2490dbdb168fbf",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/5/DONE.json": "30d2d4dfb175d27b9e32cef4b76cb5943950f6057cad3501d8472bbed137d255",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/5/physics.f64": "17acea43a13c359265a0fa147d4b5934d0998e705aa5c03e84b2b7a2012f96e2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot7/5/surface.npz": "a6d4a871edc04bb1d8145d33d4c184f89f60acfc58917ede29f4a56e79556d76",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/0/DONE.json": "c9975bdc1da2ae0b92efb900223fdd3490be46813bcddb9aafca1f65bd0bb744",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/0/physics.f64": "350e9e0ccd00c1592e13737df9df5e745b7325cdee66fc74020d8b61fc52ae87",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/0/surface.npz": "5ffb2f4dc5e6e7a2edb7ab280c96e77881f206b13740b73be444376c0f8114bf",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/1/DONE.json": "a357892d790e15d13994dcc2d738d185504de89cc901e1a908270e1481049de9",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/1/physics.f64": "236e697ce404a9000eb85737aaa02cd40d2d0f6bff1fca181e2cf74a9512fdf3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/1/surface.npz": "2fc365410949da7f3590a537ac1a507a71895079ef79d5d6a98619dd7b13c8d2",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/2/DONE.json": "0d0363c5b5d705494469c77ca9b7f7df00e95523623ba6ea5188e06bdb63085b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/2/physics.f64": "ecda13197f7f54ba7468c1e6089b1d5f9af3c2075c9b1a86296b74f0fbc0c642",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/2/surface.npz": "fc1cee9745ceb6efb4ba39821d50eb70dd85859d0f9a462e937c9cbb9b82daed",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/3/DONE.json": "6f512fa2768c8ed057bbcd58b53fe2252ff3652eae66b619a89b941743dae8d3",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/3/physics.f64": "afbb080236e274660dcc30394a1f21a99b4fab939fa92ecbe226188092cb617b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/3/surface.npz": "d119998a2e135dd8a3b238640e630a93981e358cb23252b802c5b45208604f05",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/4/DONE.json": "c6e1da899c166ac4667f0445bc86618f2d9e72f29e4c756182d6fc95987b8bac",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/4/physics.f64": "f77a86b4ff7dd179cbb26fedf6bc2f9feccaa4d6c001b43d4d1662a0b22345d0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/4/surface.npz": "ff8896f0cf00c19c73c59b336bc2c46277cf6473abb3dff3e983541e45759805",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/5/DONE.json": "741dfc52d92dd7736104b5cebd31699cfa3630ed12401698f3d25db67a984643",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/5/physics.f64": "a9244d013eac8056dca4c13e1573c4b38e6f13792b1c4debff6f157047a66e39",
+    "stage/runs/t817_direction_control/t945_clear/train/slot8/5/surface.npz": "32742717c59bb64b4ac527ec2b452df0b090f9e225428314114c65c5af4f3a03",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/0/DONE.json": "77a36772cf921853c4d6769d525389a5edc2d531cf6da7dffb9c3056f209b504",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/0/physics.f64": "e00c12b0dd2764a36b9eef6d8132ac6d61ccb462fb533c8642c4b3013826d8e0",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/0/surface.npz": "f9a2f3098c772eace5af385276adb3f76c07a25c953ac1e0b64aeb47874c548f",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/1/DONE.json": "d98c6c645fb4f43f69bc8be8a2e983266a4b71c7d7c832481de050f619b62792",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/1/physics.f64": "9b20d346c7aa644a4652e3374cfd25d748c4418365406ed104a1c31ad5ab0c0e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/1/surface.npz": "3a49d551d7de8d1f78fe921c549ddeec612929c8859054749de0e523a9bf19dc",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/2/DONE.json": "cb2e9b970654ed4245a71619232ddd7f72ae14d9eedd2f4270b399f3bdf72289",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/2/physics.f64": "0243546bd6e1f9fb07be0609992d2c338c1411efcde7a0164646a57325b61f27",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/2/surface.npz": "d8ec1784fad977c773bf0250df9c8f3dcca329de597420047a57d9110a6200b8",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/3/DONE.json": "4af805af7d7c3352c3d584eb65e98106c526dffebbe318f388e10f5ab399bf57",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/3/physics.f64": "5011323a96f8d0c2f72258ec67d7098399e91e795fed09be593c2b0b703e6b92",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/3/surface.npz": "c8c73e47a6829ef3518e76c1d2830f989adf0b57c724dc9c998061eb35184396",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/4/DONE.json": "a42abc5c8346f7cf51a9d8e8b91b0262f27a3f06effeba1f49285957ef92b09b",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/4/physics.f64": "b22eddff5d0692da186e3b41389fcc27e810abe98b657dca818898a0f1cfaf49",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/4/surface.npz": "0d921eefccc579e8994d71f913a262b5a9d4be9e3092dbce138213b52fc06d9e",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/5/DONE.json": "1530fdac1d44468c0d32dcd7b70413e01b12d2b60463c0ab4d3086541553a288",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/5/physics.f64": "d7b0e79b19b906f4705a8242477022dec0f2a9347902d007b02617ca4bae6361",
+    "stage/runs/t817_direction_control/t945_clear/train/slot9/5/surface.npz": "ce6bf7759c7665e045b264ec42b7c4fc6fa5fe4a7f3ce631d4c30ca7ff102405",
+    "stage/experiments/t817_direction_control/t947_calibrate.py": "7580d460c37c687ca47e1b4587b3a93e78807d1c7c52ed3fc3eeaef83ec0e4f9",
+    "stage/docs/day_20261206/global_static_fixed_panel/T947_RANGE_PROTOCOL.md": "9e61eaa25151f2304d14b18f6800369f97272be76edd0417fb3207f5e89b10e1",
+    "stage/experiments/t817_direction_control/t947_range.py": "eaa6b73dda10f9481317a0a77327f295e88d476a58a4eb9272c13760f5158fc4",
+    "stage/runs/t817_direction_control/t946_calibration/LOCAL_READBACK_FINAL.json": "4286ea29754d5d341300c079946f0ea75d64802d797bbdb85962b1adddb9aeae",
+    "stage/docs/day_20261206/global_static_fixed_panel/T946_CALIBRATION_AUTHORIZATION.json": "761f04607bea7e515cd1abfc899496cd1d1e1790116451cc63c0b6674202c323",
+    "stage/runs/t817_direction_control/t946_calibration/main/RESULT.json": "a568cee0cb42dbb24e7bf6f6655c2d9c4be6686a9604b574c2cbeb4977e4f7f9",
+    "stage/runs/t817_direction_control/t946_calibration/audit/RESULT.json": "b0d6f6c5fcd1b4cd3c122317ad6407074fc9caf8abb0bc84cab0c59d1ee0a1bc",
+    "stage/experiments/t817_direction_control/t917_learn.py": "821187ac3ff07e94cbc145e442411b1ad7a7ada535048b1da7edc7f95dabdaa6",
+    "stage/experiments/t817_direction_control/t934_workers.py": "e12a4d37a7c308990d9f04c6105433890c55cce8fabebe3d0b6008bdbf802c37"
+  },
+  "cases": [
+    [
+      "original",
+      11,
+      0,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      11,
+      0,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      11,
+      1,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      12,
+      0,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      12,
+      1,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      13,
+      0,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      13,
+      1,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      1,
+      0,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      -1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      -1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      -1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      -1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      -1,
+      -0.003,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      1,
+      0.05,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      1,
+      0.12,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      1,
+      0.2,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      1,
+      0.0,
+      0
+    ],
+    [
+      "original",
+      3,
+      1,
+      1,
+      -0.003,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      0,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      11,
+      1,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      0,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      12,
+      1,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      0,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      13,
+      1,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      1,
+      0,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      -1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      -1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      -1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      -1,
+      0.004,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      1,
+      -0.004,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      1,
+      -0.001,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      1,
+      0.001,
+      0
+    ],
+    [
+      "mm",
+      3,
+      1,
+      1,
+      0.004,
+      0
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      -1,
+      0.004,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      11,
+      0,
+      1,
+      0.004,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      -1,
+      0.004,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      12,
+      0,
+      1,
+      0.004,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      -0.004,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      -0.001,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.0,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.001,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.004,
+      -27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      -1,
+      0.004,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      -0.004,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      -0.001,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.0,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.001,
+      27
+    ],
+    [
+      "tilt",
+      13,
+      0,
+      1,
+      0.004,
+      27
+    ]
+  ],
+  "roles": [
+    "zero",
+    "verify",
+    "main",
+    "audit",
+    "close"
+  ],
+  "resource": {
+    "reserved": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "physical_free": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "overlap": {},
+    "cpu": 14,
+    "free_disk": 108386983936
+  },
+  "previous_exited": [
+    {
+      "pid": 698753,
+      "ticks": "29995055",
+      "auth": "761f04607bea7e515cd1abfc899496cd1d1e1790116451cc63c0b6674202c323",
+      "cpu": 14
+    },
+    {
+      "pid": 698831,
+      "ticks": "29996987",
+      "auth": "761f04607bea7e515cd1abfc899496cd1d1e1790116451cc63c0b6674202c323",
+      "cpu": 14
+    }
+  ],
+  "workers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "controls": 204,
+  "stress": 87,
+  "physics": 0,
+  "actor": 0,
+  "optimizer": 0,
+  "wall_seconds": 1800,
+  "max_bytes": 33554432,
+  "tolerance": 0.002,
+  "global_panel": false
+}

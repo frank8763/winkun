@@ -1,0 +1,71 @@
+{
+  "inputs": {
+    "stage/experiments/t817_direction_control/t998_trial.py": "50999036577328dbc7bdc84eb57953e8b84f947335febb189c2b22bfefd2cc70",
+    "stage/experiments/t817_direction_control/t998_chain.sh": "b83e34e5bad4ca53e0ce4f0f718eebec88b1785d5a55c75e0e3d3ab42c6cadd4",
+    "stage/docs/day_20261206/global_static_fixed_panel/T998_RATE_PROTOCOL.md": "bb10abcfbc597987f1f7695c37e2ca007e360b5cf61fa5cf1b8cf127c46b2852",
+    "stage/docs/day_20261206/global_static_fixed_panel/T997_RATE_SOURCES.md": "b8621cdc503d49e8ddd9d56eb16a62b134c0f50ac607d50ba448205025361cb1",
+    "stage/experiments/t817_direction_control/t998_memory.py": "2994d96b3bf48c5199ea404f95ce82eea1d8a6950ef1d79cbe0116217bd7a088",
+    "stage/experiments/t817_direction_control/t986_memory.py": "99886a58206640460e0c4b2a8e40d444598fcb1e07ccd22f597d241759430312",
+    "stage/experiments/t817_direction_control/t997_readback.py": "ec3b0bd8b661bdd6a8c83a4f7706a006a45552ed9df542ec89ff7d4cc23e3e69",
+    "stage/experiments/t817_direction_control/t998_safety.py": "c1e6d2c1d0c9f16966f65c96f51d175c901d3c727d5d0482d836f5f42989a389",
+    "stage/experiments/t817_direction_control/t998_actor_bridge.py": "9852bcf25aaac7cefbf32e6b1639e74488113b8e43ffb52e0cf7d2938921e0b4",
+    "stage/experiments/t817_direction_control/t998_synthetic.py": "b2fc9b4076bf83761ba747ca214c85c90d3bb99410578f1cd0e4ed17856c6887",
+    "stage/experiments/t817_direction_control/t987_joint_interface.py": "b6ba29e10a914453716981c819cc957ac2024718963b49f18af422a9cfeec1a8",
+    "stage/experiments/t817_direction_control/t965_policy.py": "7d5fe28fb602326eb41a2e699f1d89c7cb930574fadb9bb462f3b17c77605b55",
+    "stage/experiments/t817_direction_control/t997_handoff.sh": "de9d01a964c9a5af128f76e52fbb26ea66f5e9247c8d12f598ac6033672b1607"
+  },
+  "predict": {
+    "synthetic_only": true,
+    "actor_updates": 0,
+    "physical": 0,
+    "auxiliary_steps": 12,
+    "discarded_steps": 12,
+    "max_abs": 1.0130785099704553e-14,
+    "family_crossfit": true,
+    "paired_bootstrap": true,
+    "history_controls": true,
+    "exact_thresholds": true,
+    "strict_tie_rejection": true,
+    "paired_direction": true,
+    "rate_seconds": 0.4,
+    "baseline_identity": true,
+    "no_history_zero_rate": true,
+    "explicit_half_change_gradient": true,
+    "single_factor_edges": true,
+    "same_direction_guard": true
+  },
+  "bridge": {
+    "synthetic_only": true,
+    "physical_steps": 0,
+    "optimizer_steps": 0,
+    "actor_updates": 0,
+    "auxiliary_updates": 0,
+    "layouts": 2,
+    "starts": 8,
+    "edges": 8,
+    "loss": 0.07761354093498715,
+    "scalar_abs": 1.3877787807814457e-17,
+    "gradient_max_abs": 4.7704895589362195e-18,
+    "gradient_norms": {
+      "encoder": 0.006118224366323131,
+      "memory": 0.0042194170566164455,
+      "commands": 0.0,
+      "auxiliary_head": 0.006670630049829001
+    },
+    "detached_inputs_actions_labels": true,
+    "command_gradient_unchanged": true,
+    "standalone_head": true,
+    "equal_residual_gradient": true,
+    "deployment_unchanged": true,
+    "rejected": [
+      "incomplete",
+      "mixed",
+      "duplicate",
+      "order",
+      "reset",
+      "steering",
+      "reversed_drive",
+      "attached_head"
+    ]
+  }
+}
