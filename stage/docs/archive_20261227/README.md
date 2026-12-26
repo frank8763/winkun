@@ -17,3 +17,16 @@ taskset -c 14 ./run_stage.sh -B stage/experiments/archive_20261227/archive.py re
 ```
 
 训练、评估及论文生产入口均不由归档工具执行。恢复以前归档的文件请使用相应历史索引和[旧恢复说明](../closeout_20261202/README.md)。
+
+## 已核验的研究记录
+
+- [T1315A 先导](../../runs/t817_direction_control/t1315a_remaining/REPORT.md)保留了失败、回退和原安全线。
+- [T1316 全局方向](../../runs/t817_direction_control/t1316_cone/REPORT.md)、[T1317 起点冲突](../../runs/t817_direction_control/t1317_origin_conflict/REPORT.md)和[T1318 观测关系](../../runs/t817_direction_control/t1318_observation_graph/REPORT.md)说明了局部可行与全局可行的差异。
+- [T1319](../../runs/t817_direction_control/t1319_sensor_margin/REPORT.md)、[T1320](../../runs/t817_direction_control/t1320_ray_transition/REPORT.md)、[T1321](../../runs/t817_direction_control/t1321_contour/REPORT.md)和[T1322](../../runs/t817_direction_control/t1322_endpoint_margin/REPORT.md)检查了近邻关系与观测扰动。
+- [T1323 全共享](../../runs/t817_direction_control/t1323_shared_cone/REPORT.md)有四个冲突子集。[T1324 部分共享](../../runs/t817_direction_control/t1324_output_sharing/REPORT.md)的两种结构各通过 13/13 个几何检验。其[独审](../../runs/t817_direction_control/t1324_output_sharing/INDEPENDENT.json)、[主算](../../runs/t817_direction_control/t1324_output_sharing/MAIN.json)和[判定](../../runs/t817_direction_control/t1324_output_sharing/RESULT.json)随普通 Git 单列，不在此前冻结的 49 包中。
+
+## 工作集边界
+
+仅将 PLAN.json 中标为 t959_paired、t968_pair、t969_scale 的已结项轨迹转为冷存储。旧 T959 绘图、T962 核算、T968 与 T969 的作图和审计、T970 检查及 T973 的历史校验可能依赖原路径，请按需先恢复。其他科研输入、模型、原目录、校验账本及最新工作集保留。当前仓库提供分批恢复能力，单次归档不等于全部历史材料已同步，也不包含用户论文稿件。
+
+TRANSFER_START.json 记录处理前的范围，TRANSFER.json 才是完成凭据。分区空闲量可能受其他程序影响。本批释放量按移除文件的文件系统分配块合计，标称数据量按文件长度合计。
